@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 03:13",
+  "generated_at": "2026-11-30 07:36",
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -751,7 +751,7 @@
       "source": "Yahoo:GC=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 3694.199951171875,
+      "value": 3689.699951171875,
       "fallback": false
     },
     "silver": {
@@ -759,7 +759,7 @@
       "source": "Yahoo:SI=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 44.3849983215332,
+      "value": 44.470001220703125,
       "fallback": false
     },
     "natgas": {
@@ -767,7 +767,7 @@
       "source": "Yahoo:NG=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 3.443000078201294,
+      "value": 3.430999994277954,
       "fallback": false
     },
     "copper": {
@@ -775,7 +775,7 @@
       "source": "Yahoo:HG=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 5.605500221252441,
+      "value": 5.63100004196167,
       "fallback": false
     },
     "dxy": {
@@ -783,7 +783,7 @@
       "source": "Yahoo:DX-Y.NYB",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 104.16699981689453,
+      "value": 104.19599914550781,
       "fallback": false
     },
     "wti_rt": {
@@ -791,7 +791,7 @@
       "source": "Yahoo:CL=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 83.5999984741211,
+      "value": 83.9800033569336,
       "fallback": false
     },
     "brent_rt": {
@@ -799,7 +799,7 @@
       "source": "Yahoo:BZ=F",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 91.25,
+      "value": 91.86000061035156,
       "fallback": false
     },
     "eurusd": {
@@ -807,7 +807,7 @@
       "source": "Yahoo:EURUSD=X",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 1.0918222665786743,
+      "value": 1.091941475868225,
       "fallback": false
     },
     "gbpusd": {
@@ -815,7 +815,7 @@
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 1.308249831199646,
+      "value": 1.3077536821365356,
       "fallback": false
     },
     "usdjpy": {
@@ -823,7 +823,7 @@
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 159.50999450683594,
+      "value": 159.6540069580078,
       "fallback": false
     },
     "usdcnh": {
@@ -831,7 +831,7 @@
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 6.652919769287109,
+      "value": 6.654439926147461,
       "fallback": false
     },
     "tlt": {
@@ -1223,7 +1223,7 @@
       "source": "Yahoo:300308.SZ",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 505.0,
+      "value": 532.1900024414062,
       "fallback": false
     },
     "xys": {
@@ -1231,7 +1231,7 @@
       "source": "Yahoo:300502.SZ",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 225.14999389648438,
+      "value": 240.39999389648438,
       "fallback": false
     },
     "fii": {
@@ -1239,7 +1239,7 @@
       "source": "Yahoo:601138.SS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 44.11000061035156,
+      "value": 45.790000915527344,
       "fallback": false
     },
     "inspur": {
@@ -1247,7 +1247,7 @@
       "source": "Yahoo:000977.SZ",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 48.0,
+      "value": 49.7599983215332,
       "fallback": false
     },
     "huadian": {
@@ -1255,7 +1255,7 @@
       "source": "Yahoo:002463.SZ",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 90.72000122070312,
+      "value": 95.9000015258789,
       "fallback": false
     },
     "iflytek": {
@@ -1263,7 +1263,7 @@
       "source": "Yahoo:002230.SZ",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 36.0,
+      "value": 36.65999984741211,
       "fallback": false
     },
     "cambricon": {
@@ -1271,7 +1271,7 @@
       "source": "Yahoo:688256.SS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 1088.1400146484375,
+      "value": 1144.989990234375,
       "fallback": false
     },
     "hygon": {
@@ -1279,7 +1279,7 @@
       "source": "Yahoo:688041.SS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 193.25999450683594,
+      "value": 199.6999969482422,
       "fallback": false
     },
     "ssamsung": {
@@ -1287,7 +1287,7 @@
       "source": "Yahoo:005930.KS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 185200.0,
+      "value": 191700.0,
       "fallback": false
     },
     "skhynix": {
@@ -1295,7 +1295,7 @@
       "source": "Yahoo:000660.KS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 1191000.0,
+      "value": 1237000.0,
       "fallback": false
     },
     "hansmi": {
@@ -1303,7 +1303,7 @@
       "source": "Yahoo:042700.KS",
       "last_date": "2026-11-30",
       "age": 0,
-      "value": 162500.0,
+      "value": 167900.0,
       "fallback": false
     },
     "mfg_pmi": {
