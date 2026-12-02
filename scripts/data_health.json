@@ -1,130 +1,130 @@
 {
-  "generated_at": "2026-12-01 15:30",
+  "generated_at": "2026-12-02 16:19",
   "series": {
     "dgs1mo": {
       "status": "OK",
       "source": "FRED:DGS1MO",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.27,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.28,
       "fallback": false
     },
     "dgs3mo": {
       "status": "OK",
       "source": "FRED:DGS3MO",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.35,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.32,
       "fallback": false
     },
     "dgs6mo": {
       "status": "OK",
       "source": "FRED:DGS6MO",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.46,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.5,
       "fallback": false
     },
     "dgs1": {
       "status": "OK",
       "source": "FRED:DGS1",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.61,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.64,
       "fallback": false
     },
     "dgs2": {
       "status": "OK",
       "source": "FRED:DGS2",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.69,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.74,
       "fallback": false
     },
     "dgs3": {
       "status": "OK",
       "source": "FRED:DGS3",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.72,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.74,
       "fallback": false
     },
     "dgs5": {
       "status": "OK",
       "source": "FRED:DGS5",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.74,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.76,
       "fallback": false
     },
     "dgs7": {
       "status": "OK",
       "source": "FRED:DGS7",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.82,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.83,
       "fallback": false
     },
     "dgs10": {
       "status": "OK",
       "source": "FRED:DGS10",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.94,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 4.93,
       "fallback": false
     },
     "dgs20": {
       "status": "OK",
       "source": "FRED:DGS20",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 5.36,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 5.35,
       "fallback": false
     },
     "dgs30": {
       "status": "OK",
       "source": "FRED:DGS30",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 5.33,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 5.31,
       "fallback": false
     },
     "tips5": {
       "status": "OK",
       "source": "FRED:DFII5",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 2.58,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 2.59,
       "fallback": false
     },
     "tips10": {
       "status": "OK",
       "source": "FRED:DFII10",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 2.79,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 2.78,
       "fallback": false
     },
     "tips30": {
       "status": "OK",
       "source": "FRED:DFII30",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 3.19,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 3.18,
       "fallback": false
     },
     "bei10": {
       "status": "OK",
       "source": "FRED:T10YIE",
       "last_date": "2026-11-30",
-      "age": 1,
+      "age": 2,
       "value": 2.15,
       "fallback": false
     },
     "ffr_up": {
       "status": "OK",
       "source": "FRED:DFEDTARU",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
       "value": 4.0,
       "fallback": false
@@ -132,7 +132,7 @@
     "ffr_lo": {
       "status": "OK",
       "source": "FRED:DFEDTARL",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
       "value": 3.75,
       "fallback": false
@@ -140,7 +140,7 @@
     "iorb": {
       "status": "OK",
       "source": "FRED:IORB",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
       "value": 3.9,
       "fallback": false
@@ -148,16 +148,16 @@
     "disc": {
       "status": "OK",
       "source": "FRED:DPCREDIT",
-      "last_date": "2026-11-27",
-      "age": 4,
+      "last_date": "2026-11-30",
+      "age": 2,
       "value": 4.0,
       "fallback": false
     },
     "ffr_eff": {
       "status": "STALE",
       "source": "FRED:FEDFUNDS",
-      "last_date": "2026-10-01",
-      "age": 61,
+      "last_date": "2026-11-01",
+      "age": 31,
       "value": 3.88,
       "fallback": false
     },
@@ -165,7 +165,7 @@
       "status": "STALE",
       "source": "FRED:WALCL",
       "last_date": "2026-11-25",
-      "age": 6,
+      "age": 7,
       "value": 6732044.0,
       "fallback": false
     },
@@ -173,7 +173,7 @@
       "status": "STALE",
       "source": "FRED:TREAST",
       "last_date": "2026-11-25",
-      "age": 6,
+      "age": 7,
       "value": 4592998.0,
       "fallback": false
     },
@@ -181,7 +181,7 @@
       "status": "STALE",
       "source": "FRED:WSHOMCB",
       "last_date": "2026-11-25",
-      "age": 6,
+      "age": 7,
       "value": 1869590.0,
       "fallback": false
     },
@@ -189,121 +189,121 @@
       "status": "STALE",
       "source": "FRED:WRESBAL",
       "last_date": "2026-11-25",
-      "age": 6,
+      "age": 7,
       "value": 2963667.0,
       "fallback": false
     },
     "rrp": {
       "status": "OK",
       "source": "FRED:RRPONTSYD",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 0.242,
+      "value": 0.57,
       "fallback": false
     },
     "ig": {
       "status": "OK",
       "source": "FRED:BAMLC0A0CM",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 0.97,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 0.95,
       "fallback": false
     },
     "bbb": {
       "status": "OK",
       "source": "FRED:BAMLC0A4CBBB",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 1.22,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 1.2,
       "fallback": false
     },
     "hy": {
       "status": "OK",
       "source": "FRED:BAMLH0A0HYM2",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 3.68,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 3.51,
       "fallback": false
     },
     "bb": {
       "status": "OK",
       "source": "FRED:BAMLH0A1HYBB",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 2.19,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 2.06,
       "fallback": false
     },
     "b": {
       "status": "OK",
       "source": "FRED:BAMLH0A2HYB",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 4.04,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 3.86,
       "fallback": false
     },
     "ccc": {
       "status": "OK",
       "source": "FRED:BAMLH0A3HYC",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 14.09,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 13.53,
       "fallback": false
     },
     "aaa": {
       "status": "OK",
       "source": "FRED:BAMLC0A1CAAA",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 0.48,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 0.47,
       "fallback": false
     },
     "aa": {
       "status": "OK",
       "source": "FRED:BAMLC0A2CAA",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 0.7,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 0.68,
       "fallback": false
     },
     "a": {
       "status": "OK",
       "source": "FRED:BAMLC0A3CA",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 0.8,
+      "last_date": "2026-12-01",
+      "age": 1,
+      "value": 0.79,
       "fallback": false
     },
     "nfci": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:NFCI",
-      "last_date": "2026-11-20",
-      "age": 11,
-      "value": -0.444,
+      "last_date": "2026-11-27",
+      "age": 5,
+      "value": -0.407,
       "fallback": false
     },
     "spx": {
       "status": "OK",
-      "source": "FRED:SP500+Yahoo:^GSPC (FRED \u672b\u70b9 2026-11-30 \u2192 Yahoo \u8986\u76d6\u81f3 2026-12-01)",
-      "last_date": "2026-12-01",
+      "source": "FRED:SP500+Yahoo:^GSPC (FRED \u672b\u70b9 2026-12-01 \u2192 Yahoo \u8986\u76d6\u81f3 2026-12-02)",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 7365.72021484375,
+      "value": 7406.02978515625,
       "fallback": false,
       "merged": true
     },
     "ndx_comp": {
       "status": "OK",
       "source": "FRED:NASDAQCOM",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 24479.21,
+      "value": 24800.05,
       "fallback": false
     },
     "dji": {
       "status": "OK",
-      "source": "FRED:DJIA+Yahoo:^DJI (FRED \u672b\u70b9 2026-11-30 \u2192 Yahoo \u8986\u76d6\u81f3 2026-12-01)",
-      "last_date": "2026-12-01",
+      "source": "FRED:DJIA+Yahoo:^DJI (FRED \u672b\u70b9 2026-12-01 \u2192 Yahoo \u8986\u76d6\u81f3 2026-12-02)",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 50813.2890625,
+      "value": 51326.19140625,
       "fallback": false,
       "merged": true
     },
@@ -311,7 +311,7 @@
       "status": "STALE",
       "source": "FRED:DCOILWTICO",
       "last_date": "2026-11-24",
-      "age": 7,
+      "age": 8,
       "value": 82.24,
       "fallback": false
     },
@@ -319,7 +319,7 @@
       "status": "STALE",
       "source": "FRED:DCOILBRENTEU",
       "last_date": "2026-11-24",
-      "age": 7,
+      "age": 8,
       "value": 91.8,
       "fallback": false
     },
@@ -327,31 +327,31 @@
       "status": "OK",
       "source": "FRED:DTWEXBGS",
       "last_date": "2026-11-27",
-      "age": 4,
+      "age": 5,
       "value": 123.9881,
       "fallback": false
     },
     "btc": {
       "status": "OK",
       "source": "FRED:CBBTCUSD",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 59340.39,
+      "value": 59737.36,
       "fallback": false
     },
     "eth": {
       "status": "OK",
       "source": "FRED:CBETHUSD",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 1658.25,
+      "value": 1663.26,
       "fallback": false
     },
     "unrate": {
       "status": "STALE",
       "source": "FRED:UNRATE",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 4.1,
       "fallback": false
     },
@@ -359,7 +359,7 @@
       "status": "STALE",
       "source": "FRED:PAYEMS",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 159293.0,
       "fallback": false
     },
@@ -367,7 +367,7 @@
       "status": "STALE",
       "source": "FRED:CPIAUCSL",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 337.476,
       "fallback": false
     },
@@ -375,7 +375,7 @@
       "status": "STALE",
       "source": "FRED:CPILFESL",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 339.9,
       "fallback": false
     },
@@ -383,7 +383,7 @@
       "status": "STALE",
       "source": "FRED:CPIAUCNS",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 337.511,
       "fallback": false
     },
@@ -391,7 +391,7 @@
       "status": "STALE",
       "source": "FRED:CPILFENS",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 339.921,
       "fallback": false
     },
@@ -399,7 +399,7 @@
       "status": "STALE",
       "source": "FRED:PCEPILFE",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 131.312,
       "fallback": false
     },
@@ -407,7 +407,7 @@
       "status": "STALE",
       "source": "FRED:PCEPI",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 132.703,
       "fallback": false
     },
@@ -415,7 +415,7 @@
       "status": "OK",
       "source": "FRED:GDP",
       "last_date": "2026-07-01",
-      "age": 153,
+      "age": 154,
       "value": 33056.203,
       "fallback": false
     },
@@ -423,7 +423,7 @@
       "status": "OK",
       "source": "FRED:GDPC1",
       "last_date": "2026-07-01",
-      "age": 153,
+      "age": 154,
       "value": 24665.201,
       "fallback": false
     },
@@ -431,7 +431,7 @@
       "status": "OK",
       "source": "FRED:WEI",
       "last_date": "2026-11-21",
-      "age": 10,
+      "age": 11,
       "value": 3.36,
       "fallback": false
     },
@@ -439,7 +439,7 @@
       "status": "STALE",
       "source": "FRED:PCEC96",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 17003.0,
       "fallback": false
     },
@@ -447,7 +447,7 @@
       "status": "STALE",
       "source": "FRED:RSAFS",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 748220.0,
       "fallback": false
     },
@@ -455,7 +455,7 @@
       "status": "STALE",
       "source": "FRED:UMCSENT",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 48.0,
       "fallback": false
     },
@@ -463,7 +463,7 @@
       "status": "STALE",
       "source": "FRED:ICSA",
       "last_date": "2026-11-21",
-      "age": 10,
+      "age": 11,
       "value": 189000.0,
       "fallback": false
     },
@@ -471,7 +471,7 @@
       "status": "STALE",
       "source": "FRED:DGORDER",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 346717.0,
       "fallback": false
     },
@@ -479,7 +479,7 @@
       "status": "STALE",
       "source": "FRED:CPIENGSL",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 340.197,
       "fallback": false
     },
@@ -487,7 +487,7 @@
       "status": "STALE",
       "source": "FRED:CPIUFDSL",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 352.134,
       "fallback": false
     },
@@ -495,7 +495,7 @@
       "status": "STALE",
       "source": "FRED:CUSR0000SAH1",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 433.224,
       "fallback": false
     },
@@ -503,7 +503,7 @@
       "status": "STALE",
       "source": "FRED:CUSR0000SASLE",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 450.247,
       "fallback": false
     },
@@ -511,7 +511,7 @@
       "status": "STALE",
       "source": "FRED:CUSR0000SACL1E",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 168.631,
       "fallback": false
     },
@@ -519,7 +519,7 @@
       "status": "STALE",
       "source": "FRED:JTSJOL",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 7739.0,
       "fallback": false
     },
@@ -527,7 +527,7 @@
       "status": "STALE",
       "source": "FRED:JTS3000QUR",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 1.5,
       "fallback": false
     },
@@ -535,7 +535,7 @@
       "status": "STALE",
       "source": "FRED:CES0500000003",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 38.0,
       "fallback": false
     },
@@ -543,7 +543,7 @@
       "status": "STALE",
       "source": "FRED:CIVPART",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 61.9,
       "fallback": false
     },
@@ -551,7 +551,7 @@
       "status": "OK",
       "source": "FRED:CCSA",
       "last_date": "2026-11-14",
-      "age": 17,
+      "age": 18,
       "value": 1697000.0,
       "fallback": false
     },
@@ -559,7 +559,7 @@
       "status": "STALE",
       "source": "FRED:SAHMREALTIME",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 0.0,
       "fallback": false
     },
@@ -567,7 +567,7 @@
       "status": "STALE",
       "source": "FRED:RECPROUSM156N",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 1.18,
       "fallback": false
     },
@@ -575,7 +575,7 @@
       "status": "OK",
       "source": "FRED:T10Y3M",
       "last_date": "2026-11-30",
-      "age": 1,
+      "age": 2,
       "value": 0.61,
       "fallback": false
     },
@@ -583,7 +583,7 @@
       "status": "OK",
       "source": "FRED:STLFSI4",
       "last_date": "2026-11-20",
-      "age": 11,
+      "age": 12,
       "value": -0.0697,
       "fallback": false
     },
@@ -591,7 +591,7 @@
       "status": "OK",
       "source": "FRED:T5YIFR",
       "last_date": "2026-11-30",
-      "age": 1,
+      "age": 2,
       "value": 2.13,
       "fallback": false
     },
@@ -599,7 +599,7 @@
       "status": "STALE",
       "source": "FRED:MICH",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 4.7,
       "fallback": false
     },
@@ -607,7 +607,7 @@
       "status": "OK",
       "source": "FRED:MORTGAGE30US",
       "last_date": "2026-11-25",
-      "age": 6,
+      "age": 7,
       "value": 7.21,
       "fallback": false
     },
@@ -615,7 +615,7 @@
       "status": "STALE",
       "source": "FRED:HOUST",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 1309.0,
       "fallback": false
     },
@@ -623,7 +623,7 @@
       "status": "STALE",
       "source": "FRED:CSUSHPINSA",
       "last_date": "2026-09-01",
-      "age": 91,
+      "age": 92,
       "value": 335.754,
       "fallback": false
     },
@@ -631,7 +631,7 @@
       "status": "STALE",
       "source": "FRED:PERMITNSA",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 108.1,
       "fallback": false
     },
@@ -639,7 +639,7 @@
       "status": "STALE",
       "source": "FRED:IA001260M",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 135.7,
       "fallback": false
     },
@@ -647,7 +647,7 @@
       "status": "OK",
       "source": "FRED:GACDFSA066MSFRBPHI",
       "last_date": "2026-11-01",
-      "age": 30,
+      "age": 31,
       "value": 6.3,
       "fallback": false
     },
@@ -655,7 +655,7 @@
       "status": "STALE",
       "source": "FRED:INDPRO",
       "last_date": "2026-10-01",
-      "age": 61,
+      "age": 62,
       "value": 102.2421,
       "fallback": false
     },
@@ -663,7 +663,7 @@
       "status": "STALE",
       "source": "FRED:FYFSGDA188S",
       "last_date": "2025-01-01",
-      "age": 699,
+      "age": 700,
       "value": -5.7527,
       "fallback": false
     },
@@ -671,24 +671,24 @@
       "status": "STALE",
       "source": "FRED:GFDEBTN",
       "last_date": "2026-04-01",
-      "age": 244,
+      "age": 245,
       "value": 39462398.0,
       "fallback": false
     },
     "default_rate": {
       "status": "OK",
       "source": "FRED:DRSFRMACBS",
-      "last_date": "2026-04-01",
-      "age": 244,
-      "value": 1.86,
+      "last_date": "2026-07-01",
+      "age": 154,
+      "value": 1.81,
       "fallback": false
     },
     "sofr": {
       "status": "OK",
       "source": "NYFed:SOFR",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 4.03,
+      "value": 4.02,
       "fallback": false
     },
     "rrp_api": {
@@ -702,528 +702,528 @@
     "tga": {
       "status": "OK",
       "source": "FRED:WTREGEN\u2192DTS",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 965.602,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 1031.763,
       "fallback": false
     },
     "spx_yahoo": {
       "status": "OK",
       "source": "Yahoo:^GSPC",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 7365.72021484375,
+      "value": 7406.02978515625,
       "fallback": false
     },
     "ndx": {
       "status": "OK",
       "source": "Yahoo:^NDX",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 27184.669921875,
+      "value": 27353.103515625,
       "fallback": false
     },
     "rut": {
       "status": "OK",
       "source": "Yahoo:^RUT",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 2742.61279296875,
+      "value": 2777.19580078125,
       "fallback": false
     },
     "dji_yahoo": {
       "status": "OK",
       "source": "Yahoo:^DJI",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 50813.2890625,
+      "value": 51326.19140625,
       "fallback": false
     },
     "sox": {
       "status": "OK",
       "source": "Yahoo:^SOX",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 9632.3525390625,
+      "value": 9639.2685546875,
       "fallback": false
     },
     "gold": {
       "status": "OK",
       "source": "Yahoo:GC=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 3638.199951171875,
+      "value": 3677.0,
       "fallback": false
     },
     "silver": {
       "status": "OK",
       "source": "Yahoo:SI=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 43.345001220703125,
+      "value": 44.58000183105469,
       "fallback": false
     },
     "natgas": {
       "status": "OK",
       "source": "Yahoo:NG=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 3.565000057220459,
+      "value": 3.496999979019165,
       "fallback": false
     },
     "copper": {
       "status": "OK",
       "source": "Yahoo:HG=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 5.601500034332275,
+      "value": 5.646500110626221,
       "fallback": false
     },
     "dxy": {
       "status": "OK",
       "source": "Yahoo:DX-Y.NYB",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 104.6969985961914,
+      "value": 104.77899932861328,
       "fallback": false
     },
     "wti_rt": {
       "status": "OK",
       "source": "Yahoo:CL=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 86.5,
+      "value": 87.37999725341797,
       "fallback": false
     },
     "brent_rt": {
       "status": "OK",
       "source": "Yahoo:BZ=F",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 92.01000213623047,
+      "value": 92.98999786376953,
       "fallback": false
     },
     "eurusd": {
       "status": "OK",
       "source": "Yahoo:EURUSD=X",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 1.0868383646011353,
+      "value": 1.0845986604690552,
       "fallback": false
     },
     "gbpusd": {
       "status": "OK",
       "source": "Yahoo:GBPUSD=X",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 1.3019646406173706,
+      "value": 1.3014394044876099,
       "fallback": false
     },
     "usdjpy": {
       "status": "OK",
       "source": "Yahoo:USDJPY=X",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 160.08799743652344,
+      "value": 160.88400268554688,
       "fallback": false
     },
     "usdcnh": {
       "status": "OK",
       "source": "Yahoo:USDCNH=X",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 6.665209770202637,
+      "value": 6.6625800132751465,
       "fallback": false
     },
     "tlt": {
       "status": "OK",
       "source": "Yahoo:TLT",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 80.0999984741211,
+      "value": 79.7699966430664,
       "fallback": false
     },
     "ief": {
       "status": "OK",
       "source": "Yahoo:IEF",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 90.7042007446289,
+      "value": 90.42500305175781,
       "fallback": false
     },
     "lqd": {
       "status": "OK",
       "source": "Yahoo:LQD",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 102.84010314941406,
+      "value": 102.77999877929688,
       "fallback": false
     },
     "hyg": {
       "status": "OK",
       "source": "Yahoo:HYG",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 76.19999694824219,
+      "value": 76.28500366210938,
       "fallback": false
     },
     "spy": {
       "status": "OK",
       "source": "Yahoo:SPY",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 734.969970703125,
+      "value": 739.1400146484375,
       "fallback": false
     },
     "qqq": {
       "status": "OK",
       "source": "Yahoo:QQQ",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 661.5,
+      "value": 665.7000122070312,
       "fallback": false
     },
     "vvix": {
       "status": "OK",
       "source": "Yahoo:^VVIX",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 95.06999969482422,
+      "value": 89.7300033569336,
       "fallback": false
     },
     "move": {
       "status": "OK",
       "source": "Yahoo:^MOVE",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 90.61499786376953,
+      "value": 91.44120025634766,
       "fallback": false
     },
     "skew": {
       "status": "OK",
       "source": "Yahoo:^SKEW",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 148.4600067138672,
+      "value": 152.5800018310547,
       "fallback": false
     },
     "vix3m": {
       "status": "OK",
       "source": "Yahoo:^VIX3M",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 21.780000686645508,
+      "value": 20.670000076293945,
       "fallback": false
     },
     "vix9d": {
       "status": "OK",
       "source": "Yahoo:^VIX9D",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 21.739999771118164,
+      "value": 18.68000030517578,
       "fallback": false
     },
     "vix": {
       "status": "OK",
       "source": "Yahoo:^VIX",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 20.850000381469727,
+      "value": 18.920000076293945,
       "fallback": false
     },
     "ovx": {
       "status": "OK",
       "source": "Yahoo:^OVX",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 43.45000076293945,
+      "value": 43.72999954223633,
       "fallback": false
     },
     "gvz": {
       "status": "OK",
       "source": "Yahoo:^GVZ",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 30.34000015258789,
+      "value": 29.299999237060547,
       "fallback": false
     },
     "tyx": {
       "status": "OK",
       "source": "Yahoo:^TYX",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 5.404000282287598,
+      "value": 5.424000263214111,
       "fallback": false
     },
     "msft": {
       "status": "OK",
       "source": "Yahoo:MSFT",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 477.8299865722656,
+      "value": 471.9100036621094,
       "fallback": false
     },
     "crm": {
       "status": "OK",
       "source": "Yahoo:CRM",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 193.33999633789062,
+      "value": 193.5500030517578,
       "fallback": false
     },
     "now": {
       "status": "OK",
       "source": "Yahoo:NOW",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 90.26499938964844,
+      "value": 90.08000183105469,
       "fallback": false
     },
     "pltr": {
       "status": "OK",
       "source": "Yahoo:PLTR",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 177.4499969482422,
+      "value": 181.55999755859375,
       "fallback": false
     },
     "adbe": {
       "status": "OK",
       "source": "Yahoo:ADBE",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 222.27999877929688,
+      "value": 222.1199951171875,
       "fallback": false
     },
     "snow": {
       "status": "OK",
       "source": "Yahoo:SNOW",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 297.7698974609375,
+      "value": 295.5050048828125,
       "fallback": false
     },
     "googl": {
       "status": "OK",
       "source": "Yahoo:GOOGL",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 296.67999267578125,
+      "value": 293.17999267578125,
       "fallback": false
     },
     "meta": {
       "status": "OK",
       "source": "Yahoo:META",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 646.4949951171875,
+      "value": 641.8084716796875,
       "fallback": false
     },
     "amzn": {
       "status": "OK",
       "source": "Yahoo:AMZN",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 255.44000244140625,
+      "value": 262.7799987792969,
       "fallback": false
     },
     "orcl": {
       "status": "OK",
       "source": "Yahoo:ORCL",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 108.79000091552734,
+      "value": 107.0999984741211,
       "fallback": false
     },
     "crwv": {
       "status": "OK",
       "source": "Yahoo:CRWV",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 50.130001068115234,
+      "value": 51.88999938964844,
       "fallback": false
     },
     "anet": {
       "status": "OK",
       "source": "Yahoo:ANET",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 187.69500732421875,
+      "value": 195.27000427246094,
       "fallback": false
     },
     "vrt": {
       "status": "OK",
       "source": "Yahoo:VRT",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 195.72999572753906,
+      "value": 198.6750030517578,
       "fallback": false
     },
     "dell": {
       "status": "OK",
       "source": "Yahoo:DELL",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 344.1600036621094,
+      "value": 350.6700134277344,
       "fallback": false
     },
     "nvda": {
       "status": "OK",
       "source": "Yahoo:NVDA",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 157.15499877929688,
+      "value": 152.125,
       "fallback": false
     },
     "amd": {
       "status": "OK",
       "source": "Yahoo:AMD",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 446.1600036621094,
+      "value": 459.3999938964844,
       "fallback": false
     },
     "avgo": {
       "status": "OK",
       "source": "Yahoo:AVGO",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 335.82000732421875,
+      "value": 337.94500732421875,
       "fallback": false
     },
     "tsm": {
       "status": "OK",
       "source": "Yahoo:TSM",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 369.32952880859375,
+      "value": 370.2049865722656,
       "fallback": false
     },
     "arm": {
       "status": "OK",
       "source": "Yahoo:ARM",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 174.63999938964844,
+      "value": 175.1300048828125,
       "fallback": false
     },
     "mrvl": {
       "status": "OK",
       "source": "Yahoo:MRVL",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 149.13999938964844,
+      "value": 150.50999450683594,
       "fallback": false
     },
     "amat": {
       "status": "OK",
       "source": "Yahoo:AMAT",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 334.3399963378906,
+      "value": 331.5299987792969,
       "fallback": false
     },
     "asml": {
       "status": "OK",
       "source": "Yahoo:ASML",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 1297.3900146484375,
+      "value": 1310.2900390625,
       "fallback": false
     },
     "mu": {
       "status": "OK",
       "source": "Yahoo:MU",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 693.3709716796875,
+      "value": 732.969970703125,
       "fallback": false
     },
     "cohr": {
       "status": "OK",
       "source": "Yahoo:COHR",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 256.9800109863281,
+      "value": 258.989990234375,
       "fallback": false
     },
     "lite": {
       "status": "OK",
       "source": "Yahoo:LITE",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 567.669921875,
+      "value": 576.393798828125,
       "fallback": false
     },
     "ceg": {
       "status": "OK",
       "source": "Yahoo:CEG",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 245.43499755859375,
+      "value": 259.0802001953125,
       "fallback": false
     },
     "vst": {
       "status": "OK",
       "source": "Yahoo:VST",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 128.9499969482422,
+      "value": 133.64500427246094,
       "fallback": false
     },
     "nee": {
       "status": "OK",
       "source": "Yahoo:NEE",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 84.6500015258789,
+      "value": 87.44999694824219,
       "fallback": false
     },
     "gev": {
       "status": "OK",
       "source": "Yahoo:GEV",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 781.5338134765625,
+      "value": 805.010009765625,
       "fallback": false
     },
     "tln": {
       "status": "OK",
       "source": "Yahoo:TLN",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 376.1000061035156,
+      "value": 385.8450012207031,
       "fallback": false
     },
     "ccj": {
       "status": "OK",
       "source": "Yahoo:CCJ",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 66.02999877929688,
+      "value": 67.30000305175781,
       "fallback": false
     },
     "oklo": {
       "status": "OK",
       "source": "Yahoo:OKLO",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 22.415000915527344,
+      "value": 22.700000762939453,
       "fallback": false
     },
     "etn": {
       "status": "OK",
       "source": "Yahoo:ETN",
-      "last_date": "2026-12-01",
+      "last_date": "2026-12-02",
       "age": 0,
-      "value": 343.010009765625,
+      "value": 350.3900146484375,
       "fallback": false
     },
     "zhongji": {
       "status": "OK",
       "source": "Yahoo:300308.SZ",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 494.80999755859375,
       "fallback": false
     },
@@ -1231,7 +1231,7 @@
       "status": "OK",
       "source": "Yahoo:300502.SZ",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 220.9199981689453,
       "fallback": false
     },
@@ -1239,7 +1239,7 @@
       "status": "OK",
       "source": "Yahoo:601138.SS",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 43.880001068115234,
       "fallback": false
     },
@@ -1247,7 +1247,7 @@
       "status": "OK",
       "source": "Yahoo:000977.SZ",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 48.630001068115234,
       "fallback": false
     },
@@ -1255,7 +1255,7 @@
       "status": "OK",
       "source": "Yahoo:002463.SZ",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 90.23999786376953,
       "fallback": false
     },
@@ -1263,7 +1263,7 @@
       "status": "OK",
       "source": "Yahoo:002230.SZ",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 35.93000030517578,
       "fallback": false
     },
@@ -1271,7 +1271,7 @@
       "status": "OK",
       "source": "Yahoo:688256.SS",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 1067.199951171875,
       "fallback": false
     },
@@ -1279,39 +1279,39 @@
       "status": "OK",
       "source": "Yahoo:688041.SS",
       "last_date": "2026-12-01",
-      "age": 0,
+      "age": 1,
       "value": 195.0,
       "fallback": false
     },
     "ssamsung": {
       "status": "OK",
       "source": "Yahoo:005930.KS",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 191700.0,
+      "value": 193200.0,
       "fallback": false
     },
     "skhynix": {
       "status": "OK",
       "source": "Yahoo:000660.KS",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 1237000.0,
+      "value": 1260000.0,
       "fallback": false
     },
     "hansmi": {
       "status": "OK",
       "source": "Yahoo:042700.KS",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 167900.0,
+      "value": 173400.0,
       "fallback": false
     },
     "mfg_pmi": {
       "status": "STALE",
       "source": "?",
       "last_date": "2026-06-01",
-      "age": 183,
+      "age": 184,
       "value": 55.7,
       "fallback": false
     },
@@ -1319,7 +1319,7 @@
       "status": "STALE",
       "source": "?",
       "last_date": "2026-06-01",
-      "age": 183,
+      "age": 184,
       "value": 55.0,
       "fallback": false
     },
@@ -1327,24 +1327,24 @@
       "status": "STALE",
       "source": "?",
       "last_date": "2026-07-01",
-      "age": 153,
+      "age": 154,
       "value": -0.6,
       "fallback": false
     },
     "eth_btc_ratio": {
       "status": "OK",
       "source": "?",
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-01",
       "age": 1,
-      "value": 0.027945,
+      "value": 0.027843,
       "fallback": false
     },
     "netliq": {
       "status": "OK",
       "source": "derived",
-      "last_date": "2026-11-27",
-      "age": 4,
-      "value": 5766.092,
+      "last_date": "2026-11-30",
+      "age": 2,
+      "value": 5700.039,
       "fallback": false
     },
     "treasury_auctions": {
