@@ -5,133 +5,21 @@
   {
    "date": "2026-12-04",
    "quarter": "2026Q4",
-   "regime": "slowdown",
+   "regime": "reflation",
    "positions": [
-    {
-     "class": "黄金",
-     "proxy": "黄金",
-     "key": "gold",
-     "stance": "overweight",
-     "score": 63.4,
-     "scoreParts": {
-      "regime": 75.0,
-      "valuation": 97.2,
-      "trend": 6.6,
-      "carry": 40.0
-     },
-     "tiltRaw": 1.0,
-     "valuationPct": 3.0,
-     "r63": -18.19,
-     "r126": -16.1,
-     "entry": 3662.5,
-     "entryDate": "2026-12-04",
-     "ageDays": 0,
-     "stale": false,
-     "falsify": [
-      {
-       "axis": "inflation",
-       "condition": "10Y盈亏平衡 回升至 2.2 以上",
-       "current": 2.13,
-       "threshold": 2.2,
-       "distance": 0.07,
-       "direction": "above",
-       "unit": "%",
-       "state": "falling"
-      },
-      {
-       "axis": "inflation",
-       "condition": "超级核心同比 回落至 3.5 以下",
-       "current": 3.67,
-       "threshold": 3.5,
-       "distance": 0.17,
-       "direction": "below",
-       "unit": "%",
-       "state": "rising"
-      },
-      {
-       "axis": "inflation",
-       "condition": "核心PCE同比 回落至 3.0 以下",
-       "current": 3.26,
-       "threshold": 3.0,
-       "distance": 0.26,
-       "direction": "below",
-       "unit": "%",
-       "state": "rising"
-      }
-     ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 +1, 利率 tightening, 流动性 neutral; 估值分位 3.0%, 63日 -18.2%",
-     "resolved": false,
-     "outcome": "pending"
-    },
-    {
-     "class": "利率债",
-     "proxy": "20年+国债",
-     "key": "tlt",
-     "stance": "neutral",
-     "score": 61.7,
-     "scoreParts": {
-      "regime": 50.0,
-      "valuation": 91.3,
-      "trend": 39.4,
-      "carry": 84.5
-     },
-     "tiltRaw": 0.0,
-     "valuationPct": 9.0,
-     "r63": -2.68,
-     "r126": -6.58,
-     "entry": 79.87,
-     "entryDate": "2026-12-03",
-     "ageDays": 1,
-     "stale": false,
-     "falsify": [
-      {
-       "axis": "rates",
-       "condition": "10Y月变化 升破 0.15",
-       "current": 0.13,
-       "threshold": 0.15,
-       "distance": 0.02,
-       "direction": "below",
-       "unit": "pct",
-       "state": "neutral"
-      },
-      {
-       "axis": "rates",
-       "condition": "10Y-3M曲线 回落至 0 以下",
-       "current": 0.74,
-       "threshold": 0.0,
-       "distance": 0.74,
-       "direction": "below",
-       "unit": "%",
-       "state": "tightening"
-      },
-      {
-       "axis": "rates",
-       "condition": "10Y国债分位 回落至 80 以下",
-       "current": 90.0,
-       "threshold": 80.0,
-       "distance": 10.0,
-       "direction": "below",
-       "unit": "%分位",
-       "state": "tightening"
-      }
-     ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 +0, 利率 tightening, 流动性 neutral; 估值分位 9.0%, 63日 -2.7%",
-     "resolved": false,
-     "outcome": "pending"
-    },
     {
      "class": "商品",
      "proxy": "商品综合",
      "key": "sc_dbc",
-     "stance": "neutral",
-     "score": 45.2,
+     "stance": "overweight",
+     "score": 67.7,
      "scoreParts": {
-      "regime": 50.0,
+      "regime": 100.0,
       "valuation": 38.1,
       "trend": 40.9,
       "carry": 50.0
      },
-     "tiltRaw": 0.0,
+     "tiltRaw": 2.0,
      "valuationPct": 62.0,
      "r63": -6.26,
      "r126": 0.27,
@@ -171,7 +59,63 @@
        "state": "rising"
       }
      ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 +0, 利率 tightening, 流动性 neutral; 估值分位 62.0%, 63日 -6.3%",
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +2, 利率 tightening, 流动性 tight; 估值分位 62.0%, 63日 -6.3%",
+     "resolved": false,
+     "outcome": "pending"
+    },
+    {
+     "class": "黄金",
+     "proxy": "黄金",
+     "key": "gold",
+     "stance": "neutral",
+     "score": 52.1,
+     "scoreParts": {
+      "regime": 50.0,
+      "valuation": 96.8,
+      "trend": 7.0,
+      "carry": 40.0
+     },
+     "tiltRaw": 0.0,
+     "valuationPct": 3.0,
+     "r63": -18.04,
+     "r126": -15.95,
+     "entry": 3668.8999,
+     "entryDate": "2026-12-04",
+     "ageDays": 0,
+     "stale": false,
+     "falsify": [
+      {
+       "axis": "inflation",
+       "condition": "10Y盈亏平衡 回升至 2.2 以上",
+       "current": 2.13,
+       "threshold": 2.2,
+       "distance": 0.07,
+       "direction": "above",
+       "unit": "%",
+       "state": "falling"
+      },
+      {
+       "axis": "inflation",
+       "condition": "超级核心同比 回落至 3.5 以下",
+       "current": 3.67,
+       "threshold": 3.5,
+       "distance": 0.17,
+       "direction": "below",
+       "unit": "%",
+       "state": "rising"
+      },
+      {
+       "axis": "inflation",
+       "condition": "核心PCE同比 回落至 3.0 以下",
+       "current": 3.26,
+       "threshold": 3.0,
+       "distance": 0.26,
+       "direction": "below",
+       "unit": "%",
+       "state": "rising"
+      }
+     ],
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +0, 利率 tightening, 流动性 tight; 估值分位 3.0%, 63日 -18.0%",
      "resolved": false,
      "outcome": "pending"
     },
@@ -219,15 +163,15 @@
       {
        "axis": "growth",
        "condition": "制造业PMI 回落至 52 以下",
-       "current": 55.7,
+       "current": 53.8,
        "threshold": 52.0,
-       "distance": 3.7,
+       "distance": 1.8,
        "direction": "below",
        "unit": "",
        "state": "expansion"
       }
      ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 -2, 利率 tightening, 流动性 neutral; 估值分位 2.0%, 63日 -3.6%",
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -2, 利率 tightening, 流动性 tight; 估值分位 2.0%, 63日 -3.6%",
      "resolved": false,
      "outcome": "pending"
     },
@@ -254,21 +198,21 @@
      "falsify": [
       {
        "axis": "liquidity",
+       "condition": "LPI 回落至 6.5 以下",
+       "current": 6.5,
+       "threshold": 6.5,
+       "distance": 0.0,
+       "direction": "below",
+       "unit": "",
+       "state": "tight"
+      },
+      {
+       "axis": "liquidity",
        "condition": "NFCI 跌破 -0.5",
        "current": -0.41,
        "threshold": -0.5,
        "distance": 0.09,
        "direction": "above",
-       "unit": "",
-       "state": "neutral"
-      },
-      {
-       "axis": "liquidity",
-       "condition": "LPI 升破 6.5",
-       "current": 6.1,
-       "threshold": 6.5,
-       "distance": 0.4,
-       "direction": "below",
        "unit": "",
        "state": "neutral"
       },
@@ -283,7 +227,119 @@
        "state": "tight"
       }
      ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 -1, 利率 tightening, 流动性 neutral; 估值分位 0.0%, 63日 -37.5%",
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 0.0%, 63日 -37.5%",
+     "resolved": false,
+     "outcome": "pending"
+    },
+    {
+     "class": "利率债",
+     "proxy": "20年+国债",
+     "key": "tlt",
+     "stance": "neutral",
+     "score": 39.2,
+     "scoreParts": {
+      "regime": 0.0,
+      "valuation": 91.3,
+      "trend": 39.4,
+      "carry": 84.5
+     },
+     "tiltRaw": -3.0,
+     "valuationPct": 9.0,
+     "r63": -2.68,
+     "r126": -6.58,
+     "entry": 79.87,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "stale": false,
+     "falsify": [
+      {
+       "axis": "rates",
+       "condition": "10Y月变化 升破 0.15",
+       "current": 0.13,
+       "threshold": 0.15,
+       "distance": 0.02,
+       "direction": "below",
+       "unit": "pct",
+       "state": "neutral"
+      },
+      {
+       "axis": "rates",
+       "condition": "10Y-3M曲线 回落至 0 以下",
+       "current": 0.74,
+       "threshold": 0.0,
+       "distance": 0.74,
+       "direction": "below",
+       "unit": "%",
+       "state": "tightening"
+      },
+      {
+       "axis": "rates",
+       "condition": "10Y国债分位 回落至 80 以下",
+       "current": 90.0,
+       "threshold": 80.0,
+       "distance": 10.0,
+       "direction": "below",
+       "unit": "%分位",
+       "state": "tightening"
+      }
+     ],
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -3, 利率 tightening, 流动性 tight; 估值分位 9.0%, 63日 -2.7%",
+     "resolved": false,
+     "outcome": "pending"
+    },
+    {
+     "class": "股票",
+     "proxy": "标普500",
+     "key": "spx",
+     "stance": "underweight",
+     "score": 36.0,
+     "scoreParts": {
+      "regime": 25.0,
+      "valuation": 46.4,
+      "trend": 41.0,
+      "carry": 50.0
+     },
+     "tiltRaw": -1.0,
+     "valuationPct": 54.0,
+     "r63": -4.41,
+     "r126": -2.35,
+     "entry": 7405.98,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "stale": false,
+     "falsify": [
+      {
+       "axis": "growth",
+       "condition": "实际GDP同比 升破 2.5",
+       "current": 2.29,
+       "threshold": 2.5,
+       "distance": 0.21,
+       "direction": "below",
+       "unit": "%",
+       "state": "slowdown"
+      },
+      {
+       "axis": "growth",
+       "condition": "失业率 跌破 3.8",
+       "current": 4.1,
+       "threshold": 3.8,
+       "distance": 0.3,
+       "direction": "above",
+       "unit": "%",
+       "state": "slowdown"
+      },
+      {
+       "axis": "growth",
+       "condition": "制造业PMI 回落至 52 以下",
+       "current": 53.8,
+       "threshold": 52.0,
+       "distance": 1.8,
+       "direction": "below",
+       "unit": "",
+       "state": "expansion"
+      }
+     ],
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 54.0%, 63日 -4.4%",
      "resolved": false,
      "outcome": "pending"
     },
@@ -291,19 +347,19 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "stance": "neutral",
-     "score": 40.4,
+     "stance": "underweight",
+     "score": 29.1,
      "scoreParts": {
-      "regime": 50.0,
+      "regime": 25.0,
       "valuation": 0.0,
-      "trend": 64.3,
+      "trend": 64.1,
       "carry": 50.0
      },
-     "tiltRaw": 0.0,
+     "tiltRaw": -1.0,
      "valuationPct": 100.0,
-     "r63": 6.09,
-     "r126": 5.12,
-     "entry": 105.198,
+     "r63": 6.02,
+     "r126": 5.05,
+     "entry": 105.125,
      "entryDate": "2026-12-04",
      "ageDays": 0,
      "stale": false,
@@ -339,63 +395,7 @@
        "state": "tightening"
       }
      ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 +0, 利率 tightening, 流动性 neutral; 估值分位 100.0%, 63日 6.1%",
-     "resolved": false,
-     "outcome": "pending"
-    },
-    {
-     "class": "股票",
-     "proxy": "标普500",
-     "key": "spx",
-     "stance": "underweight",
-     "score": 24.8,
-     "scoreParts": {
-      "regime": 0.0,
-      "valuation": 46.4,
-      "trend": 41.0,
-      "carry": 50.0
-     },
-     "tiltRaw": -2.0,
-     "valuationPct": 54.0,
-     "r63": -4.41,
-     "r126": -2.35,
-     "entry": 7405.98,
-     "entryDate": "2026-12-03",
-     "ageDays": 1,
-     "stale": false,
-     "falsify": [
-      {
-       "axis": "growth",
-       "condition": "实际GDP同比 升破 2.5",
-       "current": 2.29,
-       "threshold": 2.5,
-       "distance": 0.21,
-       "direction": "below",
-       "unit": "%",
-       "state": "slowdown"
-      },
-      {
-       "axis": "growth",
-       "condition": "失业率 跌破 3.8",
-       "current": 4.1,
-       "threshold": 3.8,
-       "distance": 0.3,
-       "direction": "above",
-       "unit": "%",
-       "state": "slowdown"
-      },
-      {
-       "axis": "growth",
-       "condition": "制造业PMI 回落至 52 以下",
-       "current": 55.7,
-       "threshold": 52.0,
-       "distance": 3.7,
-       "direction": "below",
-       "unit": "",
-       "state": "expansion"
-      }
-     ],
-     "rationale": "增速换挡 · 增长放缓: 配置偏置 -2, 利率 tightening, 流动性 neutral; 估值分位 54.0%, 63日 -4.4%",
+     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 100.0%, 63日 6.0%",
      "resolved": false,
      "outcome": "pending"
     }
