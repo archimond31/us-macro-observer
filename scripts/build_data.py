@@ -154,7 +154,9 @@ def fetch_tga(days=420):
     return fred_s if fred_s else []
 
 # ---------- PMI (FRED 已下架 ISM 序列 NAPMPMI/NAPM; 改用 S&P Global 美国 PMI, 经 Trading Economics 稳定抓取) ----------
-# 静态兜底: S&P Global 美国 PMI 历史 (final, 来源 Trading Economics/FRED 存档), 仅当实时抓取彻底失败时使用
+# 静态兜底: S&P Global 美国 PMI 历史 (final, 来源 Trading Economics/FRED 存档), 仅当实时抓取彻底失败时使用。
+# 底座止于 2026-06; TE 指标页只公开最新月+前值月, 2026-07~09 的历史缺口无法机械回补(不同二手源数值冲突),
+# 自本次修复起每月运行会自动追加最新+前值, 不再产生新缺口。
 _STATIC_SPG_MFG = [
     ("2024-12-01",49.4),("2025-01-01",51.2),("2025-02-01",52.7),("2025-03-01",49.8),
     ("2025-04-01",50.2),("2025-05-01",52.9),("2025-06-01",52.0),("2025-07-01",49.5),
@@ -170,52 +172,110 @@ _STATIC_SPG_SVC = [
     ("2026-04-01",55.0),("2026-05-01",55.5),("2026-06-01",55.0),
 ]
 
-def _te_pmi_latest(slug):
-    """抓取 Trading Economics 某 PMI 页面最新值+月份, 返回 (date 'YYYY-MM-01', value) 或 None。"""
+def _month_num(name):
+    """英文月份名(含 Sept 等写法)→ 1-12; 失败返回 None。"""
+    key = name[:3].title()
+    for fmt, val in (('%b', key), ('%B', name)):
+        try:
+            return datetime.strptime(val, fmt).month
+        except ValueError:
+            pass
+    return None
+
+def _infer_year(month, explicit, other_month, other_year, today):
+    """TE 常把年份只写在后一个月份上('... in November from ... in October of 2026');
+    最新月缺年份时从前值月份推, 跨年(1月 vs 12月)自动 +1。"""
+    if explicit:
+        return int(explicit)
+    if other_year:
+        return int(other_year) + (1 if month < other_month else 0)
+    return today.year + (0 if month <= today.month else -1)
+
+def _te_indicator_latest(html, today=None):
+    """从 TE 指标页 meta description 提取最新值 + 前值。
+    2026 起文案形如 'decreased to 53.80 points in November from 54.90 points in October of 2026',
+    旧正则要求月份后紧跟年份, 永远匹配不到 → 每季都回退静态底座。"""
+    today = today or date.today()
+    m = re.search(r'<meta id="metaDesc" name="description" content="([^"]+)"', html)
+    text = unescape(m.group(1)) if m else ''
+    if not text:
+        m = re.search(r'<div role="tabpanel" class="tab-pane" id="stats">(.*?)</h2>', html, re.S)
+        text = unescape(re.sub(r'<[^>]+>', ' ', m.group(1))) if m else ''
+    pat = re.compile(
+        r'to\s+(-?[\d.]+)\s+points?\s+in\s+([A-Za-z]+)'
+        r'(?:\s+of\s+((?:19|20)\d{2}))?'
+        r'(?:\s+from\s+(-?[\d.]+)\s+points?\s+in\s+([A-Za-z]+)'
+        r'(?:\s+of\s+((?:19|20)\d{2}))?)?', re.I)
+    m = pat.search(text)
+    if not m:
+        return None
+    v1, mon1, y1, v2, mon2, y2 = m.groups()
+    m1, m2 = _month_num(mon1), (_month_num(mon2) if mon2 else None)
+    if m1 is None:
+        return None
+    y2 = _infer_year(m2, y2, m1, y1, today) if m2 else None
+    y1 = _infer_year(m1, y1, m2, y2, today)
+    return {'latest': (f'{y1}-{m1:02d}-01', float(v1)),
+            'previous': (f'{y2}-{m2:02d}-01', float(v2)) if m2 else None}
+
+def _te_related_latest(html, label):
+    """从 TE 指标页 Related 表解析指标 Last/Previous/Reference, 如 NY Empire State Manufacturing Index。"""
+    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S):
+        cells = [re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', c))).strip()
+                 for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', row, re.S)]
+        if len(cells) >= 5 and label.lower() in cells[0].lower():
+            dm = re.search(r'([A-Za-z]+)\s+((?:19|20)\d{2})', cells[4])
+            if not dm:
+                continue
+            mon, yr = _month_num(dm.group(1)), int(dm.group(2))
+            if mon is None:
+                continue
+            try:
+                prev = (f'{yr - (1 if mon == 1 else 0):04d}-{mon - 1 or 12:02d}-01', float(cells[2]))
+            except ValueError:
+                prev = None
+            return {'latest': (f'{yr}-{mon:02d}-01', float(cells[1])), 'previous': prev}
+    return None
+
+def _te_pmi_latest(slug, today=None):
+    """抓取 Trading Economics 某 PMI 页面最新值+月份, 返回 _te_indicator_latest 结构或 None。"""
     try:
         html = http_get(f'https://tradingeconomics.com/united-states/{slug}', timeout=15, use_ua=True)
     except Exception as e:
         print(f'  [PMI] TE {slug} 抓取失败: {e}'); return None
-    import re as _re
-    m = _re.search(r'to\s+([\d.]+)\s+points\s+in\s+([A-Za-z]+)(?:\s+of\s+|\s+)(\d{4})', html)
-    if not m:
-        print(f'  [PMI] TE {slug} 未匹配到数值'); return None
-    try:
-        val = float(m.group(1)); mon = datetime.strptime(m.group(2)[:3], '%b').month; yr = int(m.group(3))
-    except Exception:
-        return None
-    return (f'{yr}-{mon:02d}-01', val)
+    obs = _te_indicator_latest(html, today)
+    if not obs:
+        print(f'  [PMI] TE {slug} 未匹配到数值')
+    return obs
 
-def _pmi_merge(base, latest):
-    """把 latest 合并进 base(按月去重), 保留最近 36 个月。base/latest 为 [(date,val)...]。"""
+def _pmi_merge(base, *observations):
+    """把 (date,value) 合并进 base(按月去重, 新值覆盖旧值), 保留最近 36 个月。"""
     d = {}
     for dt, v in base:
         d[dt[:7]] = v
-    if latest:
-        d[latest[0][:7]] = latest[1]
+    for obs in observations:
+        if obs and obs[0]:
+            d[obs[0][:7]] = obs[1]
     return [(k + '-01', d[k]) for k in sorted(d)][-36:]
 
-def fetch_pmi():
+def fetch_pmi(today=None):
     """
     获取美国 PMI (制造业 + 服务业)。
-    FRED 的 ISM 序列(NAPMPMI/NAPM)已下架; 改用 S&P Global 美国 PMI (经 Trading Economics 稳定抓取, 比 ISM 更实时)。
+    FRED 的 ISM 序列(NAPMPMI/NAPM)已下架; 沿用 S&P Global 美国 PMI 口径(TE 页面 manufacturing-pmi / services-pmi)。
     返回 {'mfg':[(d,v)...], 'svc':[...], 'is_fallback':bool, 'asof':str}
-    - 实时抓取成功: 在静态历史底座上追加最新月, is_fallback=False
+    - 实时抓取成功: 在静态历史底座上追加最新月+前值月, is_fallback=False
     - 实时抓取彻底失败: 退回静态底座, is_fallback=True (前端需打明确警告标)
     """
-    mfg_latest = _te_pmi_latest('manufacturing-pmi')
-    svc_latest = _te_pmi_latest('services-pmi')
-    is_fallback = False; asof = None
-    if mfg_latest:
-        mfg = _pmi_merge(_STATIC_SPG_MFG, mfg_latest); asof = mfg_latest[0][:7]
-    else:
-        mfg = list(_STATIC_SPG_MFG); is_fallback = True
-    if svc_latest:
-        svc = _pmi_merge(_STATIC_SPG_SVC, svc_latest); asof = svc_latest[0][:7] if asof is None else asof
-    else:
-        svc = list(_STATIC_SPG_SVC); is_fallback = True
-    print(f'  [PMI] S&P Global → mfg {mfg_latest}, svc {svc_latest} (fallback={is_fallback}, asof={asof})')
-    return {'mfg': mfg, 'svc': svc, 'is_fallback': is_fallback, 'asof': asof}
+    mfg = _te_pmi_latest('manufacturing-pmi', today)
+    svc = _te_pmi_latest('services-pmi', today)
+    is_fallback = not (mfg or svc)
+    mfg_obs = [mfg['latest']] + ([mfg['previous']] if mfg and mfg['previous'] else [])
+    svc_obs = [svc['latest']] + ([svc['previous']] if svc and svc['previous'] else [])
+    mfg_s = _pmi_merge(_STATIC_SPG_MFG, *mfg_obs)
+    svc_s = _pmi_merge(_STATIC_SPG_SVC, *svc_obs)
+    asof = max((d[:7] for d, _ in mfg_obs + svc_obs), default=None)
+    print(f'  [PMI] S&P Global → mfg {mfg_obs}, svc {svc_obs} (fallback={is_fallback}, asof={asof})')
+    return {'mfg': mfg_s, 'svc': svc_s, 'is_fallback': is_fallback, 'asof': asof}
 
 # ---------- Empire State Manufacturing (NY Fed, FRED 无此序列) ----------
 # 静态兜底: Empire State 总体经济活动指数 (扩散指数, >0 扩张)
@@ -230,49 +290,27 @@ _STATIC_EMPIRE = [
 def fetch_empire():
     """
     获取纽约联储 Empire State 制造业指数 (总体经济活动扩散指数)。
-    FRED 不收录此序列; 数据源优先级:
-      1) NY Fed 官网 survey 页面抓取
-      2) Trading Economics
-      3) 静态兜底 (需手动定期更新)
+    FRED 不收录此序列。NY Fed overview 页的数值由 JS 动态加载, 静态 HTML 抓不到;
+    TE 的 empire-state-manufacturing-index 页也已改成通用落地页 → 改用 TE
+    manufacturing-pmi 页 Related 表里的 'NY Empire State Manufacturing Index' 行。
     返回 {'data':[...], 'is_fallback':bool, 'asof':str}
     """
-    # 源1: NY Fed Empire State survey 页面
-    _result = None
+    obs = None
     try:
-        html = http_get('https://www.newyorkfed.org/survey/empire/emire_overview.html', timeout=15)
-        import re as _re2
-        m = _re2.search(r'(?:General\s+(?:Business\s+)?Activity|headline)[^0-9-]*([+-]?[\d.]+)', html, _re2.I)
-        if m:
-            val = float(m.group(1))
-            # 尝试提取日期
-            dm = _re2.search(r'([A-Za-z]+)\s+(\d{4})', html)
-            if dm:
-                mon = datetime.strptime(dm.group(1)[:3], '%b').month; yr = int(dm.group(2))
-                _result = (f'{yr}-{mon:02d}-01', val)
-    except Exception:
-        pass
+        html = http_get('https://tradingeconomics.com/united-states/manufacturing-pmi', timeout=15, use_ua=True)
+        obs = _te_related_latest(html, 'Empire State Manufacturing Index')
+    except Exception as e:
+        print(f'  [Empire] TE 抓取失败: {e}')
 
-    if not _result:
-        # 源2: Trading Economics
-        try:
-            html = http_get('https://tradingeconomics.com/united-states/empire-state-manufacturing-index', timeout=15, use_ua=True)
-            import re as _re3
-            m = _re3.search(r'to\s+([+-]?[\d.]+)\s+points?\s+in\s+([A-Za-z]+)(?:\s+of\s+|\s+)(\d{4})', html)
-            if m:
-                val = float(m.group(1)); mon = datetime.strptime(m.group(2)[:3], '%b').month; yr = int(m.group(3))
-                _result = (f'{yr}-{mon:02d}-01', val)
-        except Exception:
-            pass
-
-    if _result:
+    if obs:
         d = {dt[:7]: v for dt, v in _STATIC_EMPIRE}
-        d[_result[0][:7]] = _result[1]
+        for dt, v in [obs['latest']] + ([obs['previous']] if obs['previous'] else []):
+            d[dt[:7]] = v
         data = [(k + '-01', d[k]) for k in sorted(d)][-24:]
-        print(f'  [Empire] latest {_result}, fallback=False')
-        return {'data': data, 'is_fallback': False, 'asof': _result[0][:7]}
-    else:
-        print(f'  [Empire] 所有源失败, 使用静态兜底 ({len(_STATIC_EMPIRE)} pts)')
-        return {'data': list(_STATIC_EMPIRE), 'is_fallback': True, 'asof': None}
+        print(f'  [Empire] latest {obs["latest"]}, fallback=False')
+        return {'data': data, 'is_fallback': False, 'asof': obs['latest'][0][:7]}
+    print(f'  [Empire] 所有源失败, 使用静态兜底 ({len(_STATIC_EMPIRE)} pts)')
+    return {'data': list(_STATIC_EMPIRE), 'is_fallback': True, 'asof': None}
 
 # (deprecated) 以下 fetch_ism_pmi 为旧实现, 已被 fetch_pmi 取代, 保留仅供回溯
 # ---------- ISM PMI (FRED 已下架 NAPMPMI/NAPM, 从替代源抓取) ----------
