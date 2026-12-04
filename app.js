@@ -3541,16 +3541,19 @@ function renderPositioning(c) {
     + '</div></div>';
 
   // ===== 4. 实体锚 =====
+  // FRED 序列偶尔抓取失败会留下 date/value=null; 不能把 null 原样拼进 DOM (渲染冒烟会 fail fast)
+  const _hnw = d.householdNetWorth || {};
+  const _bc = d.bankCredit || {};
   h += sectionH('实体端锚', '家庭净资产 + 银行信贷 — 消费与信用创造的底层水位');
   h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'
     + '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;">'
     + '<div style="font-size:11px;color:#6b7280;">家庭净资产 (财富效应 → 消费)</div>'
-    + '<div style="font-size:20px;font-weight:600;color:#1a1d29;">$' + (d.householdNetWorth ? d.householdNetWorth.value : '—') + 'T</div>'
-    + '<div style="font-size:11px;color:#9ca3af;">' + (d.householdNetWorth ? d.householdNetWorth.date : '') + '</div></div>'
+    + '<div style="font-size:20px;font-weight:600;color:#1a1d29;">$' + (_hnw.value != null ? _hnw.value : '—') + 'T</div>'
+    + '<div style="font-size:11px;color:#9ca3af;">' + (_hnw.date || '—') + '</div></div>'
     + '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;">'
     + '<div style="font-size:11px;color:#6b7280;">银行信贷总量 (信用创造)</div>'
-    + '<div style="font-size:20px;font-weight:600;color:#1a1d29;">$' + (d.bankCredit ? d.bankCredit.value : '—') + 'T</div>'
-    + '<div style="font-size:11px;color:#9ca3af;">' + (d.bankCredit ? d.bankCredit.date : '') + '</div></div>'
+    + '<div style="font-size:20px;font-weight:600;color:#1a1d29;">$' + (_bc.value != null ? _bc.value : '—') + 'T</div>'
+    + '<div style="font-size:11px;color:#9ca3af;">' + (_bc.date || '—') + '</div></div>'
     + '</div>';
 
   // ===== 传导机制 =====

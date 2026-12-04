@@ -1541,28 +1541,51 @@ def _fred_last(sid):
 
 def fetch_positioning():
     """汇总 P0-P1 数据 → positioning.json"""
+    # FRED CSV 偶发抓取失败会返回 (None, None); 直接落库会让 data.js 带裸 null,
+    # 前端脏数据守卫会 fail fast。沿用上一份成功快照的有效值, 并在日志里标明。
+    try:
+        _prev = json.loads((SCRIPT_DIR / 'positioning.json').read_text(encoding='utf-8'))
+    except Exception:
+        _prev = {}
+
+    def _fred_cached(sid, cached):
+        """返回 (date, value, is_fresh)。缓存值已是目标单位, 不能再做实时值的单位换算。"""
+        d, v = _fred_last(sid)
+        if d and v is not None:
+            return d, v, True
+        if isinstance(cached, dict) and cached.get('date') and cached.get('value') is not None:
+            print(f'  [positioning] {sid} 取数失败, 沿用缓存 {cached["date"]}')
+            return cached['date'], cached['value'], False
+        print(f'  [positioning] {sid} 取数失败且无缓存')
+        return None, None, False
+
     data = {
         'fetched_at': datetime.now().strftime('%Y-%m-%d'),
         'cftc': fetch_cftc_positions(),
         'cftc_disagg': fetch_cftc_disagg(),
     }
-    d, v = _fred_last('THREEFYTP10')
+    d, v, _fresh = _fred_cached('THREEFYTP10', _prev.get('termPremium'))
     data['termPremium'] = {'date': d, 'value': v, 'note': '10Y 期限溢价 (ACM 模型), 拆解 10Y = 预期短端路径 + 期限溢价'}
-    d, v = _fred_last('DRTSCILM')
+    d, v, _fresh = _fred_cached('DRTSCILM', _prev.get('sloos'))
     data['sloos'] = {'date': d, 'value': v, 'note': 'SLOOS 收紧工商业贷款标准净占比 (正=收紧, 领先信用周期 2-4 季)'}
     data['nfciParts'] = {}
+    _prev_nfci = _prev.get('nfciParts') or {}
     for sid, key, label in [
         ('NFCILEVERAGE', 'leverage', '杠杆'),
         ('NFCIRISK', 'risk', '风险市场'),
         ('NFCICREDIT', 'credit', '信贷'),
         ('NFCINONFINLEVERAGE', 'nonfinlev', '非金融杠杆'),
     ]:
-        d, v = _fred_last(sid)
+        d, v, _fresh = _fred_cached(sid, _prev_nfci.get(key))
         data['nfciParts'][key] = {'date': d, 'value': v, 'label': label}
-    d, v = _fred_last('TNWBSHNO')
-    data['householdNetWorth'] = {'date': d, 'value': (round(v / 1e6, 2) if v else None), 'unit': '$T', 'note': '美国家庭净资产 (→万亿美元), 消费与风险偏好锚'}
-    d, v = _fred_last('TOTLL')
-    data['bankCredit'] = {'date': d, 'value': (round(v / 1000, 2) if v else None), 'unit': '$T', 'note': '美国银行信贷总量 (→万亿美元), 信用创造水位'}
+    d, v, _fresh = _fred_cached('TNWBSHNO', _prev.get('householdNetWorth'))
+    if _fresh and v is not None:
+        v = round(v / 1e6, 2)
+    data['householdNetWorth'] = {'date': d, 'value': v, 'unit': '$T', 'note': '美国家庭净资产 (→万亿美元), 消费与风险偏好锚'}
+    d, v, _fresh = _fred_cached('TOTLL', _prev.get('bankCredit'))
+    if _fresh and v is not None:
+        v = round(v / 1000, 2)
+    data['bankCredit'] = {'date': d, 'value': v, 'unit': '$T', 'note': '美国银行信贷总量 (→万亿美元), 信用创造水位'}
     try:
         with open(SCRIPT_DIR / 'positioning.json', 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
