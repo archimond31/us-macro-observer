@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 00:46",
+  "generated_at": "2026-12-04 07:50",
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -293,9 +293,9 @@
     "ndx_comp": {
       "status": "OK",
       "source": "FRED:NASDAQCOM",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 24689.01,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 24773.02,
       "fallback": false
     },
     "dji": {
@@ -333,17 +333,17 @@
     "btc": {
       "status": "OK",
       "source": "FRED:CBBTCUSD",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 59279.06,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 52950.06,
       "fallback": false
     },
     "eth": {
       "status": "OK",
       "source": "FRED:CBETHUSD",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 1660.43,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 1610.89,
       "fallback": false
     },
     "unrate": {
@@ -719,7 +719,7 @@
       "source": "Yahoo:^NDX",
       "last_date": "2026-12-03",
       "age": 1,
-      "value": 27610.9921875,
+      "value": 27610.990234375,
       "fallback": false
     },
     "rut": {
@@ -727,7 +727,7 @@
       "source": "Yahoo:^RUT",
       "last_date": "2026-12-03",
       "age": 1,
-      "value": 2778.696533203125,
+      "value": 2778.699951171875,
       "fallback": false
     },
     "dji_yahoo": {
@@ -743,7 +743,7 @@
       "source": "Yahoo:^SOX",
       "last_date": "2026-12-03",
       "age": 1,
-      "value": 10002.2939453125,
+      "value": 10002.2900390625,
       "fallback": false
     },
     "gold": {
@@ -751,7 +751,7 @@
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 3762.0,
+      "value": 3663.39990234375,
       "fallback": false
     },
     "silver": {
@@ -759,7 +759,7 @@
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 46.02000045776367,
+      "value": 43.404998779296875,
       "fallback": false
     },
     "natgas": {
@@ -767,7 +767,7 @@
       "source": "Yahoo:NG=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 3.694000005722046,
+      "value": 3.6459999084472656,
       "fallback": false
     },
     "copper": {
@@ -775,15 +775,15 @@
       "source": "Yahoo:HG=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 5.683000087738037,
+      "value": 5.526000022888184,
       "fallback": false
     },
     "dxy": {
       "status": "OK",
       "source": "Yahoo:DX-Y.NYB",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 105.0510025024414,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 105.15599822998047,
       "fallback": false
     },
     "wti_rt": {
@@ -791,7 +791,7 @@
       "source": "Yahoo:CL=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 84.37000274658203,
+      "value": 83.69000244140625,
       "fallback": false
     },
     "brent_rt": {
@@ -799,7 +799,7 @@
       "source": "Yahoo:BZ=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 90.18000030517578,
+      "value": 89.44999694824219,
       "fallback": false
     },
     "eurusd": {
@@ -807,7 +807,7 @@
       "source": "Yahoo:EURUSD=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 1.0810810327529907,
+      "value": 1.0807305574417114,
       "fallback": false
     },
     "gbpusd": {
@@ -815,7 +815,7 @@
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 1.2959579229354858,
+      "value": 1.2938786745071411,
       "fallback": false
     },
     "usdjpy": {
@@ -823,7 +823,7 @@
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 160.9029998779297,
+      "value": 160.91700744628906,
       "fallback": false
     },
     "usdcnh": {
@@ -831,7 +831,7 @@
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 6.660160064697266,
+      "value": 6.672810077667236,
       "fallback": false
     },
     "tlt": {
@@ -895,7 +895,7 @@
       "source": "Yahoo:^MOVE",
       "last_date": "2026-12-03",
       "age": 1,
-      "value": 92.72470092773438,
+      "value": 92.72000122070312,
       "fallback": false
     },
     "skew": {
@@ -933,17 +933,17 @@
     "ovx": {
       "status": "OK",
       "source": "Yahoo:^OVX",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 42.869998931884766,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 41.7599983215332,
       "fallback": false
     },
     "gvz": {
       "status": "OK",
       "source": "Yahoo:^GVZ",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 28.260000228881836,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 29.18000030517578,
       "fallback": false
     },
     "tyx": {
@@ -952,6 +952,286 @@
       "last_date": "2026-12-03",
       "age": 1,
       "value": 5.418000221252441,
+      "fallback": false
+    },
+    "sc_xlk": {
+      "status": "OK",
+      "source": "Yahoo:XLK",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 167.08999633789062,
+      "fallback": false
+    },
+    "sc_xlf": {
+      "status": "OK",
+      "source": "Yahoo:XLF",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 56.599998474121094,
+      "fallback": false
+    },
+    "sc_xle": {
+      "status": "OK",
+      "source": "Yahoo:XLE",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 62.83000183105469,
+      "fallback": false
+    },
+    "sc_xlv": {
+      "status": "OK",
+      "source": "Yahoo:XLV",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 182.52000427246094,
+      "fallback": false
+    },
+    "sc_xli": {
+      "status": "OK",
+      "source": "Yahoo:XLI",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 172.3000030517578,
+      "fallback": false
+    },
+    "sc_xly": {
+      "status": "OK",
+      "source": "Yahoo:XLY",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 120.7699966430664,
+      "fallback": false
+    },
+    "sc_xlp": {
+      "status": "OK",
+      "source": "Yahoo:XLP",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 91.69999694824219,
+      "fallback": false
+    },
+    "sc_xlu": {
+      "status": "OK",
+      "source": "Yahoo:XLU",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 44.650001525878906,
+      "fallback": false
+    },
+    "sc_xlb": {
+      "status": "OK",
+      "source": "Yahoo:XLB",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 52.20000076293945,
+      "fallback": false
+    },
+    "sc_xlre": {
+      "status": "OK",
+      "source": "Yahoo:XLRE",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 43.88999938964844,
+      "fallback": false
+    },
+    "sc_xlc": {
+      "status": "OK",
+      "source": "Yahoo:XLC",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 108.62999725341797,
+      "fallback": false
+    },
+    "sc_smh": {
+      "status": "OK",
+      "source": "Yahoo:SMH",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 469.1700134277344,
+      "fallback": false
+    },
+    "sc_ita": {
+      "status": "OK",
+      "source": "Yahoo:ITA",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 73.73999786376953,
+      "fallback": false
+    },
+    "sc_xbi": {
+      "status": "OK",
+      "source": "Yahoo:XBI",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 164.6199951171875,
+      "fallback": false
+    },
+    "sc_arkk": {
+      "status": "OK",
+      "source": "Yahoo:ARKK",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 74.61000061035156,
+      "fallback": false
+    },
+    "sc_efa": {
+      "status": "OK",
+      "source": "Yahoo:EFA",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 102.01000213623047,
+      "fallback": false
+    },
+    "sc_eem": {
+      "status": "OK",
+      "source": "Yahoo:EEM",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 60.54999923706055,
+      "fallback": false
+    },
+    "sc_vgk": {
+      "status": "OK",
+      "source": "Yahoo:VGK",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 86.43000030517578,
+      "fallback": false
+    },
+    "sc_ewj": {
+      "status": "OK",
+      "source": "Yahoo:EWJ",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 91.87000274658203,
+      "fallback": false
+    },
+    "sc_fxi": {
+      "status": "OK",
+      "source": "Yahoo:FXI",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 31.229999542236328,
+      "fallback": false
+    },
+    "sc_shy": {
+      "status": "OK",
+      "source": "Yahoo:SHY",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 81.0999984741211,
+      "fallback": false
+    },
+    "sc_tip": {
+      "status": "OK",
+      "source": "Yahoo:TIP",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 103.9000015258789,
+      "fallback": false
+    },
+    "sc_bnd": {
+      "status": "OK",
+      "source": "Yahoo:BND",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 70.63999938964844,
+      "fallback": false
+    },
+    "sc_mub": {
+      "status": "OK",
+      "source": "Yahoo:MUB",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 103.38999938964844,
+      "fallback": false
+    },
+    "sc_gld": {
+      "status": "OK",
+      "source": "Yahoo:GLD",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 342.82000732421875,
+      "fallback": false
+    },
+    "sc_slv": {
+      "status": "OK",
+      "source": "Yahoo:SLV",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 41.529998779296875,
+      "fallback": false
+    },
+    "sc_uso": {
+      "status": "OK",
+      "source": "Yahoo:USO",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 140.17999267578125,
+      "fallback": false
+    },
+    "sc_dbc": {
+      "status": "OK",
+      "source": "Yahoo:DBC",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 29.959999084472656,
+      "fallback": false
+    },
+    "sc_dba": {
+      "status": "OK",
+      "source": "Yahoo:DBA",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 26.600000381469727,
+      "fallback": false
+    },
+    "sc_cper": {
+      "status": "OK",
+      "source": "Yahoo:CPER",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 33.7599983215332,
+      "fallback": false
+    },
+    "sc_uup": {
+      "status": "OK",
+      "source": "Yahoo:UUP",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 30.040000915527344,
+      "fallback": false
+    },
+    "sc_fxe": {
+      "status": "OK",
+      "source": "Yahoo:FXE",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 99.75,
+      "fallback": false
+    },
+    "sc_fxy": {
+      "status": "OK",
+      "source": "Yahoo:FXY",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 56.970001220703125,
+      "fallback": false
+    },
+    "sc_ibit": {
+      "status": "OK",
+      "source": "Yahoo:IBIT",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 29.670000076293945,
+      "fallback": false
+    },
+    "sc_etha": {
+      "status": "OK",
+      "source": "Yahoo:ETHA",
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 36.45000076293945,
       "fallback": false
     },
     "msft": {
@@ -1221,65 +1501,65 @@
     "zhongji": {
       "status": "OK",
       "source": "Yahoo:300308.SZ",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 484.1300048828125,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 440.0,
       "fallback": false
     },
     "xys": {
       "status": "OK",
       "source": "Yahoo:300502.SZ",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 214.13999938964844,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 196.5,
       "fallback": false
     },
     "fii": {
       "status": "OK",
       "source": "Yahoo:601138.SS",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 43.68000030517578,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 41.290000915527344,
       "fallback": false
     },
     "inspur": {
       "status": "OK",
       "source": "Yahoo:000977.SZ",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 50.43000030517578,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 48.65999984741211,
       "fallback": false
     },
     "huadian": {
       "status": "OK",
       "source": "Yahoo:002463.SZ",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 91.44000244140625,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 85.16000366210938,
       "fallback": false
     },
     "iflytek": {
       "status": "OK",
       "source": "Yahoo:002230.SZ",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 36.79999923706055,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 36.38999938964844,
       "fallback": false
     },
     "cambricon": {
       "status": "OK",
       "source": "Yahoo:688256.SS",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 1035.9000244140625,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 1010.989990234375,
       "fallback": false
     },
     "hygon": {
       "status": "OK",
       "source": "Yahoo:688041.SS",
-      "last_date": "2026-12-03",
-      "age": 1,
-      "value": 203.2899932861328,
+      "last_date": "2026-12-04",
+      "age": 0,
+      "value": 199.1999969482422,
       "fallback": false
     },
     "ssamsung": {
@@ -1287,7 +1567,7 @@
       "source": "Yahoo:005930.KS",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 206500.0,
+      "value": 188800.0,
       "fallback": false
     },
     "skhynix": {
@@ -1295,7 +1575,7 @@
       "source": "Yahoo:000660.KS",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 1398000.0,
+      "value": 1253000.0,
       "fallback": false
     },
     "hansmi": {
@@ -1303,7 +1583,7 @@
       "source": "Yahoo:042700.KS",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 185300.0,
+      "value": 169100.0,
       "fallback": false
     },
     "mfg_pmi": {
@@ -1333,9 +1613,9 @@
     "eth_btc_ratio": {
       "status": "OK",
       "source": "?",
-      "last_date": "2026-12-02",
-      "age": 2,
-      "value": 0.02801,
+      "last_date": "2026-12-03",
+      "age": 1,
+      "value": 0.030423,
       "fallback": false
     },
     "netliq": {

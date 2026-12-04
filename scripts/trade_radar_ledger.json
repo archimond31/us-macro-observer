@@ -1,0 +1,648 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-04",
+ "snapshots": [
+  {
+   "date": "2026-12-04",
+   "gate": "yellow",
+   "candidates": [
+    {
+     "id": "momentum_natgas_20261204",
+     "key": "natgas",
+     "symbol": "",
+     "name": "天然气",
+     "class": "商品",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 99.13793103448276,
+     "entry": 3.646,
+     "entryDate": "2026-12-04",
+     "ageDays": 0,
+     "points": 504,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 3.13",
+     "falsifyPrice": 3.1309,
+     "falsify": "收盘越过 3.13（现价 3.65，距离 -14.13%）→ 假设作废",
+     "distancePct": -14.13,
+     "asymmetry": {
+      "score": 5,
+      "note": "上行空间 104.6% / 下行空间 30.8%"
+     },
+     "evidenceFor": [
+      "21日收益 23.2%",
+      "横截面 99 分位",
+      "90日 z-score 2.65"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-04"
+     ],
+     "exposures": {
+      "infl": 1
+     },
+     "upsidePct": 104.61,
+     "downsidePct": 30.8,
+     "score": 75.7,
+     "scoreParts": {
+      "signal": 99.1,
+      "breadth": 0.0,
+      "asymmetry": 100.0,
+      "freshness": 100.0,
+      "liquidity": 60.0
+     },
+     "confidence": "high",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 23.2%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 23.2%; 横截面 99 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_natgas_20261204_stop",
+       "desc": "收盘越过 3.13（现价 3.65，距离 -14.13%）→ 假设作废",
+       "key": "natgas",
+       "dir": "below",
+       "val": 3.1309
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_xlc_20261204",
+     "key": "sc_xlc",
+     "symbol": "XLC",
+     "name": "通信服务",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 95.6896551724138,
+     "entry": 108.63,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 107.71",
+     "falsifyPrice": 107.7088,
+     "falsify": "收盘越过 107.71（现价 108.63，距离 -0.85%）→ 假设作废",
+     "distancePct": -0.85,
+     "asymmetry": {
+      "score": 5,
+      "note": "上行空间 10.5% / 下行空间 8.0%"
+     },
+     "evidenceFor": [
+      "21日收益 7.1%",
+      "横截面 96 分位",
+      "90日 z-score -0.24"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-03"
+     ],
+     "exposures": {
+      "growth": 1
+     },
+     "upsidePct": 10.54,
+     "downsidePct": 8.04,
+     "score": 72.5,
+     "scoreParts": {
+      "signal": 95.7,
+      "breadth": 0.0,
+      "asymmetry": 100.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "high",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 7.1%; 横截面 96 分位",
+     "bet": "动量领跑: 21日收益 7.1%; 横截面 96 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_xlc_20261204_stop",
+       "desc": "收盘越过 107.71（现价 108.63，距离 -0.85%）→ 假设作废",
+       "key": "sc_xlc",
+       "dir": "below",
+       "val": 107.7088
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "reversal_sc_ibit_20261204",
+     "key": "sc_ibit",
+     "symbol": "IBIT",
+     "name": "比特币现货ETF",
+     "class": "加密ETF",
+     "rule": "reversal",
+     "ruleLabel": "超卖反转",
+     "direction": "long",
+     "signal": 99.13793103448276,
+     "entry": 29.67,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 5,
+     "trigger": "收盘收复 5 日均线 32.87",
+     "falsifyPrice": 29.3733,
+     "falsify": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+     "distancePct": -1.0,
+     "asymmetry": {
+      "score": 1,
+      "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
+     },
+     "evidenceFor": [
+      "21日收益 -32.6%",
+      "90日 z-score -2.46",
+      "252日分位 4"
+     ],
+     "evidenceAgainst": [
+      "趋势仍向下",
+      "低分位可继续钝化"
+     ],
+     "exposures": {
+      "growth": 1,
+      "liq": 1
+     },
+     "upsidePct": 86.86,
+     "downsidePct": 0.0,
+     "score": 68.9,
+     "scoreParts": {
+      "signal": 99.1,
+      "breadth": 76.0,
+      "asymmetry": 20.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "mid",
+     "driver": "reversal",
+     "source": "market_scan",
+     "thesis": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
+     "bet": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
+     "falsifyRules": [
+      {
+       "id": "reversal_sc_ibit_20261204_stop",
+       "desc": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+       "key": "sc_ibit",
+       "dir": "below",
+       "val": 29.3733
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_ita_20261204",
+     "key": "sc_ita",
+     "symbol": "ITA",
+     "name": "国防军工",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 83.62068965517241,
+     "entry": 73.74,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 69.75",
+     "falsifyPrice": 69.7509,
+     "falsify": "收盘越过 69.75（现价 73.74，距离 -5.41%）→ 假设作废",
+     "distancePct": -5.41,
+     "asymmetry": {
+      "score": 5,
+      "note": "上行空间 14.5% / 下行空间 10.3%"
+     },
+     "evidenceFor": [
+      "21日收益 2.3%",
+      "横截面 84 分位",
+      "90日 z-score 0.07"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-03"
+     ],
+     "exposures": {
+      "growth": 1,
+      "haven": 1
+     },
+     "upsidePct": 14.47,
+     "downsidePct": 10.27,
+     "score": 68.3,
+     "scoreParts": {
+      "signal": 83.6,
+      "breadth": 0.0,
+      "asymmetry": 100.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 2.3%; 横截面 84 分位",
+     "bet": "动量领跑: 21日收益 2.3%; 横截面 84 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_ita_20261204_stop",
+       "desc": "收盘越过 69.75（现价 73.74，距离 -5.41%）→ 假设作废",
+       "key": "sc_ita",
+       "dir": "below",
+       "val": 69.7509
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "reversal_btc_20261204",
+     "key": "btc",
+     "symbol": "",
+     "name": "比特币",
+     "class": "加密",
+     "rule": "reversal",
+     "ruleLabel": "超卖反转",
+     "direction": "long",
+     "signal": 95.6896551724138,
+     "entry": 52950.06,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 380,
+     "horizonDays": 5,
+     "trigger": "收盘收复 5 日均线 58268.33",
+     "falsifyPrice": 52420.5594,
+     "falsify": "收盘越过 52420.56（现价 52950.06，距离 -1.00%）→ 假设作废",
+     "distancePct": -1.0,
+     "asymmetry": {
+      "score": 1,
+      "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
+     },
+     "evidenceFor": [
+      "21日收益 -25.2%",
+      "90日 z-score -2.59",
+      "252日分位 4"
+     ],
+     "evidenceAgainst": [
+      "趋势仍向下",
+      "低分位可继续钝化"
+     ],
+     "exposures": {
+      "growth": 1,
+      "liq": 1
+     },
+     "upsidePct": 63.22,
+     "downsidePct": 0.0,
+     "score": 67.7,
+     "scoreParts": {
+      "signal": 95.7,
+      "breadth": 76.0,
+      "asymmetry": 20.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "mid",
+     "driver": "reversal",
+     "source": "market_scan",
+     "thesis": "超卖反转: 21日收益 -25.2%; 90日 z-score -2.59",
+     "bet": "超卖反转: 21日收益 -25.2%; 90日 z-score -2.59",
+     "falsifyRules": [
+      {
+       "id": "reversal_btc_20261204_stop",
+       "desc": "收盘越过 52420.56（现价 52950.06，距离 -1.00%）→ 假设作废",
+       "key": "btc",
+       "dir": "below",
+       "val": 52420.5594
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_xli_20261204",
+     "key": "sc_xli",
+     "symbol": "XLI",
+     "name": "工业行业",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 80.17241379310344,
+     "entry": 172.3,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 167.45",
+     "falsifyPrice": 167.4488,
+     "falsify": "收盘越过 167.45（现价 172.30，距离 -2.82%）→ 假设作废",
+     "distancePct": -2.82,
+     "asymmetry": {
+      "score": 4,
+      "note": "上行空间 8.2% / 下行空间 11.1%"
+     },
+     "evidenceFor": [
+      "21日收益 0.6%",
+      "横截面 80 分位",
+      "90日 z-score 0.04"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-03"
+     ],
+     "exposures": {
+      "growth": 1
+     },
+     "upsidePct": 8.25,
+     "downsidePct": 11.05,
+     "score": 62.1,
+     "scoreParts": {
+      "signal": 80.2,
+      "breadth": 0.0,
+      "asymmetry": 80.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 0.6%; 横截面 80 分位",
+     "bet": "动量领跑: 21日收益 0.6%; 横截面 80 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_xli_20261204_stop",
+       "desc": "收盘越过 167.45（现价 172.30，距离 -2.82%）→ 假设作废",
+       "key": "sc_xli",
+       "dir": "below",
+       "val": 167.4488
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_xlu_20261204",
+     "key": "sc_xlu",
+     "symbol": "XLU",
+     "name": "公用事业",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 85.34482758620689,
+     "entry": 44.65,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 42.39",
+     "falsifyPrice": 42.3904,
+     "falsify": "收盘越过 42.39（现价 44.65，距离 -5.06%）→ 假设作废",
+     "distancePct": -5.06,
+     "asymmetry": {
+      "score": 3,
+      "note": "上行空间 6.9% / 下行空间 12.1%"
+     },
+     "evidenceFor": [
+      "21日收益 2.8%",
+      "横截面 85 分位",
+      "90日 z-score 1.41"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-03"
+     ],
+     "exposures": {
+      "rate": 1,
+      "growth": -1
+     },
+     "upsidePct": 6.9,
+     "downsidePct": 12.09,
+     "score": 58.9,
+     "scoreParts": {
+      "signal": 85.3,
+      "breadth": 0.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 2.8%; 横截面 85 分位",
+     "bet": "动量领跑: 21日收益 2.8%; 横截面 85 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_xlu_20261204_stop",
+       "desc": "收盘越过 42.39（现价 44.65，距离 -5.06%）→ 假设作废",
+       "key": "sc_xlu",
+       "dir": "below",
+       "val": 42.3904
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_usdjpy_20261204",
+     "key": "usdjpy",
+     "symbol": "",
+     "name": "美元/日元",
+     "class": "外汇",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 81.89655172413794,
+     "entry": 160.917,
+     "entryDate": "2026-12-04",
+     "ageDays": 0,
+     "points": 518,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 158.51",
+     "falsifyPrice": 158.5132,
+     "falsify": "收盘越过 158.51（现价 160.92，距离 -1.49%）→ 假设作废",
+     "distancePct": -1.49,
+     "asymmetry": {
+      "score": 2,
+      "note": "上行空间 1.8% / 下行空间 5.3%"
+     },
+     "evidenceFor": [
+      "21日收益 1.6%",
+      "横截面 82 分位",
+      "90日 z-score 1.77"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-04"
+     ],
+     "exposures": {
+      "haven": 1,
+      "liq": -1
+     },
+     "upsidePct": 1.83,
+     "downsidePct": 5.26,
+     "score": 54.7,
+     "scoreParts": {
+      "signal": 81.9,
+      "breadth": 0.0,
+      "asymmetry": 40.0,
+      "freshness": 100.0,
+      "liquidity": 60.0
+     },
+     "confidence": "low",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 1.6%; 横截面 82 分位",
+     "bet": "动量领跑: 21日收益 1.6%; 横截面 82 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_usdjpy_20261204_stop",
+       "desc": "收盘越过 158.51（现价 160.92，距离 -1.49%）→ 假设作废",
+       "key": "usdjpy",
+       "dir": "below",
+       "val": 158.5132
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_xly_20261204",
+     "key": "sc_xly",
+     "symbol": "XLY",
+     "name": "可选消费",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 87.06896551724138,
+     "entry": 120.77,
+     "entryDate": "2026-12-03",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 115.45",
+     "falsifyPrice": 115.4452,
+     "falsify": "收盘越过 115.45（现价 120.77，距离 -4.41%）→ 假设作废",
+     "distancePct": -4.41,
+     "asymmetry": {
+      "score": 2,
+      "note": "上行空间 3.1% / 下行空间 12.5%"
+     },
+     "evidenceFor": [
+      "21日收益 2.9%",
+      "横截面 87 分位",
+      "90日 z-score 1.51"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-03"
+     ],
+     "exposures": {
+      "growth": 1
+     },
+     "upsidePct": 3.11,
+     "downsidePct": 12.51,
+     "score": 54.5,
+     "scoreParts": {
+      "signal": 87.1,
+      "breadth": 0.0,
+      "asymmetry": 40.0,
+      "freshness": 80.0,
+      "liquidity": 60.0
+     },
+     "confidence": "low",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 2.9%; 横截面 87 分位",
+     "bet": "动量领跑: 21日收益 2.9%; 横截面 87 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_xly_20261204_stop",
+       "desc": "收盘越过 115.45（现价 120.77，距离 -4.41%）→ 假设作废",
+       "key": "sc_xly",
+       "dir": "below",
+       "val": 115.4452
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_dxy_20261204",
+     "key": "dxy",
+     "symbol": "",
+     "name": "美元指数",
+     "class": "外汇",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 92.24137931034483,
+     "entry": 105.156,
+     "entryDate": "2026-12-04",
+     "ageDays": 0,
+     "points": 504,
+     "horizonDays": 7,
+     "trigger": "收盘站稳 50 日均线 102.62",
+     "falsifyPrice": 102.6195,
+     "falsify": "收盘越过 102.62（现价 105.16，距离 -2.41%）→ 假设作废",
+     "distancePct": -2.41,
+     "asymmetry": {
+      "score": 1,
+      "note": "上行空间 0.0% / 下行空间 8.5%"
+     },
+     "evidenceFor": [
+      "21日收益 3.6%",
+      "横截面 92 分位",
+      "90日 z-score 2.22"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-04"
+     ],
+     "exposures": {
+      "liq": -1,
+      "haven": 1
+     },
+     "upsidePct": 0.0,
+     "downsidePct": 8.5,
+     "score": 53.3,
+     "scoreParts": {
+      "signal": 92.2,
+      "breadth": 0.0,
+      "asymmetry": 20.0,
+      "freshness": 100.0,
+      "liquidity": 60.0
+     },
+     "confidence": "low",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 3.6%; 横截面 92 分位",
+     "bet": "动量领跑: 21日收益 3.6%; 横截面 92 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_dxy_20261204_stop",
+       "desc": "收盘越过 102.62（现价 105.16，距离 -2.41%）→ 假设作废",
+       "key": "dxy",
+       "dir": "below",
+       "val": 102.6195
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    }
+   ]
+  }
+ ]
+}
