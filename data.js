@@ -3,12 +3,12 @@
  * 由 scripts/gen_datajs.py 从 FRED / Treasury / NY Fed / Yahoo 真实数据生成
  * signal 字段: bullish=利多风险资产 / bearish=利空 / mixed=中性
  * percentile: 当前值近1年历史分位 (0-100)
- * 生成时间: 2026-12-04 08:38
+ * 生成时间: 2026-12-04 09:00
  * ============================================================
  */
 const DATA = {
   "meta": {
-    "lastUpdated": "2026-12-04 08:38 (官方数据, 自动更新)",
+    "lastUpdated": "2026-12-04 09:00 (官方数据, 自动更新)",
     "dataAsOf": "2026-12-03",
     "dataSource": "FRED / U.S. Treasury FiscalData / NY Fed / Yahoo Finance",
     "marketNote": "数值来自官方公开源, 每日自动重算; 月/半年变化受数据频率限制可能为 None"
@@ -73,7 +73,7 @@ const DATA = {
         "spread": 2.35
       }
     },
-    "description": "10Y 美债 5.07% 处于近一年 90 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.46% (分位 96), 而 HY 整体 3.48%。油价 (WTI 83.07) 与波动率 (VIX 21.48) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 37/100: 结构转弱——指数强于内部结构, 广度未确认"
+    "description": "10Y 美债 5.07% 处于近一年 90 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.46% (分位 96), 而 HY 整体 3.48%。油价 (WTI 83.29) 与波动率 (VIX 21.20) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 37/100: 结构转弱——指数强于内部结构, 广度未确认"
   },
   "assets": {
     "keyAlerts": [
@@ -101,58 +101,58 @@ const DATA = {
       },
       {
         "name": "美元/日元",
-        "value": 161.02,
+        "value": 161.09,
         "unit": "",
         "threshold": 160.0,
         "dir": "up",
         "label": "160 干预警戒线",
         "meaning": "日本央行口头/实际干预风险, 日元贬值压力极端化",
         "status": "triggered",
-        "distPct": 0.6
+        "distPct": 0.7
       },
       {
         "name": "WTI 原油",
-        "value": 83.07,
+        "value": 83.29,
         "unit": "$",
         "threshold": 90.0,
         "dir": "up",
         "label": "$90 能源冲击线",
         "meaning": "能源冲击确认, 通胀预期与利率进一步上行",
         "status": "ok",
-        "distPct": 7.7
+        "distPct": 7.5
       },
       {
         "name": "WTI 原油",
-        "value": 83.07,
+        "value": 83.29,
         "unit": "$",
         "threshold": 100.0,
         "dir": "up",
         "label": "$100 心理大关",
         "meaning": "供给冲击极端化, 全面通胀预期重定价",
         "status": "ok",
-        "distPct": 16.9
+        "distPct": 16.7
       },
       {
         "name": "黄金",
-        "value": 3668.9,
+        "value": 3662.6,
         "unit": "$",
         "threshold": 5000.0,
         "dir": "up",
         "label": "$5,000 整数关口",
         "meaning": "避险/去美元化叙事强化, 实际利率见顶假设验证",
         "status": "ok",
-        "distPct": 26.6
+        "distPct": 26.7
       },
       {
         "name": "VIX",
-        "value": 21.48,
+        "value": 21.2,
         "unit": "pt",
         "threshold": 20.0,
         "dir": "up",
         "label": "20 恐慌线",
         "meaning": "波动率目标基金强制减仓, 系统性风险确认",
         "status": "triggered",
-        "distPct": 7.4
+        "distPct": 6.0
       },
       {
         "name": "标普500",
@@ -178,21 +178,21 @@ const DATA = {
       },
       {
         "name": "美元指数",
-        "value": 105.12,
+        "value": 105.17,
         "unit": "",
         "threshold": 100.0,
         "dir": "up",
         "label": "100 心理关口",
         "meaning": "美元走强确认, 压制新兴市场与大宗",
         "status": "triggered",
-        "distPct": 5.1
+        "distPct": 5.2
       }
     ],
     "regime": {
       "label": "利率定价下的资产分化",
       "signal": "mixed",
       "confidence": "中等置信",
-      "description": "10Y 利率 5.07% 是本周资产重定价的核心变量, 长久期资产 (纳斯达克/长债) 对实际利率最敏感。WTI 83.07 波动影响通胀预期, 利率上行压制估值。"
+      "description": "10Y 利率 5.07% 是本周资产重定价的核心变量, 长久期资产 (纳斯达克/长债) 对实际利率最敏感。WTI 83.29 波动影响通胀预期, 利率上行压制估值。"
     },
     "keySignals": [
       {
@@ -201,17 +201,17 @@ const DATA = {
         "direction": "bullish"
       },
       {
-        "title": "WTI 原油周跌 -0.01%",
-        "meaning": "油价回落缓解通胀压力, 通胀预期下行空间打开。",
-        "direction": "bullish"
+        "title": "WTI 原油周涨 +0.25%",
+        "meaning": "油价上行推升通胀预期, 与利率上行形成正反馈, 压制风险资产估值。",
+        "direction": "bearish"
       },
       {
-        "title": "布伦特原油周跌 -6.90%",
+        "title": "布伦特原油周跌 -3.96%",
         "meaning": "布伦特回落, 全球油价压力缓和。",
         "direction": "bullish"
       },
       {
-        "title": "黄金 +0.81% 横盘",
+        "title": "黄金 +0.63% 横盘",
         "meaning": "黄金上涨通常反映避险需求或滞胀担忧升温, 与风险资产呈替代关系, 对风险偏好构成压力。",
         "direction": "bearish"
       }
@@ -459,18 +459,18 @@ const DATA = {
       },
       {
         "label": "黄金",
-        "value": "$3,668.90",
-        "change": "-2.70%",
+        "value": "$3,662.60",
+        "change": "-2.87%",
         "dir": "down",
         "tag": "GC=F",
         "percentile": 3,
         "signal": "up",
         "meaning": "当前位于近一年 3 分位",
         "changes": {
-          "d": "-2.70%",
-          "w": "+0.81%",
-          "m": "-9.92%",
-          "h6": "-15.95%"
+          "d": "-2.87%",
+          "w": "+0.63%",
+          "m": "-10.08%",
+          "h6": "-16.10%"
         },
         "sparkline": [
           4007.8999,
@@ -502,23 +502,23 @@ const DATA = {
           3627.7,
           3679.5,
           3770.8999,
-          3668.8999
+          3662.6001
         ]
       },
       {
         "label": "WTI原油",
-        "value": "$83.07",
-        "change": "-1.53%",
+        "value": "$83.29",
+        "change": "-1.27%",
         "dir": "down",
         "tag": "CL=F",
-        "percentile": 40,
-        "signal": "down",
-        "meaning": "当前位于近一年 40 分位",
+        "percentile": 42,
+        "signal": "up",
+        "meaning": "当前位于近一年 42 分位",
         "changes": {
-          "d": "-1.53%",
-          "w": "-0.01%",
-          "m": "-5.73%",
-          "h6": "-8.25%"
+          "d": "-1.27%",
+          "w": "+0.25%",
+          "m": "-5.48%",
+          "h6": "-8.01%"
         },
         "sparkline": [
           103.27,
@@ -550,23 +550,23 @@ const DATA = {
           86.41,
           86.99,
           84.36,
-          83.07
+          83.29
         ]
       },
       {
         "label": "布伦特原油",
-        "value": "$88.85",
-        "change": "-4.40%",
+        "value": "$91.66",
+        "change": "-1.38%",
         "dir": "down",
         "tag": "BZ=F",
-        "percentile": 40,
+        "percentile": 47,
         "signal": "down",
-        "meaning": "当前位于近一年 40 分位",
+        "meaning": "当前位于近一年 47 分位",
         "changes": {
-          "d": "-4.40%",
-          "w": "-6.90%",
-          "m": "-6.10%",
-          "h6": "-4.55%"
+          "d": "-1.38%",
+          "w": "-3.96%",
+          "m": "-3.13%",
+          "h6": "-1.54%"
         },
         "sparkline": [
           116.72,
@@ -598,23 +598,23 @@ const DATA = {
           94.79,
           95.33,
           92.94,
-          88.85
+          91.66
         ]
       },
       {
         "label": "铜",
-        "value": "5.53",
-        "change": "-1.51%",
+        "value": "5.56",
+        "change": "-1.07%",
         "dir": "down",
         "tag": "HG=F",
-        "percentile": 12,
+        "percentile": 13,
         "signal": "up",
-        "meaning": "当前位于近一年 12 分位",
+        "meaning": "当前位于近一年 13 分位",
         "changes": {
-          "d": "-1.51%",
-          "w": "+0.29%",
-          "m": "-13.59%",
-          "h6": "-11.66%"
+          "d": "-1.07%",
+          "w": "+0.74%",
+          "m": "-13.20%",
+          "h6": "-11.26%"
         },
         "sparkline": [
           6.476,
@@ -646,23 +646,23 @@ const DATA = {
           5.504,
           5.589,
           5.618,
-          5.533
+          5.558
         ]
       },
       {
         "label": "美元指数",
-        "value": "105.12",
-        "change": "+0.08%",
+        "value": "105.17",
+        "change": "+0.12%",
         "dir": "up",
         "tag": "DX-Y.NYB",
         "percentile": 100,
         "signal": "up",
         "meaning": "当前位于近一年 100 分位",
         "changes": {
-          "d": "+0.08%",
-          "w": "+1.07%",
-          "m": "+3.56%",
-          "h6": "+5.05%"
+          "d": "+0.12%",
+          "w": "+1.11%",
+          "m": "+3.60%",
+          "h6": "+5.09%"
         },
         "sparkline": [
           101.81,
@@ -694,23 +694,23 @@ const DATA = {
           104.72,
           104.84,
           105.04,
-          105.125
+          105.168
         ]
       },
       {
         "label": "美元/日元",
-        "value": "161.02",
-        "change": "+0.27%",
+        "value": "161.09",
+        "change": "+0.32%",
         "dir": "up",
         "tag": "USDJPY=X",
         "percentile": 88,
         "signal": "up",
         "meaning": "当前位于近一年 88 分位",
         "changes": {
-          "d": "+0.27%",
-          "w": "+1.09%",
-          "m": "+1.68%",
-          "h6": "+0.31%"
+          "d": "+0.32%",
+          "w": "+1.14%",
+          "m": "+1.73%",
+          "h6": "+0.35%"
         },
         "sparkline": [
           156.83,
@@ -742,7 +742,7 @@ const DATA = {
           159.611,
           160.71,
           160.578,
-          161.019
+          161.09
         ]
       },
       {
@@ -1050,72 +1050,72 @@ const DATA = {
       {
         "name": "黄金",
         "unit": "%",
-        "current": "$3,668.90",
+        "current": "$3,662.60",
         "changes": {
-          "d": -2.7,
-          "w": 0.81,
-          "m": -9.92,
-          "h6": -15.95
+          "d": -2.87,
+          "w": 0.63,
+          "m": -10.08,
+          "h6": -16.1
         },
         "meaning": "半年 -16% 但近月转弱——底部可能形成"
       },
       {
         "name": "WTI原油",
         "unit": "%",
-        "current": "$83.07",
+        "current": "$83.29",
         "changes": {
-          "d": -1.53,
-          "w": -0.01,
-          "m": -5.73,
-          "h6": -8.25
+          "d": -1.27,
+          "w": 0.25,
+          "m": -5.48,
+          "h6": -8.01
         },
-        "meaning": "多尺度方向不一, 趋势不明"
+        "meaning": "半年 -8% 但近月转弱——底部可能形成"
       },
       {
         "name": "布伦特原油",
         "unit": "%",
-        "current": "$88.85",
+        "current": "$91.66",
         "changes": {
-          "d": -4.4,
-          "w": -6.9,
-          "m": -6.1,
-          "h6": -4.55
+          "d": -1.38,
+          "w": -3.96,
+          "m": -3.13,
+          "h6": -1.54
         },
         "meaning": "多尺度方向不一, 趋势不明"
       },
       {
         "name": "铜",
         "unit": "%",
-        "current": "5.53",
+        "current": "5.56",
         "changes": {
-          "d": -1.51,
-          "w": 0.29,
-          "m": -13.59,
-          "h6": -11.66
+          "d": -1.07,
+          "w": 0.74,
+          "m": -13.2,
+          "h6": -11.26
         },
-        "meaning": "半年 -12% 但近月转弱——底部可能形成"
+        "meaning": "半年 -11% 但近月转弱——底部可能形成"
       },
       {
         "name": "美元指数",
         "unit": "%",
-        "current": "105.12",
+        "current": "105.17",
         "changes": {
-          "d": 0.08,
-          "w": 1.07,
-          "m": 3.56,
-          "h6": 5.05
+          "d": 0.12,
+          "w": 1.11,
+          "m": 3.6,
+          "h6": 5.09
         },
         "meaning": "半年 +5% 的上升趋势中, 近月 +4% 仍在加速"
       },
       {
         "name": "美元/日元",
         "unit": "%",
-        "current": "161.02",
+        "current": "161.09",
         "changes": {
-          "d": 0.27,
-          "w": 1.09,
-          "m": 1.68,
-          "h6": 0.31
+          "d": 0.32,
+          "w": 1.14,
+          "m": 1.73,
+          "h6": 0.35
         },
         "meaning": "半年 +0% 的上升趋势中, 近月 +2% 仍在加速"
       },
@@ -1219,43 +1219,43 @@ const DATA = {
       {
         "ticker": "GC=F",
         "name": "黄金",
-        "price": "$3,668.90",
-        "change": "-2.70%",
+        "price": "$3,662.60",
+        "change": "-2.87%",
         "dir": "down"
       },
       {
         "ticker": "CL=F",
         "name": "WTI原油",
-        "price": "$83.07",
-        "change": "-1.53%",
+        "price": "$83.29",
+        "change": "-1.27%",
         "dir": "down"
       },
       {
         "ticker": "BZ=F",
         "name": "布伦特原油",
-        "price": "$88.85",
-        "change": "-4.40%",
+        "price": "$91.66",
+        "change": "-1.38%",
         "dir": "down"
       },
       {
         "ticker": "HG=F",
         "name": "铜",
-        "price": "5.53",
-        "change": "-1.51%",
+        "price": "5.56",
+        "change": "-1.07%",
         "dir": "down"
       },
       {
         "ticker": "DX-Y.NYB",
         "name": "美元指数",
-        "price": "105.12",
-        "change": "+0.08%",
+        "price": "105.17",
+        "change": "+0.12%",
         "dir": "up"
       },
       {
         "ticker": "USDJPY=X",
         "name": "美元/日元",
-        "price": "161.02",
-        "change": "+0.27%",
+        "price": "161.09",
+        "change": "+0.32%",
         "dir": "up"
       },
       {
@@ -1422,7 +1422,7 @@ const DATA = {
           86.41,
           86.99,
           84.36,
-          83.07
+          83.29
         ],
         "Gold": [
           4007.8999,
@@ -1454,7 +1454,7 @@ const DATA = {
           3627.7,
           3679.5,
           3770.8999,
-          3668.8999
+          3662.6001
         ],
         "Copper": [
           6.476,
@@ -1486,7 +1486,7 @@ const DATA = {
           5.504,
           5.589,
           5.618,
-          5.533
+          5.558
         ],
         "BTC": [
           80420.06,
@@ -1659,12 +1659,12 @@ const DATA = {
       {
         "trigger": "VIX 收盘站上 <span class=\"watch-threshold\">20</span>",
         "implication": "波动率目标基金强制减仓, 股市抛压自我强化",
-        "status": "距离 -1.5"
+        "status": "距离 -1.2"
       },
       {
         "trigger": "WTI 突破 <span class=\"watch-threshold\">$90</span>",
         "implication": "能源冲击确认, 通胀预期与利率进一步上行",
-        "status": "距离 6.9"
+        "status": "距离 6.7"
       }
     ],
     "usIndicesChart": {
@@ -13228,7 +13228,7 @@ const DATA = {
           -14.5,
           -13.28,
           -11.13,
-          -13.53
+          -13.68
         ],
         "实际利率": [
           0.0,
@@ -13736,7 +13736,7 @@ const DATA = {
           5.79,
           5.91,
           6.11,
-          6.2
+          6.24
         ],
         "避险 VIX": [
           0.0,
@@ -13990,7 +13990,7 @@ const DATA = {
           22.05,
           16.48,
           16.98,
-          36.12
+          34.35
         ],
         "通胀预期 BEI": [
           0.0,
@@ -14248,10 +14248,10 @@ const DATA = {
         ]
       },
       "current": {
-        "黄金": "$3,669",
+        "黄金": "$3,663",
         "实际利率": "2.91%",
-        "美元指数": "105.1",
-        "避险 VIX": "21.5",
+        "美元指数": "105.2",
+        "避险 VIX": "21.2",
         "通胀预期 BEI": "2.13%"
       },
       "rawSeries": {
@@ -14507,7 +14507,7 @@ const DATA = {
           "$3,628",
           "$3,680",
           "$3,771",
-          "$3,669"
+          "$3,663"
         ],
         "实际利率": [
           "1.85%",
@@ -15015,7 +15015,7 @@ const DATA = {
           "104.7",
           "104.8",
           "105.0",
-          "105.1"
+          "105.2"
         ],
         "避险 VIX": [
           "15.8",
@@ -15269,7 +15269,7 @@ const DATA = {
           "19.3",
           "18.4",
           "18.5",
-          "21.5"
+          "21.2"
         ],
         "通胀预期 BEI": [
           "2.26%",
@@ -15779,7 +15779,7 @@ const DATA = {
           3627.699951171875,
           3679.5,
           3770.89990234375,
-          3668.89990234375
+          3662.60009765625
         ],
         "实际利率": [
           1.85,
@@ -16287,7 +16287,7 @@ const DATA = {
           104.72000122070312,
           104.83999633789062,
           105.04000091552734,
-          105.125
+          105.16799926757812
         ],
         "避险 VIX": [
           15.779999732971191,
@@ -16541,7 +16541,7 @@ const DATA = {
           19.260000228881836,
           18.3799991607666,
           18.459999084472656,
-          21.479999542236328
+          21.200000762939453
         ],
         "通胀预期 BEI": [
           2.26,
@@ -25492,9 +25492,9 @@ const DATA = {
         },
         {
           "name": "风险传导",
-          "score": 6.3,
+          "score": 6.1,
           "weight": "20%",
-          "note": "VIX 21.48, HY OAS 3.48%"
+          "note": "VIX 21.20, HY OAS 3.48%"
         }
       ],
       "confirmationConditions": [
@@ -25524,7 +25524,7 @@ const DATA = {
         },
         {
           "name": "VIX 升至 20 上方",
-          "current": "21.48",
+          "current": "21.20",
           "status": "已触发",
           "triggered": true
         }
@@ -27747,7 +27747,7 @@ const DATA = {
       "asOf": "2026-12-04",
       "source": "公布值/前值: 本地官方序列 (FRED/BEA, build_data.py 现算) × TE 日历交叉校验; 市场预期: Trading Economics (彭博/路透一致预期中值)"
     },
-    "generatedAt": "2026-12-04 08:38",
+    "generatedAt": "2026-12-04 09:00",
     "pmi_meta": {
       "is_fallback": false,
       "asof": "2026-11",
@@ -29268,15 +29268,15 @@ const DATA = {
       "label": "波动率压力扩散 (VIX 高位 / 期限结构倒挂)",
       "signal": "risk-off",
       "confidence": "高置信",
-      "description": "当前处于压力区的资产: VIX 股票,GVZ 黄金,SKEW。VIX 21.48, OVX 41.76, MOVE 92.72。波动率分化形态反映压力是否从单一资产外溢。"
+      "description": "当前处于压力区的资产: VIX 股票,GVZ 黄金,SKEW。VIX 21.20, OVX 41.76, MOVE 92.72。波动率分化形态反映压力是否从单一资产外溢。"
     },
     "keySignals": [
       {
         "title": "⚠ VIX 站上 20",
-        "meaning": "VIX 21.5, 波动率目标基金被动减仓触发, 抛压自我强化",
+        "meaning": "VIX 21.2, 波动率目标基金被动减仓触发, 抛压自我强化",
         "direction": "bearish",
         "alert": true,
-        "alertText": "VIX 21.5, 波动率目标基金被动减仓触发, 抛压自我强化",
+        "alertText": "VIX 21.2, 波动率目标基金被动减仓触发, 抛压自我强化",
         "alertLevel": 2
       },
       {
@@ -29296,12 +29296,12 @@ const DATA = {
         "alertLevel": 2
       },
       {
-        "title": "OVX 41.76 vs VIX 21.48 剪刀差 20.3pt",
+        "title": "OVX 41.76 vs VIX 21.20 剪刀差 20.6pt",
         "meaning": "油股波动率极端分化, 历史上多以油价回落或 VIX 补涨收敛。",
         "direction": "bearish"
       },
       {
-        "title": "VIX 21.48, 周 -2.3pt",
+        "title": "VIX 21.20, 周 -2.6pt",
         "meaning": "站上20将触发波动率目标基金被动减仓, 抛压自我强化。",
         "direction": "bearish"
       },
@@ -29314,18 +29314,18 @@ const DATA = {
     "metrics": [
       {
         "label": "VIX (股票)",
-        "value": "21.48",
-        "change": "+3.02",
+        "value": "21.20",
+        "change": "+2.74",
         "dir": "up",
         "tag": "VIX",
         "percentile": 84,
         "signal": "bearish",
         "meaning": "20是系统性风险确认线",
         "changes": {
-          "d": "+3.02",
-          "w": "-2.33",
-          "m": "-6.70",
-          "h6": "+1.61"
+          "d": "+2.74",
+          "w": "-2.61",
+          "m": "-6.98",
+          "h6": "+1.33"
         },
         "sparkline": [
           18.39,
@@ -29357,7 +29357,7 @@ const DATA = {
           19.26,
           18.38,
           18.46,
-          21.48
+          21.2
         ]
       },
       {
@@ -29605,12 +29605,12 @@ const DATA = {
       {
         "name": "VIX 股票波动率",
         "unit": "pt",
-        "current": "21.48",
+        "current": "21.20",
         "changes": {
-          "d": 3.02,
-          "w": -2.33,
-          "m": -6.7,
-          "h6": 1.61
+          "d": 2.74,
+          "w": -2.61,
+          "m": -6.98,
+          "h6": 1.33
         },
         "meaning": "四尺度方向即风险偏好的温度计"
       },
@@ -29847,7 +29847,7 @@ const DATA = {
           21.4,
           15.9,
           16.4,
-          35.4
+          33.7
         ],
         "VVIX": [
           0.0,
@@ -30135,7 +30135,7 @@ const DATA = {
       ],
       "values": [
         18.0,
-        21.5,
+        21.2,
         20.3
       ],
       "state": "倒挂(Backwardation)"
@@ -30150,7 +30150,7 @@ const DATA = {
         "SKEW"
       ],
       "current": [
-        21.5,
+        21.2,
         92.7,
         41.8,
         29.2,
@@ -30181,12 +30181,12 @@ const DATA = {
         120,
         150
       ],
-      "note": "OVX-VIX剪刀差 20.3pt · 压力区: VIX 股票,GVZ 黄金,SKEW"
+      "note": "OVX-VIX剪刀差 20.6pt · 压力区: VIX 股票,GVZ 黄金,SKEW"
     },
     "regimeTable": [
       {
         "indicator": "VIX 股票",
-        "value": "21.48",
+        "value": "21.20",
         "current": "警戒",
         "range": "<15 低 / 15-20 中 / 20+ 警戒",
         "note": "系统性风险确认线=20"
@@ -30283,7 +30283,7 @@ const DATA = {
             }
           ],
           "longTerm": "VIX 站上 20 = 系统性风险确认 (目标波动率基金阈值); >30 = 危机模式 (2018/2020 式流动性事件)",
-          "current": "VIX 21.48 (警戒)"
+          "current": "VIX 21.20 (警戒)"
         },
         {
           "tag": "Term",
@@ -30312,7 +30312,7 @@ const DATA = {
             }
           ],
           "longTerm": "Contango (远月>近月) = 平静; 倒挂 (近月>远月) = 极端压力 (2020.3 曾现), 往往接近局部底部",
-          "current": "倒挂(Backwardation) (9D 18.0, 1M 21.5, 3M 20.3)"
+          "current": "倒挂(Backwardation) (9D 18.0, 1M 21.2, 3M 20.3)"
         },
         {
           "tag": "VVIX",
@@ -30393,16 +30393,16 @@ const DATA = {
             }
           ],
           "longTerm": "OVX 高 = 地缘/供应冲击定价 (霍尔木兹/美伊); OVX-VIX 剪刀差是通胀预期传导的先行指标",
-          "current": "OVX 41.76 (中性) · OVX-VIX 20.3pt"
+          "current": "OVX 41.76 (中性) · OVX-VIX 20.6pt"
         }
       ]
     },
-    "analystView": "系统性风险信号浮现: 压力集中在 VIX 股票,GVZ 黄金,SKEW, VIX 21.48 已突破20确认线; 期限结构 倒挂(Backwardation)——近月高于远月是即时风险定价。SKEW 155.1 显示机构尾部保护需求真实存在。若剪刀差收敛以 VIX 补涨完成, 买入 VIX 看涨价差是对冲选项。",
+    "analystView": "系统性风险信号浮现: 压力集中在 VIX 股票,GVZ 黄金,SKEW, VIX 21.20 已突破20确认线; 期限结构 倒挂(Backwardation)——近月高于远月是即时风险定价。SKEW 155.1 显示机构尾部保护需求真实存在。若剪刀差收敛以 VIX 补涨完成, 买入 VIX 看涨价差是对冲选项。",
     "whatToWatch": [
       {
         "trigger": "VIX 收盘站上 <span class=\"watch-threshold\">20</span>",
         "implication": "波动率目标基金强制减仓, 抛压自我强化",
-        "status": "距离 -1.5"
+        "status": "距离 -1.2"
       },
       {
         "trigger": "VIX期限结构转为 <span class=\"watch-threshold\">倒挂</span>",
@@ -30419,7 +30419,7 @@ const DATA = {
       "volNote": "四条曲线累计涨跌(起点=0%) · 形状真实, 便于比较相对变化",
       "tsNote": "VIX期限结构: 倒挂(Backwardation) · 9D/1M/3M 真实读数",
       "dashNote": "压力区: VIX 股票,GVZ 黄金,SKEW —— 冲击源头定位",
-      "trendNote": "VIX周Δ-2.3pt · OVX月Δ-19.9pt · SKEW 155.1"
+      "trendNote": "VIX周Δ-2.6pt · OVX月Δ-19.9pt · SKEW 155.1"
     }
   },
   "recession": {
@@ -31113,12 +31113,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 0.81,
-        "r21": -9.92,
-        "r63": -18.04,
-        "z": -1.76,
+        "r5": 0.63,
+        "r21": -10.08,
+        "r63": -18.18,
+        "z": -1.78,
         "pctl": 3.0,
-        "vol": 33.4
+        "vol": 33.5
       },
       {
         "key": "silver",
@@ -31128,9 +31128,9 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 0.73,
-        "r21": -16.58,
-        "r63": -34.17,
+        "r5": 0.71,
+        "r21": -16.59,
+        "r63": -34.18,
         "z": -1.78,
         "pctl": 3.0,
         "vol": 59.5
@@ -31143,12 +31143,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 0.29,
-        "r21": -13.59,
-        "r63": -16.13,
-        "z": -2.3,
-        "pctl": 12.0,
-        "vol": 33.6
+        "r5": 0.74,
+        "r21": -13.2,
+        "r63": -15.75,
+        "z": -2.24,
+        "pctl": 13.0,
+        "vol": 33.5
       },
       {
         "key": "wti_rt",
@@ -31158,12 +31158,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": -0.01,
-        "r21": -5.73,
-        "r63": -9.19,
-        "z": -0.95,
-        "pctl": 40.0,
-        "vol": 38.2
+        "r5": 0.25,
+        "r21": -5.48,
+        "r63": -8.95,
+        "z": -0.92,
+        "pctl": 42.0,
+        "vol": 38.1
       },
       {
         "key": "brent_rt",
@@ -31173,12 +31173,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": -6.9,
-        "r21": -6.1,
-        "r63": -7.72,
-        "z": -1.05,
-        "pctl": 40.0,
-        "vol": 40.1
+        "r5": -3.96,
+        "r21": -3.13,
+        "r63": -4.8,
+        "z": -0.74,
+        "pctl": 47.0,
+        "vol": 37.6
       },
       {
         "key": "natgas",
@@ -31188,11 +31188,11 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 4.9,
-        "r21": 23.76,
-        "r63": 23.09,
-        "z": 2.71,
-        "pctl": 89.0,
+        "r5": 4.76,
+        "r21": 23.59,
+        "r63": 22.92,
+        "z": 2.69,
+        "pctl": 88.0,
         "vol": 58.7
       },
       {
@@ -31293,10 +31293,10 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 1.07,
-        "r21": 3.56,
-        "r63": 6.02,
-        "z": 2.21,
+        "r5": 1.11,
+        "r21": 3.6,
+        "r63": 6.06,
+        "z": 2.23,
         "pctl": 100.0,
         "vol": 5.3
       },
@@ -31308,10 +31308,10 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 518,
-        "r5": -1.43,
-        "r21": -3.73,
-        "r63": -6.98,
-        "z": -2.07,
+        "r5": -1.54,
+        "r21": -3.85,
+        "r63": -7.1,
+        "z": -2.11,
         "pctl": 0.0,
         "vol": 5.3
       },
@@ -31323,10 +31323,10 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 518,
-        "r5": 1.09,
-        "r21": 1.68,
-        "r63": 4.66,
-        "z": 1.84,
+        "r5": 1.14,
+        "r21": 1.73,
+        "r63": 4.7,
+        "z": 1.88,
         "pctl": 88.0,
         "vol": 4.9
       },
@@ -31458,12 +31458,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 505,
-        "r5": -9.79,
-        "r21": -23.78,
-        "r63": 36.64,
-        "z": 0.86,
+        "r5": -10.96,
+        "r21": -24.77,
+        "r63": 34.86,
+        "z": 0.8,
         "pctl": 84.0,
-        "vol": 206.0
+        "vol": 204.6
       },
       {
         "key": "move",
@@ -31483,67 +31483,6 @@ const DATA = {
     ],
     "candidates": [
       {
-        "id": "reversal_sc_etha_20261204",
-        "key": "sc_etha",
-        "symbol": "ETHA",
-        "name": "以太坊现货ETF",
-        "class": "加密ETF",
-        "rule": "reversal",
-        "ruleLabel": "超卖反转",
-        "direction": "long",
-        "signal": 97.41379310344827,
-        "entry": 36.45,
-        "entryDate": "2026-12-03",
-        "ageDays": 1,
-        "points": 501,
-        "horizonDays": 5,
-        "trigger": "收盘收复 5 日均线 37.38",
-        "falsifyPrice": 34.8678,
-        "falsify": "收盘越过 34.87（现价 36.45，距离 -4.34%）→ 假设作废",
-        "distancePct": -4.34,
-        "asymmetry": {
-          "score": 5,
-          "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
-        },
-        "evidenceFor": [
-          "21日收益 -29.6%",
-          "90日 z-score -1.86",
-          "252日分位 15"
-        ],
-        "evidenceAgainst": [
-          "趋势仍向下",
-          "低分位可继续钝化"
-        ],
-        "exposures": {
-          "growth": 1,
-          "liq": 1
-        },
-        "upsidePct": 110.62,
-        "downsidePct": 3.37,
-        "score": 85.9,
-        "scoreParts": {
-          "signal": 97.4,
-          "breadth": 64.0,
-          "asymmetry": 100.0,
-          "freshness": 80.0,
-          "liquidity": 60.0
-        },
-        "confidence": "high",
-        "driver": "reversal",
-        "source": "market_scan",
-        "thesis": "超卖反转: 21日收益 -29.6%; 90日 z-score -1.86",
-        "bet": "超卖反转: 21日收益 -29.6%; 90日 z-score -1.86",
-        "falsifyRules": [
-          {
-            "id": "reversal_sc_etha_20261204_stop",
-            "desc": "收盘越过 34.87（现价 36.45，距离 -4.34%）→ 假设作废",
-            "key": "sc_etha",
-            "dir": "below",
-            "val": 34.8678
-          }
-        ]
-      },
-      {
         "id": "momentum_natgas_20261204",
         "key": "natgas",
         "symbol": "",
@@ -31553,23 +31492,23 @@ const DATA = {
         "ruleLabel": "动量领跑",
         "direction": "long",
         "signal": 99.13793103448276,
-        "entry": 3.662,
+        "entry": 3.657,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "points": 504,
         "horizonDays": 7,
         "trigger": "收盘站稳 50 日均线 3.13",
-        "falsifyPrice": 3.1312,
-        "falsify": "收盘越过 3.13（现价 3.66，距离 -14.49%）→ 假设作废",
-        "distancePct": -14.49,
+        "falsifyPrice": 3.1311,
+        "falsify": "收盘越过 3.13（现价 3.66，距离 -14.38%）→ 假设作废",
+        "distancePct": -14.38,
         "asymmetry": {
           "score": 5,
-          "note": "上行空间 103.7% / 下行空间 31.1%"
+          "note": "上行空间 104.0% / 下行空间 31.0%"
         },
         "evidenceFor": [
-          "21日收益 23.8%",
+          "21日收益 23.6%",
           "横截面 99 分位",
-          "90日 z-score 2.71"
+          "90日 z-score 2.69"
         ],
         "evidenceAgainst": [
           "50日均线下方即失效",
@@ -31578,8 +31517,8 @@ const DATA = {
         "exposures": {
           "infl": 1
         },
-        "upsidePct": 103.71,
-        "downsidePct": 31.1,
+        "upsidePct": 103.99,
+        "downsidePct": 31.01,
         "score": 75.7,
         "scoreParts": {
           "signal": 99.1,
@@ -31591,15 +31530,15 @@ const DATA = {
         "confidence": "high",
         "driver": "momentum",
         "source": "market_scan",
-        "thesis": "动量领跑: 21日收益 23.8%; 横截面 99 分位",
-        "bet": "动量领跑: 21日收益 23.8%; 横截面 99 分位",
+        "thesis": "动量领跑: 21日收益 23.6%; 横截面 99 分位",
+        "bet": "动量领跑: 21日收益 23.6%; 横截面 99 分位",
         "falsifyRules": [
           {
             "id": "momentum_natgas_20261204_stop",
-            "desc": "收盘越过 3.13（现价 3.66，距离 -14.49%）→ 假设作废",
+            "desc": "收盘越过 3.13（现价 3.66，距离 -14.38%）→ 假设作废",
             "key": "natgas",
             "dir": "below",
-            "val": 3.1312
+            "val": 3.1311
           }
         ]
       },
@@ -31660,6 +31599,67 @@ const DATA = {
             "key": "sc_xlc",
             "dir": "below",
             "val": 107.7088
+          }
+        ]
+      },
+      {
+        "id": "reversal_sc_ibit_20261204",
+        "key": "sc_ibit",
+        "symbol": "IBIT",
+        "name": "比特币现货ETF",
+        "class": "加密ETF",
+        "rule": "reversal",
+        "ruleLabel": "超卖反转",
+        "direction": "long",
+        "signal": 99.13793103448276,
+        "entry": 29.67,
+        "entryDate": "2026-12-03",
+        "ageDays": 1,
+        "points": 501,
+        "horizonDays": 5,
+        "trigger": "收盘收复 5 日均线 32.87",
+        "falsifyPrice": 29.3733,
+        "falsify": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+        "distancePct": -1.0,
+        "asymmetry": {
+          "score": 1,
+          "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
+        },
+        "evidenceFor": [
+          "21日收益 -32.6%",
+          "90日 z-score -2.46",
+          "252日分位 4"
+        ],
+        "evidenceAgainst": [
+          "趋势仍向下",
+          "低分位可继续钝化"
+        ],
+        "exposures": {
+          "growth": 1,
+          "liq": 1
+        },
+        "upsidePct": 86.86,
+        "downsidePct": 0.0,
+        "score": 68.9,
+        "scoreParts": {
+          "signal": 99.1,
+          "breadth": 76.0,
+          "asymmetry": 20.0,
+          "freshness": 80.0,
+          "liquidity": 60.0
+        },
+        "confidence": "mid",
+        "driver": "reversal",
+        "source": "market_scan",
+        "thesis": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
+        "bet": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
+        "falsifyRules": [
+          {
+            "id": "reversal_sc_ibit_20261204_stop",
+            "desc": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+            "key": "sc_ibit",
+            "dir": "below",
+            "val": 29.3733
           }
         ]
       },
@@ -31725,67 +31725,6 @@ const DATA = {
         ]
       },
       {
-        "id": "reversal_sc_ibit_20261204",
-        "key": "sc_ibit",
-        "symbol": "IBIT",
-        "name": "比特币现货ETF",
-        "class": "加密ETF",
-        "rule": "reversal",
-        "ruleLabel": "超卖反转",
-        "direction": "long",
-        "signal": 99.13793103448276,
-        "entry": 29.67,
-        "entryDate": "2026-12-03",
-        "ageDays": 1,
-        "points": 501,
-        "horizonDays": 5,
-        "trigger": "收盘收复 5 日均线 32.87",
-        "falsifyPrice": 29.3733,
-        "falsify": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
-        "distancePct": -1.0,
-        "asymmetry": {
-          "score": 1,
-          "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
-        },
-        "evidenceFor": [
-          "21日收益 -32.6%",
-          "90日 z-score -2.46",
-          "252日分位 4"
-        ],
-        "evidenceAgainst": [
-          "趋势仍向下",
-          "低分位可继续钝化"
-        ],
-        "exposures": {
-          "growth": 1,
-          "liq": 1
-        },
-        "upsidePct": 86.86,
-        "downsidePct": 0.0,
-        "score": 66.5,
-        "scoreParts": {
-          "signal": 99.1,
-          "breadth": 64.0,
-          "asymmetry": 20.0,
-          "freshness": 80.0,
-          "liquidity": 60.0
-        },
-        "confidence": "mid",
-        "driver": "reversal",
-        "source": "market_scan",
-        "thesis": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
-        "bet": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
-        "falsifyRules": [
-          {
-            "id": "reversal_sc_ibit_20261204_stop",
-            "desc": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
-            "key": "sc_ibit",
-            "dir": "below",
-            "val": 29.3733
-          }
-        ]
-      },
-      {
         "id": "reversal_btc_20261204",
         "key": "btc",
         "symbol": "",
@@ -31823,10 +31762,10 @@ const DATA = {
         },
         "upsidePct": 63.22,
         "downsidePct": 0.0,
-        "score": 65.3,
+        "score": 67.7,
         "scoreParts": {
           "signal": 95.7,
-          "breadth": 64.0,
+          "breadth": 76.0,
           "asymmetry": 20.0,
           "freshness": 80.0,
           "liquidity": 60.0
@@ -32037,23 +31976,23 @@ const DATA = {
         "ruleLabel": "动量领跑",
         "direction": "long",
         "signal": 83.62068965517241,
-        "entry": 161.019,
+        "entry": 161.09,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "points": 518,
         "horizonDays": 7,
         "trigger": "收盘站稳 50 日均线 158.52",
-        "falsifyPrice": 158.5152,
-        "falsify": "收盘越过 158.52（现价 161.02，距离 -1.55%）→ 假设作废",
-        "distancePct": -1.55,
+        "falsifyPrice": 158.5167,
+        "falsify": "收盘越过 158.52（现价 161.09，距离 -1.60%）→ 假设作废",
+        "distancePct": -1.6,
         "asymmetry": {
           "score": 2,
-          "note": "上行空间 1.8% / 下行空间 5.3%"
+          "note": "上行空间 1.7% / 下行空间 5.4%"
         },
         "evidenceFor": [
           "21日收益 1.7%",
           "横截面 84 分位",
-          "90日 z-score 1.84"
+          "90日 z-score 1.88"
         ],
         "evidenceAgainst": [
           "50日均线下方即失效",
@@ -32063,8 +32002,8 @@ const DATA = {
           "haven": 1,
           "liq": -1
         },
-        "upsidePct": 1.77,
-        "downsidePct": 5.32,
+        "upsidePct": 1.72,
+        "downsidePct": 5.36,
         "score": 55.3,
         "scoreParts": {
           "signal": 83.6,
@@ -32081,10 +32020,70 @@ const DATA = {
         "falsifyRules": [
           {
             "id": "momentum_usdjpy_20261204_stop",
-            "desc": "收盘越过 158.52（现价 161.02，距离 -1.55%）→ 假设作废",
+            "desc": "收盘越过 158.52（现价 161.09，距离 -1.60%）→ 假设作废",
             "key": "usdjpy",
             "dir": "below",
-            "val": 158.5152
+            "val": 158.5167
+          }
+        ]
+      },
+      {
+        "id": "momentum_sc_xly_20261204",
+        "key": "sc_xly",
+        "symbol": "XLY",
+        "name": "可选消费",
+        "class": "行业ETF",
+        "rule": "momentum",
+        "ruleLabel": "动量领跑",
+        "direction": "long",
+        "signal": 88.79310344827587,
+        "entry": 120.77,
+        "entryDate": "2026-12-03",
+        "ageDays": 1,
+        "points": 501,
+        "horizonDays": 7,
+        "trigger": "收盘站稳 50 日均线 115.45",
+        "falsifyPrice": 115.4452,
+        "falsify": "收盘越过 115.45（现价 120.77，距离 -4.41%）→ 假设作废",
+        "distancePct": -4.41,
+        "asymmetry": {
+          "score": 2,
+          "note": "上行空间 3.1% / 下行空间 12.5%"
+        },
+        "evidenceFor": [
+          "21日收益 2.9%",
+          "横截面 89 分位",
+          "90日 z-score 1.51"
+        ],
+        "evidenceAgainst": [
+          "50日均线下方即失效",
+          "数据截止 2026-12-03"
+        ],
+        "exposures": {
+          "growth": 1
+        },
+        "upsidePct": 3.11,
+        "downsidePct": 12.51,
+        "score": 55.1,
+        "scoreParts": {
+          "signal": 88.8,
+          "breadth": 0.0,
+          "asymmetry": 40.0,
+          "freshness": 80.0,
+          "liquidity": 60.0
+        },
+        "confidence": "mid",
+        "driver": "momentum",
+        "source": "market_scan",
+        "thesis": "动量领跑: 21日收益 2.9%; 横截面 89 分位",
+        "bet": "动量领跑: 21日收益 2.9%; 横截面 89 分位",
+        "falsifyRules": [
+          {
+            "id": "momentum_sc_xly_20261204_stop",
+            "desc": "收盘越过 115.45（现价 120.77，距离 -4.41%）→ 假设作废",
+            "key": "sc_xly",
+            "dir": "below",
+            "val": 115.4452
           }
         ]
       }
@@ -32145,9 +32144,9 @@ const DATA = {
         "label": "铜 / 美元",
         "a": "铜",
         "b": "美元指数",
-        "corr20": 0.167,
-        "corr120": -0.125,
-        "break": 0.293,
+        "corr20": 0.164,
+        "corr120": -0.126,
+        "break": 0.29,
         "triggered": false
       }
     ],
@@ -32401,9 +32400,9 @@ const DATA = {
     "priceImplied": {
       "goldRealCorr": 0.04428105593343081,
       "stockBondCorr": -0.09560642499882434,
-      "goldUsdCorr": -0.06867788674191162,
+      "goldUsdCorr": -0.07198134372250833,
       "realizedVol": 33.3,
-      "vixImplRealGap": -11.8,
+      "vixImplRealGap": -12.1,
       "curveSlope": 21.0
     },
     "independence": {
@@ -32411,34 +32410,14 @@ const DATA = {
       "redundant": [
         {
           "driver": "momentum",
-          "count": 7
+          "count": 8
         },
         {
           "driver": "reversal",
-          "count": 3
+          "count": 2
         }
       ],
       "dupPairs": [
-        {
-          "a": "以太坊现货ETF",
-          "b": "比特币",
-          "factors": [
-            "growth",
-            "liq"
-          ],
-          "weight": 4,
-          "hint": "共用因子: 赌增长强劲、赌流动性宽松"
-        },
-        {
-          "a": "以太坊现货ETF",
-          "b": "比特币现货ETF",
-          "factors": [
-            "growth",
-            "liq"
-          ],
-          "weight": 4,
-          "hint": "共用因子: 赌增长强劲、赌流动性宽松"
-        },
         {
           "a": "比特币现货ETF",
           "b": "比特币",
@@ -32462,197 +32441,198 @@ const DATA = {
           "net": 2
         },
         {
-          "factor": "liq",
-          "label": "赌流动性宽松",
-          "net": 2
-        },
-        {
           "factor": "rate",
           "label": "赌利率下行",
           "net": 2
+        },
+        {
+          "factor": "infl",
+          "label": "赌通胀回升",
+          "net": 1
         }
       ],
-      "note": "共 10 个候选, 2 类独立规则；重复表达 3 对"
+      "note": "共 10 个候选, 2 类独立规则；重复表达 1 对"
     },
     "theOne": {
-      "id": "reversal_sc_etha_20261204",
-      "key": "sc_etha",
-      "symbol": "ETHA",
-      "name": "以太坊现货ETF",
-      "class": "加密ETF",
-      "rule": "reversal",
-      "ruleLabel": "超卖反转",
+      "id": "momentum_natgas_20261204",
+      "key": "natgas",
+      "symbol": "",
+      "name": "天然气",
+      "class": "商品",
+      "rule": "momentum",
+      "ruleLabel": "动量领跑",
       "direction": "long",
-      "signal": 97.41379310344827,
-      "entry": 36.45,
-      "entryDate": "2026-12-03",
-      "ageDays": 1,
-      "points": 501,
-      "horizonDays": 5,
-      "trigger": "收盘收复 5 日均线 37.38",
-      "falsifyPrice": 34.8678,
-      "falsify": "收盘越过 34.87（现价 36.45，距离 -4.34%）→ 假设作废",
-      "distancePct": -4.34,
+      "signal": 99.13793103448276,
+      "entry": 3.657,
+      "entryDate": "2026-12-04",
+      "ageDays": 0,
+      "points": 504,
+      "horizonDays": 7,
+      "trigger": "收盘站稳 50 日均线 3.13",
+      "falsifyPrice": 3.1311,
+      "falsify": "收盘越过 3.13（现价 3.66，距离 -14.38%）→ 假设作废",
+      "distancePct": -14.38,
       "asymmetry": {
         "score": 5,
-        "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
+        "note": "上行空间 104.0% / 下行空间 31.0%"
       },
       "evidenceFor": [
-        "21日收益 -29.6%",
-        "90日 z-score -1.86",
-        "252日分位 15"
+        "21日收益 23.6%",
+        "横截面 99 分位",
+        "90日 z-score 2.69"
       ],
       "evidenceAgainst": [
-        "趋势仍向下",
-        "低分位可继续钝化"
+        "50日均线下方即失效",
+        "数据截止 2026-12-04"
       ],
       "exposures": {
-        "growth": 1,
-        "liq": 1
+        "infl": 1
       },
-      "upsidePct": 110.62,
-      "downsidePct": 3.37,
-      "score": 85.9,
+      "upsidePct": 103.99,
+      "downsidePct": 31.01,
+      "score": 75.7,
       "scoreParts": {
-        "signal": 97.4,
-        "breadth": 64.0,
+        "signal": 99.1,
+        "breadth": 0.0,
         "asymmetry": 100.0,
-        "freshness": 80.0,
+        "freshness": 100.0,
         "liquidity": 60.0
       },
       "confidence": "high",
-      "driver": "reversal",
+      "driver": "momentum",
       "source": "market_scan",
-      "thesis": "超卖反转: 21日收益 -29.6%; 90日 z-score -1.86",
-      "bet": "超卖反转: 21日收益 -29.6%; 90日 z-score -1.86",
+      "thesis": "动量领跑: 21日收益 23.6%; 横截面 99 分位",
+      "bet": "动量领跑: 21日收益 23.6%; 横截面 99 分位",
       "falsifyRules": [
         {
-          "id": "reversal_sc_etha_20261204_stop",
-          "desc": "收盘越过 34.87（现价 36.45，距离 -4.34%）→ 假设作废",
-          "key": "sc_etha",
+          "id": "momentum_natgas_20261204_stop",
+          "desc": "收盘越过 3.13（现价 3.66，距离 -14.38%）→ 假设作废",
+          "key": "natgas",
           "dir": "below",
-          "val": 34.8678
+          "val": 3.1311
         }
       ]
     },
     "satellites": [
       {
-        "id": "momentum_natgas_20261204",
-        "key": "natgas",
-        "symbol": "",
-        "name": "天然气",
-        "class": "商品",
-        "rule": "momentum",
-        "ruleLabel": "动量领跑",
+        "id": "reversal_sc_ibit_20261204",
+        "key": "sc_ibit",
+        "symbol": "IBIT",
+        "name": "比特币现货ETF",
+        "class": "加密ETF",
+        "rule": "reversal",
+        "ruleLabel": "超卖反转",
         "direction": "long",
         "signal": 99.13793103448276,
-        "entry": 3.662,
-        "entryDate": "2026-12-04",
-        "ageDays": 0,
-        "points": 504,
-        "horizonDays": 7,
-        "trigger": "收盘站稳 50 日均线 3.13",
-        "falsifyPrice": 3.1312,
-        "falsify": "收盘越过 3.13（现价 3.66，距离 -14.49%）→ 假设作废",
-        "distancePct": -14.49,
+        "entry": 29.67,
+        "entryDate": "2026-12-03",
+        "ageDays": 1,
+        "points": 501,
+        "horizonDays": 5,
+        "trigger": "收盘收复 5 日均线 32.87",
+        "falsifyPrice": 29.3733,
+        "falsify": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+        "distancePct": -1.0,
         "asymmetry": {
-          "score": 5,
-          "note": "上行空间 103.7% / 下行空间 31.1%"
+          "score": 1,
+          "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
         },
         "evidenceFor": [
-          "21日收益 23.8%",
-          "横截面 99 分位",
-          "90日 z-score 2.71"
+          "21日收益 -32.6%",
+          "90日 z-score -2.46",
+          "252日分位 4"
         ],
         "evidenceAgainst": [
-          "50日均线下方即失效",
-          "数据截止 2026-12-04"
+          "趋势仍向下",
+          "低分位可继续钝化"
         ],
         "exposures": {
-          "infl": 1
+          "growth": 1,
+          "liq": 1
         },
-        "upsidePct": 103.71,
-        "downsidePct": 31.1,
-        "score": 75.7,
+        "upsidePct": 86.86,
+        "downsidePct": 0.0,
+        "score": 68.9,
         "scoreParts": {
           "signal": 99.1,
-          "breadth": 0.0,
-          "asymmetry": 100.0,
-          "freshness": 100.0,
+          "breadth": 76.0,
+          "asymmetry": 20.0,
+          "freshness": 80.0,
           "liquidity": 60.0
         },
-        "confidence": "high",
-        "driver": "momentum",
+        "confidence": "mid",
+        "driver": "reversal",
         "source": "market_scan",
-        "thesis": "动量领跑: 21日收益 23.8%; 横截面 99 分位",
-        "bet": "动量领跑: 21日收益 23.8%; 横截面 99 分位",
+        "thesis": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
+        "bet": "超卖反转: 21日收益 -32.6%; 90日 z-score -2.46",
         "falsifyRules": [
           {
-            "id": "momentum_natgas_20261204_stop",
-            "desc": "收盘越过 3.13（现价 3.66，距离 -14.49%）→ 假设作废",
-            "key": "natgas",
+            "id": "reversal_sc_ibit_20261204_stop",
+            "desc": "收盘越过 29.37（现价 29.67，距离 -1.00%）→ 假设作废",
+            "key": "sc_ibit",
             "dir": "below",
-            "val": 3.1312
+            "val": 29.3733
           }
         ]
       },
       {
-        "id": "momentum_sc_xlc_20261204",
-        "key": "sc_xlc",
-        "symbol": "XLC",
-        "name": "通信服务",
-        "class": "行业ETF",
-        "rule": "momentum",
-        "ruleLabel": "动量领跑",
+        "id": "reversal_btc_20261204",
+        "key": "btc",
+        "symbol": "",
+        "name": "比特币",
+        "class": "加密",
+        "rule": "reversal",
+        "ruleLabel": "超卖反转",
         "direction": "long",
-        "signal": 97.41379310344827,
-        "entry": 108.63,
+        "signal": 95.6896551724138,
+        "entry": 52950.06,
         "entryDate": "2026-12-03",
         "ageDays": 1,
-        "points": 501,
-        "horizonDays": 7,
-        "trigger": "收盘站稳 50 日均线 107.71",
-        "falsifyPrice": 107.7088,
-        "falsify": "收盘越过 107.71（现价 108.63，距离 -0.85%）→ 假设作废",
-        "distancePct": -0.85,
+        "points": 380,
+        "horizonDays": 5,
+        "trigger": "收盘收复 5 日均线 58268.33",
+        "falsifyPrice": 52420.5594,
+        "falsify": "收盘越过 52420.56（现价 52950.06，距离 -1.00%）→ 假设作废",
+        "distancePct": -1.0,
         "asymmetry": {
-          "score": 5,
-          "note": "上行空间 10.5% / 下行空间 8.0%"
+          "score": 1,
+          "note": "低位反弹凸性: 下行受前低约束, 上行看均线修复"
         },
         "evidenceFor": [
-          "21日收益 7.1%",
-          "横截面 97 分位",
-          "90日 z-score -0.24"
+          "21日收益 -25.2%",
+          "90日 z-score -2.59",
+          "252日分位 4"
         ],
         "evidenceAgainst": [
-          "50日均线下方即失效",
-          "数据截止 2026-12-03"
+          "趋势仍向下",
+          "低分位可继续钝化"
         ],
         "exposures": {
-          "growth": 1
+          "growth": 1,
+          "liq": 1
         },
-        "upsidePct": 10.54,
-        "downsidePct": 8.04,
-        "score": 73.1,
+        "upsidePct": 63.22,
+        "downsidePct": 0.0,
+        "score": 67.7,
         "scoreParts": {
-          "signal": 97.4,
-          "breadth": 0.0,
-          "asymmetry": 100.0,
+          "signal": 95.7,
+          "breadth": 76.0,
+          "asymmetry": 20.0,
           "freshness": 80.0,
           "liquidity": 60.0
         },
-        "confidence": "high",
-        "driver": "momentum",
+        "confidence": "mid",
+        "driver": "reversal",
         "source": "market_scan",
-        "thesis": "动量领跑: 21日收益 7.1%; 横截面 97 分位",
-        "bet": "动量领跑: 21日收益 7.1%; 横截面 97 分位",
+        "thesis": "超卖反转: 21日收益 -25.2%; 90日 z-score -2.59",
+        "bet": "超卖反转: 21日收益 -25.2%; 90日 z-score -2.59",
         "falsifyRules": [
           {
-            "id": "momentum_sc_xlc_20261204_stop",
-            "desc": "收盘越过 107.71（现价 108.63，距离 -0.85%）→ 假设作废",
-            "key": "sc_xlc",
+            "id": "reversal_btc_20261204_stop",
+            "desc": "收盘越过 52420.56（现价 52950.06，距离 -1.00%）→ 假设作废",
+            "key": "btc",
             "dir": "below",
-            "val": 107.7088
+            "val": 52420.5594
           }
         ]
       }
@@ -36676,18 +36656,13 @@ const DATA = {
     "regime": {
       "label": "去风险(趋势转弱/水位收缩)",
       "signal": "risk-off",
-      "confidence": "高置信",
-      "description": "BTC $52,950 · ETH $1,611 · ETH/BTC 0.0304。判定依据(多时间尺度+板块内水位+macroSignal交叉验证): BTC 月 -25% 下跌(趋势转弱) · ETH/BTC 月 +2.1‰ 走强(风险偏好扩圈)。"
+      "confidence": "低置信",
+      "description": "BTC $52,950 · ETH $1,611。判定依据(多时间尺度+板块内水位+macroSignal交叉验证): BTC 月 -25% 下跌(趋势转弱)。"
     },
     "keySignals": [
       {
         "title": "BTC -10.56 周变动",
         "meaning": "BTC 是加密市场的 beta，其方向决定整个板块的风险偏好基调。",
-        "direction": "down"
-      },
-      {
-        "title": "ETH/BTC 0.0304",
-        "meaning": "ETH 相对 BTC 的强弱。比率上行=资金偏好高贝塔(ETH)，下行=避险(BTC dominance)。",
         "direction": "down"
       }
     ],
@@ -36790,51 +36765,20 @@ const DATA = {
       },
       {
         "label": "ETH/BTC 比率",
-        "value": "0.03042",
-        "change": "0pt",
-        "dir": "up",
+        "value": "—",
+        "change": "—",
+        "dir": "neutral",
         "tag": "Ratio",
-        "percentile": 71,
-        "signal": "bearish",
+        "percentile": 50,
+        "signal": "mixed",
         "meaning": "ETH 相对 BTC 强弱 · >0.05=ETH强势区间 · <0.04=BTC极度主导",
         "changes": {
-          "d": 0.241,
-          "w": 0.27,
-          "m": 0.209,
-          "h6": 0.081
+          "d": "—",
+          "w": "—",
+          "m": "—",
+          "h6": "—"
         },
-        "sparkline": [
-          0.03,
-          0.0294,
-          0.0295,
-          0.0295,
-          0.0285,
-          0.0283,
-          0.0279,
-          0.0278,
-          0.0283,
-          0.0283,
-          0.0274,
-          0.0279,
-          0.0281,
-          0.0281,
-          0.0283,
-          0.0283,
-          0.0275,
-          0.028,
-          0.0281,
-          0.0279,
-          0.028,
-          0.028,
-          0.028,
-          0.0277,
-          0.0277,
-          0.0276,
-          0.0279,
-          0.0278,
-          0.028,
-          0.0304
-        ]
+        "sparkline": []
       },
       {
         "label": "BTC ETF 净流(日)",
@@ -38022,772 +37966,8 @@ const DATA = {
       }
     },
     "ethBtcChart": {
-      "labels": [
-        "2025-11-19",
-        "2025-11-20",
-        "2025-11-21",
-        "2025-11-22",
-        "2025-11-23",
-        "2025-11-24",
-        "2025-11-25",
-        "2025-11-26",
-        "2025-11-27",
-        "2025-11-28",
-        "2025-11-29",
-        "2025-11-30",
-        "2025-12-01",
-        "2025-12-02",
-        "2025-12-03",
-        "2025-12-04",
-        "2025-12-05",
-        "2025-12-06",
-        "2025-12-07",
-        "2025-12-08",
-        "2025-12-09",
-        "2025-12-10",
-        "2025-12-11",
-        "2025-12-12",
-        "2025-12-13",
-        "2025-12-14",
-        "2025-12-15",
-        "2025-12-16",
-        "2025-12-17",
-        "2025-12-18",
-        "2025-12-19",
-        "2025-12-20",
-        "2025-12-21",
-        "2025-12-22",
-        "2025-12-23",
-        "2025-12-24",
-        "2025-12-25",
-        "2025-12-26",
-        "2025-12-27",
-        "2025-12-28",
-        "2025-12-29",
-        "2025-12-30",
-        "2025-12-31",
-        "2026-01-01",
-        "2026-01-02",
-        "2026-01-03",
-        "2026-01-04",
-        "2026-01-05",
-        "2026-01-06",
-        "2026-01-07",
-        "2026-01-08",
-        "2026-01-09",
-        "2026-01-10",
-        "2026-01-11",
-        "2026-01-12",
-        "2026-01-13",
-        "2026-01-14",
-        "2026-01-15",
-        "2026-01-16",
-        "2026-01-17",
-        "2026-01-18",
-        "2026-01-19",
-        "2026-01-20",
-        "2026-01-21",
-        "2026-01-22",
-        "2026-01-23",
-        "2026-01-24",
-        "2026-01-25",
-        "2026-01-26",
-        "2026-01-27",
-        "2026-01-28",
-        "2026-01-29",
-        "2026-01-30",
-        "2026-01-31",
-        "2026-02-01",
-        "2026-02-02",
-        "2026-02-03",
-        "2026-02-04",
-        "2026-02-05",
-        "2026-02-06",
-        "2026-02-07",
-        "2026-02-08",
-        "2026-02-09",
-        "2026-02-10",
-        "2026-02-11",
-        "2026-02-12",
-        "2026-02-13",
-        "2026-02-14",
-        "2026-02-15",
-        "2026-02-16",
-        "2026-02-17",
-        "2026-02-18",
-        "2026-02-19",
-        "2026-02-20",
-        "2026-02-21",
-        "2026-02-22",
-        "2026-02-23",
-        "2026-02-24",
-        "2026-02-25",
-        "2026-02-26",
-        "2026-02-27",
-        "2026-02-28",
-        "2026-03-01",
-        "2026-03-02",
-        "2026-03-03",
-        "2026-03-04",
-        "2026-03-05",
-        "2026-03-06",
-        "2026-03-07",
-        "2026-03-08",
-        "2026-03-09",
-        "2026-03-10",
-        "2026-03-11",
-        "2026-03-12",
-        "2026-03-13",
-        "2026-03-14",
-        "2026-03-15",
-        "2026-03-16",
-        "2026-03-17",
-        "2026-03-18",
-        "2026-03-19",
-        "2026-03-20",
-        "2026-03-21",
-        "2026-03-22",
-        "2026-03-23",
-        "2026-03-24",
-        "2026-03-25",
-        "2026-03-26",
-        "2026-03-27",
-        "2026-03-28",
-        "2026-03-29",
-        "2026-03-30",
-        "2026-03-31",
-        "2026-04-01",
-        "2026-04-02",
-        "2026-04-03",
-        "2026-04-04",
-        "2026-04-05",
-        "2026-04-06",
-        "2026-04-07",
-        "2026-04-08",
-        "2026-04-09",
-        "2026-04-10",
-        "2026-04-11",
-        "2026-04-12",
-        "2026-04-13",
-        "2026-04-14",
-        "2026-04-15",
-        "2026-04-16",
-        "2026-04-17",
-        "2026-04-18",
-        "2026-04-19",
-        "2026-04-20",
-        "2026-04-21",
-        "2026-04-22",
-        "2026-04-23",
-        "2026-04-24",
-        "2026-04-25",
-        "2026-04-26",
-        "2026-04-27",
-        "2026-04-28",
-        "2026-04-29",
-        "2026-04-30",
-        "2026-05-01",
-        "2026-05-02",
-        "2026-05-03",
-        "2026-05-04",
-        "2026-05-05",
-        "2026-05-06",
-        "2026-05-07",
-        "2026-05-08",
-        "2026-05-09",
-        "2026-05-10",
-        "2026-05-11",
-        "2026-05-12",
-        "2026-05-13",
-        "2026-05-14",
-        "2026-05-15",
-        "2026-05-16",
-        "2026-05-17",
-        "2026-05-18",
-        "2026-05-19",
-        "2026-05-20",
-        "2026-05-21",
-        "2026-05-22",
-        "2026-05-23",
-        "2026-05-24",
-        "2026-05-25",
-        "2026-05-26",
-        "2026-05-27",
-        "2026-05-28",
-        "2026-05-29",
-        "2026-05-30",
-        "2026-05-31",
-        "2026-06-01",
-        "2026-06-02",
-        "2026-06-03",
-        "2026-06-04",
-        "2026-06-05",
-        "2026-06-06",
-        "2026-06-07",
-        "2026-06-08",
-        "2026-06-09",
-        "2026-06-10",
-        "2026-06-11",
-        "2026-06-12",
-        "2026-06-13",
-        "2026-06-14",
-        "2026-06-15",
-        "2026-06-16",
-        "2026-06-17",
-        "2026-06-18",
-        "2026-06-19",
-        "2026-06-20",
-        "2026-06-21",
-        "2026-06-22",
-        "2026-06-23",
-        "2026-06-24",
-        "2026-06-25",
-        "2026-06-26",
-        "2026-06-27",
-        "2026-06-28",
-        "2026-06-29",
-        "2026-06-30",
-        "2026-07-01",
-        "2026-07-02",
-        "2026-07-03",
-        "2026-07-04",
-        "2026-07-05",
-        "2026-07-06",
-        "2026-07-07",
-        "2026-07-08",
-        "2026-07-09",
-        "2026-07-10",
-        "2026-07-11",
-        "2026-07-12",
-        "2026-07-13",
-        "2026-07-14",
-        "2026-07-15",
-        "2026-07-16",
-        "2026-07-17",
-        "2026-07-18",
-        "2026-07-19",
-        "2026-07-20",
-        "2026-07-21",
-        "2026-07-22",
-        "2026-07-23",
-        "2026-07-24",
-        "2026-07-25",
-        "2026-07-26",
-        "2026-07-27",
-        "2026-07-28",
-        "2026-07-29",
-        "2026-07-30",
-        "2026-07-31",
-        "2026-08-01",
-        "2026-08-02",
-        "2026-08-03",
-        "2026-08-04",
-        "2026-08-05",
-        "2026-08-06",
-        "2026-08-07",
-        "2026-08-08",
-        "2026-08-09",
-        "2026-08-10",
-        "2026-08-11",
-        "2026-08-12",
-        "2026-08-13",
-        "2026-08-14",
-        "2026-08-15",
-        "2026-08-16",
-        "2026-08-17",
-        "2026-08-18",
-        "2026-08-19",
-        "2026-08-20",
-        "2026-08-21",
-        "2026-08-22",
-        "2026-08-23",
-        "2026-08-24",
-        "2026-08-25",
-        "2026-08-26",
-        "2026-08-27",
-        "2026-08-28",
-        "2026-08-29",
-        "2026-08-30",
-        "2026-08-31",
-        "2026-09-01",
-        "2026-09-02",
-        "2026-09-03",
-        "2026-09-04",
-        "2026-09-05",
-        "2026-09-06",
-        "2026-09-07",
-        "2026-09-08",
-        "2026-09-09",
-        "2026-09-10",
-        "2026-09-11",
-        "2026-09-12",
-        "2026-09-13",
-        "2026-09-14",
-        "2026-09-15",
-        "2026-09-16",
-        "2026-09-17",
-        "2026-09-18",
-        "2026-09-19",
-        "2026-09-20",
-        "2026-09-21",
-        "2026-09-22",
-        "2026-09-23",
-        "2026-09-24",
-        "2026-09-25",
-        "2026-09-26",
-        "2026-09-27",
-        "2026-09-28",
-        "2026-09-29",
-        "2026-09-30",
-        "2026-10-01",
-        "2026-10-02",
-        "2026-10-03",
-        "2026-10-04",
-        "2026-10-05",
-        "2026-10-06",
-        "2026-10-07",
-        "2026-10-08",
-        "2026-10-09",
-        "2026-10-10",
-        "2026-10-11",
-        "2026-10-12",
-        "2026-10-13",
-        "2026-10-14",
-        "2026-10-15",
-        "2026-10-16",
-        "2026-10-17",
-        "2026-10-18",
-        "2026-10-19",
-        "2026-10-20",
-        "2026-10-21",
-        "2026-10-22",
-        "2026-10-23",
-        "2026-10-24",
-        "2026-10-25",
-        "2026-10-26",
-        "2026-10-27",
-        "2026-10-28",
-        "2026-10-29",
-        "2026-10-30",
-        "2026-10-31",
-        "2026-11-01",
-        "2026-11-02",
-        "2026-11-03",
-        "2026-11-04",
-        "2026-11-05",
-        "2026-11-06",
-        "2026-11-07",
-        "2026-11-08",
-        "2026-11-09",
-        "2026-11-10",
-        "2026-11-11",
-        "2026-11-12",
-        "2026-11-13",
-        "2026-11-14",
-        "2026-11-15",
-        "2026-11-16",
-        "2026-11-17",
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01",
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "series": {
-        "ETH/BTC": [
-          0.032914,
-          0.032817,
-          0.032679,
-          0.032639,
-          0.032162,
-          0.033423,
-          0.033755,
-          0.033619,
-          0.03306,
-          0.03343,
-          0.03299,
-          0.032648,
-          0.032312,
-          0.03279,
-          0.034365,
-          0.034089,
-          0.033852,
-          0.034025,
-          0.033908,
-          0.034454,
-          0.035891,
-          0.035794,
-          0.034898,
-          0.034176,
-          0.034535,
-          0.034728,
-          0.034292,
-          0.033719,
-          0.032871,
-          0.033086,
-          0.033799,
-          0.033709,
-          0.034127,
-          0.034109,
-          0.033906,
-          0.033583,
-          0.033344,
-          0.033505,
-          0.033539,
-          0.033597,
-          0.033657,
-          0.033583,
-          0.033935,
-          0.033851,
-          0.034717,
-          0.034573,
-          0.034268,
-          0.034313,
-          0.035183,
-          0.034741,
-          0.034126,
-          0.034041,
-          0.034116,
-          0.034211,
-          0.033989,
-          0.034892,
-          0.034473,
-          0.034676,
-          0.034492,
-          0.034757,
-          0.034709,
-          0.034368,
-          0.033292,
-          0.03351,
-          0.032999,
-          0.033006,
-          0.033134,
-          0.032742,
-          0.033023,
-          0.033819,
-          0.033781,
-          0.033351,
-          0.032179,
-          0.031067,
-          0.029603,
-          0.029771,
-          0.029658,
-          0.029521,
-          0.029573,
-          0.029192,
-          0.030124,
-          0.029596,
-          0.030048,
-          0.029294,
-          0.029088,
-          0.029322,
-          0.02972,
-          0.029819,
-          0.028633,
-          0.029025,
-          0.029431,
-          0.029456,
-          0.02912,
-          0.028951,
-          0.029037,
-          0.02875,
-          0.028774,
-          0.028842,
-          0.030128,
-          0.029951,
-          0.029349,
-          0.029373,
-          0.029554,
-          0.029454,
-          0.029061,
-          0.029238,
-          0.029269,
-          0.029016,
-          0.029285,
-          0.029344,
-          0.02912,
-          0.029116,
-          0.029207,
-          0.029424,
-          0.029521,
-          0.02944,
-          0.029914,
-          0.031356,
-          0.031377,
-          0.030949,
-          0.030578,
-          0.030444,
-          0.030136,
-          0.030234,
-          0.030319,
-          0.030553,
-          0.030416,
-          0.029961,
-          0.030004,
-          0.030053,
-          0.030073,
-          0.03033,
-          0.030863,
-          0.031404,
-          0.030668,
-          0.030679,
-          0.030682,
-          0.030586,
-          0.030617,
-          0.031169,
-          0.030829,
-          0.030484,
-          0.030757,
-          0.031298,
-          0.030986,
-          0.031847,
-          0.031339,
-          0.031519,
-          0.031271,
-          0.031046,
-          0.030666,
-          0.030662,
-          0.030529,
-          0.030482,
-          0.030341,
-          0.029767,
-          0.029884,
-          0.02988,
-          0.030124,
-          0.029778,
-          0.029993,
-          0.029728,
-          0.029596,
-          0.029331,
-          0.029416,
-          0.02954,
-          0.029397,
-          0.029143,
-          0.028864,
-          0.028639,
-          0.028766,
-          0.028831,
-          0.02888,
-          0.028614,
-          0.028278,
-          0.028486,
-          0.027953,
-          0.02812,
-          0.027918,
-          0.027488,
-          0.027671,
-          0.027493,
-          0.02746,
-          0.027501,
-          0.027338,
-          0.027615,
-          0.027251,
-          0.027337,
-          0.027358,
-          0.027166,
-          0.027524,
-          0.027373,
-          0.027363,
-          0.02727,
-          0.028106,
-          0.02789,
-          0.028253,
-          0.027695,
-          0.026012,
-          0.025783,
-          0.026673,
-          0.026797,
-          0.026577,
-          0.026348,
-          0.026289,
-          0.026195,
-          0.026074,
-          0.026276,
-          0.027074,
-          0.027302,
-          0.027129,
-          0.027174,
-          0.026919,
-          0.027041,
-          0.026972,
-          0.027,
-          0.026579,
-          0.026577,
-          0.026231,
-          0.026284,
-          0.026209,
-          0.026385,
-          0.026777,
-          0.026827,
-          0.026789,
-          0.027662,
-          0.028084,
-          0.028188,
-          0.028048,
-          0.028098,
-          0.027964,
-          0.027997,
-          0.027597,
-          0.028003,
-          0.02801,
-          0.028368,
-          0.02849,
-          0.029101,
-          0.029647,
-          0.029222,
-          0.02879,
-          0.028726,
-          0.028914,
-          0.029187,
-          0.029,
-          0.029262,
-          0.028853,
-          0.029041,
-          0.029133,
-          0.029899,
-          0.029691,
-          0.030066,
-          0.029839,
-          0.029616,
-          0.02962,
-          0.02938,
-          0.029628,
-          0.029275,
-          0.029171,
-          0.029532,
-          0.029591,
-          0.029473,
-          0.029516,
-          0.029444,
-          0.029285,
-          0.029596,
-          0.02961,
-          0.029726,
-          0.029855,
-          0.029857,
-          0.029822,
-          0.029646,
-          0.029613,
-          0.032497,
-          0.031811,
-          0.032116,
-          0.031428,
-          0.031675,
-          0.031416,
-          0.031087,
-          0.031697,
-          0.031282,
-          0.031404,
-          0.031406,
-          0.031114,
-          0.031379,
-          0.031221,
-          0.030963,
-          0.030872,
-          0.030827,
-          0.031054,
-          0.031274,
-          0.031475,
-          0.031684,
-          0.031531,
-          0.031851,
-          0.03256,
-          0.032683,
-          0.032238,
-          0.032147,
-          0.03173,
-          0.031698,
-          0.032019,
-          0.032257,
-          0.032362,
-          0.032645,
-          0.032045,
-          0.031936,
-          0.031819,
-          0.031854,
-          0.032001,
-          0.031934,
-          0.031816,
-          0.032212,
-          0.032008,
-          0.032131,
-          0.031882,
-          0.031568,
-          0.031682,
-          0.031515,
-          0.031587,
-          0.031529,
-          0.0309,
-          0.030279,
-          0.030102,
-          0.030196,
-          0.030293,
-          0.029896,
-          0.030047,
-          0.029672,
-          0.029702,
-          0.029682,
-          0.029478,
-          0.029386,
-          0.029385,
-          0.029493,
-          0.029423,
-          0.029348,
-          0.029414,
-          0.029157,
-          0.029047,
-          0.028988,
-          0.029049,
-          0.029017,
-          0.028866,
-          0.029041,
-          0.029106,
-          0.029092,
-          0.029286,
-          0.029419,
-          0.030044,
-          0.029407,
-          0.029521,
-          0.029513,
-          0.028454,
-          0.028336,
-          0.027871,
-          0.027834,
-          0.028331,
-          0.028266,
-          0.02744,
-          0.027943,
-          0.028082,
-          0.028106,
-          0.028272,
-          0.028279,
-          0.027481,
-          0.02798,
-          0.028095,
-          0.027942,
-          0.02804,
-          0.028033,
-          0.028032,
-          0.027741,
-          0.027718,
-          0.027621,
-          0.027945,
-          0.027843,
-          0.02801,
-          0.030423
-        ]
-      }
+      "labels": [],
+      "series": {}
     },
     "goldBtcChart": {
       "labels": [
@@ -40118,12 +39298,12 @@ const DATA = {
       "score": 42,
       "state": "中性",
       "points": [
-        "稳定币总市值 $241B (USDT 172.4 + USDC 68.2)",
+        "稳定币总市值 $241B (USDT 172.5 + USDC 68.2)",
         "恐慌贪婪指数 6 (Extreme Fear)",
         "恐慌区=流动性收缩/抛压主导"
       ],
       "stablecoins": {
-        "usdt_b": 172.4,
+        "usdt_b": 172.5,
         "usdc_b": 68.2,
         "total_b": 240.7
       },
@@ -40132,10 +39312,9 @@ const DATA = {
       "fngLabel": "Extreme Fear"
     },
     "narrative": {
-      "main": "BTC 主导(ETH/BTC 0.0304 低位)但月线 ETH 跑赢(+2‰)——数字黄金占优≠板块去风险, 风险偏好月线在扩圈",
-      "full": "BTC 主导(ETH/BTC 0.0304 低位)但月线 ETH 跑赢(+2‰)——数字黄金占优≠板块去风险, 风险偏好月线在扩圈；链上活跃降温: 日交易数 504,097 (-14%)",
+      "main": "链上活跃降温: 日交易数 504,097 (-14%)",
+      "full": "链上活跃降温: 日交易数 504,097 (-14%)",
       "parts": [
-        "BTC 主导(ETH/BTC 0.0304 低位)但月线 ETH 跑赢(+2‰)——数字黄金占优≠板块去风险, 风险偏好月线在扩圈",
         "链上活跃降温: 日交易数 504,097 (-14%)"
       ]
     },
@@ -40243,17 +39422,17 @@ const DATA = {
       {
         "name": "ETH/BTC",
         "unit": "%",
-        "current": "0.03042",
+        "current": "—",
         "changes": {
-          "d": 0.241,
-          "w": 0.27,
-          "m": 0.209,
-          "h6": 0.081
+          "d": null,
+          "w": null,
+          "m": null,
+          "h6": null
         },
         "meaning": "Altcoin 季节性的核心指标"
       }
     ],
-    "analystView": "加密市场当前处于去风险(趋势转弱/水位收缩)。 BTC $52,950 / ETH $1,611 (ETH/BTC 0.0304)。ETF 方面: BTC ETF 出现净流出(警惕)。分析框架: 加密兼具\"数字黄金\"(稀缺性/去中心化, 对实际利率与美元敏感)与\"风险资产\"(高 beta, 对流动性与风险偏好敏感)双重属性——实际利率高位时作为风险资产被压缩、央行购金周期中作为黄金替代获支撑。与纳指的相关性在流动性收紧时趋向 +1(risk-off 一锅端), 宽松时脱钩(alpha 行情); 当前若 BTC 显著落后 SPX, 属涨势广度背离(资金集中于 AI/mega-cap), 而非领先看空——交叉验证股票广度而非单边做空信号。",
+    "analystView": "加密市场当前处于去风险(趋势转弱/水位收缩)。 BTC $52,950 / ETH $1,611。ETF 方面: BTC ETF 出现净流出(警惕)。分析框架: 加密兼具\"数字黄金\"(稀缺性/去中心化, 对实际利率与美元敏感)与\"风险资产\"(高 beta, 对流动性与风险偏好敏感)双重属性——实际利率高位时作为风险资产被压缩、央行购金周期中作为黄金替代获支撑。与纳指的相关性在流动性收紧时趋向 +1(risk-off 一锅端), 宽松时脱钩(alpha 行情); 当前若 BTC 显著落后 SPX, 属涨势广度背离(资金集中于 AI/mega-cap), 而非领先看空——交叉验证股票广度而非单边做空信号。",
     "whatToWatch": [
       {
         "trigger": "BTC 突破 <span class=\"watch-threshold\">$100K</span>",
@@ -40263,7 +39442,7 @@ const DATA = {
       {
         "trigger": "ETH/BTC 跌破 <span class=\"watch-threshold\">0.040</span>",
         "implication": "BTC dominance 极致, Altcoin 全面承压",
-        "status": "当前 0.0304"
+        "status": "—"
       },
       {
         "trigger": "BTC ETF 连续 <span class=\"watch-threshold\">3日净流出</span>",
@@ -41320,6 +40499,97 @@ const DATA = {
         "n": 3
       }
     },
+    "economicLogic": {
+      "modelAssumption": true,
+      "regime": "reflation",
+      "regimeLabel": "再通胀 · 增长强+通胀升",
+      "narrative": "〔模型假设〕增长扩张／通胀回升 → 再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。",
+      "axes": [
+        {
+          "axis": "growth",
+          "axisLabel": "增长",
+          "state": "expansion",
+          "label": "扩张",
+          "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+          "evidence": [
+            {
+              "item": "非农月增",
+              "value": 165,
+              "unit": "千人"
+            },
+            {
+              "item": "失业率",
+              "value": 4.1,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "axis": "inflation",
+          "axisLabel": "通胀",
+          "state": "rising",
+          "label": "回升",
+          "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+          "evidence": [
+            {
+              "item": "核心CPI同比",
+              "value": 2.87,
+              "unit": "%"
+            },
+            {
+              "item": "核心PCE同比",
+              "value": 3.26,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "axis": "rates",
+          "axisLabel": "利率",
+          "state": "tightening",
+          "label": "紧缩/高位",
+          "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+          "evidence": [
+            {
+              "item": "10Y国债分位",
+              "value": 90.0,
+              "unit": "%分位"
+            },
+            {
+              "item": "10Y-3M曲线",
+              "value": 0.74,
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "axis": "liquidity",
+          "axisLabel": "流动性",
+          "state": "tight",
+          "label": "收紧",
+          "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+          "evidence": [
+            {
+              "item": "LPI",
+              "value": 6.5,
+              "unit": ""
+            },
+            {
+              "item": "NFCI",
+              "value": -0.41,
+              "unit": ""
+            }
+          ]
+        }
+      ],
+      "factorLabels": {
+        "regime": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "valuation": "估值分位反向（低分位加分）",
+        "trend": "63／126 日动量",
+        "carry": "持有收益（票息／利差／机会成本）"
+      },
+      "note": "传导机制为策展的模型假设，按当前状态动态选句；评分、阈值与证伪距离均由序列现算。"
+    },
     "regime": "reflation",
     "regimeLabel": "再通胀 · 增长强+通胀升",
     "positions": [
@@ -41375,7 +40645,82 @@ const DATA = {
             "state": "rising"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +2, 利率 tightening, 流动性 tight; 估值分位 62.0%, 63日 -6.3%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "超配",
+          "channel": "商品价格由供需缺口与通胀预期共同决定",
+          "chain": [
+            {
+              "axis": "inflation",
+              "axisLabel": "通胀",
+              "state": "rising",
+              "label": "回升",
+              "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+              "evidence": [
+                {
+                  "item": "核心CPI同比",
+                  "value": 2.87,
+                  "unit": "%"
+                },
+                {
+                  "item": "核心PCE同比",
+                  "value": 3.26,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 100.0,
+              "weight": 0.45,
+              "contribution": 22.5
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 38.1,
+              "weight": 0.25,
+              "contribution": -2.97
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 40.9,
+              "weight": 0.2,
+              "contribution": -1.82
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 商品的传导渠道为「商品价格由供需缺口与通胀预期共同决定」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；就业与产出扩张 → 企业盈利上修，周期与信用资产受益。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） +22.5分、估值分位反向（低分位加分） -3.0分；综合 67.7 分 → 超配。"
+        }
       },
       {
         "class": "黄金",
@@ -41385,15 +40730,15 @@ const DATA = {
         "score": 52.1,
         "scoreParts": {
           "regime": 50.0,
-          "valuation": 96.8,
-          "trend": 7.0,
+          "valuation": 97.2,
+          "trend": 6.6,
           "carry": 40.0
         },
         "tiltRaw": 0.0,
         "valuationPct": 3.0,
-        "r63": -18.04,
-        "r126": -15.95,
-        "entry": 3668.8999,
+        "r63": -18.18,
+        "r126": -16.1,
+        "entry": 3662.6001,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -41429,7 +40774,82 @@ const DATA = {
             "state": "rising"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +0, 利率 tightening, 流动性 tight; 估值分位 3.0%, 63日 -18.0%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "中性",
+          "channel": "无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动",
+          "chain": [
+            {
+              "axis": "inflation",
+              "axisLabel": "通胀",
+              "state": "rising",
+              "label": "回升",
+              "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+              "evidence": [
+                {
+                  "item": "核心CPI同比",
+                  "value": 2.87,
+                  "unit": "%"
+                },
+                {
+                  "item": "核心PCE同比",
+                  "value": 3.26,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 97.2,
+              "weight": 0.25,
+              "contribution": 11.8
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 6.6,
+              "weight": 0.2,
+              "contribution": -8.68
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 40.0,
+              "weight": 0.1,
+              "contribution": -1.0
+            },
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 50.0,
+              "weight": 0.45,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.8分、63／126 日动量 -8.7分；综合 52.1 分 → 中性。"
+        }
       },
       {
         "class": "信用",
@@ -41483,7 +40903,82 @@ const DATA = {
             "state": "expansion"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -2, 利率 tightening, 流动性 tight; 估值分位 2.0%, 63日 -3.6%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "中性",
+          "channel": "信用利差≈违约概率×风险溢价：增长决定违约，流动性决定溢价",
+          "chain": [
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "liquidity",
+              "axisLabel": "流动性",
+              "state": "tight",
+              "label": "收紧",
+              "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+              "evidence": [
+                {
+                  "item": "LPI",
+                  "value": 6.5,
+                  "unit": ""
+                },
+                {
+                  "item": "NFCI",
+                  "value": -0.41,
+                  "unit": ""
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 0.0,
+              "weight": 0.45,
+              "contribution": -22.5
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 98.4,
+              "weight": 0.25,
+              "contribution": 12.1
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 92.0,
+              "weight": 0.1,
+              "contribution": 4.2
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 40.2,
+              "weight": 0.2,
+              "contribution": -1.96
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 信用的传导渠道为「信用利差≈违约概率×风险溢价：增长决定违约，流动性决定溢价」；当前就业与产出扩张 → 企业盈利上修，周期与信用资产受益；融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -22.5分、估值分位反向（低分位加分） +12.1分；综合 41.8 分 → 中性。"
+        }
       },
       {
         "class": "加密",
@@ -41537,7 +41032,82 @@ const DATA = {
             "state": "tight"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 0.0%, 63日 -37.5%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "中性",
+          "channel": "高beta风险资产：对流动性收紧与风险偏好最敏感",
+          "chain": [
+            {
+              "axis": "liquidity",
+              "axisLabel": "流动性",
+              "state": "tight",
+              "label": "收紧",
+              "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+              "evidence": [
+                {
+                  "item": "LPI",
+                  "value": 6.5,
+                  "unit": ""
+                },
+                {
+                  "item": "NFCI",
+                  "value": -0.41,
+                  "unit": ""
+                }
+              ]
+            },
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 99.6,
+              "weight": 0.25,
+              "contribution": 12.4
+            },
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 25.0,
+              "weight": 0.45,
+              "contribution": -11.25
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 0.0,
+              "weight": 0.2,
+              "contribution": -10.0
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 加密的传导渠道为「高beta风险资产：对流动性收紧与风险偏好最敏感」；当前融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压；就业与产出扩张 → 企业盈利上修，周期与信用资产受益。评分归因：估值分位反向（低分位加分） +12.4分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 41.1 分 → 中性。"
+        }
       },
       {
         "class": "利率债",
@@ -41591,7 +41161,82 @@ const DATA = {
             "state": "tightening"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -3, 利率 tightening, 流动性 tight; 估值分位 9.0%, 63日 -2.7%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "中性",
+          "channel": "久期回报≈票息−利率上行损失；通胀侵蚀实际购买力",
+          "chain": [
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "inflation",
+              "axisLabel": "通胀",
+              "state": "rising",
+              "label": "回升",
+              "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+              "evidence": [
+                {
+                  "item": "核心CPI同比",
+                  "value": 2.87,
+                  "unit": "%"
+                },
+                {
+                  "item": "核心PCE同比",
+                  "value": 3.26,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 0.0,
+              "weight": 0.45,
+              "contribution": -22.5
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 91.3,
+              "weight": 0.25,
+              "contribution": 10.32
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 84.5,
+              "weight": 0.1,
+              "contribution": 3.45
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 39.4,
+              "weight": 0.2,
+              "contribution": -2.12
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 利率债的传导渠道为「久期回报≈票息−利率上行损失；通胀侵蚀实际购买力」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -22.5分、估值分位反向（低分位加分） +10.3分；综合 39.2 分 → 中性。"
+        }
       },
       {
         "class": "股票",
@@ -41645,7 +41290,82 @@ const DATA = {
             "state": "expansion"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 54.0%, 63日 -4.4%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "低配",
+          "channel": "股价≈盈利／贴现率：需求决定分子，利率决定分母",
+          "chain": [
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 25.0,
+              "weight": 0.45,
+              "contribution": -11.25
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 41.0,
+              "weight": 0.2,
+              "contribution": -1.8
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 46.4,
+              "weight": 0.25,
+              "contribution": -0.9
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 股票的传导渠道为「股价≈盈利／贴现率：需求决定分子，利率决定分母」；当前就业与产出扩张 → 企业盈利上修，周期与信用资产受益；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -11.2分、63／126 日动量 -1.8分；综合 36.0 分 → 低配。"
+        }
       },
       {
         "class": "美元",
@@ -41656,14 +41376,14 @@ const DATA = {
         "scoreParts": {
           "regime": 25.0,
           "valuation": 0.0,
-          "trend": 64.1,
+          "trend": 64.2,
           "carry": 50.0
         },
         "tiltRaw": -1.0,
         "valuationPct": 100.0,
-        "r63": 6.02,
-        "r126": 5.05,
-        "entry": 105.125,
+        "r63": 6.06,
+        "r126": 5.09,
+        "entry": 105.168,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -41699,7 +41419,82 @@ const DATA = {
             "state": "tightening"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 100.0%, 63日 6.0%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "低配",
+          "channel": "汇率由利差与避险资金流驱动",
+          "chain": [
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "liquidity",
+              "axisLabel": "流动性",
+              "state": "tight",
+              "label": "收紧",
+              "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+              "evidence": [
+                {
+                  "item": "LPI",
+                  "value": 6.5,
+                  "unit": ""
+                },
+                {
+                  "item": "NFCI",
+                  "value": -0.41,
+                  "unit": ""
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": -12.5
+            },
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 25.0,
+              "weight": 0.45,
+              "contribution": -11.25
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 64.2,
+              "weight": 0.2,
+              "contribution": 2.84
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压。评分归因：估值分位反向（低分位加分） -12.5分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 29.1 分 → 低配。"
+        }
       }
     ],
     "overweight": [
@@ -41755,7 +41550,82 @@ const DATA = {
             "state": "rising"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +2, 利率 tightening, 流动性 tight; 估值分位 62.0%, 63日 -6.3%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "超配",
+          "channel": "商品价格由供需缺口与通胀预期共同决定",
+          "chain": [
+            {
+              "axis": "inflation",
+              "axisLabel": "通胀",
+              "state": "rising",
+              "label": "回升",
+              "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+              "evidence": [
+                {
+                  "item": "核心CPI同比",
+                  "value": 2.87,
+                  "unit": "%"
+                },
+                {
+                  "item": "核心PCE同比",
+                  "value": 3.26,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 100.0,
+              "weight": 0.45,
+              "contribution": 22.5
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 38.1,
+              "weight": 0.25,
+              "contribution": -2.97
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 40.9,
+              "weight": 0.2,
+              "contribution": -1.82
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 商品的传导渠道为「商品价格由供需缺口与通胀预期共同决定」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；就业与产出扩张 → 企业盈利上修，周期与信用资产受益。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） +22.5分、估值分位反向（低分位加分） -3.0分；综合 67.7 分 → 超配。"
+        }
       }
     ],
     "underweight": [
@@ -41811,7 +41681,82 @@ const DATA = {
             "state": "expansion"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 54.0%, 63日 -4.4%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "低配",
+          "channel": "股价≈盈利／贴现率：需求决定分子，利率决定分母",
+          "chain": [
+            {
+              "axis": "growth",
+              "axisLabel": "增长",
+              "state": "expansion",
+              "label": "扩张",
+              "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+              "evidence": [
+                {
+                  "item": "非农月增",
+                  "value": 165,
+                  "unit": "千人"
+                },
+                {
+                  "item": "失业率",
+                  "value": 4.1,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 25.0,
+              "weight": 0.45,
+              "contribution": -11.25
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 41.0,
+              "weight": 0.2,
+              "contribution": -1.8
+            },
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 46.4,
+              "weight": 0.25,
+              "contribution": -0.9
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 股票的传导渠道为「股价≈盈利／贴现率：需求决定分子，利率决定分母」；当前就业与产出扩张 → 企业盈利上修，周期与信用资产受益；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -11.2分、63／126 日动量 -1.8分；综合 36.0 分 → 低配。"
+        }
       },
       {
         "class": "美元",
@@ -41822,14 +41767,14 @@ const DATA = {
         "scoreParts": {
           "regime": 25.0,
           "valuation": 0.0,
-          "trend": 64.1,
+          "trend": 64.2,
           "carry": 50.0
         },
         "tiltRaw": -1.0,
         "valuationPct": 100.0,
-        "r63": 6.02,
-        "r126": 5.05,
-        "entry": 105.125,
+        "r63": 6.06,
+        "r126": 5.09,
+        "entry": 105.168,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -41865,7 +41810,82 @@ const DATA = {
             "state": "tightening"
           }
         ],
-        "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 100.0%, 63日 6.0%"
+        "rationale": {
+          "modelAssumption": true,
+          "stance": "低配",
+          "channel": "汇率由利差与避险资金流驱动",
+          "chain": [
+            {
+              "axis": "rates",
+              "axisLabel": "利率",
+              "state": "tightening",
+              "label": "紧缩/高位",
+              "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+              "evidence": [
+                {
+                  "item": "10Y国债分位",
+                  "value": 90.0,
+                  "unit": "%分位"
+                },
+                {
+                  "item": "10Y-3M曲线",
+                  "value": 0.74,
+                  "unit": "%"
+                }
+              ]
+            },
+            {
+              "axis": "liquidity",
+              "axisLabel": "流动性",
+              "state": "tight",
+              "label": "收紧",
+              "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+              "evidence": [
+                {
+                  "item": "LPI",
+                  "value": 6.5,
+                  "unit": ""
+                },
+                {
+                  "item": "NFCI",
+                  "value": -0.41,
+                  "unit": ""
+                }
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "factor": "valuation",
+              "label": "估值分位反向（低分位加分）",
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": -12.5
+            },
+            {
+              "factor": "regime",
+              "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+              "score": 25.0,
+              "weight": 0.45,
+              "contribution": -11.25
+            },
+            {
+              "factor": "trend",
+              "label": "63／126 日动量",
+              "score": 64.2,
+              "weight": 0.2,
+              "contribution": 2.84
+            },
+            {
+              "factor": "carry",
+              "label": "持有收益（票息／利差／机会成本）",
+              "score": 50.0,
+              "weight": 0.1,
+              "contribution": 0.0
+            }
+          ],
+          "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压。评分归因：估值分位反向（低分位加分） -12.5分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 29.1 分 → 低配。"
+        }
       }
     ],
     "trackRecord": {
@@ -41876,7 +41896,7 @@ const DATA = {
       "avgScoreDelta": null,
       "pending": 7
     },
-    "method": "长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), 查 regimeMap 得象限, 资产类别得分=偏置0.45+估值0.25+趋势0.2+carry0.1; 证伪=状态阈值切换而非价格止损, 支持超配/低配双向。季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。",
+    "method": "长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), 查 regimeMap 得象限, 资产类别得分=偏置0.45+估值0.25+趋势0.2+carry0.1; 证伪=状态阈值切换而非价格止损, 支持超配/低配双向。经济传导链见 economicLogic（模型假设，按当前四轴状态动态选句，非数据事实）。季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。",
     "note": "证伪为宏观状态切换, 非价格止损; 季度级复盘, 与 5-10 日交易雷达台账完全隔离。季度 ID 2026Q4"
   }
 };

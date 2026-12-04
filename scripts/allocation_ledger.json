@@ -59,7 +59,82 @@
        "state": "rising"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +2, 利率 tightening, 流动性 tight; 估值分位 62.0%, 63日 -6.3%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "超配",
+      "channel": "商品价格由供需缺口与通胀预期共同决定",
+      "chain": [
+       {
+        "axis": "inflation",
+        "axisLabel": "通胀",
+        "state": "rising",
+        "label": "回升",
+        "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+        "evidence": [
+         {
+          "item": "核心CPI同比",
+          "value": 2.87,
+          "unit": "%"
+         },
+         {
+          "item": "核心PCE同比",
+          "value": 3.26,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "growth",
+        "axisLabel": "增长",
+        "state": "expansion",
+        "label": "扩张",
+        "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+        "evidence": [
+         {
+          "item": "非农月增",
+          "value": 165,
+          "unit": "千人"
+         },
+         {
+          "item": "失业率",
+          "value": 4.1,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 100.0,
+        "weight": 0.45,
+        "contribution": 22.5
+       },
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 38.1,
+        "weight": 0.25,
+        "contribution": -2.97
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 40.9,
+        "weight": 0.2,
+        "contribution": -1.82
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 50.0,
+        "weight": 0.1,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 商品的传导渠道为「商品价格由供需缺口与通胀预期共同决定」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；就业与产出扩张 → 企业盈利上修，周期与信用资产受益。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） +22.5分、估值分位反向（低分位加分） -3.0分；综合 67.7 分 → 超配。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -71,15 +146,15 @@
      "score": 52.1,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 96.8,
-      "trend": 7.0,
+      "valuation": 97.2,
+      "trend": 6.6,
       "carry": 40.0
      },
      "tiltRaw": 0.0,
      "valuationPct": 3.0,
-     "r63": -18.04,
-     "r126": -15.95,
-     "entry": 3668.8999,
+     "r63": -18.18,
+     "r126": -16.1,
+     "entry": 3662.6001,
      "entryDate": "2026-12-04",
      "ageDays": 0,
      "stale": false,
@@ -115,7 +190,82 @@
        "state": "rising"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 +0, 利率 tightening, 流动性 tight; 估值分位 3.0%, 63日 -18.0%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "中性",
+      "channel": "无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动",
+      "chain": [
+       {
+        "axis": "inflation",
+        "axisLabel": "通胀",
+        "state": "rising",
+        "label": "回升",
+        "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+        "evidence": [
+         {
+          "item": "核心CPI同比",
+          "value": 2.87,
+          "unit": "%"
+         },
+         {
+          "item": "核心PCE同比",
+          "value": 3.26,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "rates",
+        "axisLabel": "利率",
+        "state": "tightening",
+        "label": "紧缩/高位",
+        "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+        "evidence": [
+         {
+          "item": "10Y国债分位",
+          "value": 90.0,
+          "unit": "%分位"
+         },
+         {
+          "item": "10Y-3M曲线",
+          "value": 0.74,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 97.2,
+        "weight": 0.25,
+        "contribution": 11.8
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 6.6,
+        "weight": 0.2,
+        "contribution": -8.68
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 40.0,
+        "weight": 0.1,
+        "contribution": -1.0
+       },
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 50.0,
+        "weight": 0.45,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.8分、63／126 日动量 -8.7分；综合 52.1 分 → 中性。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -171,7 +321,82 @@
        "state": "expansion"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -2, 利率 tightening, 流动性 tight; 估值分位 2.0%, 63日 -3.6%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "中性",
+      "channel": "信用利差≈违约概率×风险溢价：增长决定违约，流动性决定溢价",
+      "chain": [
+       {
+        "axis": "growth",
+        "axisLabel": "增长",
+        "state": "expansion",
+        "label": "扩张",
+        "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+        "evidence": [
+         {
+          "item": "非农月增",
+          "value": 165,
+          "unit": "千人"
+         },
+         {
+          "item": "失业率",
+          "value": 4.1,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "liquidity",
+        "axisLabel": "流动性",
+        "state": "tight",
+        "label": "收紧",
+        "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+        "evidence": [
+         {
+          "item": "LPI",
+          "value": 6.5,
+          "unit": ""
+         },
+         {
+          "item": "NFCI",
+          "value": -0.41,
+          "unit": ""
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 0.0,
+        "weight": 0.45,
+        "contribution": -22.5
+       },
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 98.4,
+        "weight": 0.25,
+        "contribution": 12.1
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 92.0,
+        "weight": 0.1,
+        "contribution": 4.2
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 40.2,
+        "weight": 0.2,
+        "contribution": -1.96
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 信用的传导渠道为「信用利差≈违约概率×风险溢价：增长决定违约，流动性决定溢价」；当前就业与产出扩张 → 企业盈利上修，周期与信用资产受益；融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -22.5分、估值分位反向（低分位加分） +12.1分；综合 41.8 分 → 中性。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -227,7 +452,82 @@
        "state": "tight"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 0.0%, 63日 -37.5%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "中性",
+      "channel": "高beta风险资产：对流动性收紧与风险偏好最敏感",
+      "chain": [
+       {
+        "axis": "liquidity",
+        "axisLabel": "流动性",
+        "state": "tight",
+        "label": "收紧",
+        "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+        "evidence": [
+         {
+          "item": "LPI",
+          "value": 6.5,
+          "unit": ""
+         },
+         {
+          "item": "NFCI",
+          "value": -0.41,
+          "unit": ""
+         }
+        ]
+       },
+       {
+        "axis": "growth",
+        "axisLabel": "增长",
+        "state": "expansion",
+        "label": "扩张",
+        "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+        "evidence": [
+         {
+          "item": "非农月增",
+          "value": 165,
+          "unit": "千人"
+         },
+         {
+          "item": "失业率",
+          "value": 4.1,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 99.6,
+        "weight": 0.25,
+        "contribution": 12.4
+       },
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 25.0,
+        "weight": 0.45,
+        "contribution": -11.25
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 0.0,
+        "weight": 0.2,
+        "contribution": -10.0
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 50.0,
+        "weight": 0.1,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 加密的传导渠道为「高beta风险资产：对流动性收紧与风险偏好最敏感」；当前融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压；就业与产出扩张 → 企业盈利上修，周期与信用资产受益。评分归因：估值分位反向（低分位加分） +12.4分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 41.1 分 → 中性。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -283,7 +583,82 @@
        "state": "tightening"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -3, 利率 tightening, 流动性 tight; 估值分位 9.0%, 63日 -2.7%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "中性",
+      "channel": "久期回报≈票息−利率上行损失；通胀侵蚀实际购买力",
+      "chain": [
+       {
+        "axis": "rates",
+        "axisLabel": "利率",
+        "state": "tightening",
+        "label": "紧缩/高位",
+        "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+        "evidence": [
+         {
+          "item": "10Y国债分位",
+          "value": 90.0,
+          "unit": "%分位"
+         },
+         {
+          "item": "10Y-3M曲线",
+          "value": 0.74,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "inflation",
+        "axisLabel": "通胀",
+        "state": "rising",
+        "label": "回升",
+        "effect": "价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升",
+        "evidence": [
+         {
+          "item": "核心CPI同比",
+          "value": 2.87,
+          "unit": "%"
+         },
+         {
+          "item": "核心PCE同比",
+          "value": 3.26,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 0.0,
+        "weight": 0.45,
+        "contribution": -22.5
+       },
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 91.3,
+        "weight": 0.25,
+        "contribution": 10.32
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 84.5,
+        "weight": 0.1,
+        "contribution": 3.45
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 39.4,
+        "weight": 0.2,
+        "contribution": -2.12
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 利率债的传导渠道为「久期回报≈票息−利率上行损失；通胀侵蚀实际购买力」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -22.5分、估值分位反向（低分位加分） +10.3分；综合 39.2 分 → 中性。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -339,7 +714,82 @@
        "state": "expansion"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 54.0%, 63日 -4.4%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "低配",
+      "channel": "股价≈盈利／贴现率：需求决定分子，利率决定分母",
+      "chain": [
+       {
+        "axis": "growth",
+        "axisLabel": "增长",
+        "state": "expansion",
+        "label": "扩张",
+        "effect": "就业与产出扩张 → 企业盈利上修，周期与信用资产受益",
+        "evidence": [
+         {
+          "item": "非农月增",
+          "value": 165,
+          "unit": "千人"
+         },
+         {
+          "item": "失业率",
+          "value": 4.1,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "rates",
+        "axisLabel": "利率",
+        "state": "tightening",
+        "label": "紧缩/高位",
+        "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+        "evidence": [
+         {
+          "item": "10Y国债分位",
+          "value": 90.0,
+          "unit": "%分位"
+         },
+         {
+          "item": "10Y-3M曲线",
+          "value": 0.74,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 25.0,
+        "weight": 0.45,
+        "contribution": -11.25
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 41.0,
+        "weight": 0.2,
+        "contribution": -1.8
+       },
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 46.4,
+        "weight": 0.25,
+        "contribution": -0.9
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 50.0,
+        "weight": 0.1,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 股票的传导渠道为「股价≈盈利／贴现率：需求决定分子，利率决定分母」；当前就业与产出扩张 → 企业盈利上修，周期与信用资产受益；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） -11.2分、63／126 日动量 -1.8分；综合 36.0 分 → 低配。"
+     },
      "resolved": false,
      "outcome": "pending"
     },
@@ -352,14 +802,14 @@
      "scoreParts": {
       "regime": 25.0,
       "valuation": 0.0,
-      "trend": 64.1,
+      "trend": 64.2,
       "carry": 50.0
      },
      "tiltRaw": -1.0,
      "valuationPct": 100.0,
-     "r63": 6.02,
-     "r126": 5.05,
-     "entry": 105.125,
+     "r63": 6.06,
+     "r126": 5.09,
+     "entry": 105.168,
      "entryDate": "2026-12-04",
      "ageDays": 0,
      "stale": false,
@@ -395,7 +845,82 @@
        "state": "tightening"
       }
      ],
-     "rationale": "再通胀 · 增长强+通胀升: 配置偏置 -1, 利率 tightening, 流动性 tight; 估值分位 100.0%, 63日 6.0%",
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "低配",
+      "channel": "汇率由利差与避险资金流驱动",
+      "chain": [
+       {
+        "axis": "rates",
+        "axisLabel": "利率",
+        "state": "tightening",
+        "label": "紧缩/高位",
+        "effect": "长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压",
+        "evidence": [
+         {
+          "item": "10Y国债分位",
+          "value": 90.0,
+          "unit": "%分位"
+         },
+         {
+          "item": "10Y-3M曲线",
+          "value": 0.74,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "axis": "liquidity",
+        "axisLabel": "流动性",
+        "state": "tight",
+        "label": "收紧",
+        "effect": "融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压",
+        "evidence": [
+         {
+          "item": "LPI",
+          "value": 6.5,
+          "unit": ""
+         },
+         {
+          "item": "NFCI",
+          "value": -0.41,
+          "unit": ""
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 0.0,
+        "weight": 0.25,
+        "contribution": -12.5
+       },
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 25.0,
+        "weight": 0.45,
+        "contribution": -11.25
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 64.2,
+        "weight": 0.2,
+        "contribution": 2.84
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 50.0,
+        "weight": 0.1,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕再通胀 · 增长强+通胀升：需求扩张推升价格：名义增长与商品量价齐升利好周期资产，但长端利率上行抬升贴现率、压制久期资产的估值。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资价差与金融条件收紧 → 杠杆意愿下降，高风险资产承压。评分归因：估值分位反向（低分位加分） -12.5分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 29.1 分 → 低配。"
+     },
      "resolved": false,
      "outcome": "pending"
     }
