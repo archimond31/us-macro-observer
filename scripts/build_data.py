@@ -919,6 +919,23 @@ AI_YH_IDS = {
     # 韩股 (Korean Exchange .KS)
     '005930.KS': 'ssamsung', '000660.KS': 'skhynix', '042700.KS': 'hansmi'
 }
+# 全市场交易雷达代理宇宙 (统一在 trade_universe.json 维护, 避免符号散落在代码里)
+try:
+    _TU = json.load(open(SCRIPT_DIR / 'trade_universe.json', encoding='utf-8'))
+    _known_syms = set(YH_IDS)
+    _known_keys = set(YH_IDS.values()) | set(AI_YH_IDS.values())
+    _radar_new = 0
+    for _it in _TU.get('instruments', []):
+        _sym, _key = _it.get('symbol', ''), _it.get('key', '')
+        if _sym and _key and _sym not in _known_syms and _key not in _known_keys:
+            YH_IDS[_sym] = _key
+            _known_syms.add(_sym)
+            _known_keys.add(_key)
+            _radar_new += 1
+    print(f'  [tradeRadar] 全市场宇宙新增 {_radar_new} 个代理序列 (总计 {len(YH_IDS)} 个 Yahoo 符号)')
+except Exception as _e:
+    print(f'  [tradeRadar] 宇宙配置读取失败 ({_e}), 沿用既有序列')
+
 for sym, key in YH_IDS.items():
     S[key] = yahoo(sym)
     print(f'  YH {sym:10s} → {len(S[key]):4d} pts, latest {last(S[key])}')

@@ -164,7 +164,7 @@ try {
  * 描述「无激活情景」请写「未达成」(与前端 activeScenario 为空时的展示同词)。 */
 const CURATED_FILES = ['macro_signal.json', 'ai_chain.json', 'ai_scissors.json',
                        'crypto_meta.json', 'positioning.json',
-                       'economic_releases.json', 'events.json'];
+                       'economic_releases.json', 'events.json', 'trade_universe.json'];
 const CURATED_BAD = [/NaN/, /undefined/, /[^a-zA-Z]null[^a-zA-Z]/];
 function scanCuratedSources() {
   const hits = [];

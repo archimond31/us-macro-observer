@@ -3846,324 +3846,570 @@ def _build_ai_valuation_gap():
             'undervalued': [{k: r[k] for k in ('name', 'ticker', 'layer', 'peg', 'fwdPe', 'revGrowth')} for r in under[:6]],
             'trades': ai_trades}
 
-def _build_trade_radar():
-    gaps = []
-    trades = []
-    _gold_regime = (DATA.get('assets', {}).get('goldNarrativeChart', {}).get('regime') or {})
-    _gold_cb_score = 0
-    for _dr in _gold_regime.get('drivers', []):
-        if _dr.get('key') == 'cb':
-            _gold_cb_score = _dr.get('score', 0)
-    _gold_ret90 = _gold_regime.get('goldReturn')
-    _eSig = _econ_regime.get('signal')
-    # Tier A 价格隐含信号 (gaps/trades 生成前计算, 供 A−B 跨层对比)
-    _price_implied = _build_price_implied()
-    _eS2 = _econ_regime.get('scores', {})
-    _spx_m = tfm('spx').get('m') or 0
-    _corecpi_m = tfm('core_cpi').get('m') or 0
+# ====== v5 全市场交易雷达: 动态扫描 + 滚动预测台账 ======
+# 设计原则: 候选每日由序列现算, 不写死资产/方向/置信度; 评分与证伪阈值均为数值;
+# 所有候选进入台账, 到期后用同一批序列结算, 命中率与证伪率在前端可见。
+try:
+    TU = json.load(open(SCRIPT_DIR / 'trade_universe.json', encoding='utf-8'))
+except Exception:
+    TU = {'params': {}, 'instruments': [], 'pairs': []}
+RP = TU.get('params', {})
+W5 = int(RP.get('shortWindow', 5))
+W21 = int(RP.get('midWindow', 21))
+W63 = int(RP.get('longWindow', 63))
+ZW = int(RP.get('zWindow', 90))
+PW = int(RP.get('percentileWindow', 252))
+MINPTS = int(RP.get('minPoints', 140))
+MAXAGE = int(RP.get('maxDataAgeDays', 7))
+TOPPCT = float(RP.get('momentumTopPct', 80))
+BOTPCT = float(RP.get('momentumBottomPct', 20))
+ZEXT = float(RP.get('zExtreme', 1.8))
+VLOW = float(RP.get('volLowPct', 30))
+PAIRBREAK = float(RP.get('pairCorrBreak', 0.45))
+LIMIT = int(RP.get('candidateLimit', 10))
+WEIGHTS = RP.get('scoreWeights', {})
+_WSUM = sum(WEIGHTS.values()) or 1.0
 
-    def _gap(gtype, title, detail, direction, confidence, category, gid=None, source='cross'):
-        """source: 'cross'=价格隐含 vs 基本面判断 (真预期差, Tier A−B);
-                   'price'=价格内部对比 (Tier A−A, 如波动率错价);
-                   'view'=基本面内部 (Tier B−B, 应避免——同源自我强化)"""
-        gaps.append({'id': gid or ('gap_%d' % len(gaps)), 'type': gtype, 'title': title, 'detail': detail,
-                     'direction': direction, 'confidence': confidence, 'category': category, 'source': source})
 
-    def _trade(asset, side, thesis, trigger, confidence, asym=None, falsify=None, ev_for=None, ev_against=None,
-               driver='', falsify_rules=None, exposures=None, bet=None):
-        """交易候选 = 一个可下注的假设。
-        asym: {'score': 1-5, 'note'} 非对称性 (塔勒布凸性)
-        falsify: [证伪条件文本] → 展示
-        falsify_rules: [{'id','cond','threshold','dir','desc'}] → 每日自动证伪监控
-        driver: 驱动主题标签 (独立性审计用: 同 driver = 同一笔赌注)
-        exposures: {因子: -2~+2} 这笔交易底层在赌什么宏观状态 (正=看多该因子)
-                   rate(利率下行) infl(通胀回升) growth(增长强劲) liq(流动性宽松) haven(避险) credit(信用改善)
-        bet: 底层赌注一句话 (交易员视角: 这笔交易本质在赌什么)"""
-        trades.append({'asset': asset, 'side': side, 'thesis': thesis,
-                       'trigger': trigger, 'confidence': confidence,
-                       'driver': driver,
-                       'exposures': exposures or {},
-                       'bet': bet or '',
-                       'asymmetry': asym or {'score': 3, 'note': ''},
-                       'falsify': falsify or [],
-                       'falsifyRules': falsify_rules or [],
-                       'evidenceFor': ev_for or [],
-                       'evidenceAgainst': ev_against or []})
+def _radar_series(key):
+    out = []
+    for it in s(key):
+        if isinstance(it, (list, tuple)) and len(it) >= 2:
+            try:
+                out.append((str(it[0]), float(it[1])))
+            except (TypeError, ValueError):
+                pass
+    out.sort(key=lambda x: x[0])
+    return out
 
-    # ---- ① 政策路径差: 市场隐含路径 vs 经济 regime 推断 ----
-    if _eSig == 'stagflation' and (_fed_hikes or 0) >= 1:
-        _gap('policy', '政策路径差：滞胀组合下市场仍定价加息',
-             f'经济 regime=滞胀 (劳动 {_eS2.get("labor")} / 通胀 {_eS2.get("inflation")} / 增长 {_eS2.get("growth")}), 但短端曲线隐含 {_fed_hikes} 次加息——非农已转负, 市场对政策转向反应滞后。',
-             'long_2y', 'high', '政策', gid='policy_gap')
-    elif _eSig in ('reflation', 'risk-on') and (_fed_cuts or 0) >= 2:
-        _gap('policy', '政策路径差：市场过度定价宽松',
-             f'经济 regime={_eSig} 但隐含 {_fed_cuts} 次降息——再通胀/金发姑娘组合下宽松定价过头, 若通胀粘性确认将反向修正。',
-             'short_2y', 'mid', '政策', gid='policy_easy')
 
-    # ---- ② 数据 surprise 累积 (最近 5 条发布) ----
-    _miss_jobs = sum(1 for r in _ER_RELEASES[:5] if r.get('tag') in ('NFP', 'UNRATE', 'LPR') and r.get('verdict') == 'miss')
-    _beat_infl = sum(1 for r in _ER_RELEASES[:5] if r.get('tag') in ('CPI', 'Core', 'PCE', 'SuperCore') and r.get('verdict') == 'beat')
-    if _miss_jobs >= 2:
-        _gap('surprise', f'就业数据连续 {_miss_jobs} 期低于预期',
-             '非农/失业率/参与率连续 miss, 市场对就业拐点定价不足, 衰退式降息预期将升温——利好短端利率。',
-             'long_2y', 'high', '就业', gid='jobs_surprise')
-    if _beat_infl >= 2:
-        _gap('surprise', f'通胀数据连续 {_beat_infl} 期低于预期',
-             'CPI/PCE 连续低于预期(降温), 加息尾部定价将被压缩, 利好长久期债券。',
-             'long_bond', 'mid', '通胀', gid='infl_surprise')
+def _radar_std(xs):
+    if len(xs) < 2:
+        return 0.0
+    m = sum(xs) / len(xs)
+    return (sum((x - m) ** 2 for x in xs) / len(xs)) ** 0.5
 
-    # ---- ③ regime-价格背离: Tier A(价格结构) vs Tier B(基本面) 跨层对比 ----
-    _grc = _price_implied.get('goldRealCorr')   # 金-实际利率 60 日相关 (A 层真实脱钩度)
-    if _gold_cb_score >= 75 and _gold_ret90 is not None and _gold_ret90 < -3 and (_grc is None or _grc > -0.25):
-        _gap('divergence', '黄金与央行购金脱钩（买点候选）',
-             f'央行购金评分 {_gold_cb_score}/100 (WGC Q2 289吨) 但金价 90 日 {_gold_ret90:+.1f}%; 金-实际利率 60 日相关 {_grc if _grc is not None else "—"} (弱锚定=真脱钩)——结构性买盘与价格短期背离, 修复空间大。',
-             'long_gold', 'high', '黄金', gid='gold_delink')
-    _vix_gap = _price_implied.get('vixImplRealGap')   # 隐含-实现波动差 (A 层: >3 才叫错价)
-    if _vix_gap is not None and _vix_gap > 3 and _spx_m > 0:
-        _gap('divergence', '波动率错价（隐含 vs 实现）',
-             f'VIX {_vix_v:.1f} 高出 SPX 实现波动 {_vix_gap:+.1f}pt——波动率溢价真实高估 (A 层价格证据), 卖波动率赔率佳。',
-             'short_vol', 'mid', '波动率', gid='vol_mispricing', source='price')
-    if _gold_cb_score >= 75 and _gold_ret90 is not None and _gold_ret90 > 0:
-        _gap('divergence', '黄金与央行购金同向确认',
-             f'央行购金 {_gold_cb_score}/100 + 金价 90 日 {_gold_ret90:+.1f}%, 脱钩后修复进行中——趋势多头延续概率高。',
-             'long_gold', 'mid', '黄金', gid='gold_confirm')
 
-    # ---- ④ 分位极端: 统计回归 vs 趋势延续 ----
-    if _r_10y_pct is not None and _r_10y_pct > 90:
-        _gap('percentile', f'10Y 处于历史极端分位 ({_r_10y_pct}/100)',
-             '利率分位极值, 统计上未来 6-12 个月均值回归概率上升; 但趋势未确认反转前不逆势, 适合等反向信号或期权表达。',
-             'long_2y', 'mid', '利率', gid='pct_10y')
-    if _cr_ccc_pct is not None and _cr_ccc_pct > 80:
-        _gap('percentile', f'CCC 分位 {_cr_ccc_pct}（低评级极端承压）',
-             '高收益最弱环节已在极值——若 HY 整体未走阔则分层修复, 若信用事件出现则补跌, 双向机会均需确认。',
-             'neutral', 'mid', '信用', gid='pct_ccc')
+def _radar_fmt(v, digits=2, suffix=''):
+    if v is None:
+        return '—'
+    try:
+        return ('%.' + str(digits) + 'f%s') % (float(v), suffix)
+    except (TypeError, ValueError):
+        return '—'
 
-    # ---- ⑤ 传导断裂: 某因子被市场忽略 ----
-    if (payems_mom is not None and payems_mom < 0) and (_cr_hy_w or 0) < 3:
-        _gap('transmission', '就业转负但信用利差未走阔（传导滞后）',
-             f'非农 {payems_mom:+.0f}K 但 HY OAS 周仅 {_cr_hy_w:+.1f}bp——信用市场通常滞后 5-10 交易日反应, 若就业拐点确认则 HY 存在补跌风险。',
-             'short_hy', 'mid', '信用', gid='credit_lag')
 
-    # ================= 全品类交易映射 (规则引擎) =================
-    # 每个候选 = 一个假设: 方向 + 主观概率依据(证据平衡) + 非对称性 + 证伪退出
-    if _eSig == 'stagflation':
-        _trade('黄金 / 金矿股', '做多', '滞胀组合: 增长弱 + 通胀高, 股债双杀下黄金是唯一同时抗通胀与避险的资产; 央行购金提供结构性托底。',
-               '核心 CPI 环比二次抬头 或 10Y 破位后金价抗跌', 'high',
-               asym={'score': 5, 'note': '凸性机会: 下行有央行购金托底(有限), 上行在滞胀/美元走弱下无顶(无限)——塔勒布式非对称'},
-               falsify=['央行购金季度转负 (WGC 数据)', '金价收盘跌破 6 月低点 3970 下方 3%', '核心 CPI 环比转负 + 通缩确认'],
-               ev_for=['央行购金评分 100/100 (WGC Q2 289吨)', '经济 regime=滞胀组合', '金价已从低点反弹 9%'],
-               ev_against=['10Y 实际利率历史高分位', '美元指数仍强势', '黄金 90 日动量仍为负'],
-               exposures={'infl': +2, 'haven': +2, 'rate': +1, 'growth': -1},
-               bet='滞胀+避险对冲: 增长弱+通胀高时, 黄金是唯一同时抗通胀与避险的资产; 央行购金=结构性价格地板')
-        _trade('纳斯达克 / 长久期成长', '减仓/做空', '滞胀压制盈利预期 + 贴现率高位, 高估值成长股最脆弱 (AI 链条高 beta 放大)。',
-               '非农再负 或 核心 PCE 环比 >0.25%', 'high',
-               asym={'score': 3, 'note': '中性: 下行有盈利下修+贴现率(有限空间), 上行有 AI 盈利兑现(CoreWeave 订单$1040B)可能打脸——非凸'},
-               falsify=['非农反弹 >180K 且核心 PCE 环比 <0.2% (软着陆确认)', '10Y 跌破 4.3% (利率转向)'],
-               ev_for=['非农 -23K 转负', '10Y 分位 100 贴现率高位', '经济 regime=滞胀'],
-               ev_against=['CoreWeave Q2 +112%/订单$1040B (AI 盈利兑现)', 'SPX 60 日趋势仍向上', 'HY 未走阔(信用未恶化)'],
-               exposures={'growth': -2, 'rate': -1, 'haven': +1},
-               bet='增长与贴现率双杀成长股: 赌“滞胀→盈利下修+折现率抬升”, 高久期估值最脆弱; 若 AI 盈利兑现则证伪')
-    if _gold_cb_score >= 75:
-        _trade('黄金', '逢低做多', f'央行购金结构性托底 (WGC Q2 289吨, 评分 {_gold_cb_score}/100), 回调即配置, 与短期价格脱钩。',
-               '10Y 破 4.75 后金价不创新低 (央行买盘承接)', 'high',
-               asym={'score': 5, 'note': '凸性: 央行买盘构成价格地板, 而美元信用/财政赤字担忧提供上行弹性'},
-               falsify=['WGC 季度央行净购金转负', '金价跌破 6 月低点并持续 2 周 (托底假设证伪)'],
-               ev_for=[f'央行购金评分 {_gold_cb_score}/100', '中国央行 21 连增 (7 月 +19.9吨)', '黄金占央行储备 27% 超美债'],
-               ev_against=['10Y 实际利率高位', '金价短期动量偏弱'],
-               exposures={'haven': +2, 'infl': +1, 'rate': +1},
-               bet='结构性购金托底: 赌央行去美元化买盘提供价格地板, 实际利率不进一步上行则修复空间大')
-    if _r_10y_pct is not None and _r_10y_pct > 85 and _corecpi_m < 0:
-        _trade('2Y 国债', '做多', '10Y 极端分位 + 核心通胀环比回落 (2.6%), 短端利率下行空间打开。',
-               '8 月核心 CPI 环比 <0.2% 确认', 'mid',
-               asym={'score': 4, 'note': '偏凸: 分位极值 + 就业拐点, 下行受央行政策底线约束; 上行空间在降息重定价'},
-               falsify=['核心 CPI 环比 >0.3% (通胀再燃)', '非农 >180K (就业未恶化)'],
-               ev_for=['10Y 分位 100 (统计均值回归)', '核心 CPI 2.6% 环比回落', '非农 -23K 转负'],
-               ev_against=['核心 PCE 3.3% 粘性', '美联储鹰派 (higher for longer)'],
-               exposures={'rate': +2, 'infl': -1},
-               bet='降息重定价: 赌就业拐点→市场从“更高更久”切向宽松, 短端利率下行')
-    if (_fed_hikes or 0) >= 1 and (payems_mom is not None and payems_mom < 0):
-        _trade('2Y 国债 / 曲线陡峭化', '做多', '市场定价加息 vs 就业已转负——政策路径将被迫重定价, 短端利率向下修正。',
-               '初请 4 周均上穿 280K', 'mid',
-               asym={'score': 4, 'note': '偏凸: 就业拐点确认后市场从加息切向宽松的路径切换空间大, 下行是时间成本'},
-               falsify=['8 月非农 >180K (就业反弹)', '核心 CPI 环比 >0.3% (通胀粘性压过就业)'],
-               ev_for=['市场定价 1 次加息 vs 非农 -23K', '经济 regime=滞胀', '初请已 199K 低位'],
-               ev_against=['核心 PCE 3.3% 高企', 'FOMC 9 月可能维持鹰派'],
-               exposures={'rate': +2},
-               bet='政策路径切换: 赌市场被迫从加息定价翻向宽松(就业恶化), 短端+曲线陡峭化')
-    if _vix_gap is not None and _vix_gap > 3 and _spx_m > 0:
-        _trade('VIX (期权)', '卖出看涨/宽跨', f'VIX {_vix_v:.1f} 高位但股票月 {_spx_m:+.1f}%——压力未传导, 波动率溢价高估。',
-               'VIX 回落而实现波动未同步走高', 'mid',
-               asym={'score': 1, 'note': '⚠ 负凸性 (卖出保险): 赚有限权利金, 尾部亏损无上限——塔勒布框架下应严格控制仓位或转用价差限制尾部'},
-               falsify=['VIX 收盘站上 25', 'SPX 单日跌幅 >3% (波动率跳升)'],
-               ev_for=['VIX 高位但股票上涨(未传导)', '期限结构接近 Contango'],
-               ev_against=['地缘事件 (霍尔木兹/美伊) 随时引爆', '波动率目标基金阈值 20 近在咫尺'],
-               exposures={'haven': -2, 'growth': +1},
-               bet='波动率溢价回归: 赌“高 VIX 但实现波动低→溢价被高估”收敛, 本质是卖尾部风险保险')
-    if _liq_signal == 'risk-off':
-        _trade('美元指数', '做多', '融资紧张 (SOFR>IORB) 环境美元走强, 压制新兴市场与高 beta 资产。',
-               'SOFR-IORB 持续转正 3 日', 'mid',
-               asym={'score': 2, 'note': '偏负: 美元上行空间受美联储转向压制, 且央行购金/去美元化长期侵蚀'},
-               falsify=['美联储明确转鸽 (降息定价 ≥2 次)', 'RRP 余额回升'],
-               ev_for=['SOFR>IORB 融资紧张', 'QT 直击准备金'],
-               ev_against=['央行购金/去美元化长期趋势', '美国财政赤字担忧'],
-               exposures={'liq': -2, 'haven': +1},
-               bet='融资紧张美元荒: 赌流动性收紧→美元稀缺走强, 压制高 beta; 美联储转向则证伪')
-    if _cr_signal == 'risk-off':
-        _trade('高收益债', '回避/做空', '信用分层确认 (HY/CCC 分位高位), HY 存在补跌风险。',
-               'HY OAS 周走阔 >10bp', 'mid',
-               asym={'score': 3, 'note': '中性偏负: 做空信用赚取利差走阔, 但央行/流动性兜底(如有)会压缩空间; 更适合做多保护(CDS)而非裸空'},
-               falsify=['HY OAS 回落并创近期新低 (信用修复)', '美联储明确转鸽 (流动性兜底)'],
-               ev_for=[f'CCC 分位 {_cr_ccc_pct} (低评级极端承压)', 'HY OAS 已高位', '非农转负(信用滞后 5-10 日)'],
-               ev_against=['HY 周变仅小幅走阔 (尚未确认)', '流动性仍宽松 (SOFR<IORB)', '违约率仍低'],
-               exposures={'credit': -2, 'liq': -1, 'growth': -1},
-               bet='信用周期恶化: 赌就业拐点→违约率上行传导至 HY 利差走阔; 流动性兜底则证伪')
+def _radar_age(d):
+    try:
+        return max(0, (datetime.date.fromisoformat(GEN_DATE) - datetime.date.fromisoformat(d)).days)
+    except Exception:
+        return 999
 
-    # ===== v4: driver 标签 (独立性审计/决策漏斗用) + 结构化证伪规则 =====
-    _TRAITS = [
-        ('黄金 / 金矿股', 'stagflation',
-         [{'id': 'gold_floor', 'desc': '金价收盘跌破 3970 下方 3% (托底假设证伪)', 'key': 'gold', 'dir': 'below', 'val': 3850}]),
-        ('纳斯达克', 'stagflation',
-         [{'id': 'nfp_rebound', 'desc': '非农反弹 >180K (软着陆确认)', 'key': 'payems_mom', 'dir': 'above', 'val': 180},
-          {'id': 't10_fall', 'desc': '10Y 跌破 4.3% (利率转向)', 'key': 'dgs10', 'dir': 'below', 'val': 4.3}]),
-        ('逢低做多', 'gold_structure',
-         [{'id': 'cb_neg', 'desc': 'WGC 季度央行购金转负', 'key': 'cb_q', 'dir': 'neg', 'val': 0}]),
-        ('黄金', 'gold_structure',
-         [{'id': 'cb_neg2', 'desc': 'WGC 季度央行购金转负', 'key': 'cb_q', 'dir': 'neg', 'val': 0}]),
-        ('2Y 国债 / 曲线陡峭化', 'rate_easing',
-         [{'id': 'cpi_hot', 'desc': '核心 CPI 环比 >0.3% (通胀粘性压过就业)', 'key': 'core_cpi_mom', 'dir': 'above', 'val': 0.3}]),
-        ('2Y 国债', 'rate_easing',
-         [{'id': 'cpi_hot2', 'desc': '核心 CPI 环比 >0.3% (再燃)', 'key': 'core_cpi_mom', 'dir': 'above', 'val': 0.3},
-          {'id': 'nfp_strong', 'desc': '非农 >180K (就业未恶化)', 'key': 'payems_mom', 'dir': 'above', 'val': 180}]),
-        ('VIX', 'vol_overpriced',
-         [{'id': 'vix_spike', 'desc': 'VIX 收盘站上 25 (波动率跳升)', 'key': 'vix', 'dir': 'above', 'val': 25}]),
-        ('高收益债', 'credit_risk',
-         [{'id': 'hy_narrow', 'desc': 'HY OAS 回落创新低 (信用修复)', 'key': 'hy_w', 'dir': 'below', 'val': -10}]),
-    ]
-    for _t in trades:
-        for _kw, _drv, _fr in _TRAITS:
-            if _kw in _t['asset']:
-                _t['driver'] = _drv
-                _t['falsifyRules'] = _fr
-                break
 
-    _ai_val = _build_ai_valuation_gap()
+def _radar_metrics(series):
+    if len(series) < MINPTS:
+        return None
+    vals = [v for _, v in series]
+    n = len(vals)
+    last = vals[-1]
 
-    # ===== v4: ② 证伪监控 (每日自动检查 falsifyRules) =====
-    _falsify_alerts = []
-    for _t in trades:
-        for _r in _t.get('falsifyRules', []):
-            _key, _dir, _val = _r.get('key'), _r.get('dir'), _r.get('val')
-            _v = None
-            if _key == 'gold': _v = val('gold')
-            elif _key == 'payems_mom': _v = payems_mom
-            elif _key == 'dgs10': _v = val('dgs10')
-            elif _key == 'vix': _v = vix
-            elif _key == 'core_cpi_mom':
-                _arr = [v for _, v in s('core_cpi') if v is not None]
-                _v = (_arr[-1] - _arr[-2]) if len(_arr) >= 2 else None
-            elif _key == 'hy_w': _v = (_cr_hy_w or 0)
-            elif _key == 'cb_q':
-                _v = None   # WGC 季度数据, 需策展人工确认
-            if _v is None:
-                continue
-            _hit = (_v > _val) if _dir == 'above' else ((_v < _val) if _dir == 'below' else (_v < 0))
-            if _hit:
-                _falsify_alerts.append({'trade': _t['asset'], 'rule': _r['id'], 'desc': _r['desc'],
-                                        'current': round(_v, 2) if isinstance(_v, float) else _v})
+    def _ret(w):
+        if n <= w or not vals[-w - 1]:
+            return None
+        return (last / vals[-w - 1] - 1) * 100
 
-    # ===== v4: ②b AI 链条交易机会合并 (在独立性审计/组合暴露之前) =====
-    _ai_trades_merged = 0
-    if _ai_val.get('trades'):
-        for _at in _ai_val['trades']:
-            if any(_t['asset'] == _at['asset'] for _t in trades):
-                continue
-            _at['falsifyRules'] = [{'id': 'ai_' + str(_ai_trades_merged), 'desc': _at.get('falsify', '')[:60],
-                                    'key': 'none', 'dir': 'neg', 'val': 0}]
-            trades.append(_at)
-            _ai_trades_merged += 1
-    if _ai_trades_merged:
-        print(f'  [tradeRadar] 合并 AI 链条交易机会 {_ai_trades_merged} 个 → 总候选 {len(trades)} 个', file=sys.stderr, flush=True)
-
-    # ===== v4: ③ 独立性审计 (effective number of bets) =====
-    _drv_counts = {}
-    for _t in trades:
-        _d = _t.get('driver', '')
-        _drv_counts[_d] = _drv_counts.get(_d, 0) + 1
-    _n_bets = len(_drv_counts)
-    _redundant = [{'driver': k, 'count': v} for k, v in _drv_counts.items() if v > 1]
-
-    # ===== v4: ③b 底层赌注聚合 (因子暴露 × 组合级重复检测) =====
-    # 6 维宏观因子: rate(利率下行+) infl(通胀回升+) growth(增长强劲+) liq(流动性宽松+) haven(避险+) credit(信用改善+)
-    _FACTOR_LABEL = {'rate': '赌利率下行', 'infl': '赌通胀回升', 'growth': '赌增长强劲',
-                     'liq': '赌流动性宽松', 'haven': '赌避险升温', 'credit': '赌信用改善'}
-    _portfolio = {}
-    for _t in trades:
-        for _f, _w in (_t.get('exposures') or {}).items():
-            _portfolio[_f] = _portfolio.get(_f, 0) + _w
-    # 组合净暴露: 取 |sum| 最大的因子 (正=整体在赌该因子, 负=反赌)
-    _net_exposure = sorted(_portfolio.items(), key=lambda kv: abs(kv[1]), reverse=True) if _portfolio else []
-    # 重复表达检测: 两两候选的暴露向量方向一致(同号因子) → 同一笔赌注的重复表达
-    # 判定: 同向因子 ≥1 且合计权重 ≥3 (如 黄金rate+1 与 2Y rate+2 = 3) → 高度重叠
-    _dup_pairs = []
-    _trades_list = trades
-    for _i in range(len(_trades_list)):
-        for _j in range(_i + 1, len(_trades_list)):
-            _a, _b = _trades_list[_i], _trades_list[_j]
-            _ea, _eb = _a.get('exposures') or {}, _b.get('exposures') or {}
-            _same = [f for f in set(_ea) & set(_eb) if _ea[f] * _eb[f] > 0]   # 同方向暴露因子
-            _weight = sum(abs(_ea[f]) + abs(_eb[f]) for f in _same)
-            if len(_same) >= 1 and _weight >= 3:   # 强同向暴露 → 同一赌注
-                _dup_pairs.append({'a': _a['asset'], 'b': _b['asset'],
-                                   'factors': _same, 'weight': _weight,
-                                   'hint': '同一底层赌注的重复表达——共用因子: ' + ', '.join(_FACTOR_LABEL.get(f, f) for f in _same)})
-    _dup_pairs.sort(key=lambda x: -x['weight'])
-    _independence = {
-        'effectiveBets': _n_bets,
-        'redundant': _redundant,
-        'dupPairs': _dup_pairs[:4],
-        'portfolioExposure': [{'factor': f, 'label': _FACTOR_LABEL.get(f, f), 'net': w} for f, w in _net_exposure[:4]],
-        'note': ('共 %d 个候选, 但只有 %d 个独立赌注' % (len(trades), _n_bets)
-                 + (('—— "%s" 含 %d 个候选, 你在重复下注同一件事' % (_redundant[0]['driver'], _redundant[0]['count'])) if _redundant else '')),
-    }
-    if _dup_pairs:
-        _independence['note'] += '；跨候选重叠: ' + '、'.join(d['a'] + '↔' + d['b'] for d in _dup_pairs[:2]) + ' 是同一笔赌注'
-
-    # ===== v4: ④ 决策漏斗 → 唯一主线 + 卫星 =====
-    def _trade_score(_t):
-        _conf = 3 if _t['confidence'] == 'high' else 2
-        _asym = _t.get('asymmetry', {}).get('score', 3)
-        return _conf * 2 + _asym
-    _sorted_trades = sorted(trades, key=_trade_score, reverse=True)
-    _the_one = _sorted_trades[0] if _sorted_trades else None
-    _satellites = [t for t in _sorted_trades[1:] if t.get('driver') != (_the_one or {}).get('driver')][:2]
-
-    _n_gaps = len(gaps)
-    _n_trades = len(trades)
-    _summary = (f'扫描到 {_n_gaps} 个预期差 / {_n_trades} 个交易候选。'
-                + ('主要矛盾集中在: ' + '、'.join(sorted(set(g['category'] for g in gaps))) if gaps else '当前无显著预期差, 处于低矛盾状态。')
-                + ' 预期差是概率优势而非确定信号, 须等催化剂(trigger)确认后按风险评分定仓位。')
-    _catalysts = _build_catalyst_calendar(gaps)
-    _gap_sources = {'cross': sum(1 for g in gaps if g.get('source') == 'cross'),
-                    'price': sum(1 for g in gaps if g.get('source') == 'price')}
+    zv = vals[-ZW:]
+    zm = sum(zv) / len(zv)
+    zs = _radar_std(zv)
+    pv = vals[-PW:]
+    daily = [(vals[i] / vals[i - 1] - 1) for i in range(n - W21, n) if vals[i - 1]]
     return {
-        'asOf': GEN_DATE,
-        'summary': _summary,
-        'expectationGaps': gaps,
-        'trades': trades,
-        'catalystCalendar': _catalysts,
-        'aiValuation': _ai_val,
-        'priceImplied': _price_implied,
-        'independence': _independence,
-        'theOne': (_the_one if _the_one else None),
-        'satellites': _satellites,
-        'falsifyAlerts': _falsify_alerts,
-        'gapSources': _gap_sources,
-        'counts': {'gaps': _n_gaps, 'trades': _n_trades, 'catalysts': len(_catalysts),
-                   'bets': _n_bets, 'alerts': len(_falsify_alerts)},
-        'method': 'v4 双层信息架构: Tier A(价格隐含: 滚动相关/隐含-实现波动/曲线) vs Tier B(基本面判断)。预期差只允许跨层对比 (source=cross); 独立性审计(effective bets) + 决策漏斗(The One) + 证伪监控(falsify alerts)。不构成投资建议。',
+        'last': last,
+        'date': series[-1][0],
+        'r5': _ret(W5),
+        'r21': _ret(W21),
+        'r63': _ret(W63),
+        'z': (last - zm) / zs if zs > 0 else 0.0,
+        'pctl': sum(1 for v in pv if v <= last) / len(pv) * 100,
+        'ma5': sum(vals[-W5:]) / W5,
+        'ma50': sum(vals[-50:]) / 50,
+        'hi20': max(vals[-20:]),
+        'hi': max(pv),
+        'lo': min(pv),
+        'vol': _radar_std(daily) * (252 ** 0.5) * 100,
     }
 
-DATA['tradeRadar'] = _build_trade_radar()
+
+# --- 扫描宇宙 ---
+_universe = []
+_by_key = {}
+for _it in TU.get('instruments', []):
+    _key = _it.get('key', '')
+    if not _key:
+        continue
+    _ser = _radar_series(_key)
+    _m = _radar_metrics(_ser)
+    _row = {'key': _key, 'name': _it.get('name', _key), 'class': _it.get('class', '其他'),
+            'symbol': _it.get('symbol', ''), 'factors': _it.get('factors', {}),
+            'valid': bool(_m), 'ageDays': _radar_age(_ser[-1][0]) if _ser else 999,
+            'points': len(_ser), 'm': _m or {}, 'ranks': {}}
+    _universe.append(_row)
+    if _m:
+        _by_key[_key] = _row
+
+
+def _radar_rank(field):
+    _vals = sorted([r['m'][field] for r in _by_key.values() if r['m'].get(field) is not None])
+    if not _vals:
+        return
+    for _r in _by_key.values():
+        _v = _r['m'].get(field)
+        if _v is None:
+            continue
+        _lo = sum(1 for x in _vals if x < _v)
+        _r['ranks'][field] = (_lo + 0.5 * sum(1 for x in _vals if x == _v)) / len(_vals) * 100
+
+
+for _f in ('r21', 'r63', 'z', 'pctl', 'vol', 'r5'):
+    _radar_rank(_f)
+
+# --- 流动性闸门: 黄灯缩短到期日, 红灯停止新增候选 ---
+_lp = (DATA.get('liquidity', {}).get('lpi') or {}).get('score')
+_sofr_iorb = None
+for _mm in DATA.get('liquidity', {}).get('metrics', []):
+    if _mm.get('tag') == 'Spread':
+        try:
+            _sofr_iorb = float(str(_mm.get('value', '')).replace('bp', '').replace('+', ''))
+        except (TypeError, ValueError):
+            pass
+_nfci_v = val('nfci')
+_LPY = float(RP.get('liqYellowLpi', 5.5))
+_LPR = float(RP.get('liqRedLpi', 8.0))
+_SPY = float(RP.get('liqSpreadYellow', 1.0))
+_SPR = float(RP.get('liqSpreadRed', 5.0))
+if _lp is None:
+    _liq_gate = 'unknown'
+elif (_lp >= _LPR and (_sofr_iorb or 0) > _SPR and (_nfci_v or 0) > 0):
+    _liq_gate = 'red'
+elif (_lp >= _LPY and (_sofr_iorb or 0) > _SPY):
+    _liq_gate = 'yellow'
+else:
+    _liq_gate = 'green'
+_BASE_HORIZON = 10 if _liq_gate != 'yellow' else 7
+_LIQ_LABEL = {'green': '绿灯 · 正常', 'yellow': '黄灯 · 缓冲变薄/融资边际确认',
+              'red': '红灯 · 冻结阀', 'unknown': '数据不足'}.get(_liq_gate, '数据不足')
+
+# --- 候选生成 ---
+_raw_cands = []
+
+
+def _add_candidate(row, rule, rule_label, direction, signal, trigger, stop,
+                   ev_for, ev_against, asym_note=None, horizon=None, exposures=None):
+    _m = row['m']
+    _last = _m['last']
+    _h = horizon if horizon is not None else _BASE_HORIZON
+    _upside = max(0.0, _m['hi'] - _last) / max(_last, 0.01) * 100
+    _downside = max(0.0, _last - _m['lo']) / max(_last, 0.01) * 100
+    _asym = 1 if _downside <= 0 else max(1, min(5, round(1 + (_upside / _downside) * 4)))
+    _dist = (stop / _last - 1) * 100
+    _dir_mult = 1 if direction == 'long' else -1
+    _exp = {}
+    for _f, _w in (row.get('factors') or {}).items():
+        _exp[_f] = round(_w * _dir_mult, 2)
+    _raw_cands.append({
+        'id': rule + '_' + row['key'] + '_' + GEN_DATE.replace('-', ''),
+        'key': row['key'], 'symbol': row.get('symbol', ''),
+        'name': row['name'], 'class': row['class'],
+        'rule': rule, 'ruleLabel': rule_label,
+        'direction': direction, 'signal': signal,
+        'entry': round(_last, 4), 'entryDate': _m['date'],
+        'ageDays': row['ageDays'], 'points': row['points'],
+        'horizonDays': _h,
+        'trigger': trigger,
+        'falsifyPrice': round(stop, 4),
+        'falsify': '收盘越过 ' + _radar_fmt(stop, 2) + '（现价 ' + _radar_fmt(_last, 2)
+                   + '，距离 ' + _radar_fmt(_dist, 2, '%') + '）→ 假设作废',
+        'distancePct': round(_dist, 2),
+        'asymmetry': {'score': _asym,
+                      'note': asym_note or ('上行空间 ' + _radar_fmt(_upside, 1, '%')
+                                            + ' / 下行空间 ' + _radar_fmt(_downside, 1, '%'))},
+        'evidenceFor': ev_for, 'evidenceAgainst': ev_against,
+        'exposures': _exp,
+        'upsidePct': round(_upside, 2), 'downsidePct': round(_downside, 2),
+    })
+
+
+if _liq_gate != 'red':
+    for _r in _by_key.values():
+        _m, _rk = _r['m'], _r['ranks']
+        if _r['ageDays'] > MAXAGE:
+            continue
+        # 规则 1: 动量领跑 + 站上 50 日均线 (趋势确认)
+        if _rk.get('r21', 0) >= TOPPCT and (_m.get('r21') or 0) > 0 and _m['last'] > _m['ma50']:
+            _add_candidate(_r, 'momentum', '动量领跑', 'long', _rk['r21'],
+                           '收盘站稳 50 日均线 ' + _radar_fmt(_m['ma50'], 2),
+                           _m['ma50'],
+                           ['21日收益 ' + _radar_fmt(_m['r21'], 1, '%'),
+                            '横截面 ' + _radar_fmt(_rk['r21'], 0) + ' 分位',
+                            '90日 z-score ' + _radar_fmt(_m['z'], 2)],
+                           ['50日均线下方即失效', '数据截止 ' + _m['date']])
+        # 规则 2: 动量垫底 + 极端 z + 分位低位 (反转候选)
+        elif (_rk.get('r21', 100) <= BOTPCT and _m['z'] <= -ZEXT
+              and _rk.get('pctl', 50) <= 15):
+            _add_candidate(_r, 'reversal', '超卖反转', 'long', 100 - _rk['r21'],
+                           '收盘收复 5 日均线 ' + _radar_fmt(_m['ma5'], 2),
+                           _m['lo'] * 0.99,
+                           ['21日收益 ' + _radar_fmt(_m['r21'], 1, '%'),
+                            '90日 z-score ' + _radar_fmt(_m['z'], 2),
+                            '252日分位 ' + _radar_fmt(_rk['pctl'], 0)],
+                           ['趋势仍向下', '低分位可继续钝化'],
+                           asym_note='低位反弹凸性: 下行受前低约束, 上行看均线修复',
+                           horizon=max(5, _BASE_HORIZON - 2))
+        # 规则 3: 波动压缩 + 中期正收益 (突破准备)
+        elif _rk.get('vol', 50) <= VLOW and (_m.get('r63') or 0) > 0:
+            _add_candidate(_r, 'compression', '波动压缩', 'long', 100 - _rk['vol'],
+                           '收盘突破 20 日高点 ' + _radar_fmt(_m['hi20'], 2),
+                           _m['ma50'],
+                           ['实现波动 ' + _radar_fmt(_m['vol'], 1, '%') + '（低波分位 '
+                            + _radar_fmt(_rk['vol'], 0) + '）',
+                            '63日收益 ' + _radar_fmt(_m['r63'], 1, '%')],
+                           ['压缩后方向未定', '跌破均线即失效'],
+                           asym_note='方向由突破确认, 压缩本身不是信号',
+                           horizon=max(5, _BASE_HORIZON - 2))
+
+# --- 规则 4: 跨资产相关性断裂 (全市场关系扫描) ---
+_pair_rows = []
+for _p in TU.get('pairs', []):
+    _ra, _rb = _by_key.get(_p.get('a', '')), _by_key.get(_p.get('b', ''))
+    if not _ra or not _rb or not _ra['m'] or not _rb['m']:
+        continue
+    _da = dict(_radar_series(_ra['key']))
+    _db = dict(_radar_series(_rb['key']))
+    _common = sorted(set(_da) & set(_db))[-120:]
+    if len(_common) < 60:
+        continue
+    _xa = [_da[d] for d in _common]
+    _xb = [_db[d] for d in _common]
+    _ra_l = [(_xa[i] / _xa[i - 1] - 1) for i in range(1, len(_xa)) if _xa[i - 1]]
+    _rb_l = [(_xb[i] / _xb[i - 1] - 1) for i in range(1, len(_xb)) if _xb[i - 1]]
+    _n = min(len(_ra_l), len(_rb_l))
+    if _n < 40:
+        continue
+
+    def _corr(x, y):
+        _mx, _my = sum(x) / len(x), sum(y) / len(y)
+        _sx, _sy = _radar_std(x), _radar_std(y)
+        if not _sx or not _sy:
+            return None
+        return sum((x[i] - _mx) * (y[i] - _my) for i in range(len(x))) / (len(x) * _sx * _sy)
+
+    _c20 = _corr(_ra_l[-20:], _rb_l[-20:])
+    _c120 = _corr(_ra_l, _rb_l)
+    if _c20 is None or _c120 is None:
+        continue
+    _break = abs(_c20 - _c120)
+    _row = {'id': _p['id'], 'label': _p.get('label', _p['id']),
+            'a': _ra['name'], 'b': _rb['name'],
+            'corr20': round(_c20, 3), 'corr120': round(_c120, 3),
+            'break': round(_break, 3), 'triggered': _break >= PAIRBREAK and _c20 * _c120 < 0}
+    _pair_rows.append(_row)
+    if _row['triggered'] and _liq_gate != 'red' and _ra['ageDays'] <= MAXAGE and _rb['ageDays'] <= MAXAGE:
+        _long_first = (_ra['m'].get('r21') or 0) >= (_rb['m'].get('r21') or 0)
+        _win, _lose = (_ra, _rb) if _long_first else (_rb, _ra)
+        _settle = [[d, _da[d] / max(_db[d], 0.01)] for d in _common[-120:]]
+        _exp = {}
+        for _f, _w in (_win.get('factors') or {}).items():
+            _exp[_f] = round(_w, 2)
+        for _f, _w in (_lose.get('factors') or {}).items():
+            _exp[_f] = round(_exp.get(_f, 0) - _w, 2)
+        _raw_cands.append({
+            'id': 'pairbreak_' + _p['id'] + '_' + GEN_DATE.replace('-', ''),
+            'key': _win['key'], 'symbol': _win.get('symbol', ''),
+            'name': _win['name'] + ' 相对 ' + _lose['name'],
+            'class': '跨资产相对价值', 'rule': 'pairbreak', 'ruleLabel': '相关性断裂',
+            'direction': 'long', 'signal': round(_break * 100, 1),
+            'entry': round(_win['m']['last'] / max(_lose['m']['last'], 0.01), 4),
+            'entryDate': _win['m']['date'],
+            'ageDays': max(_win['ageDays'], _lose['ageDays']), 'points': _win['points'],
+            'horizonDays': _BASE_HORIZON,
+            'trigger': '相关性回到原符号区间前, 相对强弱延续时持有',
+            'falsifyPrice': round(_win['m']['ma50'] / max(_lose['m']['ma50'], 0.01), 4),
+            'falsify': '两资产 20 日相关性回到 ' + _radar_fmt(_c120, 2) + ' 附近 → 相对价值假设作废',
+            'distancePct': 0.0,
+            'asymmetry': {'score': 3, 'note': '相对价值: 赌相关性回归而非单边方向'},
+            'evidenceFor': ['20日相关 ' + _radar_fmt(_c20, 2) + ' vs 120日 ' + _radar_fmt(_c120, 2),
+                            '断裂幅度 ' + _radar_fmt(_break, 2)],
+            'evidenceAgainst': ['20日窗口短, 可反复', '两只标的同时受第三因子驱动'],
+            'exposures': {k: round(v, 2) for k, v in _exp.items() if v},
+            'settleSeries': _settle,
+            'upsidePct': 0.0, 'downsidePct': 0.0,
+        })
+
+# --- 评分: 信号强度 / 稀缺度 / 非对称 / 新鲜度 / 流动性闸门 ---
+for _c in _raw_cands:
+    _same = sum(1 for x in _raw_cands if x['rule'] == _c['rule'])
+    _breadth = max(0.0, 100.0 - _same * 12.0)
+    _fresh = max(0.0, 100.0 - _c['ageDays'] * 20.0)
+    _liq_score = {'green': 100.0, 'yellow': 60.0, 'red': 20.0,
+                  'unknown': 60.0}.get(_liq_gate, 60.0)
+    _parts = {'signal': round(min(100.0, max(0.0, _c['signal'])), 1),
+              'breadth': round(_breadth, 1),
+              'asymmetry': round(_c['asymmetry']['score'] / 5 * 100, 1),
+              'freshness': round(_fresh, 1), 'liquidity': _liq_score}
+    _score = sum(WEIGHTS.get(k, 0) * v for k, v in _parts.items()) / _WSUM
+    _c['score'] = round(_score, 1)
+    _c['scoreParts'] = _parts
+    _c['confidence'] = 'high' if _score >= 72 else ('mid' if _score >= 55 else 'low')
+    _c['driver'] = _c['rule']
+    _c['source'] = 'market_scan'
+    _c['thesis'] = _c['ruleLabel'] + ': ' + '; '.join(_c['evidenceFor'][:2])
+    _c['bet'] = _c['thesis']
+    _c['falsifyRules'] = [{'id': _c['id'] + '_stop',
+                           'desc': _c['falsify'], 'key': _c['key'],
+                           'dir': 'below' if _c['direction'] == 'long' else 'above',
+                           'val': _c['falsifyPrice']}]
+
+_raw_cands.sort(key=lambda x: (-x['score'], x['key']))
+_candidates = _raw_cands[:LIMIT]
+_the_one = _candidates[0] if _candidates else None
+_satellites = []
+for _c in _candidates[1:]:
+    if _the_one and _c['rule'] == _the_one['rule']:
+        continue
+    _satellites.append(_c)
+    if len(_satellites) >= 2:
+        break
+
+# --- 预期差: 只保留跨层/价格内部可审计项 ---
+_expectation_gaps = []
+for _pr in _pair_rows:
+    if not _pr['triggered']:
+        continue
+    _expectation_gaps.append({
+        'id': 'pair_' + _pr['id'], 'type': 'divergence', 'title': _pr['label'] + '相关性断裂',
+        'detail': '20日相关 ' + _radar_fmt(_pr['corr20'], 2) + ' vs 120日 '
+                  + _radar_fmt(_pr['corr120'], 2) + ', 断裂 ' + _radar_fmt(_pr['break'], 2),
+        'direction': 'neutral', 'confidence': 'high' if _pr['break'] >= PAIRBREAK * 1.5 else 'mid',
+        'category': '跨资产', 'source': 'cross'})
+_miss_jobs = sum(1 for r in _ER_RELEASES[:5]
+                 if r.get('tag') in ('NFP', 'UNRATE', 'LPR') and r.get('verdict') == 'miss')
+_beat_infl = sum(1 for r in _ER_RELEASES[:5]
+                 if r.get('tag') in ('CPI', 'Core', 'PCE', 'SuperCore') and r.get('verdict') == 'beat')
+if _miss_jobs >= 2:
+    _expectation_gaps.append({'id': 'jobs_surprise', 'type': 'surprise',
+                              'title': '就业连续 ' + str(_miss_jobs) + ' 期低于预期',
+                              'detail': '最近 5 条发布中 ' + str(_miss_jobs) + ' 条 miss（来源: economic_releases.json）',
+                              'direction': 'long_2y', 'confidence': 'mid',
+                              'category': '就业', 'source': 'cross'})
+if _beat_infl >= 2:
+    _expectation_gaps.append({'id': 'infl_surprise', 'type': 'surprise',
+                              'title': '通胀连续 ' + str(_beat_infl) + ' 期低于预期',
+                              'detail': '最近 5 条发布中 ' + str(_beat_infl) + ' 条 beat（降温方向）',
+                              'direction': 'long_bond', 'confidence': 'mid',
+                              'category': '通胀', 'source': 'cross'})
+
+# --- 事件窗口: 从 events.json / economic_releases.json 动态取, 不写死日期 ---
+_catalysts = []
+for _f in (EV.get('fomc') or []):
+    _d = _f.get('start', '')
+    if _d and _d >= GEN_DATE and len(_catalysts) < 5:
+        _catalysts.append({'date': _d,
+                           'event': _f.get('label', 'FOMC 会议'),
+                           'importance': 'high', 'gapId': '', 'gapTitle': '',
+                           'effect': ('点阵图与经济预测是政策路径的主要验证点' if _f.get('sep')
+                                      else '决议措辞与发布会决定政策路径定价')})
+try:
+    _ER_NEXT = json.load(open(SCRIPT_DIR / 'economic_releases.json', encoding='utf-8')).get('releases', [])
+except Exception:
+    _ER_NEXT = []
+for _er in _ER_NEXT:
+    _nd = _er.get('nextRelease')
+    if _nd and _nd >= GEN_DATE:
+        _catalysts.append({'date': _nd, 'event': _er.get('indicator', '数据发布'),
+                           'importance': 'mid', 'gapId': '', 'gapTitle': '',
+                           'effect': '公布值与一致预期差决定 surprise 类候选是否兑现'})
+_catalysts.sort(key=lambda x: x['date'])
+_catalysts = _catalysts[:8]
+
+# --- 组合独立性审计 (确定性排序, 避免 set 随机化) ---
+_FACTOR_LABEL = {'rate': '赌利率下行', 'infl': '赌通胀回升', 'growth': '赌增长强劲',
+                 'liq': '赌流动性宽松', 'haven': '赌避险升温', 'credit': '赌信用改善'}
+_drv_counts = {}
+for _c in _candidates:
+    _drv_counts[_c['rule']] = _drv_counts.get(_c['rule'], 0) + 1
+_portfolio = {}
+for _c in _candidates:
+    for _f, _w in _c.get('exposures', {}).items():
+        _portfolio[_f] = _portfolio.get(_f, 0) + _w
+_dups = []
+for _i in range(len(_candidates)):
+    for _j in range(_i + 1, len(_candidates)):
+        _a, _b = _candidates[_i], _candidates[_j]
+        _same = sorted([f for f in (_a['exposures'].keys() & _b['exposures'].keys())
+                        if _a['exposures'][f] * _b['exposures'][f] > 0])
+        _wt = sum(abs(_a['exposures'][f]) + abs(_b['exposures'][f]) for f in _same)
+        if _same and _wt >= 3:
+            _dups.append({'a': _a['name'], 'b': _b['name'], 'factors': _same,
+                          'weight': _wt, 'hint': '共用因子: ' + '、'.join(_FACTOR_LABEL.get(f, f) for f in _same)})
+_dups.sort(key=lambda x: (-x['weight'], x['a'], x['b']))
+_independence = {
+    'effectiveBets': len(_candidates),
+    'redundant': [{'driver': k, 'count': v} for k, v in sorted(_drv_counts.items()) if v > 1],
+    'dupPairs': _dups[:4],
+    'portfolioExposure': [{'factor': f, 'label': _FACTOR_LABEL.get(f, f), 'net': round(w, 2)}
+                          for f, w in sorted(_portfolio.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:4]],
+    'note': ('共 ' + str(len(_candidates)) + ' 个候选, ' + str(len(_drv_counts)) + ' 类独立规则'
+             + ('；重复表达 ' + str(len(_dups)) + ' 对' if _dups else '；无显著重复表达')),
+}
+
+# --- 预测台账: 到期结算 + 命中率校准 ---
+_LEDGER_PATH = SCRIPT_DIR / 'trade_radar_ledger.json'
+try:
+    _LEDGER = json.load(open(_LEDGER_PATH, encoding='utf-8'))
+except Exception:
+    _LEDGER = {'version': 1, 'snapshots': []}
+_snaps = _LEDGER.get('snapshots', [])
+_resolved_now = []
+for _snap in _snaps:
+    _ed = _snap.get('date', '')
+    for _p in _snap.get('candidates', []):
+        if _p.get('resolved'):
+            continue
+        _hz = int(_p.get('horizonDays', 10))
+        try:
+            _due = (datetime.date.fromisoformat(_ed) + datetime.timedelta(days=_hz)).isoformat()
+        except Exception:
+            continue
+        if GEN_DATE < _due:
+            continue
+        _ss = _p.get('settleSeries')
+        _ser = dict(_ss) if _ss else dict(_radar_series(_p.get('key', '')))
+        _future = [(d, v) for d, v in _ser.items() if d >= _due]
+        _entry = _p.get('entry')
+        if not _future or not _entry:
+            continue
+        _xd, _xv = _future[0]
+        _ret = (_xv / _entry - 1) * 100
+        _net = _ret if _p.get('direction') == 'long' else -_ret
+        _stop = _p.get('falsifyPrice')
+        _between = [v for d, v in _ser.items() if _ed <= d <= _xd]
+        _falsed = False
+        if _stop:
+            _falsed = (min(_between) <= _stop) if _p.get('direction') == 'long' else (max(_between) >= _stop)
+        _p['resolved'] = True
+        _p['exitDate'] = _xd
+        _p['exit'] = round(_xv, 4)
+        _p['returnPct'] = round(_net, 2)
+        _p['falsified'] = bool(_falsed)
+        _p['outcome'] = 'falsified' if _falsed else ('hit' if _net > 0 else 'miss')
+        _resolved_now.append(_p)
+# 同一天重跑(手动 dispatch / 修复后重生成)必须替换当天快照, 不能追加重复条目,
+# 否则台账会把同一笔候选算两次, 命中率失真。
+_snaps = [sn for sn in _snaps if sn.get('date') != GEN_DATE]
+_today_snap = {'date': GEN_DATE, 'gate': _liq_gate,
+               'candidates': [dict(c, resolved=False, falsified=False, outcome='pending')
+                              for c in _candidates]}
+_snaps.append(_today_snap)
+_keep = int(RP.get('ledgerKeepDays', 120))
+_snaps = _snaps[-_keep:]
+_LEDGER = {'version': 1, 'updatedAt': GEN_DATE, 'snapshots': _snaps}
+try:
+    with open(_LEDGER_PATH, 'w', encoding='utf-8') as _f:
+        json.dump(_LEDGER, _f, ensure_ascii=False, indent=1)
+except Exception as _e:
+    print('[tradeRadar] 台账写入失败: %s' % _e, file=sys.stderr, flush=True)
+_all_resolved = [p for sn in _snaps for p in sn.get('candidates', []) if p.get('resolved')]
+_nhit = sum(1 for p in _all_resolved if p.get('outcome') == 'hit')
+_nfal = sum(1 for p in _all_resolved if p.get('falsified'))
+_avgret = (sum(p.get('returnPct', 0) for p in _all_resolved) / len(_all_resolved)) if _all_resolved else None
+_by_bucket = {}
+for _p in _all_resolved:
+    _bk = ('高分组' if _p.get('score', 0) >= 72 else
+           '中分组' if _p.get('score', 0) >= 55 else '低分组')
+    _b = _by_bucket.setdefault(_bk, {'n': 0, 'hits': 0, 'ret': 0.0})
+    _b['n'] += 1
+    _b['hits'] += 1 if _p.get('outcome') == 'hit' else 0
+    _b['ret'] += _p.get('returnPct', 0)
+_track = {
+    'asOf': GEN_DATE, 'resolved': len(_all_resolved), 'hits': _nhit,
+    'hitRate': round(_nhit / len(_all_resolved) * 100, 1) if _all_resolved else None,
+    'falsified': _nfal,
+    'falsifyRate': round(_nfal / len(_all_resolved) * 100, 1) if _all_resolved else None,
+    'avgReturnPct': round(_avgret, 2) if _avgret is not None else None,
+    'pending': sum(1 for sn in _snaps for p in sn.get('candidates', []) if not p.get('resolved')),
+    'byBucket': [{'bucket': k, 'n': v['n'],
+                  'hitRate': round(v['hits'] / v['n'] * 100, 1),
+                  'avgReturn': round(v['ret'] / v['n'], 2)}
+                 for k, v in sorted(_by_bucket.items())],
+}
+_recent = []
+for _sn in reversed(_snaps):
+    for _p in _sn.get('candidates', []):
+        if _p.get('resolved'):
+            _recent.append({'date': _sn.get('date', ''),
+                            'name': _p.get('name', ''), 'direction': _p.get('direction', ''),
+                            'score': _p.get('score'), 'outcome': _p.get('outcome', ''),
+                            'returnPct': _p.get('returnPct'),
+                            'falsified': bool(_p.get('falsified')),
+                            'entry': _p.get('entry'), 'exit': _p.get('exit'),
+                            'horizonDays': _p.get('horizonDays')})
+            if len(_recent) >= 12:
+                break
+    if len(_recent) >= 12:
+        break
+_track['recent'] = _recent
+
+_ai_val = _build_ai_valuation_gap()
+DATA['tradeRadar'] = {
+    'asOf': GEN_DATE,
+    'summary': ('扫描 ' + str(len(_universe)) + ' 个跨资产标的（有效 ' + str(len(_by_key))
+                + '）, 生成 ' + str(len(_candidates)) + ' 个数值驱动候选。'
+                + ('流动性 ' + _LIQ_LABEL + '，已缩短到期日。' if _liq_gate == 'yellow'
+                   else ('流动性红灯，暂停新增候选。' if _liq_gate == 'red'
+                         else '流动性闸门正常。'))
+                + '台账已结算 ' + str(len(_all_resolved)) + ' 笔。'),
+    'universe': [{'key': r['key'], 'name': r['name'], 'class': r['class'],
+                  'symbol': r['symbol'], 'valid': r['valid'], 'ageDays': r['ageDays'],
+                  'points': r['points'],
+                  'r5': round(r['m']['r5'], 2) if r['m'].get('r5') is not None else None,
+                  'r21': round(r['m']['r21'], 2) if r['m'].get('r21') is not None else None,
+                  'r63': round(r['m']['r63'], 2) if r['m'].get('r63') is not None else None,
+                  'z': round(r['m']['z'], 2) if r['m'].get('z') is not None else None,
+                  'pctl': round(r['m']['pctl'], 0) if r['m'].get('pctl') is not None else None,
+                  'vol': round(r['m']['vol'], 1) if r['m'].get('vol') is not None else None}
+                 for r in _universe],
+    'candidates': _candidates,
+    'pairs': _pair_rows,
+    'expectationGaps': _expectation_gaps,
+    'catalystCalendar': _catalysts,
+    'aiValuation': _ai_val,
+    'priceImplied': _build_price_implied(),
+    'independence': _independence,
+    'theOne': _the_one,
+    'satellites': _satellites,
+    'falsifyAlerts': [],
+    'trackRecord': _track,
+    'liquidityGate': {'status': _liq_gate, 'label': _LIQ_LABEL,
+                      'lpi': _lp, 'sofrIorb': _sofr_iorb, 'nfci': _nfci_v,
+                      'baseHorizonDays': _BASE_HORIZON},
+    'gapSources': {'cross': sum(1 for g in _expectation_gaps if g.get('source') == 'cross'),
+                   'price': sum(1 for g in _expectation_gaps if g.get('source') == 'price')},
+    'counts': {'gaps': len(_expectation_gaps), 'trades': len(_candidates),
+               'catalysts': len(_catalysts), 'bets': len(_drv_counts),
+               'alerts': 0, 'universe': len(_universe), 'valid': len(_by_key)},
+    'method': ('v5 全市场扫描: ' + str(len(_universe)) + ' 个跨资产代理由序列现算动量/分位/z/波动, '
+               '四条规则(动量领跑/超卖反转/波动压缩/相关性断裂)生成候选；评分=信号×'
+               + _radar_fmt(WEIGHTS.get('signal', 0), 2) + '+稀缺×'
+               + _radar_fmt(WEIGHTS.get('breadth', 0), 2) + '+非对称×'
+               + _radar_fmt(WEIGHTS.get('asymmetry', 0), 2) + '+新鲜度×'
+               + _radar_fmt(WEIGHTS.get('freshness', 0), 2) + '+流动性×'
+               + _radar_fmt(WEIGHTS.get('liquidity', 0), 2)
+               + '。候选进入 trade_radar_ledger.json 台账, 到期按同一序列结算命中/证伪。'
+               + '不构成投资建议。'),
+}
+print('[gen_datajs] tradeRadar v5 OK (candidates=%d, pairs=%d, resolved=%d, gate=%s)'
+      % (len(_candidates), sum(1 for p in _pair_rows if p['triggered']), len(_all_resolved), _liq_gate),
+      file=sys.stderr, flush=True)
 print('[gen_datajs] tradeRadar section OK (gaps=%d, trades=%d)' % (DATA['tradeRadar']['counts']['gaps'], DATA['tradeRadar']['counts']['trades']), file=sys.stderr, flush=True)
 
 # ====== AI 产业链 (Jensen 黄仁勋五层蛋糕) ======
@@ -5568,19 +5814,11 @@ for _r in _cftc_rows:
             'driver': 'cftc_long_unwind', 'source': 'cftc_positioning',
             'falsifyRules': [], 'symbol': 'cftc',
         })
-# 合并进交易雷达 (在 tradeRadar 生成后)
+# CFTC 拥挤信号独立展示: 它来自持仓周报, 与日度价格扫描不同源、不同频率,
+# 不混入 v5 评分候选与预测台账(否则会用不同采样频率的入场价结算, 制造假命中率)。
 if _cftc_trades:
-    _tr_trades = DATA.get('tradeRadar', {}).get('trades', [])
-    _existing = {t.get('asset') for t in _tr_trades}
-    for _ct in _cftc_trades:
-        if _ct['asset'] not in _existing:
-            _tr_trades.append(_ct)
-    DATA['tradeRadar']['trades'] = _tr_trades
-    # 更新 counts
-    if 'counts' in DATA['tradeRadar']:
-        DATA['tradeRadar']['counts']['trades'] = len(_tr_trades)
-        DATA['tradeRadar']['counts']['bets'] = DATA['tradeRadar']['counts'].get('bets', 0) + len(_cftc_trades)
-    print(f'[marketPositioning] CFTC 拥挤反转信号 → 交易雷达 +{len(_cftc_trades)} 候选', file=sys.stderr, flush=True)
+    DATA['tradeRadar']['positioningSignals'] = _cftc_trades
+    print(f'[marketPositioning] CFTC 拥挤反转信号 → 交易雷达独立面板 {len(_cftc_trades)} 条', file=sys.stderr, flush=True)
 
 print('[gen_datajs] marketPositioning section OK', file=sys.stderr, flush=True)
 

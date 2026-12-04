@@ -30,7 +30,7 @@ const SECTION_CONFIG = {
   crypto:     { title: '加密货币',   subtitle: 'Crypto · BTC/ETH/ETF/比率' },
   ai:         { title: 'AI产业链',   subtitle: 'AI Chain · 五层蛋糕价值挖掘' },
   signal:     { title: '矛盾信号',   subtitle: 'Signal · 主导矛盾/领先确认/交叉验证' },
-  tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 预期差扫描 + 全品类映射' },
+  tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 全市场跨资产扫描 + 滚动预测台账' },
   positioning: { title: '市场定位',   subtitle: 'Positioning · 谁在动/定价到什么程度' },
   recession:  { title: '衰退信号',   subtitle: 'Recession · 7项先行指标交叉验证' },
   risk:       { title: '风险总览',   subtitle: 'Risk · 9板块加权聚合风险评分' }
@@ -3563,249 +3563,194 @@ function renderPositioning(c) {
 
 // ===== 交易机会雷达: 预期差扫描 + 全品类映射 =====
 function renderTradeRadar(c) {
-  const d = DATA.tradeRadar;
-  if (!d) { c.innerHTML = '<div class="loading">交易雷达数据加载中...</div>'; return; }
-  const GAP_TYPE = {
-    policy:      { label: '政策路径差',   color: '#185fa5', bg: '#e6f1fb' },
-    surprise:    { label: '数据预期差',   color: '#0f6e56', bg: '#e1f5ee' },
-    divergence:  { label: '价格背离',     color: '#854f0b', bg: '#faeeda' },
-    percentile:  { label: '分位极端',     color: '#a32d2d', bg: '#fcebeb' },
-    transmission:{ label: '传导断裂',     color: '#993c1d', bg: '#faece7' }
-  };
-  const DIR = {
-    long_gold: { t: '利多黄金', c: '#0f6e56' }, long_2y: { t: '利多短端利率', c: '#0f6e56' },
-    short_2y:  { t: '利空短端', c: '#a32d2d' }, long_bond: { t: '利多长债', c: '#0f6e56' },
-    short_vol: { t: '利空波动率', c: '#185fa5' }, short_hy: { t: '利空信用', c: '#a32d2d' },
-    neutral:   { t: '双向待确认', c: '#5f5e5a' }
-  };
+  const d = DATA.tradeRadar || {};
+  const f = function (v, n, s) { n = n === undefined ? 2 : n; s = s || ''; return (v === null || v === undefined || !isFinite(v)) ? '—' : Number(v).toFixed(n) + s; };
+  const pct = function (v, n) { n = n === undefined ? 1 : n; return (v === null || v === undefined || !isFinite(v)) ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(n) + '%'; };
+  const esc = function (x) { return String(x === undefined || x === null ? '' : x).replace(/"/g, '&quot;'); };
+  const posCls = function (v) { return (v === null || v === undefined || !isFinite(v)) ? '#6b7280' : (v > 0 ? '#a32d2d' : (v < 0 ? '#0f6e56' : '#5f5e5a')); };
   let h = '';
+  const gate = d.liquidityGate || {};
+  const cnt = d.counts || {};
+  const tr = d.trackRecord || {};
+  const gateColor = gate.status === 'red' ? '#a32d2d' : (gate.status === 'yellow' ? '#854f0b' : '#0f6e56');
+  const gateBg = gate.status === 'red' ? '#fcebeb' : (gate.status === 'yellow' ? '#faeeda' : '#e6f6ee');
 
-  h += '<div style="margin:6px 0 18px;padding:16px 20px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;" title="' + (d.method || '') + '">'
-    + '<div style="font-size:13px;font-weight:500;color:#2c2c2a;margin-bottom:6px;">扫描结果 · ' + (d.counts ? (d.counts.gaps + ' 个预期差 / ' + d.counts.trades + ' 个候选 / ' + d.counts.bets + ' 个独立赌注') : '') + '</div>'
+  h += '<div style="margin:6px 0 16px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;" title="' + esc(d.method || '') + '">'
+    + '<div style="font-size:13px;font-weight:500;color:#2c2c2a;margin-bottom:6px;">全市场扫描 · ' + f(cnt.valid, 0) + '/' + f(cnt.universe, 0) + ' 个标的有效 · ' + f(cnt.trades, 0) + ' 个数值驱动候选 · 数据日 ' + (d.asOf || '—') + '</div>'
     + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + (d.summary || '') + '</div>'
-    + '</div>';
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;">'
+    + '<span style="padding:3px 10px;border-radius:12px;font-size:11px;background:' + gateBg + ';color:' + gateColor + ';">流动性闸门：' + (gate.label || '—') + '</span>'
+    + '<span style="padding:3px 10px;border-radius:12px;font-size:11px;background:#eeedfe;color:#3c3489;">台账已结算 ' + f(tr.resolved, 0) + ' 笔</span>'
+    + '<span style="padding:3px 10px;border-radius:12px;font-size:11px;background:#e6f1fb;color:#0c447c;">命中率 ' + f(tr.hitRate, 1, '%') + '</span>'
+    + '<span style="padding:3px 10px;border-radius:12px;font-size:11px;background:#fcebeb;color:#a32d2d;">证伪率 ' + f(tr.falsifyRate, 1, '%') + '</span>'
+    + '</div></div>';
 
-  // ===== 唯一主线 (The One) — 决策漏斗输出 =====
-  const theOne = d.theOne;
-  if (theOne) {
-    const tSideCls = theOne.side.indexOf('做空') >= 0 || theOne.side.indexOf('回避') >= 0 || theOne.side.indexOf('卖出') >= 0 ? '#a32d2d' : '#0f6e56';
-    const tAsym = theOne.asymmetry || { score: 3 };
-    h += '<div style="margin:0 0 14px;padding:16px 20px;border-radius:12px;background:#15131f;color:#fff;border:1px solid #3a2f6b;">'
-      + '<div style="font-size:11px;color:#b9a8ff;letter-spacing:.5px;margin-bottom:6px;">唯一主线 · THE ONE (决策漏斗收敛) · 驱动主题: ' + (theOne.driver || '—') + '</div>'
-      + '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">'
-      + '<span style="font-size:16px;font-weight:600;">' + theOne.asset + '</span>'
-      + '<span style="padding:2px 12px;border-radius:14px;font-size:12px;font-weight:600;background:' + tSideCls + '33;color:#fff;">' + theOne.side + '</span>'
-      + '<span style="font-size:11px;color:#cfc7e6;">非对称性 ' + tAsym.score + '/5</span>'
-      + '<span style="font-size:11px;color:#cfc7e6;">' + (theOne.confidence === 'high' ? '高置信' : '中置信') + '</span>'
+  if (gate.status === 'red') {
+    h += '<div style="margin:0 0 14px;padding:12px 16px;border-radius:10px;background:#fcebeb;border:1px solid #e24b4a;color:#791f1f;font-size:12px;line-height:1.7;">'
+      + '<b>流动性红灯 · 冻结阀触发</b>：本轮不生成新候选，已有 L1 偏离应回到基线。LPI ' + f(gate.lpi, 1)
+      + '、SOFR−IORB ' + f(gate.sofrIorb, 0, 'bp') + '、NFCI ' + f(gate.nfci, 2) + '。</div>';
+  }
+
+  const top = d.theOne;
+  if (top) {
+    const dirColor = top.direction === 'long' ? '#a32d2d' : '#0f6e56';
+    h += '<div style="margin:0 0 14px;padding:14px 18px;border-radius:12px;background:#15131f;color:#fff;border:1px solid #3a2f6b;">'
+      + '<div style="font-size:11px;color:#b9a8ff;margin-bottom:6px;">当前最高分 · 每日由数据重算，不等于推荐 · 规则 ' + esc(top.ruleLabel || '') + '</div>'
+      + '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px;">'
+      + '<span style="font-size:16px;font-weight:600;">' + esc(top.name) + '</span>'
+      + '<span style="padding:2px 10px;border-radius:14px;font-size:12px;background:' + dirColor + '33;color:#fff;">' + (top.direction === 'long' ? '做多' : '做空') + '</span>'
+      + '<span style="font-size:11px;color:#cfc7e6;">评分 ' + f(top.score, 1) + '/100 · 持有 ' + f(top.horizonDays, 0) + ' 日 · 入场 ' + f(top.entry, 2) + '</span>'
       + '</div>'
-      + '<div style="font-size:12px;line-height:1.7;color:#cfc7e6;">' + (theOne.bet || theOne.thesis || '') + '</div>'
-      + '<div style="font-size:11px;color:#9ca3af;margin-top:8px;">入场催化剂: ' + theOne.trigger + '</div>'
-      + '</div>';
-    const sats = d.satellites || [];
-    if (sats.length) {
-      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">'
-        + sats.map(function (s) {
-            const sc = s.side.indexOf('做空') >= 0 ? '#a32d2d' : '#0f6e56';
-            return '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:8px 14px;font-size:12px;">卫星: <b style="color:#1a1d29;">' + s.asset + '</b> <span style="color:' + sc + ';">' + s.side + '</span> <span style="color:#9ca3af;">(' + (s.driver || '—') + ')</span></div>';
-          }).join('')
-        + '</div>';
-    }
-  }
-
-  // ===== 证伪警报 =====
-  const falerts = d.falsifyAlerts || [];
-  if (falerts.length) {
-    h += '<div style="margin:0 0 14px;padding:12px 16px;border-radius:10px;background:#fcebeb;border:1px solid #e24b4a;">'
-      + '<div style="font-size:12px;font-weight:600;color:#a32d2d;margin-bottom:6px;">⚠ ' + falerts.length + ' 条证伪警报 — 假设已被数据证伪, 建议平仓</div>'
-      + falerts.map(function (a) {
-          return '<div style="font-size:12px;color:#791f1f;line-height:1.6;">· ' + a.trade + ': ' + a.desc + ' (当前 ' + a.current + ')</div>';
-        }).join('')
+      + '<div style="font-size:12px;color:#cfc7e6;line-height:1.7;">' + esc(top.thesis || '') + '</div>'
+      + '<div style="font-size:11px;color:#9ca3af;margin-top:7px;">触发：' + esc(top.trigger || '') + '　｜　证伪：' + esc(top.falsify || '') + '</div>'
       + '</div>';
   }
 
-  // ===== 独立性审计 + 组合赌注 =====
-  const ind = d.independence;
-  if (ind) {
-    const indCls = ind.effectiveBets < (d.trades || []).length ? '#a32d2d' : '#0f6e56';
-    let indHtml = '<div style="margin:0 0 14px;padding:10px 16px;border-radius:10px;background:' + (ind.effectiveBets < (d.trades || []).length ? '#fcebeb' : '#e6f6ee') + ';border:1px solid ' + indCls + ';">'
-      + '<div style="font-size:12px;font-weight:600;color:' + indCls + ';">独立性审计: ' + (d.counts ? d.counts.bets : '') + ' 个独立赌注 — ' + ind.note + '</div>';
-    // 组合净暴露 (你整体在赌什么)
-    const pe = ind.portfolioExposure || [];
-    if (pe.length) {
-      indHtml += '<div style="margin-top:8px;font-size:11px;font-weight:600;color:#5f5e5a;">你整个组合底层在赌: </div>'
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">'
-        + pe.map(function (p) {
-            const isNeg = p.net < 0;
-            const w = Math.min(Math.abs(p.net) / 4 * 100, 100);
-            const col = isNeg ? '#a32d2d' : '#0f6e56';
-            const dirTxt = isNeg ? '反向' : '';
-            return '<div style="flex:1;min-width:120px;text-align:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:6px 4px;">'
-              + '<div style="font-size:11px;color:#374151;">' + p.label + (dirTxt ? ' <span style="color:' + col + '">' + dirTxt + '</span>' : '') + '</div>'
-              + '<div style="height:5px;background:#eef0f4;border-radius:3px;margin:4px 0;overflow:hidden;"><div style="height:100%;width:' + w + '%;background:' + col + ';border-radius:3px;"></div></div>'
-              + '<div style="font-size:12px;font-weight:600;color:' + col + ';">' + (p.net > 0 ? '+' : '') + p.net + '</div></div>';
-          }).join('')
-        + '</div>';
-    }
-    // 跨候选重复表达警告
-    const dup = ind.dupPairs || [];
-    if (dup.length) {
-      indHtml += '<div style="margin-top:8px;background:#fff3f3;border:1px solid #f7c1c1;border-radius:8px;padding:7px 10px;">'
-        + dup.map(function (x) {
-            return '<div style="font-size:11px;color:#a32d2d;line-height:1.6;">⚠ ' + x.a + ' ↔ ' + x.b + '：' + x.hint + '</div>';
-          }).join('')
-        + '</div>';
-    }
-    indHtml += '</div>';
-    h += indHtml;
-  }
-
-  // ===== Tier A 价格隐含信号 =====
-  const pi = d.priceImplied;
-  if (pi) {
-    const corrFmt = function (v) { return v == null ? '—' : v.toFixed(2); };
-    h += '<div style="margin:0 0 14px;padding:12px 16px;border-radius:10px;background:#e6f1fb;border:1px solid #185fa5;">'
-      + '<div style="font-size:12px;font-weight:600;color:#0c447c;margin-bottom:6px;">Tier A · 价格隐含信号（市场真金白银的表达，与基本面判断隔离）</div>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
-      + '<span class="pi-chip" style="background:#fff;border:1px solid #b5d4f4;border-radius:14px;padding:3px 10px;font-size:11px;color:#0c447c;">金-实际利率 60日相关 ' + corrFmt(pi.goldRealCorr) + (pi.goldRealCorr != null && pi.goldRealCorr > -0.25 ? ' (脱钩)' : ' (锚定)') + '</span>'
-      + '<span class="pi-chip" style="background:#fff;border:1px solid #b5d4f4;border-radius:14px;padding:3px 10px;font-size:11px;color:#0c447c;">股-债 60日相关 ' + corrFmt(pi.stockBondCorr) + (pi.stockBondCorr != null && pi.stockBondCorr > 0 ? ' (贴现率冲击)' : ' (增长/避险)') + '</span>'
-      + '<span class="pi-chip" style="background:#fff;border:1px solid #b5d4f4;border-radius:14px;padding:3px 10px;font-size:11px;color:#0c447c;">金-美元相关 ' + corrFmt(pi.goldUsdCorr) + '</span>'
-      + '<span class="pi-chip" style="background:#fff;border:1px solid #b5d4f4;border-radius:14px;padding:3px 10px;font-size:11px;color:#0c447c;">隐含-实现波动差 ' + (pi.vixImplRealGap == null ? '—' : pi.vixImplRealGap.toFixed(1) + 'pt') + (pi.vixImplRealGap != null && pi.vixImplRealGap > 3 ? ' (错价)' : ' (定价合理)') + '</span>'
-      + '<span class="pi-chip" style="background:#fff;border:1px solid #b5d4f4;border-radius:14px;padding:3px 10px;font-size:11px;color:#0c447c;">曲线斜率 ' + pi.curveSlope + 'bp</span>'
-      + '</div></div>';
-  }
-
-  // 预期差扫描器
-  h += sectionH('预期差扫描器', '市场定价 − 基本面/模型判断 → 概率优势的来源');
-  const gaps = d.expectationGaps || [];
-  if (!gaps.length) {
-    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#6b7280;font-size:13px;">当前未扫描到显著预期差——市场定价与基本面大体一致, 低矛盾状态, 等待新的数据/事件打破平衡。</div>';
+  h += sectionH('今日候选 · 评分与证伪', '每个候选都有入场触发、数值证伪线和到期日；评分只排序，不构成仓位授权');
+  const cands = d.candidates || [];
+  if (!cands.length) {
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#6b7280;font-size:13px;">本轮无候选：或数据不足，或流动性红灯冻结。</div>';
   } else {
-    gaps.forEach(function (g) {
-      const t = GAP_TYPE[g.type] || GAP_TYPE.transmission;
-      const dr = DIR[g.direction] || DIR.neutral;
-      const confBg = g.confidence === 'high' ? '#fde2e2' : (g.confidence === 'mid' ? '#fdf3e2' : '#e6f6ee');
-      const confFg = g.confidence === 'high' ? '#c0392b' : (g.confidence === 'mid' ? '#b45309' : '#1d9e75');
-      h += '<div style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid ' + t.color + ';border-radius:10px;padding:12px 16px;margin-bottom:10px;">'
-        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
-        + '<span style="display:inline-block;padding:2px 9px;border-radius:14px;font-size:11px;font-weight:600;background:' + t.bg + ';color:' + t.color + ';">' + t.label + '</span>'
-        + '<span style="font-size:13px;font-weight:600;color:#1a1d29;">' + g.title + '</span>'
-        + '<span style="display:inline-block;padding:2px 9px;border-radius:14px;font-size:11px;font-weight:600;background:' + dr.c + '22;color:' + dr.c + ';">' + dr.t + '</span>'
-        + '<span style="display:inline-block;padding:2px 9px;border-radius:14px;font-size:11px;font-weight:600;background:' + confBg + ';color:' + confFg + ';">' + (g.confidence === 'high' ? '高置信' : g.confidence === 'mid' ? '中置信' : '低置信') + '</span>'
-        + '<span style="font-size:11px;color:#9ca3af;">[' + g.category + ']</span>'
-        + '</div>'
-        + '<div style="font-size:12px;color:#6b7280;line-height:1.7;margin-top:6px;" title="' + String(g.detail || '').replace(/"/g, '&quot;') + '">' + ((g.detail || '').length > 90 ? g.detail.slice(0, 90) + '…' : g.detail) + '</div>'
-        + '</div>';
-    });
-  }
-
-  // 全品类交易映射 (可折叠假设卡片: 摘要行 + 展开详情)
-  h += sectionH('全品类交易映射', '每个候选 = 一个可下注的假设: 主观概率(证据平衡) + 非对称性 + 证伪退出 · 点击展开 · 不构成投资建议');
-  const trades = d.trades || [];
-  if (!trades.length) {
-    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#6b7280;font-size:13px;">当前无规则触发的交易候选。</div>';
-  } else {
-    trades.forEach(function (t) {
-      const sideCls = t.side.indexOf('做空') >= 0 || t.side.indexOf('回避') >= 0 || t.side.indexOf('卖出') >= 0 ? '#a32d2d' : '#0f6e56';
-      const confTxt = t.confidence === 'high' ? '高置信' : (t.confidence === 'mid' ? '中置信' : '低置信');
-      const confBg = t.confidence === 'high' ? '#fde2e2' : (t.confidence === 'mid' ? '#fdf3e2' : '#e6f6ee');
-      const confFg = t.confidence === 'high' ? '#c0392b' : (t.confidence === 'mid' ? '#b45309' : '#1d9e75');
-      const asym = t.asymmetry || { score: 3, note: '' };
-      const asymCls = asym.score >= 4 ? '#0f6e56' : (asym.score === 3 ? '#854f0b' : '#a32d2d');
-      const asymBg = asym.score >= 4 ? '#e1f5ee' : (asym.score === 3 ? '#faeeda' : '#fcebeb');
-      const asymLabel = asym.score >= 4 ? '凸性' : (asym.score === 3 ? '中性' : '⚠负凸');
-      const falsifyRaw = t.falsify;
-      const falsify = Array.isArray(falsifyRaw) ? falsifyRaw : (falsifyRaw ? [falsifyRaw] : []);
-      const evFor = t.evidenceFor || [];
-      const evAg = t.evidenceAgainst || [];
-      // 摘要行 (默认显示)
-      const srcTag = t.source === 'cftc_positioning' ? '<span style="margin-left:6px;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#eeedfe;color:#3c3489;">CFTC 定位</span>' : (t.source === 'ai_chain' ? '<span style="margin-left:6px;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#fbeaf0;color:#993556;">AI 链条</span>' : '');
-      const mainTag = (theOne && t.asset === theOne.asset) ? '<span style="margin-left:6px;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#15131f;color:#b9a8ff;">⭐ 主线</span>' : '';
-      const summaryHtml = '<span style="font-size:13px;font-weight:600;color:#1a1d29;">' + t.asset + '</span>' + mainTag + srcTag
-        + '<span style="margin-left:8px;padding:1px 9px;border-radius:12px;font-size:11px;font-weight:600;background:' + sideCls + '22;color:' + sideCls + ';">' + t.side + '</span>'
-        + '<span style="margin-left:6px;padding:1px 9px;border-radius:12px;font-size:11px;font-weight:600;background:' + asymBg + ';color:' + asymCls + ';">非对称 ' + asym.score + '/5 ' + asymLabel + '</span>'
-        + '<span style="margin-left:6px;padding:1px 9px;border-radius:12px;font-size:11px;font-weight:600;background:' + confBg + ';color:' + confFg + ';">' + confTxt + '</span>';
-      // 展开详情 (精简: bet 已含核心论点, 证据/反证/证伪各限前2条)
-      const bodyHtml = '<div style="padding:10px 4px 2px;">'
-        + (t.bet ? '<div style="font-size:12px;font-weight:600;color:#15131f;background:#f1eefc;border-left:3px solid #534ab7;border-radius:6px;padding:7px 10px;margin-bottom:8px;line-height:1.6;">底层赌注: ' + t.bet + '</div>' : '<div style="font-size:12px;color:#374151;line-height:1.7;margin-bottom:8px;">' + (t.thesis || '') + '</div>')
-        + (asym.note ? '<div style="font-size:11px;color:' + asymCls + ';line-height:1.6;margin-bottom:8px;">非对称性解读: ' + asym.note + '</div>' : '')
-        + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">'
-        + '<div style="background:#e6f6ee;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;font-weight:600;color:#0f6e56;margin-bottom:4px;">支持证据' + (evFor.length > 2 ? ' (前2)' : '') + '</div>'
-        + (evFor.slice(0, 2).map(function (e) { return '<div style="font-size:11px;color:#0f6e56;line-height:1.5;">· ' + e + '</div>'; }).join('') || '<div style="font-size:11px;color:#0f6e56;">—</div>')
-        + '</div>'
-        + '<div style="background:#fcebeb;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;font-weight:600;color:#a32d2d;margin-bottom:4px;">反对证据' + (evAg.length > 2 ? ' (前2)' : '') + '</div>'
-        + (evAg.slice(0, 2).map(function (e) { return '<div style="font-size:11px;color:#a32d2d;line-height:1.5;">· ' + e + '</div>'; }).join('') || '<div style="font-size:11px;color:#a32d2d;">—</div>')
-        + '</div></div>'
-        + '<div style="background:#fff3f3;border:1px solid #f7c1c1;border-radius:8px;padding:8px 10px;margin-bottom:8px;">'
-        + '<div style="font-size:11px;font-weight:600;color:#a32d2d;margin-bottom:4px;">证伪退出（触发即假设错误 → 平仓）' + (falsify.length > 2 ? ' (前2)' : '') + '</div>'
-        + (falsify.slice(0, 2).map(function (f) { return '<div style="font-size:11px;color:#a32d2d;line-height:1.5;">· ' + f + '</div>'; }).join('') || '<div style="font-size:11px;color:#a32d2d;">—</div>')
-        + '</div>'
-        + '<div style="font-size:11px;color:#854f0b;">入场催化剂: ' + t.trigger + '</div>'
-        + '</div>';
-      h += '<details class="trade-details" style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid ' + sideCls + ';border-radius:10px;padding:10px 14px;margin-bottom:10px;">'
-        + '<summary style="cursor:pointer;list-style:none;outline:none;">'
-        + '<span style="font-size:11px;color:#9ca3af;margin-right:6px;">▸</span>' + summaryHtml
-        + '</summary>' + bodyHtml + '</details>';
-    });
-  }
-  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">数据截至 ' + (d.asOf || '') + ' · 预期差是概率优势而非确定信号: 单次数据是噪音, 连续同向 surprise 才是系统性定价错误; 分歧大时等催化剂, 赔率好时再下注。</div>';
-
-  // ===== 催化剂日历 =====
-  const cats = d.catalystCalendar || [];
-  if (cats.length) {
-    h += sectionH('催化剂日历', '未来数据/FOMC 发布 → 收敛或扩大哪个预期差');
-    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>日期</th><th>事件</th><th>影响预期差</th><th>方向含义</th></tr></thead><tbody>';
-    cats.forEach(function (c) {
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>标的</th><th>方向</th><th>规则</th><th>评分</th><th>持有</th><th>入场</th><th>证伪线（距离）</th><th>触发 / 证据</th></tr></thead><tbody>';
+    cands.forEach(function (t, i) {
+      const dc = t.direction === 'long' ? '#a32d2d' : '#0f6e56';
+      const sc = t.score >= 72 ? '#a32d2d' : (t.score >= 55 ? '#854f0b' : '#0f6e56');
+      const ev = (t.evidenceFor || []).join('；');
       h += '<tr>'
-        + '<td style="white-space:nowrap;font-weight:600;color:#185fa5;">' + c.date + (c.importance === 'high' ? ' <span style="color:#e24b4a;font-size:11px;">★</span>' : '') + '</td>'
-        + '<td style="font-weight:500;color:#1a1d29;">' + c.event + '</td>'
-        + '<td style="font-size:12px;color:#854f0b;">' + (c.gapTitle ? c.gapTitle : c.gapId) + '</td>'
-        + '<td style="font-size:12px;color:#374151;line-height:1.6;">' + c.effect + '</td>'
+        + '<td style="color:#9ca3af;">' + (i + 1) + '</td>'
+        + '<td style="font-weight:600;color:#1a1d29;">' + esc(t.name) + '<div style="font-size:10px;color:#9ca3af;">' + esc(t.class) + (t.symbol ? ' · ' + esc(t.symbol) : '') + '</div></td>'
+        + '<td style="color:' + dc + ';font-weight:600;">' + (t.direction === 'long' ? '做多' : '做空') + '</td>'
+        + '<td style="font-size:11px;color:#5f5e5a;">' + esc(t.ruleLabel || t.rule) + '</td>'
+        + '<td style="font-weight:600;color:' + sc + ';">' + f(t.score, 1) + '</td>'
+        + '<td>' + f(t.horizonDays, 0) + '日</td>'
+        + '<td>' + f(t.entry, 2) + '</td>'
+        + '<td style="font-size:11px;color:#a32d2d;">' + f(t.falsifyPrice, 2) + '（' + pct(t.distancePct, 2) + '）</td>'
+        + '<td style="font-size:11px;color:#374151;line-height:1.6;" title="' + esc(ev) + '">' + esc(t.trigger || '') + '<div style="color:#6b7280;">' + esc(ev.slice(0, 46)) + (ev.length > 46 ? '…' : '') + '</div></td>'
         + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:6px;">评分拆分：' + esc(cands[0].ruleLabel || '') + ' 等 5 项加权（信号 35% / 稀缺 20% / 非对称 25% / 新鲜度 10% / 流动性 10%）。证伪线均为价格或相关性数值，到期按同一序列结算。</div>';
+  }
+
+  h += sectionH('跨资产相关性断裂', '20 日相关与 120 日基线反号且断裂 ≥ 阈值 → 相对价值候选');
+  const pairs = d.pairs || [];
+  if (!pairs.length) {
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;color:#6b7280;font-size:12px;">当前无可用配对序列。</div>';
+  } else {
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;">';
+    pairs.forEach(function (p) {
+      const on = p.triggered;
+      h += '<div style="background:#fff;border:1px solid ' + (on ? '#e24b4a' : '#e5e7eb') + ';border-left:4px solid ' + (on ? '#a32d2d' : '#9ca3af') + ';border-radius:10px;padding:9px 12px;">'
+        + '<div style="font-size:12px;font-weight:600;color:#1a1d29;">' + esc(p.label) + (on ? ' <span style="font-size:10px;color:#a32d2d;">已触发</span>' : '') + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.7;margin-top:3px;">20日 ' + f(p.corr20, 2) + ' ｜ 120日 ' + f(p.corr120, 2) + '<br>断裂幅度 ' + f(p.break, 2) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  h += sectionH('预测台账 · 滚动校准', '候选入场即登记，到期用同一序列结算；未触发不计分，证伪必须留痕');
+  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin-bottom:10px;">'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px;">'
+    + [['已结算', f(tr.resolved, 0)], ['命中', f(tr.hits, 0)], ['命中率', f(tr.hitRate, 1, '%')],
+       ['证伪', f(tr.falsified, 0)], ['证伪率', f(tr.falsifyRate, 1, '%')],
+       ['平均到期收益', pct(tr.avgReturnPct, 2)], ['待结算', f(tr.pending, 0)]]
+      .map(function (x) { return '<span style="padding:4px 10px;border-radius:8px;background:#f7f8fa;font-size:11px;color:#5f5e5a;">' + x[0] + ' <b style="color:#1a1d29;">' + x[1] + '</b></span>'; }).join('')
+    + '</div>';
+  const bks = tr.byBucket || [];
+  if (bks.length) {
+    h += '<div style="font-size:11px;color:#5f5e5a;margin-bottom:5px;">按入场评分分组（检验评分是否真有区分度）</div>'
+      + bks.map(function (b) {
+        return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;">'
+          + '<span style="width:52px;color:#374151;">' + esc(b.bucket) + '</span>'
+          + '<div style="flex:1;height:7px;background:#eef0f4;border-radius:4px;overflow:hidden;"><div style="height:100%;width:' + Math.min(100, Math.max(0, b.hitRate)) + '%;background:' + (b.bucket === '高分组' ? '#a32d2d' : '#185fa5') + ';"></div></div>'
+          + '<span style="width:130px;text-align:right;color:#6b7280;">' + f(b.hitRate, 1, '%') + ' · ' + pct(b.avgReturn, 2) + ' · n=' + f(b.n, 0) + '</span></div>';
+      }).join('');
+  } else {
+    h += '<div style="font-size:11px;color:#9ca3af;">台账积累中：首批候选到期后显示分组校准。</div>';
+  }
+  h += '</div>';
+  const rec = tr.recent || [];
+  if (rec.length) {
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>登记日</th><th>标的</th><th>方向</th><th>入场分</th><th>结果</th><th>到期收益</th><th>证伪</th></tr></thead><tbody>';
+    rec.forEach(function (r) {
+      const oc = r.outcome === 'hit' ? '#0f6e56' : (r.outcome === 'falsified' ? '#791f1f' : '#a32d2d');
+      const ot = r.outcome === 'hit' ? '兑现' : (r.outcome === 'falsified' ? '证伪' : '未兑现');
+      h += '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.name) + '</td><td>' + (r.direction === 'long' ? '多' : '空') + '</td><td>' + f(r.score, 1) + '</td>'
+        + '<td style="color:' + oc + ';font-weight:600;">' + ot + '</td><td style="color:' + posCls(r.returnPct) + ';">' + pct(r.returnPct, 2) + '</td>'
+        + '<td>' + (r.falsified ? '是' : '否') + '</td></tr>';
     });
     h += '</tbody></table></div>';
   }
 
-  // ===== AI 链条估值预期差 =====
-  const av = d.aiValuation;
-  if (av && av.stats && av.stats.count) {
-    h += sectionH('AI 链条估值预期差', '板块整体估值 vs 盈利增速 · PEG 高低估扫描');
-    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:12px;color:#374151;line-height:1.7;">'
-      + av.summary + '</div>';
-    h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">';
-    const valCard = function (title, list, color, isOver) {
-      if (!list || !list.length) return '<div><div style="font-size:12px;font-weight:600;color:' + color + ';margin-bottom:6px;">' + title + ' · 无</div></div>';
-      let rows = list.map(function (x) {
-        const peg = x.peg != null ? x.peg.toFixed(1) : '—';
-        const fpe = x.fwdPe != null ? x.fwdPe.toFixed(0) + 'x' : '—';
-        const rg = x.revGrowth != null ? x.revGrowth + '%' : '—';
-        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#fafafa;border-radius:8px;margin-bottom:6px;border-left:3px solid ' + color + ';">'
-          + '<div><span style="font-size:13px;font-weight:600;color:#1a1d29;">' + x.name + '</span>'
-          + '<span style="font-size:11px;color:#9ca3af;"> ' + x.ticker + ' · ' + x.layer + '</span></div>'
-          + '<div style="font-size:11px;color:#6b7280;white-space:nowrap;">PEG ' + peg + ' · FwdPE ' + fpe + ' · 增速 ' + rg + '</div></div>';
-      }).join('');
-      return '<div><div style="font-size:12px;font-weight:600;color:' + color + ';margin-bottom:6px;">' + title + ' (' + list.length + ')</div>' + rows + '</div>';
-    };
-    h += valCard('⚠ 高估候选', av.overvalued, '#a32d2d', true);
-    h += valCard('✓ 低估候选', av.undervalued, '#0f6e56', false);
-    h += '</div>';
-    // 注: AI 交易机会已合并进上方"全品类交易映射" (带 AI 链条 tag), 不再重复渲染
+  h += sectionH('全市场扫描覆盖', '所有标的的横截面读数；样本不足或数据陈旧的标的不参与候选生成');
+  const uni = (d.universe || []).slice().sort(function (a, b) {
+    const x = String(a.class || ''), y = String(b.class || '');
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
+  if (uni.length) {
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>类别</th><th>标的</th><th>5日</th><th>21日</th><th>63日</th><th>90日z</th><th>252日分位</th><th>实现波动</th><th>状态</th></tr></thead><tbody>';
+    uni.forEach(function (u) {
+      const grade = !u.valid ? '#9ca3af' : (u.ageDays > 7 ? '#a32d2d' : '#1a1d29');
+      h += '<tr><td style="font-size:11px;color:#6b7280;">' + esc(u.class) + '</td>'
+        + '<td style="font-weight:500;color:' + grade + ';">' + esc(u.name) + (u.symbol ? '<span style="font-size:10px;color:#9ca3af;"> ' + esc(u.symbol) + '</span>' : '') + '</td>'
+        + '<td style="color:' + posCls(u.r5) + ';">' + pct(u.r5) + '</td>'
+        + '<td style="color:' + posCls(u.r21) + ';">' + pct(u.r21) + '</td>'
+        + '<td style="color:' + posCls(u.r63) + ';">' + pct(u.r63) + '</td>'
+        + '<td>' + f(u.z, 2) + '</td><td>' + f(u.pctl, 0) + '</td><td>' + f(u.vol, 1, '%') + '</td>'
+        + '<td style="font-size:11px;color:' + grade + ';">' + (!u.valid ? '样本不足 ' + f(u.points, 0) : (u.ageDays > 7 ? '滞后 ' + f(u.ageDays, 0) + ' 日' : '正常')) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
   }
 
-  // ===== 交易日志 (localStorage) =====
-  h += sectionH('交易日志与复盘', '记录假设 → 主观概率 → 证伪 → 复盘 (本地存储)');
+  const cats = d.catalystCalendar || [];
+  if (cats.length) {
+    h += sectionH('事件窗口', '从 events.json 与 economic_releases.json 动态读取，不写死日期');
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>日期</th><th>事件</th><th>验证含义</th></tr></thead><tbody>';
+    cats.forEach(function (x) {
+      h += '<tr><td style="white-space:nowrap;color:#185fa5;font-weight:600;">' + esc(x.date) + '</td><td>' + esc(x.event) + '</td><td style="font-size:12px;color:#374151;">' + esc(x.effect) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+
+  const ps = d.positioningSignals || [];
+  if (ps.length) {
+    h += sectionH('持仓拥挤信号 · 独立来源', 'CFTC 周报，与日度价格扫描不同源，不进入评分台账');
+    ps.forEach(function (p) {
+      h += '<div style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid #534ab7;border-radius:10px;padding:10px 14px;margin-bottom:8px;">'
+        + '<div style="font-size:12px;font-weight:600;color:#1a1d29;">' + esc(p.asset) + ' <span style="color:#534ab7;">' + esc(p.side) + '</span></div>'
+        + '<div style="font-size:11px;color:#6b7280;line-height:1.7;margin-top:4px;">' + esc(p.thesis || '') + '</div>'
+        + '<div style="font-size:11px;color:#a32d2d;margin-top:4px;">证伪：' + esc(p.falsify || '') + '</div></div>';
+    });
+  }
+
+  const av = d.aiValuation;
+  if (av && av.stats && av.stats.count) {
+    h += sectionH('AI 链条估值子扫描', '策展宇宙（44 家），独立于日度全市场扫描，不参与候选评分');
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;margin-bottom:10px;font-size:12px;color:#374151;line-height:1.7;">' + esc(av.summary || '') + '</div>';
+    h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">';
+    const valCard = function (title, list, color) {
+      const rows = (list || []).map(function (x) {
+        return '<div style="display:flex;justify-content:space-between;padding:6px 9px;background:#fafafa;border-radius:7px;margin-bottom:5px;border-left:3px solid ' + color + ';">'
+          + '<span style="font-size:12px;color:#1a1d29;">' + esc(x.name) + '<span style="font-size:10px;color:#9ca3af;"> ' + esc(x.ticker || '') + '</span></span>'
+          + '<span style="font-size:11px;color:#6b7280;">PEG ' + f(x.peg, 2) + ' · FwdPE ' + f(x.fwdPe, 1) + '</span></div>';
+      }).join('');
+      return '<div><div style="font-size:12px;font-weight:600;color:' + color + ';margin-bottom:6px;">' + title + '（' + f((list || []).length, 0) + '）</div>' + (rows || '<div style="font-size:11px;color:#9ca3af;">无</div>') + '</div>';
+    };
+    h += valCard('高估候选', av.overvalued, '#a32d2d') + valCard('低估候选', av.undervalued, '#0f6e56') + '</div>';
+  }
+
+  h += sectionH('交易日志与复盘', '记录假设 → 主观概率 → 证伪 → 复盘（本地存储，与自动台账独立）');
   h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:12px;">'
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
     + '<input id="tlAsset" placeholder="资产 (如 黄金/2Y/纳指)" style="flex:1;min-width:120px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
     + '<input id="tlSide" placeholder="方向 (多/空)" style="flex:0 0 70px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
     + '<input id="tlPrice" placeholder="入场价" style="flex:0 0 90px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
     + '<input id="tlProb" placeholder="主观概率%" style="flex:0 0 90px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
-    + '<input id="tlNote" placeholder="假设/依据 (哪个预期差)" style="flex:1;min-width:150px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
+    + '<input id="tlNote" placeholder="假设/依据 (哪条规则)" style="flex:1;min-width:150px;padding:7px 10px;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;">'
     + '<button onclick="_tlAdd()" style="padding:7px 14px;background:#4361ee;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;">记录</button>'
     + '<button onclick="_tlClear()" style="padding:7px 14px;background:#f3f4f6;color:#6b7280;border:none;border-radius:8px;font-size:12px;cursor:pointer;">清空</button>'
     + '</div>'
-    + '<div style="font-size:11px;color:#9ca3af;margin-top:6px;">记录时写下假设与主观概率；行情发展后点击 <b>✓证伪</b> 或 <b>✓兑现</b> 复盘——兑现率是检验你宏观判断能力的最好标尺。</div>'
-    + '<div id="tlList" style="margin-top:10px;"></div>'
-    + '</div>';
+    + '<div style="font-size:11px;color:#9ca3af;margin-top:6px;">写下假设与主观概率；行情发展后点击 <b>✓证伪</b> 或 <b>✓兑现</b> 复盘。未触发不加分。</div>'
+    + '<div id="tlList" style="margin-top:10px;"></div></div>';
 
   c.innerHTML = h;
   _tlRender();
