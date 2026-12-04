@@ -3,12 +3,12 @@
  * 由 scripts/gen_datajs.py 从 FRED / Treasury / NY Fed / Yahoo 真实数据生成
  * signal 字段: bullish=利多风险资产 / bearish=利空 / mixed=中性
  * percentile: 当前值近1年历史分位 (0-100)
- * 生成时间: 2026-12-04 09:39
+ * 生成时间: 2026-12-04 10:04
  * ============================================================
  */
 const DATA = {
   "meta": {
-    "lastUpdated": "2026-12-04 09:39 (官方数据, 自动更新)",
+    "lastUpdated": "2026-12-04 10:04 (官方数据, 自动更新)",
     "dataAsOf": "2026-12-03",
     "dataSource": "FRED / U.S. Treasury FiscalData / NY Fed / Yahoo Finance",
     "marketNote": "数值来自官方公开源, 每日自动重算; 月/半年变化受数据频率限制可能为 None"
@@ -73,7 +73,7 @@ const DATA = {
         "spread": 2.35
       }
     },
-    "description": "10Y 美债 5.07% 处于近一年 90 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.46% (分位 96), 而 HY 整体 3.48%。油价 (WTI 82.86) 与波动率 (VIX 21.15) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 37/100: 结构转弱——指数强于内部结构, 广度未确认"
+    "description": "10Y 美债 5.07% 处于近一年 90 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.46% (分位 96), 而 HY 整体 3.48%。油价 (WTI 82.83) 与波动率 (VIX 21.06) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 37/100: 结构转弱——指数强于内部结构, 广度未确认"
   },
   "assets": {
     "keyAlerts": [
@@ -112,47 +112,47 @@ const DATA = {
       },
       {
         "name": "WTI 原油",
-        "value": 82.86,
+        "value": 82.83,
         "unit": "$",
         "threshold": 90.0,
         "dir": "up",
         "label": "$90 能源冲击线",
         "meaning": "能源冲击确认, 通胀预期与利率进一步上行",
         "status": "ok",
-        "distPct": 7.9
+        "distPct": 8.0
       },
       {
         "name": "WTI 原油",
-        "value": 82.86,
+        "value": 82.83,
         "unit": "$",
         "threshold": 100.0,
         "dir": "up",
         "label": "$100 心理大关",
         "meaning": "供给冲击极端化, 全面通胀预期重定价",
         "status": "ok",
-        "distPct": 17.1
+        "distPct": 17.2
       },
       {
         "name": "黄金",
-        "value": 3658.0,
+        "value": 3662.6,
         "unit": "$",
         "threshold": 5000.0,
         "dir": "up",
         "label": "$5,000 整数关口",
         "meaning": "避险/去美元化叙事强化, 实际利率见顶假设验证",
         "status": "ok",
-        "distPct": 26.8
+        "distPct": 26.7
       },
       {
         "name": "VIX",
-        "value": 21.15,
+        "value": 21.06,
         "unit": "pt",
         "threshold": 20.0,
         "dir": "up",
         "label": "20 恐慌线",
         "meaning": "波动率目标基金强制减仓, 系统性风险确认",
         "status": "triggered",
-        "distPct": 5.7
+        "distPct": 5.3
       },
       {
         "name": "标普500",
@@ -178,7 +178,7 @@ const DATA = {
       },
       {
         "name": "美元指数",
-        "value": 105.23,
+        "value": 105.22,
         "unit": "",
         "threshold": 100.0,
         "dir": "up",
@@ -192,7 +192,7 @@ const DATA = {
       "label": "利率定价下的资产分化",
       "signal": "mixed",
       "confidence": "中等置信",
-      "description": "10Y 利率 5.07% 是本周资产重定价的核心变量, 长久期资产 (纳斯达克/长债) 对实际利率最敏感。WTI 82.86 波动影响通胀预期, 利率上行压制估值。"
+      "description": "10Y 利率 5.07% 是本周资产重定价的核心变量, 长久期资产 (纳斯达克/长债) 对实际利率最敏感。WTI 82.83 波动影响通胀预期, 利率上行压制估值。"
     },
     "keySignals": [
       {
@@ -201,17 +201,17 @@ const DATA = {
         "direction": "bullish"
       },
       {
-        "title": "WTI 原油周跌 -0.26%",
+        "title": "WTI 原油周跌 -0.30%",
         "meaning": "油价回落缓解通胀压力, 通胀预期下行空间打开。",
         "direction": "bullish"
       },
       {
-        "title": "布伦特原油周跌 -4.60%",
+        "title": "布伦特原油周跌 -4.64%",
         "meaning": "布伦特回落, 全球油价压力缓和。",
         "direction": "bullish"
       },
       {
-        "title": "黄金 +0.51% 横盘",
+        "title": "黄金 +0.63% 横盘",
         "meaning": "黄金上涨通常反映避险需求或滞胀担忧升温, 与风险资产呈替代关系, 对风险偏好构成压力。",
         "direction": "bearish"
       }
@@ -459,18 +459,18 @@ const DATA = {
       },
       {
         "label": "黄金",
-        "value": "$3,658.00",
-        "change": "-2.99%",
+        "value": "$3,662.60",
+        "change": "-2.87%",
         "dir": "down",
         "tag": "GC=F",
         "percentile": 3,
         "signal": "up",
         "meaning": "当前位于近一年 3 分位",
         "changes": {
-          "d": "-2.99%",
-          "w": "+0.51%",
-          "m": "-10.19%",
-          "h6": "-16.20%"
+          "d": "-2.87%",
+          "w": "+0.63%",
+          "m": "-10.08%",
+          "h6": "-16.10%"
         },
         "sparkline": [
           4007.8999,
@@ -502,23 +502,23 @@ const DATA = {
           3627.7,
           3679.5,
           3770.8999,
-          3658.0
+          3662.6001
         ]
       },
       {
         "label": "WTI原油",
-        "value": "$82.86",
-        "change": "-1.78%",
+        "value": "$82.83",
+        "change": "-1.81%",
         "dir": "down",
         "tag": "CL=F",
         "percentile": 40,
         "signal": "down",
         "meaning": "当前位于近一年 40 分位",
         "changes": {
-          "d": "-1.78%",
-          "w": "-0.26%",
-          "m": "-5.97%",
-          "h6": "-8.48%"
+          "d": "-1.81%",
+          "w": "-0.30%",
+          "m": "-6.00%",
+          "h6": "-8.52%"
         },
         "sparkline": [
           103.27,
@@ -550,23 +550,23 @@ const DATA = {
           86.41,
           86.99,
           84.36,
-          82.86
+          82.83
         ]
       },
       {
         "label": "布伦特原油",
-        "value": "$91.05",
-        "change": "-2.03%",
+        "value": "$91.01",
+        "change": "-2.08%",
         "dir": "down",
         "tag": "BZ=F",
-        "percentile": 46,
+        "percentile": 45,
         "signal": "down",
-        "meaning": "当前位于近一年 46 分位",
+        "meaning": "当前位于近一年 45 分位",
         "changes": {
-          "d": "-2.03%",
-          "w": "-4.60%",
-          "m": "-3.77%",
-          "h6": "-2.19%"
+          "d": "-2.08%",
+          "w": "-4.64%",
+          "m": "-3.82%",
+          "h6": "-2.23%"
         },
         "sparkline": [
           116.72,
@@ -598,7 +598,7 @@ const DATA = {
           94.79,
           95.33,
           92.94,
-          91.05
+          91.01
         ]
       },
       {
@@ -651,18 +651,18 @@ const DATA = {
       },
       {
         "label": "美元指数",
-        "value": "105.23",
-        "change": "+0.18%",
+        "value": "105.22",
+        "change": "+0.17%",
         "dir": "up",
         "tag": "DX-Y.NYB",
         "percentile": 100,
         "signal": "up",
         "meaning": "当前位于近一年 100 分位",
         "changes": {
-          "d": "+0.18%",
+          "d": "+0.17%",
           "w": "+1.17%",
           "m": "+3.66%",
-          "h6": "+5.16%"
+          "h6": "+5.15%"
         },
         "sparkline": [
           101.81,
@@ -694,23 +694,23 @@ const DATA = {
           104.72,
           104.84,
           105.04,
-          105.229
+          105.223
         ]
       },
       {
         "label": "美元/日元",
         "value": "161.05",
-        "change": "+0.30%",
+        "change": "+0.29%",
         "dir": "up",
         "tag": "USDJPY=X",
         "percentile": 88,
         "signal": "up",
         "meaning": "当前位于近一年 88 分位",
         "changes": {
-          "d": "+0.30%",
+          "d": "+0.29%",
           "w": "+1.11%",
           "m": "+1.70%",
-          "h6": "+0.33%"
+          "h6": "+0.32%"
         },
         "sparkline": [
           156.83,
@@ -742,7 +742,7 @@ const DATA = {
           159.611,
           160.71,
           160.578,
-          161.055
+          161.047
         ]
       },
       {
@@ -1050,36 +1050,36 @@ const DATA = {
       {
         "name": "黄金",
         "unit": "%",
-        "current": "$3,658.00",
+        "current": "$3,662.60",
         "changes": {
-          "d": -2.99,
-          "w": 0.51,
-          "m": -10.19,
-          "h6": -16.2
+          "d": -2.87,
+          "w": 0.63,
+          "m": -10.08,
+          "h6": -16.1
         },
         "meaning": "半年 -16% 但近月转弱——底部可能形成"
       },
       {
         "name": "WTI原油",
         "unit": "%",
-        "current": "$82.86",
+        "current": "$82.83",
         "changes": {
-          "d": -1.78,
-          "w": -0.26,
-          "m": -5.97,
-          "h6": -8.48
+          "d": -1.81,
+          "w": -0.3,
+          "m": -6.0,
+          "h6": -8.52
         },
         "meaning": "多尺度方向不一, 趋势不明"
       },
       {
         "name": "布伦特原油",
         "unit": "%",
-        "current": "$91.05",
+        "current": "$91.01",
         "changes": {
-          "d": -2.03,
-          "w": -4.6,
-          "m": -3.77,
-          "h6": -2.19
+          "d": -2.08,
+          "w": -4.64,
+          "m": -3.82,
+          "h6": -2.23
         },
         "meaning": "多尺度方向不一, 趋势不明"
       },
@@ -1098,12 +1098,12 @@ const DATA = {
       {
         "name": "美元指数",
         "unit": "%",
-        "current": "105.23",
+        "current": "105.22",
         "changes": {
-          "d": 0.18,
+          "d": 0.17,
           "w": 1.17,
           "m": 3.66,
-          "h6": 5.16
+          "h6": 5.15
         },
         "meaning": "半年 +5% 的上升趋势中, 近月 +4% 仍在加速"
       },
@@ -1112,10 +1112,10 @@ const DATA = {
         "unit": "%",
         "current": "161.05",
         "changes": {
-          "d": 0.3,
+          "d": 0.29,
           "w": 1.11,
           "m": 1.7,
-          "h6": 0.33
+          "h6": 0.32
         },
         "meaning": "半年 +0% 的上升趋势中, 近月 +2% 仍在加速"
       },
@@ -1219,22 +1219,22 @@ const DATA = {
       {
         "ticker": "GC=F",
         "name": "黄金",
-        "price": "$3,658.00",
-        "change": "-2.99%",
+        "price": "$3,662.60",
+        "change": "-2.87%",
         "dir": "down"
       },
       {
         "ticker": "CL=F",
         "name": "WTI原油",
-        "price": "$82.86",
-        "change": "-1.78%",
+        "price": "$82.83",
+        "change": "-1.81%",
         "dir": "down"
       },
       {
         "ticker": "BZ=F",
         "name": "布伦特原油",
-        "price": "$91.05",
-        "change": "-2.03%",
+        "price": "$91.01",
+        "change": "-2.08%",
         "dir": "down"
       },
       {
@@ -1247,15 +1247,15 @@ const DATA = {
       {
         "ticker": "DX-Y.NYB",
         "name": "美元指数",
-        "price": "105.23",
-        "change": "+0.18%",
+        "price": "105.22",
+        "change": "+0.17%",
         "dir": "up"
       },
       {
         "ticker": "USDJPY=X",
         "name": "美元/日元",
         "price": "161.05",
-        "change": "+0.30%",
+        "change": "+0.29%",
         "dir": "up"
       },
       {
@@ -1422,7 +1422,7 @@ const DATA = {
           86.41,
           86.99,
           84.36,
-          82.86
+          82.83
         ],
         "Gold": [
           4007.8999,
@@ -1454,7 +1454,7 @@ const DATA = {
           3627.7,
           3679.5,
           3770.8999,
-          3658.0
+          3662.6001
         ],
         "Copper": [
           6.476,
@@ -1664,7 +1664,7 @@ const DATA = {
       {
         "trigger": "WTI 突破 <span class=\"watch-threshold\">$90</span>",
         "implication": "能源冲击确认, 通胀预期与利率进一步上行",
-        "status": "距离 7.1"
+        "status": "距离 7.2"
       }
     ],
     "usIndicesChart": {
@@ -13228,7 +13228,7 @@ const DATA = {
           -14.5,
           -13.28,
           -11.13,
-          -13.79
+          -13.68
         ],
         "实际利率": [
           0.0,
@@ -13990,7 +13990,7 @@ const DATA = {
           22.05,
           16.48,
           16.98,
-          34.03
+          33.46
         ],
         "通胀预期 BEI": [
           0.0,
@@ -14248,7 +14248,7 @@ const DATA = {
         ]
       },
       "current": {
-        "黄金": "$3,658",
+        "黄金": "$3,663",
         "实际利率": "2.91%",
         "美元指数": "105.2",
         "避险 VIX": "21.1",
@@ -14507,7 +14507,7 @@ const DATA = {
           "$3,628",
           "$3,680",
           "$3,771",
-          "$3,658"
+          "$3,663"
         ],
         "实际利率": [
           "1.85%",
@@ -15779,7 +15779,7 @@ const DATA = {
           3627.699951171875,
           3679.5,
           3770.89990234375,
-          3658.0
+          3662.60009765625
         ],
         "实际利率": [
           1.85,
@@ -16287,7 +16287,7 @@ const DATA = {
           104.72000122070312,
           104.83999633789062,
           105.04000091552734,
-          105.22899627685547
+          105.2229995727539
         ],
         "避险 VIX": [
           15.779999732971191,
@@ -16541,7 +16541,7 @@ const DATA = {
           19.260000228881836,
           18.3799991607666,
           18.459999084472656,
-          21.149999618530273
+          21.059999465942383
         ],
         "通胀预期 BEI": [
           2.26,
@@ -25492,9 +25492,9 @@ const DATA = {
         },
         {
           "name": "风险传导",
-          "score": 6.1,
+          "score": 6.0,
           "weight": "20%",
-          "note": "VIX 21.15, HY OAS 3.48%"
+          "note": "VIX 21.06, HY OAS 3.48%"
         }
       ],
       "confirmationConditions": [
@@ -25524,7 +25524,7 @@ const DATA = {
         },
         {
           "name": "VIX 升至 20 上方",
-          "current": "21.15",
+          "current": "21.06",
           "status": "已触发",
           "triggered": true
         }
@@ -27747,7 +27747,7 @@ const DATA = {
       "asOf": "2026-12-04",
       "source": "公布值/前值: 本地官方序列 (FRED/BEA, build_data.py 现算) × TE 日历交叉校验; 市场预期: Trading Economics (彭博/路透一致预期中值)"
     },
-    "generatedAt": "2026-12-04 09:39",
+    "generatedAt": "2026-12-04 10:04",
     "pmi_meta": {
       "is_fallback": false,
       "asof": "2026-11",
@@ -29268,7 +29268,7 @@ const DATA = {
       "label": "波动率压力扩散 (VIX 高位 / 期限结构倒挂)",
       "signal": "risk-off",
       "confidence": "高置信",
-      "description": "当前处于压力区的资产: VIX 股票,GVZ 黄金,SKEW。VIX 21.15, OVX 41.76, MOVE 92.72。波动率分化形态反映压力是否从单一资产外溢。"
+      "description": "当前处于压力区的资产: VIX 股票,GVZ 黄金,SKEW。VIX 21.06, OVX 41.76, MOVE 92.72。波动率分化形态反映压力是否从单一资产外溢。"
     },
     "keySignals": [
       {
@@ -29296,12 +29296,12 @@ const DATA = {
         "alertLevel": 2
       },
       {
-        "title": "OVX 41.76 vs VIX 21.15 剪刀差 20.6pt",
+        "title": "OVX 41.76 vs VIX 21.06 剪刀差 20.7pt",
         "meaning": "油股波动率极端分化, 历史上多以油价回落或 VIX 补涨收敛。",
         "direction": "bearish"
       },
       {
-        "title": "VIX 21.15, 周 -2.7pt",
+        "title": "VIX 21.06, 周 -2.8pt",
         "meaning": "站上20将触发波动率目标基金被动减仓, 抛压自我强化。",
         "direction": "bearish"
       },
@@ -29314,18 +29314,18 @@ const DATA = {
     "metrics": [
       {
         "label": "VIX (股票)",
-        "value": "21.15",
-        "change": "+2.69",
+        "value": "21.06",
+        "change": "+2.60",
         "dir": "up",
         "tag": "VIX",
-        "percentile": 84,
+        "percentile": 83,
         "signal": "bearish",
         "meaning": "20是系统性风险确认线",
         "changes": {
-          "d": "+2.69",
-          "w": "-2.66",
-          "m": "-7.03",
-          "h6": "+1.28"
+          "d": "+2.60",
+          "w": "-2.75",
+          "m": "-7.12",
+          "h6": "+1.19"
         },
         "sparkline": [
           18.39,
@@ -29357,7 +29357,7 @@ const DATA = {
           19.26,
           18.38,
           18.46,
-          21.15
+          21.06
         ]
       },
       {
@@ -29605,12 +29605,12 @@ const DATA = {
       {
         "name": "VIX 股票波动率",
         "unit": "pt",
-        "current": "21.15",
+        "current": "21.06",
         "changes": {
-          "d": 2.69,
-          "w": -2.66,
-          "m": -7.03,
-          "h6": 1.28
+          "d": 2.6,
+          "w": -2.75,
+          "m": -7.12,
+          "h6": 1.19
         },
         "meaning": "四尺度方向即风险偏好的温度计"
       },
@@ -29847,7 +29847,7 @@ const DATA = {
           21.4,
           15.9,
           16.4,
-          33.4
+          32.8
         ],
         "VVIX": [
           0.0,
@@ -30158,7 +30158,7 @@ const DATA = {
         155.1
       ],
       "pctRank30d": [
-        84,
+        83,
         79,
         13,
         74,
@@ -30181,12 +30181,12 @@ const DATA = {
         120,
         150
       ],
-      "note": "OVX-VIX剪刀差 20.6pt · 压力区: VIX 股票,GVZ 黄金,SKEW"
+      "note": "OVX-VIX剪刀差 20.7pt · 压力区: VIX 股票,GVZ 黄金,SKEW"
     },
     "regimeTable": [
       {
         "indicator": "VIX 股票",
-        "value": "21.15",
+        "value": "21.06",
         "current": "警戒",
         "range": "<15 低 / 15-20 中 / 20+ 警戒",
         "note": "系统性风险确认线=20"
@@ -30283,7 +30283,7 @@ const DATA = {
             }
           ],
           "longTerm": "VIX 站上 20 = 系统性风险确认 (目标波动率基金阈值); >30 = 危机模式 (2018/2020 式流动性事件)",
-          "current": "VIX 21.15 (警戒)"
+          "current": "VIX 21.06 (警戒)"
         },
         {
           "tag": "Term",
@@ -30393,11 +30393,11 @@ const DATA = {
             }
           ],
           "longTerm": "OVX 高 = 地缘/供应冲击定价 (霍尔木兹/美伊); OVX-VIX 剪刀差是通胀预期传导的先行指标",
-          "current": "OVX 41.76 (中性) · OVX-VIX 20.6pt"
+          "current": "OVX 41.76 (中性) · OVX-VIX 20.7pt"
         }
       ]
     },
-    "analystView": "系统性风险信号浮现: 压力集中在 VIX 股票,GVZ 黄金,SKEW, VIX 21.15 已突破20确认线; 期限结构 倒挂(Backwardation)——近月高于远月是即时风险定价。SKEW 155.1 显示机构尾部保护需求真实存在。若剪刀差收敛以 VIX 补涨完成, 买入 VIX 看涨价差是对冲选项。",
+    "analystView": "系统性风险信号浮现: 压力集中在 VIX 股票,GVZ 黄金,SKEW, VIX 21.06 已突破20确认线; 期限结构 倒挂(Backwardation)——近月高于远月是即时风险定价。SKEW 155.1 显示机构尾部保护需求真实存在。若剪刀差收敛以 VIX 补涨完成, 买入 VIX 看涨价差是对冲选项。",
     "whatToWatch": [
       {
         "trigger": "VIX 收盘站上 <span class=\"watch-threshold\">20</span>",
@@ -30419,7 +30419,7 @@ const DATA = {
       "volNote": "四条曲线累计涨跌(起点=0%) · 形状真实, 便于比较相对变化",
       "tsNote": "VIX期限结构: 倒挂(Backwardation) · 9D/1M/3M 真实读数",
       "dashNote": "压力区: VIX 股票,GVZ 黄金,SKEW —— 冲击源头定位",
-      "trendNote": "VIX周Δ-2.7pt · OVX月Δ-19.9pt · SKEW 155.1"
+      "trendNote": "VIX周Δ-2.8pt · OVX月Δ-19.9pt · SKEW 155.1"
     }
   },
   "recession": {
@@ -31113,12 +31113,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 0.51,
-        "r21": -10.19,
-        "r63": -18.29,
-        "z": -1.8,
+        "r5": 0.63,
+        "r21": -10.08,
+        "r63": -18.18,
+        "z": -1.78,
         "pctl": 3.0,
-        "vol": 33.6
+        "vol": 33.5
       },
       {
         "key": "silver",
@@ -31128,9 +31128,9 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 0.66,
-        "r21": -16.63,
-        "r63": -34.21,
+        "r5": 0.59,
+        "r21": -16.69,
+        "r63": -34.26,
         "z": -1.79,
         "pctl": 3.0,
         "vol": 59.6
@@ -31158,9 +31158,9 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": -0.26,
-        "r21": -5.97,
-        "r63": -9.42,
+        "r5": -0.3,
+        "r21": -6.0,
+        "r63": -9.46,
         "z": -0.98,
         "pctl": 40.0,
         "vol": 38.3
@@ -31173,12 +31173,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": -4.6,
-        "r21": -3.77,
-        "r63": -5.43,
+        "r5": -4.64,
+        "r21": -3.82,
+        "r63": -5.47,
         "z": -0.81,
-        "pctl": 46.0,
-        "vol": 37.9
+        "pctl": 45.0,
+        "vol": 38.0
       },
       {
         "key": "natgas",
@@ -31188,10 +31188,10 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 504,
-        "r5": 5.1,
-        "r21": 23.99,
-        "r63": 23.33,
-        "z": 2.73,
+        "r5": 4.87,
+        "r21": 23.72,
+        "r63": 23.06,
+        "z": 2.7,
         "pctl": 89.0,
         "vol": 58.7
       },
@@ -31295,7 +31295,7 @@ const DATA = {
         "points": 504,
         "r5": 1.17,
         "r21": 3.66,
-        "r63": 6.12,
+        "r63": 6.11,
         "z": 2.26,
         "pctl": 100.0,
         "vol": 5.2
@@ -31308,9 +31308,9 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 518,
-        "r5": -1.5,
-        "r21": -3.81,
-        "r63": -7.06,
+        "r5": -1.51,
+        "r21": -3.82,
+        "r63": -7.07,
         "z": -2.1,
         "pctl": 0.0,
         "vol": 5.3
@@ -31325,8 +31325,8 @@ const DATA = {
         "points": 518,
         "r5": 1.11,
         "r21": 1.7,
-        "r63": 4.68,
-        "z": 1.86,
+        "r63": 4.67,
+        "z": 1.85,
         "pctl": 88.0,
         "vol": 4.9
       },
@@ -31458,12 +31458,12 @@ const DATA = {
         "valid": true,
         "ageDays": 0,
         "points": 505,
-        "r5": -11.17,
-        "r21": -24.95,
-        "r63": 34.54,
-        "z": 0.78,
-        "pctl": 84.0,
-        "vol": 204.4
+        "r5": -11.55,
+        "r21": -25.27,
+        "r63": 33.97,
+        "z": 0.76,
+        "pctl": 83.0,
+        "vol": 203.9
       },
       {
         "key": "move",
@@ -31492,23 +31492,23 @@ const DATA = {
         "ruleLabel": "动量领跑",
         "direction": "long",
         "signal": 99.13793103448276,
-        "entry": 3.669,
+        "entry": 3.661,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "points": 504,
         "horizonDays": 7,
         "trigger": "收盘站稳 50 日均线 3.13",
-        "falsifyPrice": 3.1314,
-        "falsify": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
-        "distancePct": -14.65,
+        "falsifyPrice": 3.1312,
+        "falsify": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
+        "distancePct": -14.47,
         "asymmetry": {
           "score": 5,
-          "note": "上行空间 103.3% / 下行空间 31.2%"
+          "note": "上行空间 103.8% / 下行空间 31.1%"
         },
         "evidenceFor": [
-          "21日收益 24.0%",
+          "21日收益 23.7%",
           "横截面 99 分位",
-          "90日 z-score 2.73"
+          "90日 z-score 2.70"
         ],
         "evidenceAgainst": [
           "50日均线下方即失效",
@@ -31517,8 +31517,8 @@ const DATA = {
         "exposures": {
           "infl": 1
         },
-        "upsidePct": 103.33,
-        "downsidePct": 31.23,
+        "upsidePct": 103.77,
+        "downsidePct": 31.08,
         "score": 75.7,
         "scoreParts": {
           "signal": 99.1,
@@ -31530,15 +31530,15 @@ const DATA = {
         "confidence": "high",
         "driver": "momentum",
         "source": "market_scan",
-        "thesis": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
-        "bet": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
+        "thesis": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
+        "bet": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
         "falsifyRules": [
           {
             "id": "momentum_natgas_20261204_stop",
-            "desc": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
+            "desc": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
             "key": "natgas",
             "dir": "below",
-            "val": 3.1314
+            "val": 3.1312
           }
         ]
       },
@@ -31733,7 +31733,7 @@ const DATA = {
         "rule": "reversal",
         "ruleLabel": "超卖反转",
         "direction": "long",
-        "signal": 95.6896551724138,
+        "signal": 93.96551724137932,
         "entry": 52950.06,
         "entryDate": "2026-12-03",
         "ageDays": 1,
@@ -31762,9 +31762,9 @@ const DATA = {
         },
         "upsidePct": 63.22,
         "downsidePct": 0.0,
-        "score": 67.7,
+        "score": 67.1,
         "scoreParts": {
-          "signal": 95.7,
+          "signal": 94.0,
           "breadth": 76.0,
           "asymmetry": 20.0,
           "freshness": 80.0,
@@ -31976,15 +31976,15 @@ const DATA = {
         "ruleLabel": "动量领跑",
         "direction": "long",
         "signal": 83.62068965517241,
-        "entry": 161.055,
+        "entry": 161.047,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "points": 518,
         "horizonDays": 7,
         "trigger": "收盘站稳 50 日均线 158.52",
-        "falsifyPrice": 158.516,
-        "falsify": "收盘越过 158.52（现价 161.05，距离 -1.58%）→ 假设作废",
-        "distancePct": -1.58,
+        "falsifyPrice": 158.5158,
+        "falsify": "收盘越过 158.52（现价 161.05，距离 -1.57%）→ 假设作废",
+        "distancePct": -1.57,
         "asymmetry": {
           "score": 2,
           "note": "上行空间 1.7% / 下行空间 5.3%"
@@ -31992,7 +31992,7 @@ const DATA = {
         "evidenceFor": [
           "21日收益 1.7%",
           "横截面 84 分位",
-          "90日 z-score 1.86"
+          "90日 z-score 1.85"
         ],
         "evidenceAgainst": [
           "50日均线下方即失效",
@@ -32002,7 +32002,7 @@ const DATA = {
           "haven": 1,
           "liq": -1
         },
-        "upsidePct": 1.74,
+        "upsidePct": 1.75,
         "downsidePct": 5.34,
         "score": 55.3,
         "scoreParts": {
@@ -32020,10 +32020,10 @@ const DATA = {
         "falsifyRules": [
           {
             "id": "momentum_usdjpy_20261204_stop",
-            "desc": "收盘越过 158.52（现价 161.05，距离 -1.58%）→ 假设作废",
+            "desc": "收盘越过 158.52（现价 161.05，距离 -1.57%）→ 假设作废",
             "key": "usdjpy",
             "dir": "below",
-            "val": 158.516
+            "val": 158.5158
           }
         ]
       },
@@ -32145,7 +32145,7 @@ const DATA = {
         "a": "铜",
         "b": "美元指数",
         "corr20": 0.162,
-        "corr120": -0.127,
+        "corr120": -0.126,
         "break": 0.289,
         "triggered": false
       }
@@ -32400,7 +32400,7 @@ const DATA = {
     "priceImplied": {
       "goldRealCorr": 0.04428105593343081,
       "stockBondCorr": -0.09560642499882434,
-      "goldUsdCorr": -0.07720238319494584,
+      "goldUsdCorr": -0.07653652654862127,
       "realizedVol": 33.3,
       "vixImplRealGap": -12.2,
       "curveSlope": 21.0
@@ -32463,23 +32463,23 @@ const DATA = {
       "ruleLabel": "动量领跑",
       "direction": "long",
       "signal": 99.13793103448276,
-      "entry": 3.669,
+      "entry": 3.661,
       "entryDate": "2026-12-04",
       "ageDays": 0,
       "points": 504,
       "horizonDays": 7,
       "trigger": "收盘站稳 50 日均线 3.13",
-      "falsifyPrice": 3.1314,
-      "falsify": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
-      "distancePct": -14.65,
+      "falsifyPrice": 3.1312,
+      "falsify": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
+      "distancePct": -14.47,
       "asymmetry": {
         "score": 5,
-        "note": "上行空间 103.3% / 下行空间 31.2%"
+        "note": "上行空间 103.8% / 下行空间 31.1%"
       },
       "evidenceFor": [
-        "21日收益 24.0%",
+        "21日收益 23.7%",
         "横截面 99 分位",
-        "90日 z-score 2.73"
+        "90日 z-score 2.70"
       ],
       "evidenceAgainst": [
         "50日均线下方即失效",
@@ -32488,8 +32488,8 @@ const DATA = {
       "exposures": {
         "infl": 1
       },
-      "upsidePct": 103.33,
-      "downsidePct": 31.23,
+      "upsidePct": 103.77,
+      "downsidePct": 31.08,
       "score": 75.7,
       "scoreParts": {
         "signal": 99.1,
@@ -32501,15 +32501,15 @@ const DATA = {
       "confidence": "high",
       "driver": "momentum",
       "source": "market_scan",
-      "thesis": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
-      "bet": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
+      "thesis": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
+      "bet": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
       "falsifyRules": [
         {
           "id": "momentum_natgas_20261204_stop",
-          "desc": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
+          "desc": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
           "key": "natgas",
           "dir": "below",
-          "val": 3.1314
+          "val": 3.1312
         }
       ]
     },
@@ -32584,7 +32584,7 @@ const DATA = {
         "rule": "reversal",
         "ruleLabel": "超卖反转",
         "direction": "long",
-        "signal": 95.6896551724138,
+        "signal": 93.96551724137932,
         "entry": 52950.06,
         "entryDate": "2026-12-03",
         "ageDays": 1,
@@ -32613,9 +32613,9 @@ const DATA = {
         },
         "upsidePct": 63.22,
         "downsidePct": 0.0,
-        "score": 67.7,
+        "score": 67.1,
         "scoreParts": {
-          "signal": 95.7,
+          "signal": 94.0,
           "breadth": 76.0,
           "asymmetry": 20.0,
           "freshness": 80.0,
@@ -41391,6 +41391,17 @@ const DATA = {
       },
       "note": "传导机制为策展的模型假设，按当前状态动态选句；评分、阈值与证伪距离均由序列现算。"
     },
+    "riskBudget": {
+      "cap": 0.4,
+      "label": "防守",
+      "scope": "risk-only",
+      "factors": [
+        "流动性紧 ×0.5",
+        "利率紧 ×0.8"
+      ],
+      "note": "仅作为总敞口上限与风险档位；不用于选股方向，不替代交易雷达的入场/离场规则。回测只支持降回撤，未证明有超额收益。",
+      "method": "按 allocation_universe.riskBudget 的预注册乘子连乘，下限取配置源 floor；不随样本调参。"
+    },
     "regime": "reflation",
     "regimeLabel": "再通胀 · 增长强+通胀升",
     "positions": [
@@ -41532,14 +41543,14 @@ const DATA = {
         "scoreParts": {
           "regime": 50.0,
           "valuation": 97.2,
-          "trend": 6.4,
+          "trend": 6.6,
           "carry": 40.0
         },
         "tiltRaw": 0.0,
         "valuationPct": 3.0,
-        "r63": -18.29,
-        "r126": -16.2,
-        "entry": 3658.0,
+        "r63": -18.18,
+        "r126": -16.1,
+        "entry": 3662.6001,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -41630,9 +41641,9 @@ const DATA = {
             {
               "factor": "trend",
               "label": "63／126 日动量",
-              "score": 6.4,
+              "score": 6.6,
               "weight": 0.2,
-              "contribution": -8.72
+              "contribution": -8.68
             },
             {
               "factor": "carry",
@@ -42182,9 +42193,9 @@ const DATA = {
         },
         "tiltRaw": -1.0,
         "valuationPct": 100.0,
-        "r63": 6.12,
-        "r126": 5.16,
-        "entry": 105.229,
+        "r63": 6.11,
+        "r126": 5.15,
+        "entry": 105.223,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -42573,9 +42584,9 @@ const DATA = {
         },
         "tiltRaw": -1.0,
         "valuationPct": 100.0,
-        "r63": 6.12,
-        "r126": 5.16,
-        "entry": 105.229,
+        "r63": 6.11,
+        "r126": 5.15,
+        "entry": 105.223,
         "entryDate": "2026-12-04",
         "ageDays": 0,
         "stale": false,
@@ -42697,7 +42708,7 @@ const DATA = {
       "avgScoreDelta": null,
       "pending": 7
     },
-    "method": "长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), 查 regimeMap 得象限, 资产类别得分=偏置0.45+估值0.25+趋势0.2+carry0.1; 证伪=状态阈值切换而非价格止损, 支持超配/低配双向。经济传导链见 economicLogic（模型假设，按当前四轴状态动态选句，非数据事实）。季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。",
+    "method": "长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), 查 regimeMap 得象限, 资产类别得分=偏置0.45+估值0.25+趋势0.2+carry0.1; 证伪=状态阈值切换而非价格止损, 支持超配/低配双向。经济传导链见 economicLogic（模型假设，按当前四轴状态动态选句，非数据事实）。季度快照写入 allocation_ledger.json, 到期按同一序列结算; 日频全量评分写入 allocation_score_history.json 供 Δscore 检验。riskBudget 仅为总敞口上限(risk-only), 不用于选股方向。不构成投资建议。",
     "note": "证伪为宏观状态切换, 非价格止损; 季度级复盘, 与 5-10 日交易雷达台账完全隔离。季度 ID 2026Q4"
   }
 };

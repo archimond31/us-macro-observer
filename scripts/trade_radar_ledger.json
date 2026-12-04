@@ -16,23 +16,23 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 99.13793103448276,
-     "entry": 3.669,
+     "entry": 3.661,
      "entryDate": "2026-12-04",
      "ageDays": 0,
      "points": 504,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 3.13",
-     "falsifyPrice": 3.1314,
-     "falsify": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
-     "distancePct": -14.65,
+     "falsifyPrice": 3.1312,
+     "falsify": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
+     "distancePct": -14.47,
      "asymmetry": {
       "score": 5,
-      "note": "上行空间 103.3% / 下行空间 31.2%"
+      "note": "上行空间 103.8% / 下行空间 31.1%"
      },
      "evidenceFor": [
-      "21日收益 24.0%",
+      "21日收益 23.7%",
       "横截面 99 分位",
-      "90日 z-score 2.73"
+      "90日 z-score 2.70"
      ],
      "evidenceAgainst": [
       "50日均线下方即失效",
@@ -41,8 +41,8 @@
      "exposures": {
       "infl": 1
      },
-     "upsidePct": 103.33,
-     "downsidePct": 31.23,
+     "upsidePct": 103.77,
+     "downsidePct": 31.08,
      "score": 75.7,
      "scoreParts": {
       "signal": 99.1,
@@ -54,15 +54,15 @@
      "confidence": "high",
      "driver": "momentum",
      "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
-     "bet": "动量领跑: 21日收益 24.0%; 横截面 99 分位",
+     "thesis": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 23.7%; 横截面 99 分位",
      "falsifyRules": [
       {
        "id": "momentum_natgas_20261204_stop",
-       "desc": "收盘越过 3.13（现价 3.67，距离 -14.65%）→ 假设作废",
+       "desc": "收盘越过 3.13（现价 3.66，距离 -14.47%）→ 假设作废",
        "key": "natgas",
        "dir": "below",
-       "val": 3.1314
+       "val": 3.1312
       }
      ],
      "resolved": false,
@@ -269,7 +269,7 @@
      "rule": "reversal",
      "ruleLabel": "超卖反转",
      "direction": "long",
-     "signal": 95.6896551724138,
+     "signal": 93.96551724137932,
      "entry": 52950.06,
      "entryDate": "2026-12-03",
      "ageDays": 1,
@@ -298,9 +298,9 @@
      },
      "upsidePct": 63.22,
      "downsidePct": 0.0,
-     "score": 67.7,
+     "score": 67.1,
      "scoreParts": {
-      "signal": 95.7,
+      "signal": 94.0,
       "breadth": 76.0,
       "asymmetry": 20.0,
       "freshness": 80.0,
@@ -524,15 +524,15 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 83.62068965517241,
-     "entry": 161.055,
+     "entry": 161.047,
      "entryDate": "2026-12-04",
      "ageDays": 0,
      "points": 518,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 158.52",
-     "falsifyPrice": 158.516,
-     "falsify": "收盘越过 158.52（现价 161.05，距离 -1.58%）→ 假设作废",
-     "distancePct": -1.58,
+     "falsifyPrice": 158.5158,
+     "falsify": "收盘越过 158.52（现价 161.05，距离 -1.57%）→ 假设作废",
+     "distancePct": -1.57,
      "asymmetry": {
       "score": 2,
       "note": "上行空间 1.7% / 下行空间 5.3%"
@@ -540,7 +540,7 @@
      "evidenceFor": [
       "21日收益 1.7%",
       "横截面 84 分位",
-      "90日 z-score 1.86"
+      "90日 z-score 1.85"
      ],
      "evidenceAgainst": [
       "50日均线下方即失效",
@@ -550,7 +550,7 @@
       "haven": 1,
       "liq": -1
      },
-     "upsidePct": 1.74,
+     "upsidePct": 1.75,
      "downsidePct": 5.34,
      "score": 55.3,
      "scoreParts": {
@@ -568,10 +568,10 @@
      "falsifyRules": [
       {
        "id": "momentum_usdjpy_20261204_stop",
-       "desc": "收盘越过 158.52（现价 161.05，距离 -1.58%）→ 假设作废",
+       "desc": "收盘越过 158.52（现价 161.05，距离 -1.57%）→ 假设作废",
        "key": "usdjpy",
        "dir": "below",
-       "val": 158.516
+       "val": 158.5158
       }
      ],
      "resolved": false,

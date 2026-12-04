@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 09:39",
+  "generated_at": "2026-12-04 10:04",
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -751,7 +751,7 @@
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 3658.0,
+      "value": 3662.60009765625,
       "fallback": false
     },
     "silver": {
@@ -759,7 +759,7 @@
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 43.45000076293945,
+      "value": 43.41999816894531,
       "fallback": false
     },
     "natgas": {
@@ -767,7 +767,7 @@
       "source": "Yahoo:NG=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 3.6689999103546143,
+      "value": 3.6610000133514404,
       "fallback": false
     },
     "copper": {
@@ -783,7 +783,7 @@
       "source": "Yahoo:DX-Y.NYB",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 105.22899627685547,
+      "value": 105.2229995727539,
       "fallback": false
     },
     "wti_rt": {
@@ -791,7 +791,7 @@
       "source": "Yahoo:CL=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 82.86000061035156,
+      "value": 82.83000183105469,
       "fallback": false
     },
     "brent_rt": {
@@ -799,7 +799,7 @@
       "source": "Yahoo:BZ=F",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 91.05000305175781,
+      "value": 91.01000213623047,
       "fallback": false
     },
     "eurusd": {
@@ -807,7 +807,7 @@
       "source": "Yahoo:EURUSD=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 1.0807305574417114,
+      "value": 1.0806137323379517,
       "fallback": false
     },
     "gbpusd": {
@@ -815,7 +815,7 @@
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 1.2928917407989502,
+      "value": 1.2922067642211914,
       "fallback": false
     },
     "usdjpy": {
@@ -823,7 +823,7 @@
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 161.05499267578125,
+      "value": 161.0469970703125,
       "fallback": false
     },
     "usdcnh": {
@@ -831,7 +831,7 @@
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 6.671760082244873,
+      "value": 6.671319961547852,
       "fallback": false
     },
     "tlt": {
@@ -927,7 +927,7 @@
       "source": "Yahoo:^VIX",
       "last_date": "2026-12-04",
       "age": 0,
-      "value": 21.149999618530273,
+      "value": 21.059999465942383,
       "fallback": false
     },
     "ovx": {
