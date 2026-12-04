@@ -117,6 +117,14 @@
       "carry": "持有收益（票息／利差／机会成本）"
     }
   },
+  "riskBudget": {
+    "liqTightCap": 0.5,
+    "ratesTightCap": 0.8,
+    "growthContractionCap": 0.8,
+    "floor": 0.35,
+    "scope": "risk-only",
+    "note": "预注册规则：只给总敞口上限，不用于选股方向；v2 回测只支持降回撤，未验证 alpha。"
+  },
   "falsify": {
     "growthFlipDays": 42,
     "inflationFlipDays": 42,

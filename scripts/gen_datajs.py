@@ -6244,6 +6244,70 @@ _ar_track = {'asOf': GEN_DATE, 'resolved': len(_all_ar), 'hits': _ar_hits,
              'avgScoreDelta': round(sum(p.get('scoreDelta', 0) for p in _all_ar) / len(_all_ar), 2) if _all_ar else None,
              'pending': sum(1 for sn in _als for p in sn.get('positions', []) if not p.get('resolved'))}
 
+# --- 日频全量评分历史: 为 Δscore 检验留可回溯数据(配置层退出方向过滤的前提) ---
+_AR_HIST_PATH = SCRIPT_DIR / 'allocation_score_history.json'
+try:
+    _AR_HIST = _ar_json.load(open(_AR_HIST_PATH, encoding='utf-8'))
+    if not isinstance(_AR_HIST.get('snapshots'), list):
+        raise ValueError('snapshots 不是列表')
+except Exception:
+    _AR_HIST = {'version': 1, 'keepDays': 500, 'snapshots': []}
+_AR_HIST['version'] = 1
+_AR_HIST['keepDays'] = int(_AR_HIST.get('keepDays', 500))
+_AR_HIST['updatedAt'] = GEN_DATE
+_AR_HIST['snapshots'] = [sn for sn in _AR_HIST['snapshots'] if sn.get('date') != GEN_DATE]
+_prev_snap = next((sn for sn in reversed(_AR_HIST['snapshots']) if sn.get('date', '') < GEN_DATE), None)
+_prev_scores = {p.get('class'): p.get('score') for p in (_prev_snap or {}).get('positions', [])}
+_hist_rows = []
+for _r in _alloc_rows:
+    _prev_score = _prev_scores.get(_r['class'])
+    _hist_rows.append({
+        'class': _r['class'], 'proxy': _r['proxy'], 'key': _r['key'],
+        'score': _r['score'], 'scoreParts': dict(_r['scoreParts']),
+        'stance': _r['stance'], 'tiltRaw': _r['tiltRaw'],
+        'delta': (round(_r['score'] - _prev_score, 1)
+                  if isinstance(_prev_score, (int, float)) else None),
+    })
+_AR_HIST['snapshots'].append({'date': GEN_DATE, 'quarter': _AR_QUARTER,
+                              'regime': _regime, 'positions': _hist_rows})
+_AR_HIST['snapshots'] = _AR_HIST['snapshots'][-_AR_HIST['keepDays']:]
+try:
+    with open(_AR_HIST_PATH, 'w', encoding='utf-8') as _f:
+        _ar_json.dump(_AR_HIST, _f, ensure_ascii=False, indent=1)
+except Exception as _e:
+    print('[allocationRadar] 评分历史写入失败: %s' % _e, file=sys.stderr, flush=True)
+
+# --- 风险预算: 配置层在交叉场景只输出敞口上限, 不输出方向建议 ---
+# 预注册规则(不随样本调参): 流动性紧×0.5、利率紧×0.8、增长收缩×0.8, 连乘下限 0.35。
+# v2 回测只验证「降回撤」, 未验证 alpha; 因此这里明确标注 risk-only, 禁止接方向过滤。
+def _ar_risk_budget():
+    _cfg = _AR.get('riskBudget') or {}
+    _cap = 1.0
+    _factors = []
+    if (_L.get('status') == 'tight'):
+        _mult = float(_cfg.get('liqTightCap', 0.5))
+        _cap *= _mult
+        _factors.append('流动性紧 ×%g' % _mult)
+    if (_R.get('status') == 'tightening'):
+        _mult = float(_cfg.get('ratesTightCap', 0.8))
+        _cap *= _mult
+        _factors.append('利率紧 ×%g' % _mult)
+    if (_G.get('status') == 'contraction'):
+        _mult = float(_cfg.get('growthContractionCap', 0.8))
+        _cap *= _mult
+        _factors.append('增长收缩 ×%g' % _mult)
+    _cap = max(float(_cfg.get('floor', 0.35)), round(_cap, 2))
+    return {
+        'cap': _cap,
+        'label': ('正常' if _cap >= 0.8 else ('偏谨慎' if _cap >= 0.6 else '防守')),
+        'scope': 'risk-only',
+        'factors': _factors if _factors else ['无额外风险扣减'],
+        'note': ('仅作为总敞口上限与风险档位；不用于选股方向，不替代交易雷达的入场/离场规则。'
+                 '回测只支持降回撤，未证明有超额收益。'),
+        'method': '按 allocation_universe.riskBudget 的预注册乘子连乘，下限取配置源 floor；不随样本调参。',
+    }
+_AR_RISK = _ar_risk_budget()
+
 DATA['allocationRadar'] = {
     'asOf': GEN_DATE, 'horizonDays': _ARH,
     'summary': ('季度配置视角: 增长 %s / 通胀 %s / 利率 %s / 流动性 %s → %s; '
@@ -6252,6 +6316,7 @@ DATA['allocationRadar'] = {
                    len(_ows), len(_uws), _ARH)),
     'axes': {'growth': _G, 'inflation': _I, 'rates': _R, 'liquidity': _L},
     'economicLogic': _AR_ECON,
+    'riskBudget': _AR_RISK,
     'regime': _regime, 'regimeLabel': _REGIME_LABEL,
     'positions': _alloc_rows,
     'overweight': _ows, 'underweight': _uws,
@@ -6260,7 +6325,9 @@ DATA['allocationRadar'] = {
                '查 regimeMap 得象限, 资产类别得分=偏置%s+估值%s+趋势%s+carry%s; '
                '证伪=状态阈值切换而非价格止损, 支持超配/低配双向。'
                '经济传导链见 economicLogic（模型假设，按当前四轴状态动态选句，非数据事实）。'
-               '季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。'
+               '季度快照写入 allocation_ledger.json, 到期按同一序列结算; '
+               '日频全量评分写入 allocation_score_history.json 供 Δscore 检验。'
+               'riskBudget 仅为总敞口上限(risk-only), 不用于选股方向。不构成投资建议。'
                % tuple(round(_ARW.get(k, 0), 2) for k in ('regime', 'valuation', 'trend', 'carry'))),
     'note': ('证伪为宏观状态切换, 非价格止损; 季度级复盘, 与 5-10 日交易雷达台账完全隔离。'
              '季度 ID %s' % _AR_QUARTER),

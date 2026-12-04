@@ -344,6 +344,25 @@ try {
   failures++;
 }
 
+/* 三层雷达隔离守卫: 配置层只能给风险预算, 不能进短雷达候选当方向标签。 */
+const illegalCross = [];
+const crossKeys = ['stance', 'tone', 'verdict', 'crossLabel', 'crossTone', 'allocationStance'];
+for (const c of ((D.tradeRadar || {}).candidates || [])) {
+  for (const k of crossKeys) {
+    if (Object.prototype.hasOwnProperty.call(c, k)) illegalCross.push((c.key || '?') + '.' + k);
+  }
+}
+results.push(['配置层退出选股(短雷达无交叉标签)',
+  illegalCross.length === 0 ? 'OK' : 'FAIL: ' + illegalCross.join(', ')]);
+if (illegalCross.length) failures++;
+
+const rb = (D.allocationRadar || {}).riskBudget || {};
+const rbOK = rb.scope === 'risk-only' && typeof rb.cap === 'number'
+  && isFinite(rb.cap) && rb.cap >= 0.35 && rb.cap <= 1;
+results.push(['配置层风险预算(risk-only, cap 0.35~1)',
+  rbOK ? 'OK: cap=' + rb.cap : 'FAIL: scope=' + rb.scope + ' cap=' + rb.cap]);
+if (!rbOK) failures++;
+
 report();
 
 function report(forceExit) {

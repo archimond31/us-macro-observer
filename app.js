@@ -3587,6 +3587,20 @@ function renderAllocationRadar(c) {
     + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + (d.summary || '') + '</div>'
     + '<div style="font-size:11px;color:#888;margin-top:8px">' + (d.note || '') + '</div></div>';
 
+  // 风险预算: 配置层在交叉场景只给敞口上限, 不给方向。
+  const rb = d.riskBudget || {};
+  if (typeof rb.cap === 'number' && isFinite(rb.cap)) {
+    const capPct = Math.round(rb.cap * 100);
+    h += '<div class="chart-card" style="margin-bottom:12px"><div class="chart-card-body" style="padding:14px 18px;font-size:12px;line-height:1.8;color:#5f5e5a">'
+      + '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">'
+      + '<b style="color:#2c2c2a;font-size:14px;font-weight:500">风险预算 · ' + esc(rb.label || '—') + '</b>'
+      + '<span class="mono" style="font-size:22px;color:#2c2c2a">' + capPct + '%</span>'
+      + '<span style="font-size:11px;color:#888">敞口上限 · 非方向建议</span></div>'
+      + '<div style="margin-top:6px">扣减项：' + esc((rb.factors || []).join('；')) + '</div>'
+      + '<div style="font-size:11px;color:#888;margin-top:6px">' + esc(rb.note || '') + '</div>'
+      + '</div></div>';
+  }
+
   // 四轴状态机
   h += sectionH('配置状态机', '四轴由序列现算 · 不是人工标签');
   h += '<div class="chart-row two-col">';
