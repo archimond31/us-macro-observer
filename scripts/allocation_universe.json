@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "description": "长周期配置雷达配置源。季度级宏观状态机 + 资产类别适配。所有阈值、权重、状态→资产映射集中于此，禁止在渲染层写死结论。与 trade_universe.json（5-10日摆动）完全隔离。",
+  "horizonDays": 63,
+  "minPoints": 120,
+  "axes": {
+    "growth": {
+      "source": {"payems": "非农月增", "unrate": "失业率", "gdp_real": "实际GDP", "mfg_pmi": "制造业PMI", "svc_pmi": "服务业PMI"},
+      "thresholds": {"nfpStrong": 150, "nfpWeak": 50, "nfpUnit": "千人(PAYEMS原始单位)", "unrateHigh": 4.5, "unrateLow": 3.8, "gdpStrong": 2.5, "gdpWeak": 1.0, "pmiStrong": 52, "pmiWeak": 48},
+      "labels": {"expansion": "扩张", "slowdown": "放缓", "contraction": "收缩"}
+    },
+    "inflation": {
+      "source": {"cpi": "CPI同比", "core_cpi": "核心CPI同比", "core_pce": "核心PCE同比", "supercore": "超级核心同比", "bei10": "10Y盈亏平衡"},
+      "thresholds": {"coreHigh": 3.5, "coreLow": 2.5, "pceHigh": 3.0, "pceLow": 2.3, "superHigh": 3.5, "superLow": 2.5, "beiHigh": 2.6, "beiLow": 2.2},
+      "labels": {"rising": "回升", "stable": "温和", "falling": "回落"}
+    },
+    "rates": {
+      "source": {"dgs10": "10Y国债", "t10y3m": "10Y-3M曲线", "ffr_up": "政策利率上限"},
+      "thresholds": {"highPct": 80, "lowPct": 20, "curveInv": 0, "riseBp": 15},
+      "labels": {"tightening": "紧缩/高位", "neutral": "中性", "easing": "宽松/下行"}
+    },
+    "liquidity": {
+      "source": {"lpi": "流动性压力指数", "nfci": "金融状况指数", "sofr_iorb": "融资价差", "stlfsi": "系统性压力"},
+      "thresholds": {"tightLpi": 6.5, "easyLpi": 4.5, "tightNfci": 0.3, "easyNfci": -0.5, "tightSpread": 3.0},
+      "labels": {"tight": "收紧", "neutral": "中性", "easy": "宽松"}
+    }
+  },
+  "regimeMap": {
+    "goldilocks": {"growth": "expansion", "inflation": "falling", "label": "金发姑娘 · 增长强+通胀落", "score": 4},
+    "reflation": {"growth": "expansion", "inflation": "rising", "label": "再通胀 · 增长强+通胀升", "score": 3},
+    "stagflation": {"growth": "contraction", "inflation": "rising", "label": "滞胀 · 增长弱+通胀升", "score": 1},
+    "recession": {"growth": "contraction", "inflation": "falling", "label": "衰退 · 增长弱+通胀落", "score": 2},
+    "slowdown": {"growth": "slowdown", "inflation": "any", "label": "增速换挡 · 增长放缓", "score": 2.5},
+    "mixed": {"growth": "any", "inflation": "any", "label": "状态不明 · 轴间冲突", "score": 2.5}
+  },
+  "classBias": {
+    "goldilocks": {"股票": 2, "信用": 2, "商品": 0, "黄金": -1, "利率债": 0, "加密": 2, "美元": -1},
+    "reflation": {"股票": 1, "信用": 0, "商品": 2, "黄金": 1, "利率债": -2, "加密": 1, "美元": -1},
+    "stagflation": {"股票": -2, "信用": -2, "商品": 2, "黄金": 2, "利率债": -1, "加密": -1, "美元": 1},
+    "recession": {"股票": -2, "信用": -2, "商品": -1, "黄金": 1, "利率债": 2, "加密": -2, "美元": 1},
+    "slowdown": {"股票": -1, "信用": -1, "商品": 0, "黄金": 1, "利率债": 1, "加密": -1, "美元": 0},
+    "mixed": {"股票": 0, "信用": 0, "商品": 0, "黄金": 0, "利率债": 0, "加密": 0, "美元": 0}
+  },
+  "rateOverlay": {
+    "tightening": {"利率债": -1, "股票": -1, "黄金": 0, "信用": -1},
+    "neutral": {"利率债": 0, "股票": 0, "黄金": 0, "信用": 0},
+    "easing": {"利率债": 1, "股票": 1, "黄金": 1, "信用": 1}
+  },
+  "liqOverlay": {
+    "tight": {"股票": -1, "信用": -1, "加密": -2, "黄金": -1, "利率债": 0},
+    "neutral": {"股票": 0, "信用": 0, "加密": 0, "黄金": 0, "利率债": 0},
+    "easy": {"股票": 1, "信用": 1, "加密": 1, "黄金": 1, "利率债": 0}
+  },
+  "scoreWeights": {
+    "regime": 0.45,
+    "valuation": 0.25,
+    "trend": 0.2,
+    "carry": 0.1
+  },
+  "overweightCut": 62,
+  "underweightCut": 38,
+  "classProxies": {
+    "股票": {"key": "spx", "name": "标普500"},
+    "信用": {"key": "hyg", "name": "高收益信用"},
+    "商品": {"key": "sc_dbc", "name": "商品综合"},
+    "黄金": {"key": "gold", "name": "黄金"},
+    "利率债": {"key": "tlt", "name": "20年+国债"},
+    "加密": {"key": "btc", "name": "比特币"},
+    "美元": {"key": "dxy", "name": "美元指数"}
+  },
+  "falsify": {
+    "growthFlipDays": 42,
+    "inflationFlipDays": 42,
+    "maxDataAgeDays": 60
+  },
+  "ledgerKeepQuarters": 12
+}

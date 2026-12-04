@@ -73,7 +73,7 @@ class El {
 
 /* ---------- document / Chart 桩 ---------- */
 const SECTIONS = ['assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'risk',
-                  'crypto', 'signal', 'ai', 'tradeRadar', 'positioning'];
+                  'crypto', 'signal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
 /* getElementById 拿到的元素全部登记在此。
  * 用途不只是"返回一个元素" —— 逐板块扫描时要靠它回收「二次填充」的容器内容,
  * 见下方 collectHtml() 的说明。 */

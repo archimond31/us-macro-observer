@@ -31,6 +31,7 @@ const SECTION_CONFIG = {
   ai:         { title: 'AI产业链',   subtitle: 'AI Chain · 五层蛋糕价值挖掘' },
   signal:     { title: '矛盾信号',   subtitle: 'Signal · 主导矛盾/领先确认/交叉验证' },
   tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 全市场跨资产扫描 + 滚动预测台账' },
+  allocationRadar: { title: '配置雷达', subtitle: 'Allocation · 季度级宏观状态与资产倾斜' },
   positioning: { title: '市场定位',   subtitle: 'Positioning · 谁在动/定价到什么程度' },
   recession:  { title: '衰退信号',   subtitle: 'Recession · 7项先行指标交叉验证' },
   risk:       { title: '风险总览',   subtitle: 'Risk · 9板块加权聚合风险评分' }
@@ -85,6 +86,7 @@ function switchSection(section) {
     credit: renderCredit, volatility: renderVolatility,
     crypto: renderCrypto, recession: renderRecession, risk: renderRisk,
     ai: renderAiChain, signal: renderMacroSignal, tradeRadar: renderTradeRadar,
+    allocationRadar: renderAllocationRadar,
     positioning: renderPositioning
   };
   renderers[section](content);
@@ -3562,6 +3564,105 @@ function renderPositioning(c) {
 }
 
 // ===== 交易机会雷达: 预期差扫描 + 全品类映射 =====
+function _arStance(s) {
+  if (s === 'overweight') return { label: '超配', color: '#a32d2d', bg: '#fde8ea' };
+  if (s === 'underweight') return { label: '低配', color: '#0f6e56', bg: '#e4f4ef' };
+  return { label: '中性', color: '#5f5e5a', bg: '#eeedfe' };
+}
+
+function renderAllocationRadar(c) {
+  const d = DATA.allocationRadar || {};
+  const axes = d.axes || {};
+  const pos = d.positions || [];
+  const track = d.trackRecord || {};
+  let h = '';
+
+  // 顶部说明
+  h += '<div style="margin:6px 0 16px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
+    + '<div style="font-size:13px;font-weight:500;color:#2c2c2a;margin-bottom:6px;">季度配置视角 · 四轴宏观状态机 · 数据日 ' + (d.asOf || '—') + '</div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + (d.summary || '') + '</div>'
+    + '<div style="font-size:11px;color:#888;margin-top:8px">' + (d.note || '') + '</div></div>';
+
+  // 四轴状态机
+  h += sectionH('配置状态机', '四轴由序列现算 · 不是人工标签');
+  h += '<div class="chart-row two-col">';
+  const axisMeta = [['growth', '增长', '📈'], ['inflation', '通胀', '🔥'], ['rates', '利率', '🏦'], ['liquidity', '流动性', '💧']];
+  for (const [key, label, icon] of axisMeta) {
+    const a = axes[key] || {};
+    const st = a.status || '—';
+    const tone = (st === 'expansion' || st === 'easy' || st === 'easing') ? '#0f6e56'
+               : (st === 'contraction' || st === 'tight' || st === 'rising' || st === 'tightening') ? '#a32d2d' : '#5f5e5a';
+    h += '<div class="chart-card"><div class="chart-header"><div><div class="chart-title">' + icon + ' ' + label + '</div>'
+      + '<div class="chart-subtitle">' + (a.label || st) + ' · ' + (a.n || 0) + ' 项证据</div></div>'
+      + '<div style="font-size:22px;font-weight:500;color:' + tone + '">' + (a.label || st) + '</div></div>'
+      + '<div style="padding:0 16px 14px">';
+    for (const e of (a.evidence || [])) {
+      const c_ = (e.state === 'expansion' || e.state === 'easy' || e.state === 'easing' || e.state === 'falling') ? '#0f6e56'
+                : (e.state === 'contraction' || e.state === 'tight' || e.state === 'rising' || e.state === 'tightening') ? '#a32d2d' : '#5f5e5a';
+      h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--border);font-size:12px">'
+        + '<span>' + e.item + (e.stale ? ' <span style="color:#a32d2d">⚠</span>' : '') + '</span>'
+        + '<span><b class="mono">' + e.value + (e.unit || '') + '</b> <span style="color:' + c_ + ';margin-left:6px">' + (e.state || '') + '</span></span></div>';
+    }
+    h += '</div></div>';
+  }
+  h += '</div>';
+
+  // 象限横幅
+  const rc = (d.regime === 'goldilocks' || d.regime === 'reflation') ? 'risk-on'
+           : (d.regime === 'stagflation' || d.regime === 'recession') ? 'risk-off' : '';
+  h += '<div class="regime-banner ' + rc + '" style="margin:14px 0">'
+    + '<div class="regime-left"><div class="regime-label">当前象限</div>'
+    + '<div class="regime-name">' + (d.regimeLabel || d.regime || '—') + '</div>'
+    + '<div class="regime-conf">' + (d.regime || '') + ' · 季度级</div></div>'
+    + '<div class="regime-right">' + (d.summary || '') + '</div></div>';
+
+  // 配置建议表
+  h += sectionH('资产类别配置建议', '双向 · 超配 / 低配 · 证伪为状态切换');
+  const rows = [];
+  for (const r of pos) {
+    const st = _arStance(r.stance);
+    const reg = (r.scoreParts || {}).regime;
+    const regTxt = (reg >= 62 ? '偏多 ' : reg <= 38 ? '偏空 ' : '中性 ') + (r.tiltRaw >= 0 ? '+' : '') + r.tiltRaw;
+    const fal = (r.falsify || []).map(f => f.condition + '（现 ' + f.current + '，距 ' + f.distance + f.unit + '）').join('；') || '—';
+    rows.push([
+      '<b>' + r.class + '</b>', r.proxy,
+      '<span style="padding:2px 8px;border-radius:10px;background:' + st.bg + ';color:' + st.color + '">' + st.label + '</span>',
+      r.score, regTxt, r.valuationPct + '%',
+      r.r63 === null ? '—' : r.r63 + '%',
+      r.stale ? '<span style="color:#a32d2d">⚠ 陈旧</span>' : '正常',
+      '<span style="font-size:11px">' + fal + '</span>'
+    ]);
+  }
+  h += table(['资产类别', '代理', '立场', '评分', '配置偏置', '估值分位', '63日', '数据状态', '证伪（状态切换）'], rows);
+
+  // 证伪逻辑
+  h += '<div class="chart-card" style="margin-top:12px"><div class="chart-card-body" style="padding:14px 18px;font-size:12px;line-height:1.8;color:#5f5e5a">'
+    + '<b style="color:#2c2c2a">证伪逻辑：</b>配置雷达的证伪是「宏观状态切换」而非价格止损——当增长/通胀轴的关键指标越过阈值'
+    + '（如核心PCE同比上穿 3.0% 或失业率上穿 4.5%），当前象限判定作废，全部超配/低配立场需要重算。距离栏告诉你证伪有多近。'
+    + '<br><b style="color:#2c2c2a">周期：</b>' + (d.horizonDays || 63) + ' 交易日（约一季度），与 5–10 日的交易雷达台账完全隔离。'
+    + '</div></div>';
+
+  // 季度台账
+  h += sectionH('配置台账', '季度结算 · 状态 → 配置的历史校准');
+  h += '<div class="chart-row four-col">';
+  const kpis = [
+    ['已结算', track.resolved || 0],
+    ['判断命中率', track.hitRate === null || track.hitRate === undefined ? '积累中' : track.hitRate + '%'],
+    ['平均评分增益', track.avgScoreDelta === null || track.avgScoreDelta === undefined ? '—' : track.avgScoreDelta + '%'],
+    ['待到期', track.pending || 0]
+  ];
+  for (const [k, v] of kpis) {
+    h += '<div class="chart-card" style="padding:14px 16px"><div class="chart-subtitle">' + k + '</div>'
+      + '<div style="font-size:24px;font-weight:500;margin-top:6px">' + v + '</div></div>';
+  }
+  h += '</div>';
+  h += '<div class="chart-card" style="margin-top:10px"><div class="chart-card-body" style="padding:14px 18px;font-size:12px;color:#5f5e5a;line-height:1.7">'
+    + '超配类上涨记 +1，低配类上涨记 −1（反向计分）；中性立场不计分。台账用同一序列在到期日结算，不靠记忆。'
+    + '<br><b style="color:#2c2c2a">方法：</b>' + (d.method || '') + '</div></div>';
+
+  c.innerHTML = h;
+}
+
 function renderTradeRadar(c) {
   const d = DATA.tradeRadar || {};
   const f = function (v, n, s) { n = n === undefined ? 2 : n; s = s || ''; return (v === null || v === undefined || !isFinite(v)) ? '—' : Number(v).toFixed(n) + s; };

@@ -5849,6 +5849,372 @@ def _norm_neg_zero(o):
             else:
                 _norm_neg_zero(v)
 
+# ============ 长周期配置雷达 allocationRadar (季度级, 与 tradeRadar 完全隔离) ============
+# 设计: 四轴宏观状态机(增长/通胀/利率/流动性) → 状态合成 → 资产类别适配评分
+# 证伪 = 状态切换(不是价格止损), 台账按季度结算, 支持超配/低配双向。
+import json as _ar_json
+
+_AR_PATH = SCRIPT_DIR / 'allocation_universe.json'
+_AR = _ar_json.load(open(_AR_PATH, encoding='utf-8')) if _AR_PATH.exists() else {}
+_ARH = int(_AR.get('horizonDays', 63))
+_ARW = _AR.get('scoreWeights', {'regime': .45, 'valuation': .25, 'trend': .2, 'carry': .1})
+_ARWS = sum(_ARW.values()) or 1.0
+_ARMAXAGE = int((_AR.get('falsify') or {}).get('maxDataAgeDays', 60))
+try:
+    _qd = datetime.date.fromisoformat(GEN_DATE)
+    _AR_QUARTER = '%dQ%d' % (_qd.year, (_qd.month - 1) // 3 + 1)
+except Exception:
+    _AR_QUARTER = GEN_DATE[:7]
+
+
+def _ar_clamp(x, lo=0.0, hi=100.0):
+    return max(lo, min(hi, x))
+
+
+def _ar_flip(v, lo, hi, state, hi_state, lo_state):
+    """给出状态翻转阈值: 当前态由高值定义则跌破 hi 作废, 由低值定义则升破 lo 作废;
+    中性态取距离更近的一侧。返回 (阈值, 方向, 描述)。"""
+    if v is None or lo is None or hi is None:
+        return None
+    if state == hi_state:
+        return (hi, 'below', '回落至 ' + str(hi) + ' 以下')
+    if state == lo_state:
+        return (lo, 'above', '回升至 ' + str(lo) + ' 以上')
+    return (hi, 'below', '升破 ' + str(hi)) if abs(hi - v) <= abs(v - lo) else (lo, 'above', '跌破 ' + str(lo))
+
+
+def _ar_num(v, default=None):
+    if v is None:
+        return default
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _ar_ret(key, window):
+    """从原始序列取 window 日收益 %, 按日期就近。"""
+    arr = _radar_series(key)
+    if len(arr) <= window:
+        return None
+    base = arr[-window - 1][1]
+    return (arr[-1][1] / base - 1) * 100 if base else None
+
+
+def _ar_state_growth():
+    th = (_AR['axes']['growth']['thresholds'] if 'growth' in _AR.get('axes', {}) else {})
+    nfp = mom_level('payems')
+    ur = _ar_num(val('unrate'))
+    gdp_y = yoy('gdp_real')
+    pmi = _ar_num(val('mfg_pmi'))
+    ev = []
+    votes = []
+    if nfp is not None:
+        s_ = 'expansion' if nfp >= th.get('nfpStrong', 150) else ('contraction' if nfp <= th.get('nfpWeak', 50) else 'slowdown')
+        votes.append(s_)
+        ev.append({'item': '非农月增', 'value': round(nfp), 'unit': '千人',
+                   'state': s_, 'threshold': '%s/%s 千人' % (th.get('nfpWeak'), th.get('nfpStrong')),
+                   'flip': _ar_flip(nfp, th.get('nfpWeak'), th.get('nfpStrong'), s_, 'expansion', 'contraction')})
+    if ur is not None:
+        s_ = 'contraction' if ur >= th.get('unrateHigh', 4.5) else ('expansion' if ur <= th.get('unrateLow', 3.8) else 'slowdown')
+        votes.append(s_)
+        ev.append({'item': '失业率', 'value': round(ur, 2), 'unit': '%', 'state': s_,
+                   'threshold': '%s/%s' % (th.get('unrateLow'), th.get('unrateHigh')),
+                   'flip': _ar_flip(ur, th.get('unrateLow'), th.get('unrateHigh'), s_, 'contraction', 'expansion')})
+    if gdp_y is not None:
+        s_ = 'expansion' if gdp_y >= th.get('gdpStrong', 2.5) else ('contraction' if gdp_y <= th.get('gdpWeak', 1.0) else 'slowdown')
+        votes.append(s_)
+        ev.append({'item': '实际GDP同比', 'value': round(gdp_y, 2), 'unit': '%', 'state': s_,
+                   'threshold': '%s/%s' % (th.get('gdpWeak'), th.get('gdpStrong')),
+                   'flip': _ar_flip(gdp_y, th.get('gdpWeak'), th.get('gdpStrong'), s_, 'expansion', 'contraction')})
+    if pmi is not None:
+        _pmi_stale = _radar_age(date_of('mfg_pmi') or GEN_DATE) > 60
+        s_ = 'expansion' if pmi >= th.get('pmiStrong', 52) else ('contraction' if pmi <= th.get('pmiWeak', 48) else 'slowdown')
+        if not _pmi_stale:  # 陈旧 PMI 只作证据展示, 不参与投票
+            votes.append(s_)
+        ev.append({'item': '制造业PMI', 'value': round(pmi, 1), 'unit': '', 'state': s_,
+                   'threshold': '%s/%s' % (th.get('pmiWeak'), th.get('pmiStrong')),
+                   'flip': _ar_flip(pmi, th.get('pmiWeak'), th.get('pmiStrong'), s_, 'expansion', 'contraction'),
+                   'stale': _pmi_stale})
+    order = ['expansion', 'slowdown', 'contraction']
+    cnt = {k: votes.count(k) for k in order}
+    status = max(order, key=lambda k: (cnt[k], -order.index(k))) if votes else 'slowdown'
+    return {'status': status, 'label': (_AR['axes']['growth'].get('labels') or {}).get(status, status),
+            'evidence': ev, 'votes': cnt, 'n': len(votes)}
+
+
+def _ar_state_inflation():
+    th = (_AR['axes']['inflation']['thresholds'] if 'inflation' in _AR.get('axes', {}) else {})
+    checks = [('核心CPI同比', yoy('core_cpi'), th.get('coreHigh', 3.5), th.get('coreLow', 2.5)),
+              ('核心PCE同比', yoy('core_pce'), th.get('pceHigh', 3.0), th.get('pceLow', 2.3)),
+              ('超级核心同比', None, th.get('superHigh', 3.5), th.get('superLow', 2.5)),
+              ('10Y盈亏平衡', _ar_num(val('bei10')), th.get('beiHigh', 2.6), th.get('beiLow', 2.2))]
+    try:
+        _sc = supercore_pce_yoy()
+        if _sc:
+            checks[2] = (checks[2][0], _sc[-1][1], checks[2][2], checks[2][3])
+    except Exception:
+        pass
+    ev, votes = [], []
+    for name, v, hi, lo in checks:
+        if v is None:
+            continue
+        s_ = 'rising' if v >= hi else ('falling' if v <= lo else 'stable')
+        votes.append(s_)
+        ev.append({'item': name, 'value': round(v, 2), 'unit': '%', 'state': s_,
+                   'threshold': '%s/%s' % (lo, hi),
+                   'flip': _ar_flip(v, lo, hi, s_, 'rising', 'falling')})
+    order = ['rising', 'stable', 'falling']
+    cnt = {k: votes.count(k) for k in order}
+    status = max(order, key=lambda k: (cnt[k], -order.index(k))) if votes else 'stable'
+    return {'status': status, 'label': (_AR['axes']['inflation'].get('labels') or {}).get(status, status),
+            'evidence': ev, 'votes': cnt, 'n': len(votes)}
+
+
+def _ar_state_rates():
+    th = (_AR['axes']['rates']['thresholds'] if 'rates' in _AR.get('axes', {}) else {})
+    y10 = _ar_num(val('dgs10'))
+    p10 = _ar_num(pct('dgs10'))
+    curve = _ar_num(val('t10y3m'))
+    m10 = _ar_num((tfm('dgs10') or {}).get('m'))
+    ev = []
+    if y10 is not None:
+        _pst = 'tightening' if (p10 or 0) >= th.get('highPct', 80) else ('easing' if (p10 or 0) <= th.get('lowPct', 20) else 'neutral')
+        ev.append({'item': '10Y国债分位', 'value': round(p10 or 0, 1), 'unit': '%分位',
+                   'state': _pst, 'threshold': '分位%s/%s' % (th.get('lowPct'), th.get('highPct')),
+                   'flip': _ar_flip(p10, th.get('lowPct'), th.get('highPct'), _pst, 'tightening', 'easing')})
+    if curve is not None:
+        _cst = 'easing' if curve < th.get('curveInv', 0) else 'tightening'
+        ev.append({'item': '10Y-3M曲线', 'value': round(curve, 2), 'unit': '%',
+                   'state': _cst, 'threshold': str(th.get('curveInv')),
+                   'flip': (th.get('curveInv'), 'below' if _cst == 'tightening' else 'above',
+                            ('回落至 %s 以下' if _cst == 'tightening' else '回升至 %s 以上') % th.get('curveInv'))})
+    if m10 is not None:
+        _mst = 'tightening' if m10 > th.get('riseBp', 15) / 100 else ('easing' if m10 < -th.get('riseBp', 15) / 100 else 'neutral')
+        ev.append({'item': '10Y月变化', 'value': round(m10, 2), 'unit': 'pct',
+                   'state': _mst, 'threshold': '+/-%sbp' % th.get('riseBp'),
+                   'flip': _ar_flip(m10, -th.get('riseBp', 15) / 100, th.get('riseBp', 15) / 100, _mst, 'tightening', 'easing')})
+    votes = [e['state'] for e in ev]
+    status = max(['tightening', 'neutral', 'easing'], key=lambda k: votes.count(k)) if votes else 'neutral'
+    return {'status': status, 'label': (_AR['axes']['rates'].get('labels') or {}).get(status, status),
+            'evidence': ev, 'n': len(votes)}
+
+
+def _ar_state_liquidity():
+    th = (_AR['axes']['liquidity']['thresholds'] if 'liquidity' in _AR.get('axes', {}) else {})
+    lpi = ((DATA.get('liquidity', {}).get('lpi') or {}).get('score'))
+    nfci = _ar_num(val('nfci'))
+    spread = None
+    for _mm in DATA.get('liquidity', {}).get('metrics', []):
+        if _mm.get('tag') == 'Spread':
+            spread = _ar_num(str(_mm.get('value', '')).replace('bp', '').replace('+', ''))
+    ev, votes = [], []
+    if lpi is not None:
+        s_ = 'tight' if lpi >= th.get('tightLpi', 6.5) else ('easy' if lpi <= th.get('easyLpi', 4.5) else 'neutral')
+        votes.append(s_)
+        ev.append({'item': 'LPI', 'value': round(lpi, 1), 'unit': '', 'state': s_,
+                   'threshold': '%s/%s' % (th.get('easyLpi'), th.get('tightLpi')),
+                   'flip': _ar_flip(lpi, th.get('easyLpi'), th.get('tightLpi'), s_, 'tight', 'easy')})
+    if nfci is not None:
+        s_ = 'tight' if nfci >= th.get('tightNfci', .3) else ('easy' if nfci <= th.get('easyNfci', -.5) else 'neutral')
+        votes.append(s_)
+        ev.append({'item': 'NFCI', 'value': round(nfci, 2), 'unit': '', 'state': s_,
+                   'threshold': '%s/%s' % (th.get('easyNfci'), th.get('tightNfci')),
+                   'flip': _ar_flip(nfci, th.get('easyNfci'), th.get('tightNfci'), s_, 'tight', 'easy')})
+    if spread is not None:
+        s_ = 'tight' if spread >= th.get('tightSpread', 3.0) else 'neutral'
+        votes.append(s_)
+        ev.append({'item': 'SOFR-IORB', 'value': round(spread, 1), 'unit': 'bp', 'state': s_,
+                   'threshold': str(th.get('tightSpread')),
+                   'flip': (th.get('tightSpread'), 'below', '回落至 %s bp 以下' % th.get('tightSpread')) if s_ == 'tight' else None})
+    status = max(['tight', 'neutral', 'easy'], key=lambda k: votes.count(k)) if votes else 'neutral'
+    return {'status': status, 'label': (_AR['axes']['liquidity'].get('labels') or {}).get(status, status),
+            'evidence': ev, 'n': len(votes)}
+
+
+_G = _ar_state_growth()
+_I = _ar_state_inflation()
+_R = _ar_state_rates()
+_L = _ar_state_liquidity()
+
+# --- 状态 → 四象限 (查表, 不写死) ---
+_g, _i = _G['status'], _I['status']
+_regime = 'mixed'
+for _rid, _rm in (_AR.get('regimeMap') or {}).items():
+    _gr, _ir = _rm.get('growth'), _rm.get('inflation')
+    if _gr in ('any', _g) and _ir in ('any', _i):
+        _regime = _rid
+        break
+# 兜底: 增长放缓但未另有匹配时归 slowdown
+if _regime == 'mixed' and _g == 'slowdown':
+    _regime = 'slowdown'
+_RM = (_AR.get('regimeMap') or {}).get(_regime, {})
+_REGIME_LABEL = _RM.get('label', _regime)
+
+# --- 资产类别适配评分 ---
+_bias = (_AR.get('classBias') or {}).get(_regime, {})
+_rov = (_AR.get('rateOverlay') or {}).get(_R['status'], {})
+_lov = (_AR.get('liqOverlay') or {}).get(_L['status'], {})
+_proxies = _AR.get('classProxies') or {}
+_alloc_rows = []
+for _cls, _px in _proxies.items():
+    _key = _px.get('key', '')
+    _ser = _radar_series(_key)
+    _m = _radar_metrics(_ser)
+    if not _m:
+        continue
+    _age = _radar_age(_m['date'])
+    # 估值分位: 高位=贵=低分; 低分位给高分(反向)
+    _pctl = _m.get('pctl', 50)
+    _val_score = _ar_clamp(100 - _pctl)
+    # 趋势: 63日与126日收益合成
+    _r63 = _ar_ret(_key, 63)
+    _r126 = _ar_ret(_key, 126)
+    _trend_base = (_r63 or 0) * .6 + (_r126 or 0) * .4
+    _trend_score = _ar_clamp(50 + _trend_base * 2.5)
+    # carry: 债券用收益率水平, 信用用利差反向, 其余中性
+    _carry_score = 50.0
+    if _cls == '利率债':
+        _y = _ar_num(val('dgs10'))
+        if _y is not None:
+            _carry_score = _ar_clamp(_y / 6 * 100)
+    elif _cls == '信用':
+        _hy = _ar_num(val('hy'))
+        if _hy is not None:
+            _carry_score = _ar_clamp(100 - (_hy - 3) / 6 * 100)
+    elif _cls == '黄金':
+        _carry_score = 40.0  # 无息资产, 持有成本为负
+        if (_R.get('status') == 'easing'):
+            _carry_score = 60.0
+    # 配置倾斜: regime bias(±2) + rate overlay(±1) + liq overlay(±1) → 0-100
+    _tilt_raw = _ar_num(_bias.get(_cls), 0) + _ar_num(_rov.get(_cls), 0) + _ar_num(_lov.get(_cls), 0)
+    _regime_score = _ar_clamp(50 + _tilt_raw / 4 * 100)
+    _parts = {'regime': round(_regime_score, 1), 'valuation': round(_val_score, 1),
+              'trend': round(_trend_score, 1), 'carry': round(_carry_score, 1)}
+    _score = sum(_ARW.get(k, 0) * v for k, v in _parts.items()) / _ARWS
+    _stance = 'overweight' if _score >= _AR.get('overweightCut', 62) else (
+        'underweight' if _score <= _AR.get('underweightCut', 38) else 'neutral')
+    # 证伪 = 状态切换阈值 (不是价格), 附当前距离。
+    # 按资产类别绑定驱动轴: 债券/黄金→利率+通胀, 股/信用/加密→增长+流动性, 商品→通胀+增长, 美元→利率+流动性
+    _AR_AXIS = {'利率债': ('rates', 'inflation'), '黄金': ('inflation', 'rates'),
+                '信用': ('growth', 'liquidity'), '股票': ('growth', 'liquidity'),
+                '加密': ('liquidity', 'growth'), '商品': ('inflation', 'growth'),
+                '美元': ('rates', 'liquidity')}
+    _AX_EV = {'growth': _G['evidence'], 'inflation': _I['evidence'],
+              'rates': _R['evidence'], 'liquidity': _L['evidence']}
+    _falsifiers = []
+    for _ax in _AR_AXIS.get(_cls, ('growth', 'inflation')):
+        for _e in _AX_EV.get(_ax, [])[:4]:
+            _flip = _e.get('flip')
+            if not _flip:
+                continue
+            _need, _dir, _desc = _flip
+            _v = _ar_num(_e.get('value'))
+            if _v is None or _need is None:
+                continue
+            _dist = abs(float(_need) - _v)
+            _falsifiers.append({'axis': _ax, 'condition': _e['item'] + ' ' + _desc,
+                                'current': _v, 'threshold': round(float(_need), 2),
+                                'distance': round(_dist, 2), 'direction': _dir,
+                                'unit': _e.get('unit', ''), 'state': _e.get('state', '')})
+        if len(_falsifiers) >= 3:
+            break
+    _falsifiers.sort(key=lambda x: x['distance'])
+    _falsifiers = _falsifiers[:3]
+    _alloc_rows.append({
+        'class': _cls, 'proxy': _px.get('name', _cls), 'key': _key,
+        'stance': _stance, 'score': round(_score, 1), 'scoreParts': _parts,
+        'tiltRaw': _tilt_raw,
+        'valuationPct': round(_pctl, 0), 'r63': round(_r63, 2) if _r63 is not None else None,
+        'r126': round(_r126, 2) if _r126 is not None else None,
+        'entry': round(_m['last'], 4), 'entryDate': _m['date'], 'ageDays': _age,
+        'stale': _age > _ARMAXAGE,
+        'falsify': _falsifiers[:3],
+        'rationale': ('%s: 配置偏置 %+d, 利率 %s, 流动性 %s; 估值分位 %s%%, 63日 %s%%'
+                      % (_RM.get('label', _regime), _tilt_raw, _R['status'], _L['status'],
+                         round(_pctl, 0), round(_r63, 1) if _r63 is not None else '—')),
+    })
+
+_alloc_rows.sort(key=lambda x: -x['score'])
+_ows = [r for r in _alloc_rows if r['stance'] == 'overweight']
+_uws = [r for r in _alloc_rows if r['stance'] == 'underweight']
+
+# --- 季度台账: 用同一 proxy 序列在到期日结算, 超配/低配分别计分 ---
+_AR_LEDGER = SCRIPT_DIR / 'allocation_ledger.json'
+try:
+    _AL = _ar_json.load(open(_AR_LEDGER, encoding='utf-8'))
+except Exception:
+    _AL = {'version': 1, 'snapshots': []}
+_als = _AL.get('snapshots', [])
+_ar_resolved = []
+for _snap in _als:
+    _ed = _snap.get('date', '')
+    for _p in _snap.get('positions', []):
+        if _p.get('resolved'):
+            continue
+        try:
+            _due = (datetime.date.fromisoformat(_ed) + datetime.timedelta(days=_ARH)).isoformat()
+        except Exception:
+            continue
+        if GEN_DATE < _due:
+            continue
+        _ser = dict(_radar_series(_p.get('key', '')))
+        _future = [(d, v) for d, v in _ser.items() if d >= _due]
+        _entry = _p.get('entry')
+        if not _future or not _entry:
+            continue
+        _xd, _xv = _future[0]
+        _ret = (_xv / _entry - 1) * 100
+        _stance = _p.get('stance')
+        _net = _ret if _stance == 'overweight' else (-_ret if _stance == 'underweight' else 0)
+        _p['resolved'] = True
+        _p['exitDate'] = _xd
+        _p['exit'] = round(_xv, 4)
+        _p['returnPct'] = round(_ret, 2)
+        _p['scoreDelta'] = round(_net, 2)
+        _p['outcome'] = 'hit' if _net > 0 else 'miss'
+        _ar_resolved.append(_p)
+# 同季度重跑替换, 不追加
+_als = [sn for sn in _als if sn.get('quarter') != _AR_QUARTER]
+_als.append({'date': GEN_DATE, 'quarter': _AR_QUARTER, 'regime': _regime,
+             'positions': [dict(r, resolved=False, outcome='pending') for r in _alloc_rows]})
+_keep_q = int(_AR.get('ledgerKeepQuarters', 12))
+_als = _als[-_keep_q:]
+_AL = {'version': 1, 'updatedAt': GEN_DATE, 'snapshots': _als}
+try:
+    with open(_AR_LEDGER, 'w', encoding='utf-8') as _f:
+        _ar_json.dump(_AL, _f, ensure_ascii=False, indent=1)
+except Exception as _e:
+    print('[allocationRadar] 台账写入失败: %s' % _e, file=sys.stderr, flush=True)
+_all_ar = [p for sn in _als for p in sn.get('positions', []) if p.get('resolved')]
+_ar_hits = sum(1 for p in _all_ar if p.get('outcome') == 'hit')
+_ar_track = {'asOf': GEN_DATE, 'resolved': len(_all_ar), 'hits': _ar_hits,
+             'hitRate': round(_ar_hits / len(_all_ar) * 100, 1) if _all_ar else None,
+             'avgScoreDelta': round(sum(p.get('scoreDelta', 0) for p in _all_ar) / len(_all_ar), 2) if _all_ar else None,
+             'pending': sum(1 for sn in _als for p in sn.get('positions', []) if not p.get('resolved'))}
+
+DATA['allocationRadar'] = {
+    'asOf': GEN_DATE, 'horizonDays': _ARH,
+    'summary': ('季度配置视角: 增长 %s / 通胀 %s / 利率 %s / 流动性 %s → %s; '
+                '%s 类超配, %s 类低配。证伪条件为状态切换, 台账按 %d 日结算。'
+                % (_G['label'], _I['label'], _R['label'], _L['label'], _REGIME_LABEL,
+                   len(_ows), len(_uws), _ARH)),
+    'axes': {'growth': _G, 'inflation': _I, 'rates': _R, 'liquidity': _L},
+    'regime': _regime, 'regimeLabel': _REGIME_LABEL,
+    'positions': _alloc_rows,
+    'overweight': _ows, 'underweight': _uws,
+    'trackRecord': _ar_track,
+    'method': ('长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), '
+               '查 regimeMap 得象限, 资产类别得分=偏置%s+估值%s+趋势%s+carry%s; '
+               '证伪=状态阈值切换而非价格止损, 支持超配/低配双向。'
+               '季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。'
+               % tuple(round(_ARW.get(k, 0), 2) for k in ('regime', 'valuation', 'trend', 'carry'))),
+    'note': ('证伪为宏观状态切换, 非价格止损; 季度级复盘, 与 5-10 日交易雷达台账完全隔离。'
+             '季度 ID %s' % _AR_QUARTER),
+}
+print('[gen_datajs] allocationRadar OK (regime=%s, ow=%d, uw=%d, resolved=%d)'
+      % (_regime, len(_ows), len(_uws), len(_all_ar)), file=sys.stderr, flush=True)
+
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
 with open(REPO_DIR / 'data.js', 'w', encoding='utf-8', newline='\n') as f:
