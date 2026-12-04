@@ -3576,6 +3576,7 @@ function renderAllocationRadar(c) {
   const pos = d.positions || [];
   const track = d.trackRecord || {};
   let h = '';
+  const esc = function (x) { return String(x === undefined || x === null ? '' : x).replace(/"/g, '&quot;'); };
 
   // 顶部说明
   h += '<div style="margin:6px 0 16px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
@@ -3615,6 +3616,43 @@ function renderAllocationRadar(c) {
     + '<div class="regime-name">' + (d.regimeLabel || d.regime || '—') + '</div>'
     + '<div class="regime-conf">' + (d.regime || '') + ' · 季度级</div></div>'
     + '<div class="regime-right">' + (d.summary || '') + '</div></div>';
+
+  // 经济传导链: 解释为什么是这个象限、为什么这些资产拿这个立场
+  h += sectionH('为什么这样配置 · 经济传导链', '〔模型假设〕传导机制由配置源策展 · 当前状态由序列现算');
+  const ec = d.economicLogic || {};
+  h += '<div class="chart-card" style="margin-bottom:10px"><div class="chart-card-body" style="padding:14px 18px;font-size:12px;line-height:1.8;color:#5f5e5a">'
+    + '<b style="color:#2c2c2a">象限机制：</b>' + esc(ec.narrative || '—')
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">';
+  for (const ax of (ec.axes || [])) {
+    h += '<span style="padding:5px 10px;border-radius:8px;background:#f4f3ee;border:1px solid #e3e1d9;font-size:11px">'
+      + esc(ax.axisLabel) + ' ' + esc(ax.label) + ' · ' + esc(ax.effect) + '</span>';
+  }
+  h += '</div><div style="font-size:11px;color:#888;margin-top:8px">' + esc(ec.note || '') + '</div></div></div>';
+  h += '<div class="chart-row two-col">';
+  for (const r of pos) {
+    const ra = r.rationale || {};
+    const sac = _arStance(r.stance);
+    const chainHtml = (ra.chain || []).map(x =>
+      '<div style="padding:5px 0;border-bottom:0.5px solid var(--border)">'
+      + '<b>' + esc(x.axisLabel) + ' ' + esc(x.label) + '</b>：' + esc(x.effect)
+      + ((x.evidence && x.evidence.length) ? '<div style="color:#888;font-size:11px">'
+         + x.evidence.map(e => esc(e.item) + ' ' + e.value + (e.unit || '')).join(' · ') + '</div>' : '')
+      + '</div>').join('');
+    const drvHtml = (ra.drivers || []).slice(0, 3).map(x =>
+      '<span style="padding:3px 8px;border-radius:10px;background:#eeedfe;color:#3c3489;font-size:11px">'
+      + esc(x.label) + ' ' + (Number(x.contribution || 0) >= 0 ? '+' : '') + Number(x.contribution || 0).toFixed(1) + '</span>').join('');
+    h += '<div class="chart-card"><div class="chart-card-body" style="padding:14px 16px;font-size:12px;line-height:1.7;color:#5f5e5a">'
+      + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">'
+      + '<b style="color:#2c2c2a">' + esc(r.class) + '</b><span style="color:#888">' + esc(r.proxy) + '</span>'
+      + '<span style="padding:2px 8px;border-radius:10px;background:' + sac.bg + ';color:' + sac.color + '">' + sac.label + '</span>'
+      + '<span class="mono">' + r.score + '</span></div>'
+      + '<div style="margin-bottom:6px"><b>传导渠道：</b>' + esc(ra.channel || '—') + '</div>'
+      + chainHtml
+      + '<div style="margin-top:7px;display:flex;gap:5px;flex-wrap:wrap">' + drvHtml + '</div>'
+      + '<div style="margin-top:7px;font-size:11px;color:#888">' + esc(ra.text || '') + '</div>'
+      + '</div></div>';
+  }
+  h += '</div>';
 
   // 配置建议表
   h += sectionH('资产类别配置建议', '双向 · 超配 / 低配 · 证伪为状态切换');

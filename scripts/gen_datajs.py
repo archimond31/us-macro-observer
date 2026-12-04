@@ -6051,6 +6051,35 @@ if _regime == 'mixed' and _g == 'slowdown':
 _RM = (_AR.get('regimeMap') or {}).get(_regime, {})
 _REGIME_LABEL = _RM.get('label', _regime)
 
+# --- 经济传导链: 机制文案来自配置源, 当前状态由四轴现算结果动态选句 ---
+_ECL = _AR.get('economicLogic') or {}
+_AR_AXES = {'growth': (_G, '增长'), 'inflation': (_I, '通胀'),
+            'rates': (_R, '利率'), 'liquidity': (_L, '流动性')}
+
+def _ar_axis_effect(ax):
+    """返回某轴当前状态的机制说明 + 关键证据(值由序列现算, 非人工标签)。"""
+    if ax not in _AR_AXES:
+        return None
+    _st, _name = _AR_AXES[ax]
+    _eff = ((_ECL.get('axisEffects') or {}).get(ax) or {}).get(_st['status'])
+    if not _eff:
+        return None
+    _ev = [{'item': e.get('item'), 'value': e.get('value'), 'unit': e.get('unit', '')}
+           for e in _st.get('evidence', [])[:2] if e.get('value') is not None]
+    return {'axis': ax, 'axisLabel': _name, 'state': _st['status'],
+            'label': _st.get('label', _st['status']), 'effect': _eff, 'evidence': _ev}
+
+_AR_ECON = {
+    'modelAssumption': True,
+    'regime': _regime, 'regimeLabel': _REGIME_LABEL,
+    'narrative': '〔模型假设〕增长%s／通胀%s → %s：%s' % (
+        _G.get('label', _G['status']), _I.get('label', _I['status']), _REGIME_LABEL,
+        (_ECL.get('regimeNarrative') or {}).get(_regime, '当前象限的机制说明见配置源。')),
+    'axes': [x for x in (_ar_axis_effect(a) for a in ('growth', 'inflation', 'rates', 'liquidity')) if x],
+    'factorLabels': _ECL.get('factorLabels') or {},
+    'note': '传导机制为策展的模型假设，按当前状态动态选句；评分、阈值与证伪距离均由序列现算。',
+}
+
 # --- 资产类别适配评分 ---
 _bias = (_AR.get('classBias') or {}).get(_regime, {})
 _rov = (_AR.get('rateOverlay') or {}).get(_R['status'], {})
@@ -6121,6 +6150,30 @@ for _cls, _px in _proxies.items():
             break
     _falsifiers.sort(key=lambda x: x['distance'])
     _falsifiers = _falsifiers[:3]
+    # 经济解释: 资产→相关轴→当前状态→传导机制→评分归因→立场, 全部由配置源+现算状态拼出。
+    _channel = (_ECL.get('assetChannels') or {}).get(_cls, {})
+    _chain = [x for x in (_ar_axis_effect(a) for a in _channel.get('axes', [])) if x]
+    _drivers = []
+    for _fk, _fv in _parts.items():
+        _w = _ARW.get(_fk, 0) / _ARWS
+        _dv = round((_fv - 50) * _w, 2)
+        _drivers.append({'factor': _fk, 'label': (_ECL.get('factorLabels') or {}).get(_fk, _fk),
+                         'score': _fv, 'weight': round(_w, 3), 'contribution': _dv})
+    _drivers.sort(key=lambda x: -abs(x['contribution']))
+    _stance_word = ('超配' if _stance == 'overweight' else
+                    ('低配' if _stance == 'underweight' else '中性'))
+    _effect_txt = '；'.join(x['effect'] for x in _chain) or '关键轴证据不足，以横截面得分为主'
+    _driver_txt = '、'.join('%s %+.1f分' % (x['label'], x['contribution']) for x in _drivers[:2])
+    _rationale = {
+        'modelAssumption': True, 'stance': _stance_word,
+        'channel': _channel.get('channel', '宏观状态与估值／趋势共同作用'),
+        'chain': _chain, 'drivers': _drivers,
+        'text': ('〔模型假设〕%s：%s %s的传导渠道为「%s」；当前%s。评分归因：%s；综合 %.1f 分 → %s。'
+                 % (_REGIME_LABEL,
+                    (_ECL.get('regimeNarrative') or {}).get(_regime, '当前象限的机制说明见配置源。'),
+                    _cls, _channel.get('channel', '宏观状态与估值／趋势'), _effect_txt,
+                    _driver_txt, _score, _stance_word)),
+    }
     _alloc_rows.append({
         'class': _cls, 'proxy': _px.get('name', _cls), 'key': _key,
         'stance': _stance, 'score': round(_score, 1), 'scoreParts': _parts,
@@ -6130,9 +6183,7 @@ for _cls, _px in _proxies.items():
         'entry': round(_m['last'], 4), 'entryDate': _m['date'], 'ageDays': _age,
         'stale': _age > _ARMAXAGE,
         'falsify': _falsifiers[:3],
-        'rationale': ('%s: 配置偏置 %+d, 利率 %s, 流动性 %s; 估值分位 %s%%, 63日 %s%%'
-                      % (_RM.get('label', _regime), _tilt_raw, _R['status'], _L['status'],
-                         round(_pctl, 0), round(_r63, 1) if _r63 is not None else '—')),
+        'rationale': _rationale,
     })
 
 _alloc_rows.sort(key=lambda x: -x['score'])
@@ -6200,6 +6251,7 @@ DATA['allocationRadar'] = {
                 % (_G['label'], _I['label'], _R['label'], _L['label'], _REGIME_LABEL,
                    len(_ows), len(_uws), _ARH)),
     'axes': {'growth': _G, 'inflation': _I, 'rates': _R, 'liquidity': _L},
+    'economicLogic': _AR_ECON,
     'regime': _regime, 'regimeLabel': _REGIME_LABEL,
     'positions': _alloc_rows,
     'overweight': _ows, 'underweight': _uws,
@@ -6207,6 +6259,7 @@ DATA['allocationRadar'] = {
     'method': ('长周期配置雷达 v1: 四轴宏观状态由序列现算(增长/通胀/利率/流动性), '
                '查 regimeMap 得象限, 资产类别得分=偏置%s+估值%s+趋势%s+carry%s; '
                '证伪=状态阈值切换而非价格止损, 支持超配/低配双向。'
+               '经济传导链见 economicLogic（模型假设，按当前四轴状态动态选句，非数据事实）。'
                '季度快照写入 allocation_ledger.json, 到期按同一序列结算。不构成投资建议。'
                % tuple(round(_ARW.get(k, 0), 2) for k in ('regime', 'valuation', 'trend', 'carry'))),
     'note': ('证伪为宏观状态切换, 非价格止损; 季度级复盘, 与 5-10 日交易雷达台账完全隔离。'
