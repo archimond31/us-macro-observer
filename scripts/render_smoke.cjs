@@ -445,6 +445,40 @@ results.push(['年度财政序列按发布日口径标注',
              : 'FAIL: 年度序列缺发布日/下次发布']);
 if (!dhAnnualOK) failures++;
 
+/* 验证证据档案守卫: 证据链字段完整、CI 无脏值、新鲜度绑定存在;
+ * 形式检验与证伪结论必须并置, 否则「统计显著 ≠ 机制成立」的张力会丢失。 */
+const vd = D.validationDossier || {};
+const vdG = vd.gapShrinkResult || {};
+const vdF = vd.falsification || {};
+const vdFr = vd.freshness || {};
+const vdHasNaN = function (o) {
+  if (typeof o === 'number') return !Number.isFinite(o);
+  if (Array.isArray(o)) return o.some(vdHasNaN);
+  if (o && typeof o === 'object') return Object.keys(o).some(function (k) { return vdHasNaN(o[k]); });
+  return String(o).indexOf('NaN') >= 0;
+};
+const vdSumOK = vd.status && vd.hypothesis && vd.target
+  && Array.isArray(vd.passCriteria) && vd.passCriteria.length >= 2
+  && Array.isArray(vd.horizons) && vd.horizons.length >= 1
+  && vdG.breakAvg && vdG.baseAvg && vdG.stateAvg && vdG.tensionAvg
+  && vdG.bootstrapVsBase && vdF.breakDownDelta && vdF.trueBreakOnly
+  && !vdHasNaN(vdG) && !vdHasNaN(vdF);
+results.push(['验证档案证据链完整且无脏值',
+  vdSumOK ? 'OK: ' + vd.status + ' / ' + vd.horizons.join('/') + ' 日 / ' + vd.passCriteria.length + ' 条判据'
+          : 'FAIL: validationDossier 字段缺失或含 NaN']);
+if (!vdSumOK) failures++;
+const vdFreshOK = typeof vdFr.stale === 'boolean' && vd.frozenAt && vd.sampleWindow
+  && vd.evidenceDate && Array.isArray(vdFr.changedParams);
+results.push(['证据新鲜度绑定完整',
+  vdFreshOK ? 'OK: 冻结于 ' + vd.frozenAt + ' / ' + (vdFr.stale ? '参数已变更' : '参数一致')
+            : 'FAIL: freshness 字段缺失']);
+if (!vdFreshOK) failures++;
+const vdTensionOK = vdG.formalCriteriaPass === true && !!vdF.conclusion && !!vd.decision;
+results.push(['形式检验与证伪结论并置',
+  vdTensionOK ? 'OK: 形式判据通过但证伪结论保留（统计显著 ≠ 机制成立）'
+              : 'FAIL: 形式检验或证伪结论缺失，张力不可见']);
+if (!vdTensionOK) failures++;
+
 /* 事实型耦合守卫: 血缘/状态一致/条件触发三种边一律 direction=null 且不可进结论;
  * 血缘消费方不得混入 meta/globalRegime; 条件判定不得把需人工判读的行标成 true/false。 */
 const ce = D.couplingEdges || {};

@@ -3319,6 +3319,78 @@ function renderMacroSignal(c) {
      + '<div style="border:1px solid #d3d1c7;border-radius:0 0 10px 10px;padding:12px 14px 14px;background:#fafbfc;">'
      + transmissionEvidenceHtml(ts) + '</div>';
 
+  // ===== 验证证据档案: 「为什么被拒绝」的完整证据链（从 JSON 全量透传，不改结论） =====
+  const vd = DATA.validationDossier || {};
+  if (vd.status) {
+    const gsr = vd.gapShrinkResult || {};
+    const fal = vd.falsification || {};
+    const fr = vd.freshness || {};
+    const stale = !!fr.stale;
+    const hs = ['h5', 'h20', 'h60'];
+    const rows = [['断点组', gsr.breakAvg], ['BASE 全体', gsr.baseAvg],
+                  ['STATE 上游', gsr.stateAvg], ['TENSION 张力', gsr.tensionAvg]];
+    const bvb = gsr.bootstrapVsBase || {};
+    const tb = fal.trueBreakOnly || {};
+    let ev = '';
+
+    ev += '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">'
+        + '<b style="color:#2c2c2a">预注册假设：</b>' + S(vd.hypothesis) + '</div>'
+        + '<div style="font-size:11px;color:#6b7280;line-height:1.7;margin-top:5px;">'
+        + '<b style="color:#2c2c2a">目标量：</b>' + S(vd.target) + '</div>';
+    ev += '<div style="font-size:11px;color:#5f5e5a;margin:12px 0 5px;"><b style="color:#2c2c2a">通过判据（预注册）：</b></div>'
+        + '<div style="background:#f7f8fa;border-radius:8px;padding:9px 12px;font-size:11px;color:#5f5e5a;line-height:1.75;">'
+        + (vd.passCriteria || []).map(function (t) { return '· ' + S(t); }).join('<br>') + '</div>';
+    ev += '<div style="font-size:11px;color:#5f5e5a;margin:12px 0 5px;"><b style="color:#2c2c2a">对照组均值（gapShrink，正值=收敛）：</b></div>'
+        + '<div class="table-wrap"><table class="data-table"><thead><tr><th>样本组</th>'
+        + hs.map(function (x) { return '<th>' + S(x) + '</th>'; }).join('') + '</tr></thead><tbody>'
+        + rows.map(function (r) {
+            const o = r[1] || {};
+            return '<tr><td>' + S(r[0]) + '</td>' + hs.map(function (x) { return '<td>' + num(o[x]) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+    ev += '<div style="background:#f7f8fa;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:11px;color:#5f5e5a;line-height:1.8;">'
+        + '<b style="color:#2c2c2a">形式检验：</b>bootstrap 95% CI（vs BASE）· h20 ['
+        + S((bvb.h20 || [])[0]) + ', ' + S((bvb.h20 || [])[1]) + '] · h60 ['
+        + S((bvb.h60 || [])[0]) + ', ' + S((bvb.h60 || [])[1]) + ']'
+        + ' · IS/OOS 同号 ' + (gsr.isOosSameSign ? '是' : '否')
+        + ' · 形式判据通过 ' + (gsr.formalCriteriaPass ? '是' : '否') + '</div>';
+    ev += '<div style="background:#fff5f4;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:11px;color:#5f5e5a;line-height:1.8;">'
+        + '<b style="color:#a32d2d">证伪分解：</b>下游自身变化 '
+        + hs.map(function (x) { return S(x) + ' ' + num((fal.breakDownDelta || {})[x]); }).join(' / ')
+        + ' · 真断点下游变化 ' + num(tb.h20DownDelta)
+        + ' · 其 bootstrap CI [' + S((tb.h20BootstrapCI || [])[0]) + ', ' + S((tb.h20BootstrapCI || [])[1]) + ']'
+        + ' · P(>0) ' + S(tb.h20BootstrapPGt0) + '</div>';
+    ev += '<div style="background:#fff8ed;border-left:4px solid #b45309;border-radius:6px;padding:10px 12px;margin-top:10px;font-size:11px;color:#5f5e5a;line-height:1.8;">'
+        + '<b style="color:#92400e">关键张力：</b>形式判据全部通过、CI 下界大于零，但证伪分解显示收敛来自极端分位向均值回归，'
+        + '真断点下游跟进区间跨零，因此仍判机制未通过。这是「统计显著 ≠ 机制成立」的实例。</div>';
+    ev += '<div style="font-size:11px;color:#5f5e5a;line-height:1.75;margin-top:10px;">'
+        + '<b style="color:#2c2c2a">证伪结论：</b>' + S(fal.conclusion) + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.75;margin-top:6px;">'
+        + '<b style="color:#2c2c2a">处置：</b>' + S(vd.decision) + '</div>'
+        + '<div style="font-size:11px;color:#6b7280;line-height:1.75;margin-top:6px;">'
+        + '<b style="color:#2c2c2a">下一步：</b>' + S(vd.next) + '</div>';
+    ev += '<div style="font-size:11px;color:#6b7280;line-height:1.7;margin-top:12px;padding-top:9px;border-top:1px dashed #d3d1c7;">'
+        + '<b style="color:#2c2c2a">证据新鲜度：</b>证据日 ' + S(vd.evidenceDate)
+        + ' · 样本 ' + S(vd.sampleWindow)
+        + ' · 参数冻结于 ' + S(vd.frozenAt) + '</div>';
+    if (stale) {
+      ev += '<div style="background:#fdecea;border-radius:6px;padding:9px 12px;margin-top:8px;font-size:11px;color:#a32d2d;line-height:1.75;">'
+          + '<b>参数已变更，此证据不再适用：</b>'
+          + (fr.changedParams || []).map(function (x) { return S(x.key) + ' ' + S(x.evidence) + ' → ' + S(x.current); }).join('；')
+          + '</div>';
+    }
+    ev += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">' + S(fr.note) + '</div>';
+
+    h += '<div style="margin:14px 0 4px;border:1px solid #d3d1c7;border-radius:10px;background:#fff;">'
+       + '<details><summary style="cursor:pointer;padding:12px 16px;font-size:12px;font-weight:600;color:#2c2c2a;">'
+       + '验证档案 · 为什么被拒绝 '
+       + '<span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:#fff1f0;color:#a32d2d;">' + S(vd.status) + '</span> '
+       + '<span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:'
+       + (stale ? '#fff1f0;color:#a32d2d' : '#e6f6ee;color:#0f6e56') + ';">'
+       + (stale ? '证据已过期' : '证据有效') + '</span></summary>'
+       + '<div style="padding:4px 16px 16px;border-top:1px solid #eef0f5;">' + ev + '</div>'
+       + '</details></div>';
+  }
+
   c.innerHTML = h;
 }
 

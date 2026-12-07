@@ -225,6 +225,22 @@
       },
       "conclusion": "gapShrink 显著来自极端分位的均值回归（上下游同时向中间回落），不是下游确认；细分真断点的下游跟进区间跨零。"
     },
+    "evidenceParams": {
+      "frozenAt": "2026-12-07",
+      "note": "证据冻结时的参数快照。与当前 params 不一致时前端提示证据过期，不得用旧回测给新参数背书。",
+      "params": {
+        "pctlWindow": 252,
+        "minHistory": 30,
+        "staleDays": 7,
+        "splitSpread": 60,
+        "stressCut": 75,
+        "calmCut": 25,
+        "breakCut": 50,
+        "reverseGap": 25,
+        "tensionMinGap": 30
+      },
+      "horizons": [5, 20, 60]
+    },
     "decision": "只上线观测层（通道状态/张力对/断点），不启用方向结论卡；继续影子期积累日更历史。不得反向调参迁就样本。",
     "next": "若继续，需换目标量：检验下游自身的绝对上升（而非两端差距），并把上游变化作为协变量；或等影子期满 30 日后用真实日更快照重跑。"
   }

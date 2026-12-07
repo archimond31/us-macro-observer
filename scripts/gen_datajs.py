@@ -6616,6 +6616,50 @@ DATA['transmissionSignal'] = {
 print('[gen_datajs] transmissionSignal OK (channels=%d, tensions=%d, breaks=%d)'
       % (len(_TS_CHANNELS), len(_TS_TENSIONS), len(_TS_BREAKS)), file=sys.stderr, flush=True)
 
+# --- 验证证据档案: 预注册假设 / 对照组 / bootstrap CI / 证伪分解全量透传 ---
+# 只搬证据, 不改任何结论; 新鲜度由「冻结参数 vs 当前参数」逐键比对得出,
+# 参数一变即提示过期, 避免用旧回测给新参数背书。
+_TS_VAL = _TS_CFG.get('validation') or {}
+_TS_GSR = _TS_VAL.get('gapShrinkResult') or {}
+_TS_FAL = _TS_VAL.get('falsification') or {}
+_TS_EVI_P = _TS_VAL.get('evidenceParams') or {}
+_TS_FROZEN_P = _TS_EVI_P.get('params') or {}
+_TS_CUR_P = _TS_CFG.get('params') or {}
+_TS_CHANGED_P = []
+for _pk in sorted(set(list(_TS_FROZEN_P.keys()) + list(_TS_CUR_P.keys()))):
+    _pv, _cv = _TS_FROZEN_P.get(_pk), _TS_CUR_P.get(_pk)
+    if _pv != _cv:
+        _TS_CHANGED_P.append({'key': _pk, 'evidence': _pv, 'current': _cv})
+_TS_EVIDENCE_STALE = bool(_TS_CHANGED_P)
+DATA['validationDossier'] = {
+    'asOf': GEN_DATE,
+    'evidenceDate': _TS_VAL.get('date', ''),
+    'frozenAt': _TS_EVI_P.get('frozenAt', ''),
+    'sampleWindow': _TS_GSR.get('window', ''),
+    'status': _TS_VAL.get('status', 'pending'),
+    'modelAssumption': True,
+    'hypothesis': _TS_VAL.get('hypothesis', ''),
+    'target': _TS_VAL.get('target', ''),
+    'horizons': _TS_VAL.get('horizons', []),
+    'controls': _TS_VAL.get('controls', {}),
+    'passCriteria': _TS_VAL.get('passCriteria', []),
+    'gapShrinkResult': _TS_GSR,
+    'falsification': _TS_FAL,
+    'decision': _TS_VAL.get('decision', ''),
+    'next': _TS_VAL.get('next', ''),
+    'freshness': {
+        'stale': _TS_EVIDENCE_STALE,
+        'changedParams': _TS_CHANGED_P,
+        'note': ('证据参数已变更，下列检验结果仅代表冻结参数下的样本，'
+                 '不得据此判断当前机制是否成立。' if _TS_EVIDENCE_STALE
+                 else _TS_EVI_P.get('note', '证据参数与当前一致。')),
+    },
+}
+print('[gen_datajs] validationDossier OK (status=%s, freshness=%s, changed=%d)'
+      % (DATA['validationDossier']['status'],
+         'stale' if _TS_EVIDENCE_STALE else 'fresh', len(_TS_CHANGED_P)),
+      file=sys.stderr, flush=True)
+
 # ===== 矛盾信号板块 v2: 由传导观测现算「主要矛盾 / 共识 / 分歧」三栏 =====
 # 取代旧策展主导结论引擎的前端渲染; 全部字段源于 transmissionSignal, 只描述截面观测,
 # 不生成方向结论。机制验证 status=mechanism-rejected, 前端须显式披露该边界。
