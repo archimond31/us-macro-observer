@@ -7320,6 +7320,7 @@ try:
     _hseries = H.get('series', {})
     _freq_labels = {'annual': '年度', 'quarterly': '季度', 'slow_monthly': '慢发布月度',
                     'monthly': '月度', 'weekly': '周度', 'daily': '日度'}
+    _sla_rules = H.get('slaRules') or {}
     _status_count = {}
     _by_freq = {}
     _issues, _retired = [], []
@@ -7327,7 +7328,8 @@ try:
         _st = _v.get('status', '?')
         _status_count[_st] = _status_count.get(_st, 0) + 1
         _f = _v.get('frequency', '?')
-        _by_freq.setdefault(_f, {'label': _freq_labels.get(_f, _f), 'total': 0, 'stale': 0})
+        _by_freq.setdefault(_f, {'label': _freq_labels.get(_f, _f), 'total': 0,
+                                 'stale': 0, 'insufficient': 0})
         _by_freq[_f]['total'] += 1
         if _st == 'STALE':
             _by_freq[_f]['stale'] += 1
@@ -7335,13 +7337,22 @@ try:
                 'key': _k, 'status': _st,
                 'frequency': _freq_labels.get(_f, _f),
                 'age': _v.get('age'), 'slaDays': _v.get('slaDays'),
+                'sampleSize': _v.get('sampleSize'), 'minSample': _v.get('minSample'),
                 'lastDate': _v.get('last_date'), 'source': _v.get('source'),
                 'reason': _v.get('note') or ('最新数据距今 %s 天, 超过 %s 天 SLA'
                                              % (_v.get('age'), _v.get('slaDays'))),
             })
         elif _st == 'NO_DATA':
             _issues.append({'key': _k, 'status': _st, 'frequency': _freq_labels.get(_f, _f),
+                            'sampleSize': _v.get('sampleSize'),
                             'source': _v.get('source'), 'reason': '无可用数据'})
+        elif _st == 'INSUFFICIENT':
+            _by_freq[_f]['insufficient'] += 1
+            _issues.append({'key': _k, 'status': _st, 'frequency': _freq_labels.get(_f, _f),
+                            'age': _v.get('age'), 'slaDays': _v.get('slaDays'),
+                            'sampleSize': _v.get('sampleSize'), 'minSample': _v.get('minSample'),
+                            'lastDate': _v.get('last_date'), 'source': _v.get('source'),
+                            'reason': _v.get('note') or '样本量不足以支撑分位/趋势判断'})
         elif _st == 'RETIRED':
             _retired.append({'key': _k, 'reason': _v.get('note') or _v.get('source')})
     _special = []
@@ -7353,6 +7364,25 @@ try:
                              'releasedAt': _v.get('releasedAt'),
                              'nextRelease': _v.get('nextRelease'),
                              'referenceLabel': _v.get('referenceLabel')})
+    # SLA 规则表: 让阈值可见, 用户能区分「数据真的新鲜」和「阈值放宽后才达标」
+    _sla_table = [{'key': _fk, 'label': _fv.get('label', _fk),
+                   'maxAge': _fv.get('max_age'), 'releaseLag': _fv.get('release_lag')}
+                  for _fk, _fv in _sla_rules.items()]
+    # 分位双窗口审计: 长历史已拉到 1000+ 点, 但生产分位仍用 252; 并列展示让深度差可见
+    _DEPTH_KEYS = ('dgs10', 'dgs2', 'tips10', 'sofr', 'hy', 'vix', 'spx')
+    _depth_rows = []
+    for _dk in _DEPTH_KEYS:
+        _arr = s(_dk)
+        _n = len(_arr)
+        if _n < 5:
+            continue
+        _depth_rows.append({
+            'key': _dk, 'points': _n,
+            'pct252': hist_pct_rank(_dk, 252),
+            'pct1000': hist_pct_rank(_dk, 1000),
+            'win252Actual': min(252, _n), 'win1000Actual': min(1000, _n),
+            'full1000': _n >= 1000,
+        })
     DATA['dataHealth'] = {
         'asOf': H.get('generated_at'),
         'summary': {
@@ -7360,21 +7390,26 @@ try:
             'ok': _status_count.get('OK', 0) + len([v for v in _hseries.values() if str(v.get('status', '')).startswith('OK(')]),
             'stale': _status_count.get('STALE', 0),
             'noData': _status_count.get('NO_DATA', 0),
+            'insufficient': _status_count.get('INSUFFICIENT', 0),
             'retired': len(_retired),
         },
         'byFrequency': _by_freq,
         'issues': _issues,
         'retiredSeries': _retired,
         'specialNotes': _special,
+        'slaTable': _sla_table,
+        'depthAudit': _depth_rows,
         'slaRule': ('age 按数据参考期计算 (FRED fredgraph.csv 只给 observation_date)。'
-                    '阈值 = 发布滞后 + 一个发布间隔: 日 7 / 周 14 / 月 78 / 慢发布月度 110 / 季 250 / 年 560 天。'
+                    '阈值 = 发布滞后 + 一个发布间隔, 逐档阈值见下表。'
                     '年度财政序列按发布日判读, 单独标注。'),
         'purpose': ('数据时效与覆盖的自检披露: 已退役序列注明替代路径, 需关注序列给出真实原因。'
-                    'SLA 是"数据新鲜度"判据, 不代表信号有效性。'),
+                    'SLA 是"数据新鲜度"判据, 不代表信号有效性; 样本量下限衡量可用性, '
+                    'age 达标但样本不足的序列标为 INSUFFICIENT, 不伪装成正常。'),
     }
-    print('[gen_datajs] dataHealth OK (%d 条: OK=%d STALE=%d NO_DATA=%d RETIRED=%d)'
+    print('[gen_datajs] dataHealth OK (%d 条: OK=%d STALE=%d INSUFFICIENT=%d NO_DATA=%d RETIRED=%d)'
           % (len(_hseries), DATA['dataHealth']['summary']['ok'],
-             _status_count.get('STALE', 0), _status_count.get('NO_DATA', 0), len(_retired)),
+             _status_count.get('STALE', 0), _status_count.get('INSUFFICIENT', 0),
+             _status_count.get('NO_DATA', 0), len(_retired)),
           file=sys.stderr, flush=True)
 except Exception as _e:
     print('[gen_datajs] dataHealth SKIP: %s' % _e, file=sys.stderr, flush=True)

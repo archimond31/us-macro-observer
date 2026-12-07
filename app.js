@@ -3702,6 +3702,7 @@ function _renderDataHealthTab() {
   const cards = [
     ['序列总数', s.total, 'var(--text-primary)'],
     ['正常', s.ok, '#0f6e56'],
+    ['样本不足', s.insufficient, '#b45309'],
     ['需关注', s.stale, '#b45309'],
     ['无数据', s.noData, '#a32d2d'],
     ['已退役', s.retired, '#6b7280']
@@ -3720,7 +3721,8 @@ function _renderDataHealthTab() {
     fk.forEach(function (f) {
       const x = bf[f];
       h += '<span style="font-size:11px;padding:4px 9px;border-radius:9px;background:var(--bg-hover);color:var(--text-secondary);">'
-        + E(x.label) + ' ' + E(x.total) + (x.stale ? ' · 需关注 ' + E(x.stale) : '') + '</span>';
+        + E(x.label) + ' ' + E(x.total) + (x.stale ? ' · 需关注 ' + E(x.stale) : '')
+        + (x.insufficient ? ' · 样本不足 ' + E(x.insufficient) : '') + '</span>';
     });
     h += '</div>';
   }
@@ -3732,14 +3734,18 @@ function _renderDataHealthTab() {
       + '<thead><tr style="position:sticky;top:0;background:var(--bg-hover);">'
       + '<th style="text-align:left;padding:6px 8px;">序列</th><th style="text-align:left;padding:6px 8px;">频率</th>'
       + '<th style="text-align:left;padding:6px 8px;">最新</th><th style="text-align:left;padding:6px 8px;">age/SLA</th>'
+      + '<th style="text-align:left;padding:6px 8px;">样本</th>'
       + '<th style="text-align:left;padding:6px 8px;">原因</th></tr></thead><tbody>';
     issues.forEach(function (x) {
       const ageSla = (x.age === null || x.age === undefined) ? '—' : (E(x.age) + ' / ' + E(x.slaDays) + ' 天');
+      const sample = (x.sampleSize === null || x.sampleSize === undefined) ? '—'
+        : (E(x.sampleSize) + ' / ' + E(x.minSample) + ' 下限');
       h += '<tr style="border-top:1px solid var(--border);">'
         + '<td style="padding:5px 8px;font-family:monospace;">' + E(x.key) + '</td>'
         + '<td style="padding:5px 8px;">' + E(x.frequency) + '</td>'
         + '<td style="padding:5px 8px;">' + E(x.lastDate) + '</td>'
         + '<td style="padding:5px 8px;color:#b45309;">' + ageSla + '</td>'
+        + '<td style="padding:5px 8px;color:#b45309;">' + sample + '</td>'
         + '<td style="padding:5px 8px;color:var(--text-secondary);">' + E(x.reason) + '</td></tr>';
     });
     h += '</tbody></table></div>';
@@ -3765,6 +3771,53 @@ function _renderDataHealthTab() {
       h += '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">'
         + '<span style="font-family:monospace;color:var(--text-primary);">' + E(x.key) + '</span> · ' + E(x.reason) + '</div>';
     });
+  }
+  // SLA 阈值表: 明确写出每档阈值, 避免把「阈值放宽后达标」误读成「数据真的新鲜」
+  const slaT = d.slaTable || [];
+  if (slaT.length) {
+    h += '<div style="font-size:12px;font-weight:600;margin:16px 0 6px;">新鲜度 SLA 阈值 · 逐档</div>'
+      + '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:6px;">'
+      + '阈值 = 数据参考期到发布日的自然滞后 + 一个发布间隔。以下阈值直接来自配置, 不是事后解释。</div>'
+      + '<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">'
+      + '<table style="width:100%;font-size:11px;border-collapse:collapse;">'
+      + '<thead><tr style="background:var(--bg-hover);">'
+      + '<th style="text-align:left;padding:6px 8px;">频率</th>'
+      + '<th style="text-align:left;padding:6px 8px;">发布滞后</th>'
+      + '<th style="text-align:left;padding:6px 8px;">SLA 上限</th></tr></thead><tbody>';
+    slaT.forEach(function (x) {
+      h += '<tr style="border-top:1px solid var(--border);">'
+        + '<td style="padding:5px 8px;">' + E(x.label) + '</td>'
+        + '<td style="padding:5px 8px;">' + E(x.releaseLag) + ' 天</td>'
+        + '<td style="padding:5px 8px;color:#b45309;">' + E(x.maxAge) + ' 天</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  // 分位双窗口: 让「历史已拉长但生产分位仍用短窗口」的差距可见
+  const dep = d.depthAudit || [];
+  if (dep.length) {
+    h += '<div style="font-size:12px;font-weight:600;margin:16px 0 6px;">统计窗口与历史深度 · 双窗口审计</div>'
+      + '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:6px;">'
+      + '生产分位用 252 窗口; 长历史序列已拉到 1000+ 点, 并列展示 1000 日分位用于对照。'
+      + '两列不同不代表信号变化, 只说明分位对窗口长度的敏感性——窗口不足时诚实标注实际点数。</div>'
+      + '<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">'
+      + '<table style="width:100%;font-size:11px;border-collapse:collapse;">'
+      + '<thead><tr style="background:var(--bg-hover);">'
+      + '<th style="text-align:left;padding:6px 8px;">序列</th>'
+      + '<th style="text-align:left;padding:6px 8px;">可用点</th>'
+      + '<th style="text-align:left;padding:6px 8px;">252 日分位</th>'
+      + '<th style="text-align:left;padding:6px 8px;">1000 日分位</th>'
+      + '<th style="text-align:left;padding:6px 8px;">窗口实况</th></tr></thead><tbody>';
+    dep.forEach(function (x) {
+      const w = x.full1000 ? '两窗足额'
+        : ('1000 窗仅 ' + E(x.win1000Actual) + ' 点');
+      h += '<tr style="border-top:1px solid var(--border);">'
+        + '<td style="padding:5px 8px;font-family:monospace;">' + E(x.key) + '</td>'
+        + '<td style="padding:5px 8px;">' + E(x.points) + '</td>'
+        + '<td style="padding:5px 8px;">' + E(x.pct252) + ' (' + E(x.win252Actual) + ')</td>'
+        + '<td style="padding:5px 8px;">' + E(x.pct1000) + ' (' + E(x.win1000Actual) + ')</td>'
+        + '<td style="padding:5px 8px;color:' + (x.full1000 ? '#0f6e56' : '#b45309') + ';">' + w + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
   }
   h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:12px;">' + E(d.slaRule) + '</div>';
   h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;">截至 ' + E(d.asOf) + ' · SLA 衡量数据新鲜度, 不代表信号有效性。</div>';

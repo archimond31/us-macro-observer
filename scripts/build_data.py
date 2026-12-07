@@ -1321,16 +1321,31 @@ def _age_of(d):
     try: return (datetime.now() - datetime.strptime(d, '%Y-%m-%d')).days
     except Exception: return 0
 
+# 样本量下限: age 健康不等于数据可用, 单点序列做不了分位/趋势判断。
+# 按频率分级; 季末重采样的 debt_total 用显式覆盖, 避免被误判成日频少点。
+_SAMPLE_MIN = {'annual': 5, 'quarterly': 8, 'slow_monthly': 12,
+               'monthly': 12, 'weekly': 12, 'daily': 30}
+_SAMPLE_OVERRIDE = {'debt_total': 8}
 for k, r in R.items():
     _freq = freq_of(k)
+    _nobs = len(S.get(k) or [])
     if r is None:
         HEALTH[k] = {'status': 'NO_DATA', 'source': _src_of(k),
-                     'frequency': _freq, 'slaDays': FREQ_SLA[_freq]['max_age']}
+                     'frequency': _freq, 'slaDays': FREQ_SLA[_freq]['max_age'],
+                     'sampleSize': _nobs}
         continue
-    HEALTH[k] = {'status': 'STALE' if r.get('stale') else 'OK', 'source': _src_of(k),
+    _need = _SAMPLE_OVERRIDE.get(k, _SAMPLE_MIN.get(_freq, 20))
+    _status = 'STALE' if r.get('stale') else 'OK'
+    _extra = {'sampleSize': _nobs, 'minSample': _need}
+    if _nobs < _need:
+        _status = 'INSUFFICIENT'
+        _extra['note'] = ('仅 %d 个观测点，不足 %d 点下限，无法做分位/趋势判断；'
+                          '属发布节奏或取数窗口的固有属性，非抓取失败。' % (_nobs, _need))
+    HEALTH[k] = {'status': _status, 'source': _src_of(k),
                  'last_date': r['date'], 'age': r.get('age'), 'value': r.get('value'),
                  'fallback': r.get('fallback', False),
-                 'frequency': r.get('frequency', _freq), 'slaDays': r.get('slaDays', FREQ_SLA[_freq]['max_age'])}
+                 'frequency': r.get('frequency', _freq), 'slaDays': r.get('slaDays', FREQ_SLA[_freq]['max_age']),
+                 **_extra}
 
 # 已退役序列: 显式登记, 不计入 NO_DATA 告警 (前端健康面板展示为"已退役")
 if '_RETIRED_SERIES' in globals():
@@ -1407,9 +1422,9 @@ if AUCT:
 
 with open(SCRIPT_DIR / 'data_health.json', 'w') as f:
     json.dump({'generated_at': datetime.now().strftime('%Y-%m-%d %H:%M'),
-               'series': HEALTH}, f, indent=2, default=str)
+               'slaRules': FREQ_SLA, 'series': HEALTH}, f, indent=2, default=str)
 _retired = [k for k, v in HEALTH.items() if v['status'] == 'RETIRED']
-_stale = [k for k, v in HEALTH.items() if v['status'] == 'STALE' or v['status'] == 'NO_DATA']
+_stale = [k for k, v in HEALTH.items() if v['status'] in ('STALE', 'NO_DATA', 'INSUFFICIENT')]
 print(f'[数据源自检] 共 {len(HEALTH)} 个序列 (退役 {len(_retired)}), 健康 {len(HEALTH)-len(_stale)-len(_retired)}, 需关注 {len(_stale)}')
 if _stale:
     print(f'[数据源自检] 需关注: {", ".join(_stale)}')

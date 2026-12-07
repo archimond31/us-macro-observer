@@ -431,9 +431,13 @@ const dh = D.dataHealth || {};
 const dhS = dh.summary || {};
 const dhIssues = dh.issues || [];
 const dhSumOK = Number.isFinite(dhS.total)
-  && dhS.total === (dhS.ok || 0) + (dhS.stale || 0) + (dhS.noData || 0) + (dhS.retired || 0)
+  && dhS.total === (dhS.ok || 0) + (dhS.stale || 0) + (dhS.noData || 0)
+                 + (dhS.insufficient || 0) + (dhS.retired || 0)
+  && Number.isFinite(dhS.insufficient)
   && dh.byFrequency && typeof dh.byFrequency === 'object' && !Array.isArray(dh.byFrequency)
-  && dhIssues.every(r => r && r.key && !(String(r.age).includes('NaN')) && !(String(r.slaDays).includes('NaN')));
+  && dhIssues.every(r => r && r.key && !(String(r.age).includes('NaN'))
+                      && !(String(r.slaDays).includes('NaN'))
+                      && !(String(r.sampleSize).includes('NaN')));
 results.push(['数据健康计数自洽且无脏值',
   dhSumOK ? 'OK: ' + dhS.total + ' 条 / 需关注 ' + dhIssues.length
           : 'FAIL: dataHealth 计数或字段异常']);
@@ -444,6 +448,33 @@ results.push(['年度财政序列按发布日口径标注',
   dhAnnualOK ? 'OK: ' + (dhSpecial ? dhSpecial.releasedAt + ' → ' + dhSpecial.nextRelease : '无需标注')
              : 'FAIL: 年度序列缺发布日/下次发布']);
 if (!dhAnnualOK) failures++;
+/* 透明度守卫: SLA 阈值必须来自配置而非文案; 分位双窗口并列且 deep 窗口实况可核对;
+ * 少点序列必须降级为 INSUFFICIENT, 不得伪装成 OK。 */
+const dhSla = dh.slaTable || [];
+const dhDep = dh.depthAudit || [];
+const dhSlaOK = dhSla.length >= 5
+  && dhSla.every(r => r && r.label && Number.isFinite(r.maxAge) && Number.isFinite(r.releaseLag));
+results.push(['SLA 阈值来自配置且逐档可见',
+  dhSlaOK ? 'OK: ' + dhSla.length + ' 档 / ' + dhSla.map(r => r.label + ' ' + r.maxAge + 'd').join(' · ')
+          : 'FAIL: slaTable 缺失或字段异常']);
+if (!dhSlaOK) failures++;
+const dhDepOK = dhDep.length >= 3
+  && dhDep.every(r => r && r.key && Number.isFinite(r.points) && Number.isFinite(r.pct252)
+                    && Number.isFinite(r.pct1000) && Number.isFinite(r.win252Actual)
+                    && Number.isFinite(r.win1000Actual) && r.win1000Actual <= r.win252Actual * 4 + 1
+                    && typeof r.full1000 === 'boolean');
+results.push(['分位双窗口与深度差可见',
+  dhDepOK ? 'OK: ' + dhDep.length + ' 序列 / ' + dhDep.filter(r => r.full1000).length + ' 条满 1000 点'
+          : 'FAIL: depthAudit 字段异常']);
+if (!dhDepOK) failures++;
+const dhInsOK = (dhS.insufficient || 0) >= 1
+  && dhIssues.some(r => r && r.status === 'INSUFFICIENT'
+                     && Number.isFinite(r.sampleSize) && Number.isFinite(r.minSample)
+                     && r.sampleSize < r.minSample);
+results.push(['少点序列降级为样本不足',
+  dhInsOK ? 'OK: ' + dhS.insufficient + ' 条 / 样本量低于下限且未伪装成正常'
+          : 'FAIL: 无样本不足记录或字段异常']);
+if (!dhInsOK) failures++;
 
 /* 验证证据档案守卫: 证据链字段完整、CI 无脏值、新鲜度绑定存在;
  * 形式检验与证伪结论必须并置, 否则「统计显著 ≠ 机制成立」的张力会丢失。 */
