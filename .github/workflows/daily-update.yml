@@ -25,6 +25,8 @@ permissions:
 jobs:
   update-data:
     # 防止自循环: bot 自身提交会命中 on.push.paths(scripts/*), 进而重复触发本 workflow 并与自身推送竞争
+    # 并发教训(2026-12-07): 连续两次源码 push 会让两轮 CI 同时写产物并 rebase, 后一轮在 commit 步失败;
+    # 源码本身没问题, 串行重跑即可, 不要在失败后改判定逻辑。
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
