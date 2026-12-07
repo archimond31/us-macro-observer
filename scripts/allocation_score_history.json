@@ -366,7 +366,7 @@
      "scoreParts": {
       "regime": 50.0,
       "valuation": 94.8,
-      "trend": 14.9,
+      "trend": 15.0,
       "carry": 40.0
      },
      "stance": "neutral",
@@ -407,16 +407,16 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "score": 40.5,
+     "score": 40.4,
      "scoreParts": {
       "regime": 50.0,
       "valuation": 0.4,
-      "trend": 64.4,
+      "trend": 64.1,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.2
+     "delta": 0.1
     },
     {
      "class": "加密",
