@@ -82,7 +82,7 @@ THRESHOLDS = {
     'sloos_marginal':      {'value': 0,       'unit': '%',  'meaning': 'SLOOS >0 = 边际收紧'},
     'hy_oas_wide':         {'value': 4.5,     'unit': '%',  'meaning': 'HY OAS 明显走阔阈值'},
     # --- 流动性 ---
-    'net_liq_easy':        {'value': 3000000, 'unit': '$M', 'meaning': '净流动性 >$3T 算宽松'},
+    'net_liq_easy':        {'value': 3000, 'unit': '$B', 'meaning': '净流动性 >$3T (=3000 $B) 算宽松; 与 netliq 序列同单位'},
     'lpi_tight':           {'value': 6,       'unit': '分', 'meaning': '流动性压力指数 >=6 判偏紧'},
     'lpi_neutral_tight':   {'value': 4,       'unit': '分', 'meaning': '流动性压力指数 >=4 判中性偏紧'},
     # --- 波动率 / 金融压力 ---
@@ -2108,7 +2108,8 @@ if _rrp_w > 0:
 elif _rrp_w < 0:
     _liq_score -= 0
 _liq_signal = 'risk-on' if _liq_score >= 2 else ('risk-off' if _liq_score <= -2 else 'mixed')
-_liq_label = ('流动性充裕 (净流动性回升, 资金价格宽松)' if _liq_signal == 'risk-on' else
+_liq_label = ('流动性充裕 (' + ('数量端回升, 价格端边际偏紧' if _sofr_gap > 0.0001 else '净流动性回升, 资金价格宽松') + ')'
+              if _liq_signal == 'risk-on' else
               ('流动性收缩 (净流动性下降 / 融资紧张)' if _liq_signal == 'risk-off' else '流动性中性 (缓冲偏薄但资金价格平静)'))
 
 # LPI (流动性压力指数): 数据驱动合成, 替代硬编码 3.8
@@ -4078,7 +4079,14 @@ def _add_candidate(row, rule, rule_label, direction, signal, trigger, stop,
     _h = horizon if horizon is not None else _BASE_HORIZON
     _upside = max(0.0, _m['hi'] - _last) / max(_last, 0.01) * 100
     _downside = max(0.0, _last - _m['lo']) / max(_last, 0.01) * 100
-    _asym = 1 if _downside <= 0 else max(1, min(5, round(1 + (_upside / _downside) * 4)))
+    # 非对称评分 v2: 旧式 ratio=up/down 会在 down=0 时给 1 分、在大比值时顶格 5 分。
+    # 改为 20 日 1σ 波动归一后做有界压缩: 3=上下空间对称, 1/5=极端, 分母含常数避免饱和。
+    _asym_scale = max(0.5, (_m.get('vol') or 0.0) * ((20.0 / 252.0) ** 0.5))
+    _up_n = _upside / _asym_scale
+    _dn_n = _downside / _asym_scale
+    _asym = max(1, min(5, round(3 + 2 * (_up_n - _dn_n) / (_up_n + _dn_n + 2))))
+    _asym_method = ('20日波动归一 + 有界压缩 (3=对称, 1/5=极端); '
+                    '旧式比值法在 downside=0 时误给 1 分, 已废除')
     _dist = (stop / _last - 1) * 100
     _dir_mult = 1 if direction == 'long' else -1
     _exp = {}
@@ -4098,9 +4106,10 @@ def _add_candidate(row, rule, rule_label, direction, signal, trigger, stop,
         'falsify': '收盘越过 ' + _radar_fmt(stop, 2) + '（现价 ' + _radar_fmt(_last, 2)
                    + '，距离 ' + _radar_fmt(_dist, 2, '%') + '）→ 假设作废',
         'distancePct': round(_dist, 2),
-        'asymmetry': {'score': _asym,
-                      'note': asym_note or ('上行空间 ' + _radar_fmt(_upside, 1, '%')
-                                            + ' / 下行空间 ' + _radar_fmt(_downside, 1, '%'))},
+        'asymmetry': {'score': _asym, 'method': _asym_method,
+                      'note': (asym_note or ('上行空间 ' + _radar_fmt(_upside, 1, '%')
+                                            + ' / 下行空间 ' + _radar_fmt(_downside, 1, '%')))
+                              + ' · 评分 ' + str(_asym) + '/5 (归一尺度 ' + _radar_fmt(_asym_scale, 2) + '%)'},
         'evidenceFor': ev_for, 'evidenceAgainst': ev_against,
         'exposures': _exp,
         'upsidePct': round(_upside, 2), 'downsidePct': round(_downside, 2),
@@ -7508,6 +7517,143 @@ try:
           file=sys.stderr, flush=True)
 except Exception as _e:
     print('[gen_datajs] dataHealth SKIP: %s' % _e, file=sys.stderr, flush=True)
+
+# ============ 统一风险预算视图 (riskBudget) ============
+# 体系一致性层: 把三个已经各自成立的模块并列到同一张表, 不新造判断。
+# 配置层 = 总敞口上限(risk-only); 交易层 = 闸门与持有期; 张力层 = 未决异常。
+# 三者口径不同, 只做三件事: 同屏展示、逐轴对照、显式标出分歧。绝不合成方向/仓位建议。
+def _rb_get(obj, *path, default=None):
+    cur = obj
+    for p in path:
+        if not isinstance(cur, dict):
+            return default
+        cur = cur.get(p)
+    return default if cur is None else cur
+
+_ar_rb = _rb_get(DATA, 'allocationRadar', 'riskBudget', default={}) or {}
+_ar_axes = _rb_get(DATA, 'allocationRadar', 'axes', default={}) or {}
+_tr_gate = _rb_get(DATA, 'tradeRadar', 'liquidityGate', default={}) or {}
+_sv_rows = _rb_get(DATA, 'stateVector', 'dimensions', default=[]) or []
+_tp_obj = DATA.get('tensionPool') or {}
+_dh_sum = _rb_get(DATA, 'dataHealth', 'summary', default={}) or {}
+
+_rb_axes = []
+for _aid, _aname in (('growth', '增长'), ('inflation', '通胀'), ('rates', '利率'), ('liquidity', '流动性')):
+    _a_status = _rb_get(_ar_axes, _aid, 'status')
+    _s_status = next((r.get('status') for r in _sv_rows if r.get('id') == _aid), None)
+    if _a_status and _s_status:
+        _agree = _a_status == _s_status
+        _cmp = '一致' if _agree else '分歧'
+    else:
+        _agree = None
+        _cmp = '未覆盖'
+    _rb_axes.append({'id': _aid, 'name': _aname, 'allocationStatus': _a_status,
+                     'stateVectorStatus': _s_status, 'comparison': _cmp, 'agreement': _agree})
+
+_rb_cap = _ar_rb.get('cap')
+_rb_gate = _tr_gate.get('status') or 'unknown'
+_rb_div = []
+if isinstance(_rb_cap, (int, float)) and _rb_cap <= 0.6 and _rb_gate == 'green':
+    _rb_div.append('配置层总敞口上限偏低（%s），但交易层闸门为绿灯：两层的风险约束不同步。'
+                   % _ar_rb.get('label', str(_rb_cap)))
+if isinstance(_rb_cap, (int, float)) and _rb_cap >= 0.8 and _rb_gate in ('yellow', 'red'):
+    _rb_div.append('交易层闸门已收紧（%s），但配置层仍维持正常敞口上限。' % _tr_gate.get('label', _rb_gate))
+for _r in _rb_axes:
+    if _r['agreement'] is False:
+        _rb_div.append('%s轴：配置状态与状态向量状态不一致（%s / %s）。'
+                       % (_r['name'], _r['allocationStatus'], _r['stateVectorStatus']))
+_tp_kinds = _tp_obj.get('byKind') or {}
+if (_tp_kinds.get('cross_source') or 0) > 0 or (_tp_kinds.get('scale_conflict') or 0) > 0:
+    _rb_div.append('张力池存在跨源/跨尺度不相容 %d 条；状态向量冲突计数 %d。'
+                   % (int(_tp_kinds.get('cross_source') or 0) + int(_tp_kinds.get('scale_conflict') or 0),
+                      int(_rb_get(DATA, 'stateVector', 'scaleConflictCount', default=0) or 0)))
+_dh_issue = int(_dh_sum.get('stale') or 0) + int(_dh_sum.get('insufficient') or 0) + int(_dh_sum.get('noData') or 0)
+if _dh_issue > 0:
+    _rb_div.append('数据健康有 %d 条需关注序列，任何跨层对照都受其时效约束。' % _dh_issue)
+
+DATA['riskBudget'] = {
+    'asOf': GEN_DATE,
+    'modelAssumption': True,
+    'purpose': ('把配置层的风险上限、交易层的闸门、张力层的未决异常放到同一张表；'
+                '只对齐口径与标出分歧，不产出方向、不生成仓位、不替代任一原模块。'),
+    'layers': {
+        'allocation': {'cap': _rb_cap, 'label': _ar_rb.get('label'),
+                       'scope': _ar_rb.get('scope', 'risk-only'),
+                       'factors': _ar_rb.get('factors') or []},
+        'trading': {'gate': _rb_gate, 'label': _tr_gate.get('label'),
+                    'horizonDays': _tr_gate.get('baseHorizonDays')},
+        'tension': {'count': _tp_obj.get('count', 0), 'byKind': _tp_kinds,
+                    'maxSeverity': max([x.get('severity') or 0 for x in (_tp_obj.get('items') or [])] or [0])},
+    },
+    'axisAlignment': _rb_axes,
+    'divergences': _rb_div,
+    'note': ('三层的观察窗口与判据不同：配置层季度级、交易层 5–10 日、张力层滚动窗口。'
+             '不一致不等于错误，而是需要保留的分歧；本视图不把分歧翻译成行动。'),
+}
+
+# ============ 今日焦点 (focus) ============
+# 单一入口: 把"今天最该看的异常"聚合到一屏, 每条保留来源期次与跳转目标。
+# 排序只按严重度/意外幅度, 不做方向排序; 无异常时明确写"无"。
+_focus_items = []
+for _t in (_tp_obj.get('items') or [])[:3]:
+    _focus_items.append({
+        'kind': '张力发现', 'badge': _t.get('kindLabel') or '自动发现',
+        'title': str(_t.get('a') or '') + ' ↔ ' + str(_t.get('b') or ''),
+        'detail': ('分位差 ' + _radar_fmt(_t.get('gap'), 1) + ' · 严重度 '
+                   + _radar_fmt(_t.get('severity'), 1) + ' · 持续 '
+                   + str(_t.get('durationDays', 0)) + ' 日；证伪：' + str(_t.get('falsify') or '')),
+        'asOf': _t.get('asOf'), 'target': 'signal', 'weight': float(_t.get('severity') or 0),
+    })
+_rel_rows = []
+for _r in (DATA.get('economy', {}).get('releases') or []):
+    try:
+        _s = float(_r.get('surprise'))
+    except (TypeError, ValueError):
+        continue
+    if _r.get('consensus') is None:
+        continue
+    _rel_rows.append((abs(_s), _r))
+for _abs_s, _r in sorted(_rel_rows, key=lambda x: x[0], reverse=True)[:2]:
+    _focus_items.append({
+        'kind': '数据公布', 'badge': str(_r.get('tag') or ''),
+        'title': str(_r.get('indicator') or '') + ' · ' + str(_r.get('periodLabel') or ''),
+        'detail': str(_r.get('noteFact') or
+                      ('实际 ' + str(_r.get('actualStr')) + ' / 一致预期 ' + str(_r.get('consensusStr')))),
+        'asOf': _r.get('releaseDate'), 'target': 'economy', 'weight': _abs_s,
+    })
+if _dh_issue > 0:
+    _focus_items.append({
+        'kind': '数据健康', 'badge': '时效与样本',
+        'title': str(_dh_issue) + ' 条序列需关注',
+        'detail': ('过期 ' + str(_dh_sum.get('stale', 0)) + ' · 样本不足 '
+                   + str(_dh_sum.get('insufficient', 0)) + ' · 无数据 '
+                   + str(_dh_sum.get('noData', 0)) + '；跨层对照须先看观测日。'),
+        'asOf': GEN_DATE, 'target': 'signal', 'weight': 0,
+    })
+for _d in (_rb_div or [])[:2]:
+    _focus_items.append({
+        'kind': '体系分歧', 'badge': '跨层对照', 'title': '配置 / 交易 / 张力不同步',
+        'detail': _d, 'asOf': GEN_DATE, 'target': 'signal', 'weight': 0,
+    })
+if not _focus_items:
+    _focus_items.append({'kind': '状态说明', 'badge': '今日焦点', 'title': '无新增异常',
+                         'detail': '张力池、数据公布与数据健康均未触发展示阈值；这不代表风险消失。',
+                         'asOf': GEN_DATE, 'target': 'signal', 'weight': 0})
+for _fi in _focus_items:
+    _fi['weight'] = round(_fi['weight'], 2)
+
+DATA['focus'] = {
+    'asOf': GEN_DATE, 'generatedAt': GEN_AT,
+    'purpose': ('今天最该看的异常：自动发现张力 + 数据公布意外 + 数据健康告警 + 跨层分歧。'
+                '每条都可跳回原板块核验；不排序方向、不给建议。'),
+    'items': _focus_items,
+    'counts': {'tension': len(_tp_obj.get('items') or []), 'releaseSurprise': len(_rel_rows),
+               'dataIssue': _dh_issue, 'divergence': len(_rb_div), 'shown': len(_focus_items)},
+    'note': ('焦点只是导航与聚合，不是新的结论层。严重度与意外幅度来自原模块现算；'
+             '数据健康与分歧项权重为 0，仅作阅读提醒。'),
+}
+print('[gen_datajs] riskBudget/focus OK (分层=3, 轴对照=%d, 分歧=%d, 焦点=%d)'
+      % (len(_rb_axes), len(_rb_div), len(_focus_items)), file=sys.stderr, flush=True)
 
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'

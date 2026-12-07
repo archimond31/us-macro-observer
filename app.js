@@ -20,6 +20,7 @@ const COLORS = {
   series: ['#4361ee', '#2a9d8f', '#f59e0b', '#e63946', '#7209b7', '#3a86ff', '#e85d75', '#06b6d4']
 };
 const SECTION_CONFIG = {
+  focus:      { title: '今日焦点',   subtitle: 'Focus · 今天最该看的异常与跨层分歧' },
   assets:     { title: '大类资产',   subtitle: 'Multi-Asset · 跨资产信号' },
   rates:      { title: '利率',       subtitle: 'Rates · 曲线形态与实际利率拆解' },
   fed:        { title: '美联储',     subtitle: 'Fed · 政策路径与沟通追踪' },
@@ -61,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     _renderSignalTab(t.getAttribute('data-signal-tab'));
   });
-  switchSection('assets');
+  switchSection('focus');
 });
 
 function updateMarketStatus() {
@@ -88,6 +89,7 @@ function switchSection(section) {
   const content = document.getElementById('content');
   content.innerHTML = '';
   const renderers = {
+    focus: renderFocus,
     assets: renderAssets, rates: renderRates, fed: renderFed,
     liquidity: renderLiquidity, economy: renderEconomy,
     credit: renderCredit, volatility: renderVolatility,
@@ -4190,6 +4192,92 @@ function renderAllocationRadar(c) {
     + '<br><b style="color:#2c2c2a">方法：</b>' + (d.method || '') + '</div></div>';
 
   c.innerHTML = h;
+}
+
+// 今日焦点: 单一入口聚合张力 Top / 数据公布意外 / 数据健康告警 / 跨层分歧。
+// 只导航与展示，不生成方向结论；每条保留观测日与来源板块。
+function renderFocus(c) {
+  const E = function (x) {
+    return String(x === undefined || x === null || x === '' ? '—' : x).replace(/"/g, '&quot;');
+  };
+  const f = DATA.focus || {};
+  const rb = DATA.riskBudget || {};
+  const cnt = f.counts || {};
+  const items = f.items || [];
+
+  let h = '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-bottom:14px;">'
+    + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">'
+    + '<div style="font-size:14px;font-weight:600;color:#1a1d29;">今日焦点 · 数据日 ' + E(f.asOf) + '</div>'
+    + '<div style="font-size:11px;color:#9ca3af;">不排序方向 · 不生成建议 · 每条可跳回原板块核验</div></div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;margin-top:8px;">' + E(f.purpose) + '</div></div>';
+
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">';
+  const stats = [
+    ['自动发现张力', cnt.tension], ['数据意外条目', cnt.releaseSurprise],
+    ['数据健康告警', cnt.dataIssue], ['跨层分歧', cnt.divergence]
+  ];
+  for (const s of stats) {
+    h += '<div style="background:#f7f8fa;border-radius:10px;padding:12px 14px;">'
+      + '<div style="font-size:11px;color:#9ca3af;">' + E(s[0]) + '</div>'
+      + '<div style="font-size:22px;font-weight:500;color:#2c2c2a;margin-top:2px;">' + E(s[1]) + '</div></div>';
+  }
+  h += '</div>';
+
+  h += '<div style="font-size:13px;font-weight:600;color:#1a1d29;margin:4px 0 8px;">先看这 ' + E(items.length) + ' 条</div>';
+  for (const it of items) {
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-left:3px solid #4361ee;border-radius:10px;padding:12px 14px;margin-bottom:8px;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">'
+      + '<div><span style="font-size:11px;color:#4361ee;font-weight:600;">' + E(it.kind) + '</span>'
+      + ' <span style="font-size:10px;color:#9ca3af;border:1px solid #e5e7eb;border-radius:8px;padding:1px 6px;">' + E(it.badge) + '</span>'
+      + '<div style="font-size:13px;font-weight:500;color:#2c2c2a;margin-top:4px;">' + E(it.title) + '</div></div>'
+      + '<button data-focus-target="' + E(it.target) + '" style="font-size:11px;padding:4px 10px;border:0.5px solid #e5e7eb;background:transparent;border-radius:8px;cursor:pointer;">'
+      + '查看来源 ↗</button></div>'
+      + '<div style="font-size:11.5px;color:#5f5e5a;line-height:1.7;margin-top:6px;">' + E(it.detail) + '</div>'
+      + '<div style="font-size:10px;color:#9ca3af;margin-top:5px;">观测日 ' + E(it.asOf) + '</div></div>';
+  }
+
+  const L = rb.layers || {};
+  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:16px 0 14px;">'
+    + '<div style="font-size:13px;font-weight:600;color:#1a1d29;">三层风险约束 · 同屏对照</div>'
+    + '<div style="font-size:11px;color:#6b7280;line-height:1.7;margin:6px 0 10px;">' + E(rb.purpose) + '</div>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">'
+    + '<div style="background:#f7f8fa;border-radius:8px;padding:10px 12px;"><div style="font-size:11px;color:#9ca3af;">配置层 · 总敞口上限</div>'
+    + '<div style="font-size:18px;font-weight:500;color:#2c2c2a;">' + E((L.allocation || {}).cap) + '</div>'
+    + '<div style="font-size:10.5px;color:#6b7280;">' + E((L.allocation || {}).label) + ' · ' + E((L.allocation || {}).scope) + '</div></div>'
+    + '<div style="background:#f7f8fa;border-radius:8px;padding:10px 12px;"><div style="font-size:11px;color:#9ca3af;">交易层 · 流动性闸门</div>'
+    + '<div style="font-size:18px;font-weight:500;color:#2c2c2a;">' + E((L.trading || {}).gate) + '</div>'
+    + '<div style="font-size:10.5px;color:#6b7280;">' + E((L.trading || {}).label) + ' · 持有期 ' + E((L.trading || {}).horizonDays) + ' 日</div></div>'
+    + '<div style="background:#f7f8fa;border-radius:8px;padding:10px 12px;"><div style="font-size:11px;color:#9ca3af;">张力层 · 未决异常</div>'
+    + '<div style="font-size:18px;font-weight:500;color:#2c2c2a;">' + E((L.tension || {}).count) + '</div>'
+    + '<div style="font-size:10.5px;color:#6b7280;">最高严重度 ' + E((L.tension || {}).maxSeverity) + '</div></div>'
+    + '</div>';
+
+  h += '<table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-top:12px;">'
+    + '<tr style="color:#888;text-align:left;"><th style="padding:6px 4px;">宏观轴</th><th>配置状态</th><th>状态向量</th><th>对照</th></tr>';
+  for (const a of (rb.axisAlignment || [])) {
+    h += '<tr style="border-top:0.5px solid #e5e7eb;">'
+      + '<td style="padding:6px 4px;">' + E(a.name) + '</td>'
+      + '<td class="mono">' + E(a.allocationStatus) + '</td><td class="mono">' + E(a.stateVectorStatus) + '</td>'
+      + '<td style="color:' + (a.agreement === false ? '#a32d2d' : '#5f5e5a') + ';">' + E(a.comparison) + '</td></tr>';
+  }
+  h += '</table>';
+  const divs = rb.divergences || [];
+  h += '<div style="font-size:11.5px;color:#5f5e5a;line-height:1.75;margin-top:10px;">';
+  if (divs.length) {
+    h += '<b style="color:#2c2c2a;">需要保留的分歧：</b>';
+    for (const d of divs) h += '<div style="padding-left:10px;border-left:2px solid #e5e7eb;margin-top:4px;">' + E(d) + '</div>';
+  } else {
+    h += '三层口径当前无显式分歧；这不代表结论一致，只表示现有判据未触发对照告警。';
+  }
+  h += '</div><div style="font-size:10.5px;color:#9ca3af;line-height:1.7;margin-top:10px;">' + E(rb.note) + '</div></div>';
+
+  h += '<div style="font-size:10.5px;color:#9ca3af;line-height:1.7;">' + E(f.note)
+    + ' 完整张力池与验证档案见「矛盾信号」板块。</div>';
+
+  c.innerHTML = h;
+  c.querySelectorAll('[data-focus-target]').forEach(function (b) {
+    b.addEventListener('click', function () { switchSection(b.getAttribute('data-focus-target')); });
+  });
 }
 
 // 统一张力池：自动发现 + 已有板块分歧同屏。无方向字段，只描述不相容。

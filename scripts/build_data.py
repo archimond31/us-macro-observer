@@ -1023,7 +1023,7 @@ YH_IDS = {
     'EURUSD=X': 'eurusd', 'GBPUSD=X': 'gbpusd', 'USDJPY=X': 'usdjpy', 'USDCNH=X': 'usdcnh',
     'TLT': 'tlt', 'IEF': 'ief', 'LQD': 'lqd', 'HYG': 'hyg', 'SPY': 'spy', 'QQQ': 'qqq',
     '^VVIX': 'vvix', '^MOVE': 'move', '^SKEW': 'skew', '^VIX3M': 'vix3m', '^VIX9D': 'vix9d',
-    '^VIX': 'vix', '^OVX': 'ovx', '^GVZ': 'gvz', '^TYX': 'tyx'
+    '^VIX': 'vix', '^OVX': 'ovx', '^GVZ': 'gvz', '^TYX': 'tyx', '^TNX': 'tnx'
 }
 
 # AI 产业链 (黄仁勋五层蛋糕): 应用/模型/基础设施/芯片/能源 代表公司实时行情
@@ -1072,13 +1072,27 @@ if S.get('tyx') and S.get('dgs30') and len(S['tyx']) < len(S['dgs30']):
     S['tyx'] = merge_series(S['dgs30'], S['tyx'], min_overlay_len=10)
     print(f'  [TYX回填] ^TYX 原 {_orig_len} pts < DGS30 {len(S["dgs30"])} pts, 已用 DGS30 回填至 {len(S["tyx"])} pts')
 
+_MERGED_SRC = {}   # 记录"FRED 打底 + Yahoo 覆盖末点"的序列, 供 data_health 诚实标注来源
+
+# 10Y 名义利率: FRED DGS10 比市场收盘慢 1 个交易日。
+# 与 ^TYX 同口径用 Yahoo ^TNX 覆盖最新点，但先做口径校验:
+#   (a) Yahoo 序列至少 10 点且末点日期晚于 FRED;
+#   (b) 重叠末点差 <= 0.25pt，排除符号/口径错配。
+# 任一条件不满足则保持 FRED 原序列，绝不把可疑值写进面板。
+if (S.get('tnx') and S.get('dgs10') and len(S['tnx']) >= 10
+        and last(S['tnx'])[0] > last(S['dgs10'])[0]
+        and abs(last(S['tnx'])[1] - last(S['dgs10'])[1]) <= 0.25):
+    _old = last(S['dgs10'])
+    S['dgs10'] = merge_series(S['dgs10'], S['tnx'], min_overlay_len=10)
+    _MERGED_SRC['dgs10'] = (f'FRED:DGS10+Yahoo:^TNX (FRED 末点 {_old[0]} → Yahoo 覆盖至 {last(S["dgs10"])[0]})')
+    print(f'  [DGS10合并] FRED 末点 {_old} → 合并后末点 {last(S["dgs10"])}, 共 {len(S["dgs10"])} pts')
+
 # 股指: FRED 的 SP500 / DJIA 是"官方收盘价", 发布滞后 1–2 个交易日 ——
 # CI 在 16:10 UTC 跑时, 前一交易日(21:00 UTC 收盘)的收盘价往往还没进 FRED, 于是资产表会停在 2–3 天前。
 # 2026-11-05 标普单日 -4.36%, 而面板仍显示 11-03 的旧值, 属于该滞后的直接后果。
 # Yahoo ^GSPC / ^DJI 与 FRED 同一交易日的值完全一致(实测 11-03、11-04 逐点相同), 故按 ^TYX 的既有模式:
 # 用 FRED 长历史打底 + Yahoo 最近值覆盖, 既保历史长度又拿到最新收盘。
 # 仅在 Yahoo 末点确实更新时才覆盖, 避免 Yahoo 抓取失败(空序列/短序列)把数据拉回旧值。
-_MERGED_SRC = {}   # 记录"FRED 打底 + Yahoo 覆盖末点"的序列, 供 data_health 诚实标注来源
 for _fr, _yh, _fid, _ysym in (('spx', 'spx_yahoo', 'SP500', '^GSPC'),
                               ('dji', 'dji_yahoo', 'DJIA', '^DJI')):
     if S.get(_yh) and S.get(_fr) and len(S[_yh]) >= 10 and last(S[_yh])[0] > last(S[_fr])[0]:
@@ -1228,7 +1242,7 @@ for k in ['sofr', 'tga']: reg(k, S[k])
 _RETIRED_SERIES = {'rrp_api': 'NY Fed RRP 旧API(动态页停抓) → 实际用 FRED RRPONTSYD(rrp)',
                    'srf': 'NY Fed SRF 旧API(动态页停抓) → 仅叙事信号, 不依赖序列值'}
 # 波动率指数用点位差(pt)而非百分比, 与 FRED 的 VIX 口径一致
-YH_LEVEL = {'vvix', 'move', 'skew', 'vix9d', 'vix3m', 'vix', 'ovx', 'gvz', 'tyx'}
+YH_LEVEL = {'vvix', 'move', 'skew', 'vix9d', 'vix3m', 'vix', 'ovx', 'gvz', 'tyx', 'tnx'}
 for k in YH_IDS.values(): reg(k, S[k], is_pct=(k not in YH_LEVEL))
 
 # AI 产业链公司行情 (价格 level, 四尺度 百分比变化供动量计算; 不进 YH_LEVEL)

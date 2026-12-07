@@ -75,7 +75,7 @@ class El {
 /* 2026-12-07: 原独立板块 transmissionSignal 已并入 signal（矛盾信号）板块末尾的
  * 「观测层证据」区, 导航与渲染入口只保留 signal 一个。数据 key DATA.transmissionSignal
  * 仍由 gen_datajs 输出, 供 signalThesis 派生与下方数据守卫使用, 故不从此列表移除数据守卫。 */
-const SECTIONS = ['assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'risk',
+const SECTIONS = ['focus', 'assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'risk',
                   'crypto', 'signal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
 /* getElementById 拿到的元素全部登记在此。
  * 用途不只是"返回一个元素" —— 逐板块扫描时要靠它回收「二次填充」的容器内容,
@@ -642,6 +642,49 @@ results.push(['张力池自动发现守卫',
       + Object.keys(tp.byKind || {}).length + ' 类'
                      : 'FAIL: ' + tpBad.join(', ')]);
 if (tpBad.length) failures++;
+
+/* 今日焦点 + 统一风险预算守卫: 单一入口只做导航与同屏对齐, 不得变成新的方向层 */
+const fo = D.focus || {}, rbv = D.riskBudget || {};
+const frBad = [];
+if (!(fo.items || []).length) frBad.push('焦点列表为空');
+const focusTargets = ['signal', 'economy', 'assets', 'risk', 'allocationRadar', 'tradeRadar'];
+for (const it of (fo.items || [])) {
+  for (const k of ['kind', 'badge', 'title', 'detail', 'asOf', 'target']) {
+    if (typeof it[k] !== 'string' || !it[k]) frBad.push('字段缺失:' + k);
+  }
+  if (focusTargets.indexOf(it.target) < 0) frBad.push('跳转目标非法:' + it.target);
+  for (const k of ['direction', 'signal', 'action', 'recommendation', 'stance']) {
+    if (it[k] !== undefined) frBad.push('方向字段:' + k);
+  }
+  for (const k of ['kind', 'badge', 'title', 'detail', 'asOf']) {
+    if (/null|undefined|NaN/.test(String(it[k]))) frBad.push('裸值:' + k);
+  }
+  if (it.kind !== '状态说明' && it.kind !== '数据健康' && it.kind !== '体系分歧'
+      && !Number.isFinite(it.weight)) frBad.push('权重非数值:' + it.title);
+}
+const rLayers = rbv.layers || {};
+for (const k of ['allocation', 'trading', 'tension']) if (!rLayers[k]) frBad.push('风险预算缺层:' + k);
+if (!Array.isArray(rbv.axisAlignment) || rbv.axisAlignment.length !== 4) frBad.push('轴对照数≠4');
+if (!Array.isArray(rbv.divergences)) frBad.push('分歧列表非数组');
+if (!rbv.purpose || /direction|recommendation|action/.test(rbv.purpose)) frBad.push('风险预算含方向字段');
+results.push(['今日焦点与风险预算守卫',
+  frBad.length === 0 ? 'OK: 焦点 ' + (fo.items || []).length + ' 条 / 轴对照 '
+      + (rbv.axisAlignment || []).length + ' / 分歧 ' + (rbv.divergences || []).length
+                     : 'FAIL: ' + frBad.join(', ')]);
+if (frBad.length) failures++;
+
+/* 交易雷达非对称评分 v2: 必须落在 1-5 且带可审计方法；downside=0 不得误判为最差 */
+const asymBad = [];
+for (const cd of ((D.tradeRadar || {}).candidates || [])) {
+  const a = cd.asymmetry || {};
+  if (!Number.isFinite(a.score) || a.score < 1 || a.score > 5) asymBad.push(cd.id + ':分数越界');
+  if (typeof a.method !== 'string' || a.method.indexOf('有界压缩') < 0) asymBad.push(cd.id + ':缺方法');
+  if (cd.downsidePct === 0 && a.score === 1) asymBad.push(cd.id + ':downside=0误给1分');
+}
+results.push(['非对称评分 v2 守卫',
+  asymBad.length === 0 ? 'OK: ' + ((D.tradeRadar || {}).candidates || []).length + ' 笔候选'
+                       : 'FAIL: ' + asymBad.slice(0, 8).join(', ')]);
+if (asymBad.length) failures++;
 
 report();
 
