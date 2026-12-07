@@ -29,7 +29,7 @@ const SECTION_CONFIG = {
   volatility: { title: '波动率',     subtitle: 'Volatility · 跨资产波动分化' },
   crypto:     { title: '加密货币',   subtitle: 'Crypto · BTC/ETH/ETF/比率' },
   ai:         { title: 'AI产业链',   subtitle: 'AI Chain · 五层蛋糕价值挖掘' },
-  signal:     { title: '矛盾信号',   subtitle: 'Signal · 主导矛盾/领先确认/交叉验证' },
+  signal:     { title: '矛盾信号',   subtitle: 'Signal · 传导推导/主要矛盾/共识与分歧' },
   transmissionSignal: { title: '传导矛盾', subtitle: 'Transmission · 通道压力/张力对/链条断点（观测层）' },
   tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 全市场跨资产扫描 + 滚动预测台账' },
   allocationRadar: { title: '配置雷达', subtitle: 'Allocation · 季度级宏观状态与资产倾斜' },
@@ -3183,176 +3183,128 @@ function renderAiChain(container) {
 
 // 矛盾信号面板：主导矛盾 / 领先确认 / 交叉验证
 function renderMacroSignal(c) {
-  const d = DATA.macroSignal;
+  const d = DATA.signalThesis;
   if (!d) { c.innerHTML = '<div class="loading">矛盾信号数据加载中...</div>'; return; }
-  const STATUS = {
-    on:      { bg: '#fef3e2', fg: '#b45309', label: '触发' },
-    off:     { bg: '#f3f4f6', fg: '#6b7280', label: '未触发' },
-    curated: { bg: '#e8ecff', fg: '#4361ee', label: '策展标注' },
-    unknown: { bg: '#f3f4f6', fg: '#6b7280', label: '数据不足' }
-  };
-  const astatus = {};
-  (d.anchors || []).forEach(function (a) { astatus[a.id] = a.status; });
-  const pill = function (st) {
-    const s = STATUS[st] || STATUS.unknown;
-    return '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;background:' + s.bg + ';color:' + s.fg + ';">' + s.label + '</span>';
-  };
-  const borderColor = function (st) {
-    if (st === 'on') return '#f59e0b';
-    if (st === 'curated') return '#4361ee';
-    return '#9ca3af';
-  };
+  const S = function (v) { return (v === null || v === undefined || v === '') ? '—' : String(v); };
+  const num = function (v) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(1) : '—'; };
 
   let h = '';
 
-  // 判定依据 (数据驱动复合指标)
-  const meta = d.dominantMeta || {};
-  const comps = meta.composites || {};
-  const CCOL = {
-    on: {bg:'#fef3e2',fg:'#b45309'}, off:{bg:'#f3f4f6',fg:'#6b7280'},
-    high:{bg:'#fde2e2',fg:'#c0392b'}, mod:{bg:'#fef3e2',fg:'#b45309'}, low:{bg:'#e6f6ee',fg:'#1d9e75'},
-    tight:{bg:'#fde2e2',fg:'#c0392b'}, neutral:{bg:'#f3f4f6',fg:'#6b7280'}, easy:{bg:'#e6f6ee',fg:'#1d9e75'},
-    weak:{bg:'#fde2e2',fg:'#c0392b'}, strong:{bg:'#e6f6ee',fg:'#1d9e75'},
-    narrow:{bg:'#fde2e2',fg:'#c0392b'}, broad:{bg:'#e6f6ee',fg:'#1d9e75'}
-  };
-  const _chip = function (label, val, col) {
-    const c = CCOL[col] || CCOL.neutral;
-    return '<span style="display:inline-block;padding:3px 10px;border-radius:18px;font-size:11px;font-weight:600;background:' + c.bg + ';color:' + c.fg + ';margin:3px 5px 3px 0;">' + label + '：' + val + '</span>';
-  };
-  let compChips = '';
-  if (comps.disagreement !== undefined) compChips += _chip('债股背离', comps.disagreement ? '触发' : '未触发', comps.disagreement ? 'on' : 'off');
-  if (comps.inflation) compChips += _chip('通胀压力', comps.inflation === 'high' ? '高' : (comps.inflation === 'low' ? '低' : '中'), comps.inflation);
-  if (comps.growth) compChips += _chip('增长', comps.growth === 'weak' ? '弱' : (comps.growth === 'strong' ? '强' : '中'), comps.growth);
-  if (comps.liquidity) compChips += _chip('流动性', comps.liquidity === 'tight' ? '紧' : (comps.liquidity === 'easy' ? '松' : '中'), comps.liquidity);
-  if (comps.breadth) compChips += _chip('涨势广度', comps.breadth === 'narrow' ? '窄' : (comps.breadth === 'broad' ? '广' : '中'), comps.breadth);
-  const srcBadge = meta.source === 'override'
-    ? '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;background:#e8ecff;color:#4361ee;">✍️ 策展覆盖</span>'
-    : '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;background:#e6f6ee;color:#1d9e75;">🔄 数据自动判定</span>';
+  // 观测层声明 + 机制证伪边界
+  const rej = d.mechanismRejected;
+  h += '<div style="margin:6px 0 18px;padding:14px 18px;border-radius:12px;'
+     + 'background:' + (rej ? '#fff7ed' : '#f7f8fa') + ';border:1px solid ' + (rej ? '#fed7aa' : '#d3d1c7') + ';">'
+     + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;margin-bottom:6px;">'
+     + '矛盾信号 · 观测层推导 <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#e8ecff;color:#4361ee;">数据截至 ' + S(d.asOf) + '</span></div>'
+     + '<div style="font-size:12px;color:#5f5e5a;line-height:1.75;">' + S(d.scopeNote) + '</div>'
+     + (rej ? '<div style="font-size:11px;color:#92400e;margin-top:8px;padding-top:8px;border-top:1px dashed #fed7aa;">'
+             + '⚠️ 机制验证未通过（' + S(d.validationStatus) + '）：只描述当前定价状态，不推导方向、收敛或交易结论。</div>' : '')
+     + '</div>';
 
-  // 主导矛盾 (hero): 一句话结论(core) → 逻辑链(chain) → 确认/证伪 → 完整论证(折叠)
-  const dom = d.dominant || {};
-  h += '<div style="margin:6px 0 14px;padding:20px 22px;border-radius:12px;background:#15131f;color:#fff;border:1px solid #3a2f6b;">';
-  h += '<div style="font-size:12px;color:#b9a8ff;letter-spacing:.5px;margin-bottom:8px;">主导矛盾 · ' + (dom.keyTension || '') + '</div>';
-  h += '<div style="font-size:17px;font-weight:700;line-height:1.5;margin-bottom:14px;">' + (dom.title || '') + '</div>';
-  if (dom.core) {
-    h += '<div style="display:flex;gap:11px;align-items:flex-start;background:rgba(185,168,255,.13);border-left:3px solid #b9a8ff;border-radius:0 8px 8px 0;padding:11px 14px;margin-bottom:16px;">'
-      + '<div style="font-size:11px;font-weight:700;color:#b9a8ff;white-space:nowrap;padding-top:3px;letter-spacing:.5px;">核心结论</div>'
-      + '<div style="font-size:13.5px;line-height:1.75;color:#f0ecff;">' + dom.core + '</div></div>';
-  }
-  if (dom.chain && dom.chain.length) {
-    h += '<div style="font-size:11px;font-weight:700;color:#8f80d9;letter-spacing:.5px;margin-bottom:8px;">逻辑链</div>';
-    h += '<div style="border-left:2px solid #3a2f6b;margin-left:5px;padding-left:15px;">';
-    dom.chain.forEach(function (t) {
-      h += '<div style="position:relative;font-size:12.5px;line-height:1.75;color:#cfc7e6;padding:4px 0;">'
-        + '<span style="position:absolute;left:-20px;top:10px;width:8px;height:8px;border-radius:50%;background:#7f77dd;box-shadow:0 0 0 3px #15131f;"></span>'
-        + t + '</div>';
+  const p = d.primaryContradiction || {};
+
+  // ===== 主要矛盾: 断点 + 上游极端/下游未确认 =====
+  h += sectionH('主要矛盾', '上游压力极端，下游核心未确认 · 断点定位');
+  h += '<div style="margin-bottom:14px;padding:18px 20px;border-radius:12px;background:#15131f;color:#fff;border:1px solid #3a2f6b;">'
+     + '<div style="font-size:12px;color:#b9a8ff;letter-spacing:.5px;margin-bottom:8px;">观测结论 · ' + S(p.breakCount) + ' 处断点 / ' + S(p.stressCount) + ' 个通道处 stress</div>'
+     + '<div style="font-size:17px;font-weight:700;line-height:1.5;margin-bottom:6px;">' + S(p.title) + '</div>'
+     + '<div style="font-size:12px;color:#cfc7e6;line-height:1.7;">' + S(p.note) + '</div>'
+     + '</div>';
+
+  const br = p.breaks || [];
+  if (br.length) {
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:14px;">';
+    h += '<div style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:12px;font-weight:600;color:#374151;">传导链断点</div>';
+    h += '<table style="width:100%;border-collapse:collapse;font-size:12px;">'
+       + '<thead><tr style="background:#f9fafb;color:#6b7280;"><th style="padding:8px 12px;text-align:left;font-weight:500;">环节</th>'
+       + '<th style="padding:8px 12px;text-align:left;font-weight:500;">类型</th>'
+       + '<th style="padding:8px 12px;text-align:right;font-weight:500;">上游→下游</th>'
+       + '<th style="padding:8px 12px;text-align:right;font-weight:500;">差</th>'
+       + '<th style="padding:8px 12px;text-align:left;font-weight:500;">含义</th></tr></thead><tbody>';
+    br.forEach(function (b) {
+      const dlt = (typeof b.delta === 'number' && isFinite(b.delta)) ? ((b.delta > 0 ? '+' : '') + b.delta.toFixed(1)) : '—';
+      h += '<tr style="border-top:1px solid #f0f1f3;">'
+         + '<td style="padding:9px 12px;color:#1a1d29;">' + S(b.fromLabel) + ' → ' + S(b.toLabel) + '</td>'
+         + '<td style="padding:9px 12px;"><span style="display:inline-block;padding:2px 8px;border-radius:10px;background:#fdecea;color:#c0392b;font-weight:600;">' + S(b.kind) + '</span></td>'
+         + '<td style="padding:9px 12px;text-align:right;color:#374151;">' + num(b.upstream) + ' → ' + num(b.downstream) + '</td>'
+         + '<td style="padding:9px 12px;text-align:right;font-weight:600;color:#c0392b;">' + dlt + '</td>'
+         + '<td style="padding:9px 12px;color:#6b7280;">' + S(b.meaning) + '</td></tr>';
     });
-    h += '</div>';
+    h += '</tbody></table></div>';
   }
-  const _domList = function (arr, colFg, bullet) {
-    return (arr || []).map(function (t) {
-      return '<div style="font-size:11.5px;line-height:1.7;color:' + colFg + ';padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:' + bullet + ';">·</span>' + t + '</div>';
-    }).join('');
-  };
-  if ((dom.confirm && dom.confirm.length) || (dom.falsify && dom.falsify.length)) {
-    h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">';
-    h += '<div style="background:rgba(29,158,117,.13);border:1px solid rgba(29,158,117,.38);border-radius:8px;padding:11px 13px;">'
-      + '<div style="font-size:11px;font-weight:700;color:#5ee0ad;margin-bottom:6px;">✓ 确认点（兑现则张力加固）</div>'
-      + _domList(dom.confirm, '#d9f7ea', '#5ee0ad') + '</div>';
-    h += '<div style="background:rgba(224,90,90,.13);border:1px solid rgba(224,90,90,.38);border-radius:8px;padding:11px 13px;">'
-      + '<div style="font-size:11px;font-weight:700;color:#ff9c9c;margin-bottom:6px;">✕ 证伪点（兑现则该原型退位）</div>'
-      + _domList(dom.falsify, '#ffe0e0', '#ff9c9c') + '</div>';
-    h += '</div>';
-  }
-  if (dom.body) {
-    h += '<details style="margin-top:15px;"><summary style="cursor:pointer;font-size:11.5px;color:#8f80d9;outline:none;">展开完整论证</summary>'
-      + '<div style="font-size:12.5px;line-height:1.85;color:#bfb6d9;margin-top:9px;padding-top:10px;border-top:1px dashed #3a2f6b;">' + dom.body + '</div></details>';
-  }
+
+  // 上游极端 vs 下游未确认
+  const up = p.upstream || [], down = p.downstream || [];
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">';
+  h += '<div><div style="font-size:12px;font-weight:600;color:#c0392b;margin-bottom:8px;">上游 · 压力已到极端</div>'
+     + up.map(function (x) {
+         return '<div style="background:#fff;border:1px solid #e5e7eb;border-left:3px solid #c0392b;border-radius:8px;padding:9px 12px;margin-bottom:7px;">'
+              + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+              + '<span style="font-size:12px;font-weight:600;color:#1a1d29;">' + S(x.label) + '</span>'
+              + '<span style="font-size:16px;font-weight:700;color:#c0392b;">' + num(x.score) + '</span></div>'
+              + '<div style="font-size:10.5px;color:#9ca3af;margin-top:2px;">'
+              + (x.drivers || []).map(function (v) { return S(v.label) + ' ' + S(v.value); }).join(' · ') + '</div></div>';
+       }).join('') + '</div>';
+  h += '<div><div style="font-size:12px;font-weight:600;color:#4361ee;margin-bottom:8px;">下游 · 核心尚未确认</div>'
+     + down.map(function (x) {
+         return '<div style="background:#fff;border:1px solid #e5e7eb;border-left:3px solid #4361ee;border-radius:8px;padding:9px 12px;margin-bottom:7px;">'
+              + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+              + '<span style="font-size:12px;font-weight:600;color:#1a1d29;">' + S(x.label) + '</span>'
+              + '<span style="font-size:16px;font-weight:700;color:#4361ee;">' + num(x.score) + '</span></div>'
+              + '<div style="font-size:10.5px;color:#9ca3af;margin-top:2px;">' + S(x.stateLabel) + '</div></div>';
+       }).join('') + '</div>';
   h += '</div>';
 
-  const _ruFull = meta.runnerUpScore && meta.runnerUpScore.full;
-  h += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;">' + srcBadge + compChips
-     + (meta.archetypeId ? ' <span style="font-size:11px;color:#9ca3af;">原型: ' + meta.archetypeId
-          + (meta.runnerUpId ? '（次席 ' + meta.runnerUpId + (_ruFull ? '，亦条件全命中 → 按策展序排位' : '') + '）' : '') + '</span>' : '') + '</div>';
-
-  // 情景路径判定 (按达成进度排序; 无全达成者时展示最接近者)
-  const sm = d.scenarioMeta || {};
-  const scById = {};
-  (d.scenarios || []).forEach(function (s) { scById[s.id] = s; });
-  const activeId = sm.activeId || d.activeScenario || null;
-  const fullIds = sm.fullIds || [];
-  const ranked = sm.ranked || (d.scenarios || []).map(function (s) {
-    return { id: s.id, label: s.label, baseline: s.baseline, triggered: (s.triggeredCount || 0), total: (s.triggerTotal || (s.triggers || []).length), ratio: s.matchRatio || 0, full: s.fullTriggered };
-  });
-  const act = scById[activeId];
-  h += sectionH('情景路径判定', sm.basis || (act ? ('最匹配：' + act.label) : '数据不足，无法自动判定'));
-  if (!activeId) {
-    h += '<div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f59e0b;border-radius:8px;padding:11px 14px;margin-bottom:14px;font-size:12px;color:#92400e;line-height:1.7;">'
-      + '⚠️ <b>当前没有任何情景的条件被全部满足</b>——下表按触发进度排序，仅展示最接近者，不代表情景已确立。</div>';
-  }
-  const scHtml = ranked.map(function (r) {
-    const s = scById[r.id] || {};
-    const isActive = (r.id === activeId);
-    const isTie = r.full && fullIds.length > 1 && !isActive;
-    const barCol = r.full ? '#4361ee' : (r.ratio >= 0.5 ? '#f59e0b' : '#d1d5db');
-    const trigHtml = (s.triggers || []).map(function (t) {
-      const st = (s.triggerStatus && s.triggerStatus[t]) || 'unknown';
-      return '<span style="display:inline-flex;align-items:center;gap:5px;margin:3px 6px 3px 0;font-size:11px;color:#374151;">' + pill(st) + '<span>' + t + '</span></span>';
+  // ===== 共识 =====
+  h += sectionH('共识', '市场已一致定价的事 · 跨资产定价一致性');
+  const cons = d.consensus || [], consX = d.consensusExtra || [];
+  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:18px;">';
+  if (cons.length) {
+    h += cons.map(function (x) {
+      return '<div style="font-size:13px;color:#374151;line-height:1.75;padding:8px 0;border-bottom:1px solid #f0f1f3;">'
+           + '<span style="display:inline-block;padding:2px 8px;border-radius:10px;background:#e6f6ee;color:#0f6e56;font-size:10px;font-weight:600;margin-right:8px;">一致传导</span>'
+           + '<b style="color:#1a1d29;">' + S(x.label) + '</b> '
+           + '<span style="color:#6b7280;">' + num(x.aPctl) + ' 分位 vs ' + num(x.bPctl) + ' 分位</span>'
+           + '<div style="font-size:12px;color:#6b7280;margin-top:3px;">' + S(x.text) + '</div></div>';
     }).join('');
-    let badges = '';
-    if (isActive) badges += '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e8ecff;color:#4361ee;margin-left:6px;">当前</span>';
-    if (isTie) badges += '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#fef3e2;color:#b45309;margin-left:6px;">同样达成</span>';
-    if (isActive && r.sameSourceAsDominant) badges += '<span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e6f6ee;color:#1d9e75;margin-left:6px;">与主导矛盾同源</span>';
-    return '<div style="background:' + (isActive ? '#fff' : '#fafafa') + ';border:1px solid ' + (isActive ? '#4361ee' : '#e5e7eb') + ';border-radius:10px;padding:14px;' + (isActive ? 'box-shadow:0 2px 10px rgba(67,97,238,.15)' : '') + '">'
-      + '<div style="font-size:14px;font-weight:600;color:' + (isActive ? '#4361ee' : '#1a1d29') + ';margin-bottom:4px;">' + (r.label || s.label || '') + (s.tail ? ' ⚠️' : '') + badges + '</div>'
-      + '<div style="display:flex;align-items:center;gap:9px;margin:7px 0 8px;">'
-      +   '<div style="flex:1;height:5px;background:#eef0f4;border-radius:3px;overflow:hidden;"><div style="width:' + Math.round((r.ratio || 0) * 100) + '%;height:100%;background:' + barCol + ';"></div></div>'
-      +   '<div style="font-size:11px;font-weight:600;color:' + (r.full ? '#4361ee' : '#6b7280') + ';white-space:nowrap;">' + r.triggered + ' / ' + r.total + (r.full ? ' 已达成' : '') + '</div>'
-      + '</div>'
-      + '<div style="font-size:12px;color:#6b7280;margin-bottom:8px;line-height:1.6;">' + (s.desc || '') + '</div>'
-      + '<div>' + trigHtml + '</div>'
-      + (s.next ? '<div style="font-size:11px;color:#7f77dd;margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb;line-height:1.6;"><b style="color:#5b4fd1;">演化方向 →</b> ' + s.next + '</div>' : '')
-      + '</div>';
+  }
+  if (consX.length) {
+    h += consX.map(function (x) {
+      return '<div style="font-size:12px;color:#374151;line-height:1.7;padding:8px 0;">'
+           + '<span style="display:inline-block;padding:2px 8px;border-radius:10px;background:#f0f7fb;color:#185FA5;font-size:10px;font-weight:600;margin-right:8px;">通道内一致</span>'
+           + '<b style="color:#1a1d29;">' + S(x.label) + '</b> · ' + S(x.text) + '</div>';
+    }).join('');
+  }
+  if (!cons.length && !consX.length) h += '<div style="font-size:12px;color:#9ca3af;">当前无达阈值的一致定价证据。</div>';
+  h += '<div style="font-size:11px;color:#9ca3af;margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb;">'
+     + '「共识」指跨资产价格行为的一致性，不是分析师调查一致预期。价格已落地的事实不保证延续。</div></div>';
+
+  // ===== 分歧 =====
+  h += sectionH('分歧', '定价尺度彼此打架 · 尚未定论');
+  const div = d.divergence || [], divX = d.divergenceExtra || [];
+  const divAll = div.concat(divX);
+  h += divAll.map(function (x) {
+    return '<div style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid #c0392b;border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
+         + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+         + '<div style="font-size:13px;font-weight:600;color:#1a1d29;">' + S(x.label) + '</div>'
+         + '<div style="font-size:15px;font-weight:700;color:#c0392b;white-space:nowrap;">gap ' + num(x.gap) + '</div></div>'
+         + '<div style="font-size:11px;color:#6b7280;margin:4px 0 6px;">'
+         + S(x.a) + ' ' + num(x.aPctl) + ' 分位 &nbsp;vs&nbsp; ' + S(x.b) + ' ' + num(x.bPctl) + ' 分位</div>'
+         + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + S(x.text)
+         + (x.modelAssumption ? ' <span style="font-size:10px;color:#9ca3af;">〔模型假设〕</span>' : '') + '</div></div>';
   }).join('');
-  h += '<div class="metric-grid" style="margin-bottom:24px;">' + scHtml + '</div>';
+  if (!divAll.length) h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#9ca3af;font-size:13px;">当前无达阈值的分歧证据。</div>';
 
-  // 信号分级：领先确认 + 交叉验证
-  const lead = (d.anchors || []).filter(function (a) { return a.tier === 'leading'; });
-  const cross = (d.anchors || []).filter(function (a) { return a.tier === 'cross'; });
-  const anchorCard = function (a) {
-    return '<div style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid ' + borderColor(a.status) + ';border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-      + '<div style="font-size:13px;font-weight:600;color:#1a1d29;">' + a.label + '</div>' + pill(a.status) + '</div>'
-      + '<div style="font-size:11px;color:#6b7280;margin-top:4px;line-height:1.5;">' + (a.detail || '') + '</div>'
-      + '<div style="font-size:11px;color:#9ca3af;margin-top:3px;">' + (a.note || '') + '</div></div>';
-  };
-  h += sectionH('信号分级', '主导矛盾之下的硬指标分层');
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;">';
-  h += '<div><div style="font-size:12px;font-weight:600;color:#7f77dd;margin-bottom:8px;">① 领先确认 · 触发情景转换</div>' + lead.map(anchorCard).join('') + '</div>';
-  h += '<div><div style="font-size:12px;font-weight:600;color:#1d9e75;margin-bottom:8px;">② 交叉验证 · 验证涨势广度与背离</div>' + cross.map(anchorCard).join('') + '</div>';
-  h += '</div>';
+  // ===== 可证伪观察清单 =====
+  h += sectionH('可证伪观察清单', '哪些读数会推翻上述推导');
+  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:18px;">'
+     + (d.falsifiers || []).map(function (t) {
+         return '<div style="font-size:12px;color:#374151;line-height:1.75;padding-left:14px;position:relative;">'
+              + '<span style="position:absolute;left:0;color:#c0392b;">·</span>' + S(t) + '</div>';
+       }).join('') + '</div>';
 
-  // 共识
-  h += sectionH('市场共识', '已被定价 / 普遍认同');
-  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:24px;">'
-    + (d.consensus || []).map(function (t) {
-        return '<div style="font-size:13px;color:#374151;line-height:1.8;padding-left:14px;position:relative;"><span style="position:absolute;left:0;color:#4361ee;">•</span>' + t + '</div>';
-      }).join('')
-    + '</div>';
-
-  // 分歧
-  h += sectionH('分歧点', '真正决定方向、尚未定论');
-  h += (d.divergence || []).map(function (x) {
-    let stp = '';
-    if (x.anchor) { stp = ' <span style="margin-left:6px;">' + pill(astatus[x.anchor] || 'unknown') + '</span>'; }
-    return '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
-      + '<div style="font-size:13px;font-weight:600;color:#1a1d29;margin-bottom:4px;">' + x.label + stp + '</div>'
-      + '<div style="font-size:12px;color:#6b7280;line-height:1.6;">' + (x.text || '') + '</div></div>';
-  }).join('');
-
-  // footer
-  const _srcTxt = meta.source === 'override' ? '策展覆盖' : (meta.archetypeId || '策展默认');
-  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">主导矛盾来源 ' + _srcTxt + ' · 策展日期 ' + (d.curatedDate || '') + ' · 数据截至 ' + (d.asOf || '') + '<br>' + (d.method || '') + '</div>';
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">'
+     + '数据来源 transmissionSignal · 截至 ' + S(d.asOf) + ' · 机制验证 ' + S(d.validationStatus) + ' · 不构成投资建议。</div>';
 
   c.innerHTML = h;
 }

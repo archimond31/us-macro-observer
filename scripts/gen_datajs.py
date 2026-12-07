@@ -6599,6 +6599,104 @@ DATA['transmissionSignal'] = {
 print('[gen_datajs] transmissionSignal OK (channels=%d, tensions=%d, breaks=%d)'
       % (len(_TS_CHANNELS), len(_TS_TENSIONS), len(_TS_BREAKS)), file=sys.stderr, flush=True)
 
+# ===== 矛盾信号板块 v2: 由传导观测现算「主要矛盾 / 共识 / 分歧」三栏 =====
+# 取代旧策展主导结论引擎的前端渲染; 全部字段源于 transmissionSignal, 只描述截面观测,
+# 不生成方向结论。机制验证 status=mechanism-rejected, 前端须显式披露该边界。
+def _st_by_id(_cid):
+    for _c in _TS_CHANNELS:
+        if _c['id'] == _cid:
+            return _c
+    return None
+
+
+_TS_CH_BY_ID = {c['id']: c for c in _TS_CHANNELS}
+
+# --- 主要矛盾: 两处断点 + 上游极端/下游未确认的通道对照 ---
+_BREAK_ROWS = [{
+    'fromLabel': b['fromLabel'], 'toLabel': b['toLabel'], 'kind': b['kind'],
+    'upstream': b['upstream'], 'downstream': b['downstream'],
+    'delta': round(b['downstream'] - b['upstream'], 1),
+    'meaning': b['meaning'],
+} for b in _TS_BREAKS]
+_STRESS_CH = [c for c in _TS_CHANNELS if c['state'] == 'stress']
+_SPLIT_CH = [c for c in _TS_CHANNELS if c['state'] == 'split']
+_NEUTRAL_CH = [c for c in _TS_CHANNELS if c['state'] == 'neutral']
+# 上游极端通道取压力分最高的若干个, 与断点下游形成对照
+_UP_CH = sorted(_TS_CHANNELS, key=lambda c: -c['score'])[:6]
+_primary = {
+    'title': '上游压力极端，下游核心未确认',
+    'breaks': _BREAK_ROWS,
+    'breakCount': len(_BREAK_ROWS),
+    'stressCount': len(_STRESS_CH),
+    'channelCount': len(_TS_CHANNELS),
+    'upstream': [{'id': c['id'], 'label': c['label'], 'score': c['score'],
+                  'drivers': [{'label': d['label'], 'value': d['value']}
+                              for d in c['drivers'][:3]]} for c in _UP_CH],
+    'downstream': [{'id': c['id'], 'label': c['label'], 'score': c['score'],
+                    'stateLabel': c['stateLabel']}
+                   for c in (_NEUTRAL_CH + _SPLIT_CH)] or
+                  [{'id': c['id'], 'label': c['label'], 'score': c['score'],
+                    'stateLabel': c['stateLabel']}
+                   for c in sorted(_TS_CHANNELS, key=lambda x: x['score'])[:2]],
+    'note': '〔模型假设〕链条顺序为策展约定，非统计因果；「风险先在边缘释放」为机制假设，未获前瞻验证。',
+}
+
+# --- 共识: 唯一一致传导 + 高一致性通道 + 资金价格双紧 ---
+_CONSENSUS = [{
+    'id': c.get('id'), 'label': c.get('label'),
+    'aPctl': c.get('aPctl'), 'bPctl': c.get('bPctl'),
+    'text': (c.get('interpretation') or '两资产同向，属一致传导而非矛盾'),
+} for c in _TS_CONFIRMS]
+# 通道内一致性最高的（分化最小）作为"共识"证据
+_COH = sorted(_TS_CHANNELS, key=lambda c: c['spread'])[:3]
+_consensus_extra = [{
+    'label': c['label'] + ' 内部一致',
+    'text': ('%d 个驱动压力分落在 %.1f–%.1f，内部分化仅 %.1f'
+             % (len(c['drivers']),
+                min(d['pressure'] for d in c['drivers']),
+                max(d['pressure'] for d in c['drivers']), c['spread'])),
+} for c in _COH if c['drivers']]
+
+# --- 分歧: 张力对（gap 降序）+ 通道内 split ---
+_DIVERGENCE = [{
+    'id': t.get('id'), 'label': t.get('label'), 'gap': t.get('gap'),
+    'a': t.get('a'), 'aPctl': t.get('aPctl'),
+    'b': t.get('b'), 'bPctl': t.get('bPctl'),
+    'text': (t.get('interpretation') or ''),
+    'modelAssumption': True,
+} for t in sorted(_TS_TENSIONS, key=lambda x: -x['gap'])]
+_split_extra = [{
+    'id': c['id'], 'label': c['label'] + ' 内部撕裂', 'gap': c['spread'],
+    'a': c['drivers'][0]['label'] if c['drivers'] else '',
+    'aPctl': c['drivers'][0]['pressure'] if c['drivers'] else None,
+    'b': c['drivers'][-1]['label'] if c['drivers'] else '',
+    'bPctl': c['drivers'][-1]['pressure'] if c['drivers'] else None,
+    'text': '通道内分化 %.1f，判为 split；均值掩盖了内部冲突。' % c['spread'],
+    'modelAssumption': True,
+} for c in _SPLIT_CH]
+
+DATA['signalThesis'] = {
+    'asOf': GEN_DATE,
+    'source': 'transmissionSignal',
+    'validationStatus': _TS_CFG.get('validation', {}).get('status', 'pending'),
+    'mechanismRejected': (_TS_CFG.get('validation', {}).get('status') == 'mechanism-rejected'),
+    'primaryContradiction': _primary,
+    'consensus': _CONSENSUS,
+    'consensusExtra': _consensus_extra,
+    'divergence': _DIVERGENCE,
+    'divergenceExtra': _split_extra,
+    'scopeNote': ('本板块为观测层推导：只描述当前各资产「在定价什么、张力在哪」，'
+                  '不构成方向结论或交易信号。断点收敛机制的前瞻验证未通过，'
+                  '不写「压力将向下游传导」「边缘补跌核心」等方向句。'),
+    'falsifiers': [
+        '若信用通道压力分回落至 75 以下、广度升到 75 以上，断点消失，主要矛盾需改写。',
+        '若实际利率回落到 2.5% 以下且通胀预期不动，该组分歧收敛，名义利率的「稳」由假象变为真稳。',
+        '若加密压力分自极端回落而信用维持高位，则「风险先在边缘释放」被推翻。',
+    ],
+}
+print('[gen_datajs] signalThesis OK (breaks=%d, consensus=%d, divergence=%d)'
+      % (len(_BREAK_ROWS), len(_CONSENSUS), len(_DIVERGENCE)), file=sys.stderr, flush=True)
+
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
 with open(REPO_DIR / 'data.js', 'w', encoding='utf-8', newline='\n') as f:
