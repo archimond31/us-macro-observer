@@ -566,6 +566,32 @@ results.push(['传导板块无方向建议字段',
   tsDirHits.length === 0 ? 'OK' : 'FAIL: ' + tsDirHits.join(', ')]);
 if (tsDirHits.length) failures++;
 
+/* 传导机制卡片守卫: current 必须动态回填且期次与 ER 最新公布一致。
+ * 2026-12 前此处硬编码 7 月数据, 修复后禁止回归; CPI 用本地现算期次, 不强制匹配 ER。
+ * recession 叙事同源旧数值一并守卫, 避免板块间自相矛盾。 */
+const tmInd = (((D.economy || {}).transmissionMap || {}).indicators) || [];
+const tmRel = {};
+for (const r of ((D.economy || {}).releases || [])) tmRel[r.tag] = r;
+const tmBad = [];
+if (tmInd.length !== 5) tmBad.push('indicators总数=' + tmInd.length);
+for (const x of tmInd) {
+  const c = x && x.current;
+  if (!c || typeof c !== 'string' || /null|undefined|NaN/.test(c)) {
+    tmBad.push((x && x.tag || '?') + ':current缺失'); continue;
+  }
+  if (/7月 CPI 3\.4%|7月 -23K|Q2 实际 1\.5%|7月 核心 PCE|7月 4\.1%/.test(c))
+    tmBad.push(x.tag + ':旧硬编码');
+  const er = tmRel[x.tag];
+  if (er && er.periodLabel && x.tag !== 'CPI' && c.indexOf(er.periodLabel) < 0)
+    tmBad.push(x.tag + ':期次≠' + er.periodLabel);
+}
+if (/初请 199K|非农 -23K/.test(((D.recession || {}).analystView) || ''))
+  tmBad.push('recession叙事旧数值');
+results.push(['传导卡片期次与最新公布一致',
+  tmBad.length === 0 ? 'OK: ' + tmInd.length + ' 张卡'
+                     : 'FAIL: ' + tmBad.join(', ')]);
+if (tmBad.length) failures++;
+
 report();
 
 function report(forceExit) {

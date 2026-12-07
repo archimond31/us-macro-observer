@@ -2621,7 +2621,7 @@ DATA['economy'] = {
                     {'asset': '加密', 'dir': 'up', 'when': '低于预期', 'why': '折现率↓+流动性预期↑'},
                 ],
                 'longTerm': '连续高于预期 → 加息周期延长/重启, 成长股估值系统性压缩, 黄金实际利率锚失效风险; 连续低于预期 → 降息周期打开, 利长久期债与高估值成长',
-                'current': '7月 CPI 3.4% / 核心 2.5% (均符合预期)',
+                'current': None,  # 由 economic_releases + 本地现算序列回填, 禁止硬编码期次
             },
             {
                 'tag': 'NFP', 'name': '非农就业', 'freq': '月度',
@@ -2634,7 +2634,7 @@ DATA['economy'] = {
                     {'asset': '股市', 'dir': 'down', 'when': '大幅低于预期', 'why': '盈利下修主导(超衰退阈值时)'},
                 ],
                 'longTerm': '连续 miss → 衰退交易主导 (股债双杀→避险独强); 连续 beat → 软着陆定价 (股涨债跌, 美元强)',
-                'current': '7月 -23K (大幅低于预期 +80K, miss 103K)',
+                'current': None,  # 动态回填
             },
             {
                 'tag': 'GDP', 'name': 'GDP / 增长类', 'freq': '季度',
@@ -2647,7 +2647,7 @@ DATA['economy'] = {
                     {'asset': '美元', 'dir': 'down', 'when': '低于预期', 'why': '增长差→货币弱'},
                 ],
                 'longTerm': '连续 miss → 衰退确认 (利好债/黄金, 利空股/商品); 连续 beat → 金发姑娘 (股债双牛)',
-                'current': 'Q2 实际 1.5% (低于预期 2.1%, miss 0.6pt)',
+                'current': None,  # 动态回填
             },
             {
                 'tag': 'PCE', 'name': '核心 PCE / 超级核心', 'freq': '月度',
@@ -2659,7 +2659,7 @@ DATA['economy'] = {
                     {'asset': '加密', 'dir': 'up', 'when': '低于预期', 'why': '风险偏好修复'},
                 ],
                 'longTerm': '超级核心(除住房服务)是 Fed 内部最关注口径, 其粘性决定"higher for longer"时长',
-                'current': '7月 核心 PCE 3.3% / 超级核心 3.8% (均符合预期)',
+                'current': None,  # 动态回填
             },
             {
                 'tag': 'UNRATE', 'name': '失业率 / 初请', 'freq': '月度/周度',
@@ -2671,7 +2671,7 @@ DATA['economy'] = {
                     {'asset': '美元', 'dir': 'down', 'when': '高于预期', 'why': '宽松预期'},
                 ],
                 'longTerm': '触发 Sahm 规则 (3个月均升0.5pt) → 衰退交易全面启动; 初请4周均>280K 是先行确认',
-                'current': '7月 4.1% (好于预期 4.2%) · 初请 199K 低位',
+                'current': None,  # 动态回填
             },
         ],
     },
@@ -2749,6 +2749,65 @@ DATA['economy']['releasesMeta'] = {
     'asOf': (_ER or {}).get('asOf'),
     'source': (_ER or {}).get('source', ''),
 }
+
+# ===== 经济数据→资产传导机制: 卡片 current 动态回填 (原为 2026-07 硬编码文本) =====
+# 口径: NFP/UNRATE/GDP 用 ER 最新期次+一致预期差; PCE/SuperCore 无同期一致预期 -> 写前值,
+# 不编造"符合预期"; CPI/Core 的 ER 条目参考期可能落后于本地序列末尾 -> 用本地现算同比,
+# 前值按 ER 期次是否等于现算期次决定取 actual 还是 previous, 避免把旧预期配到新数据上。
+_TM_IND = {x['tag']: x for x in DATA['economy']['transmissionMap']['indicators']}
+
+def _tm_er(tag):
+    return _ER_BY_TAG.get(tag) or {}
+
+def _tm_prev(e, cur_period):
+    """前值标签: ER 与现算同期则取 previous, 否则 ER 的 actual 就是现算值的前一月。"""
+    if not e:
+        return '前值 —'
+    if e.get('periodLabel') == cur_period:
+        return (e.get('previousLabel') or '前值') + ' ' + str(e.get('previousStr') or '—')
+    return (e.get('periodLabel') or '前值') + ' ' + str(e.get('actualStr') or '—')
+
+_cpi_ser = s('cpi') or s('core_cpi')
+_cpi_period = (_cpi_ser[-1][0][5:7].lstrip('0') + '月') if _cpi_ser else '最新'
+_ec, _ecc = _tm_er('CPI'), _tm_er('Core')
+_TM_IND['CPI']['current'] = (
+    '%s CPI %.1f%% / 核心 %.1f%% (%s / %s)'
+    % (_cpi_period, cpi_yoy, core_cpi_yoy, _tm_prev(_ec, _cpi_period), _tm_prev(_ecc, _cpi_period))
+) if (cpi_yoy is not None and core_cpi_yoy is not None) else None
+
+_e = _tm_er('NFP')
+if _e.get('actual') is not None:
+    _TM_IND['NFP']['current'] = '%s %s (一致预期 %s, %s)' % (
+        _e.get('periodLabel') or '', _e.get('actualStr'), _e.get('consensusStr'), _e.get('surpriseStr'))
+
+_e = _tm_er('GDP')
+if _e.get('actual') is not None:
+    _TM_IND['GDP']['current'] = '%s 实际 %s (预期 %s, %s)' % (
+        _e.get('periodLabel') or '', _e.get('actualStr'), _e.get('consensusStr'), _e.get('surpriseStr'))
+
+_ep, _es = _tm_er('PCE'), _tm_er('SuperCore')
+def _tm_p2(v):
+    return ('%.2f%%' % v) if isinstance(v, (int, float)) else '—'
+if _ep.get('actual') is not None and _es.get('actual') is not None:
+    _TM_IND['PCE']['current'] = '%s 核心 PCE %s / 超级核心 %s (前值 %s / %s)' % (
+        _ep.get('periodLabel') or '', _tm_p2(_ep['actual']), _tm_p2(_es['actual']),
+        _tm_p2(_ep.get('previous')), _tm_p2(_es.get('previous')))
+
+_e = _tm_er('UNRATE')
+_claims = val('claims')
+_claim_s = ('%.0fK' % (_claims / 1000)) if _claims is not None else '—'
+if _e.get('actual') is not None:
+    _TM_IND['UNRATE']['current'] = '%s %s (预期 %s, %s) · 初请 %s' % (
+        _e.get('periodLabel') or '', _e.get('actualStr'), _e.get('consensusStr'),
+        _e.get('surpriseStr'), _claim_s)
+
+_tm_missing = [x['tag'] for x in DATA['economy']['transmissionMap']['indicators'] if not x.get('current')]
+if _tm_missing:
+    print('[gen_datajs] transmissionMap current 回填缺失: %s' % ','.join(_tm_missing), file=sys.stderr, flush=True)
+else:
+    print('[gen_datajs] transmissionMap current 回填 OK: %s' % ' | '.join(
+        x['tag'] + ':' + x['current'] for x in DATA['economy']['transmissionMap']['indicators']),
+        file=sys.stderr, flush=True)
 
 # 用策展真实发布日校正指标卡的"最新公布"标记 (数据驱动, 覆盖 release_info 的规则近似日)
 # 例: PCE 规则估算 latest≈月末最后交易日(8/31), 实为 BEA 报告日 8/26; 以 economic_releases.json 的
@@ -3403,6 +3462,15 @@ _known_count = sum(1 for s in _recession_signals if s['status'] != 'unknown')
 _recession_score = round((_triggered_count * 3 + _warning_count) / max(_known_count * 3, 1) * 100)
 _recession_level = '高风险' if _recession_score >= TV('recession_high') else ('中风险' if _recession_score >= TV('recession_mid') else '低风险')
 
+# 叙事中的就业数值一律取 ER 最新公布, 不再写死某月数字 (2026-12 前此处为 7 月的 -23K / 199K)
+_nfp_er = _ER_BY_TAG.get('NFP') or {}
+_nfp_act_s = _nfp_er.get('actualStr') or '—'
+_nfp_con_s = _nfp_er.get('consensusStr') or '—'
+_nfp_verdict = _nfp_er.get('verdict')
+_nfp_warn = ('低于一致预期，是边际警示' if _nfp_verdict == 'miss'
+             else ('符合一致预期' if _nfp_verdict == 'inline'
+                   else ('好于一致预期' if _nfp_verdict == 'beat' else '一致预期暂缺')))
+
 DATA['recession'] = {
     'regime': {'label': f'衰退风险: {_recession_level}','signal': 'bearish' if _recession_score >= TV('recession_bear') else ('mixed' if _recession_score >= TV('recession_signal_mid') else 'bullish'),'confidence':'数据驱动',
         'description': f'6项先行指标聚合: 触发信号 {_triggered_count} 项, 预警 {_warning_count} 项。综合评分 {_recession_score}/100 ({_recession_level})。周期指标（利率利差）+ 就业即时指标（Sahm/初请/失业率）+ 前瞻指标（衰退概率/金融压力）三维交叉验证。'},
@@ -3412,8 +3480,8 @@ DATA['recession'] = {
     'analystView': ('衰退仪表盘 6 项独立信号交叉验证, 综合评分 ' + f'{_recession_score}/100 ({_recession_level})。当前: '
         + f'触发 {_triggered_count} 项 / 预警 {_warning_count} 项 (10Y-2Y {_spread_10_2_val:+.0f}bp, Sahm {_sahm["value"]}, 初请4周均 {_claims_4wk/1000:.0f}K, NYFed 衰退概率 {f1(_recession_p)}%)。'
         + '分析框架: ① 利率信号 (10Y-2Y / 3M-10Y) 是领先约 12 个月的"收益率曲线"指标, 当前未倒挂 = 扩张延续; '
-        + '② 就业即时指标 (Sahm / 初请 / 失业率) 是"确认器"——Sahm 未触发、初请 199K 低位 = 就业未恶化; '
-        + '③ 前瞻指标 (NYFed 概率 / 金融压力) 提供边际方向。当前组合属"增长放缓但不衰退"的扩张后期: 非农 -23K 转负是边际警示, 但须失业率月变持续 >0.1pt + 初请上穿 325K 才确认拐点。'
+        + f'② 就业即时指标 (Sahm / 初请 / 失业率) 是"确认器"——Sahm 未触发、初请 {_claims_4wk/1000:.0f}K 低位 = 就业未恶化; '
+        + f'③ 前瞻指标 (NYFed 概率 / 金融压力) 提供边际方向。当前组合属"增长放缓但不衰退"的扩张后期: 最新非农 {_nfp_act_s} (一致预期 {_nfp_con_s})，{_nfp_warn}；但须失业率月变持续 >0.1pt + 初请上穿 325K 才确认拐点。'
         + '资产含义: 此阶段权益通常仍可持有但降低 beta, 利率下行初期利于长久期债券, 黄金在央行购金托底 + 实际利率见顶假设下具配置价值; 若触发信号 ≥3 项, 应转向防御 (现金/短债/高质量)。'),
     'whatToWatch': [
         {'trigger':'Sahm Rule 触发 <span class="watch-threshold">>0.5</span>','implication':'历史上100%对应衰退, 美联储将快速转向','status': f'当前 {_sahm["value"]}' if _sahm['value'] else '—'},
