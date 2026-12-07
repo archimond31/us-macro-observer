@@ -3322,11 +3322,12 @@ function renderMacroSignal(c) {
   c.innerHTML = h;
 }
 
-// ===== 矛盾信号板块外壳：推导 / 尺度 / 关系 / 体检 四个子标签 =====
+// ===== 矛盾信号板块外壳：推导 / 状态 / 尺度 / 关系 / 体检 五个子标签 =====
 // 复用 AI 板块的 ai-subnav 样式，不新增 nav 入口。默认「推导」沿用原 renderMacroSignal。
 function renderSignalFramework(c) {
   const tabs = [
     ['thesis', '推导', '主要矛盾 / 共识 / 分歧'],
+    ['state', '状态', '统一状态向量 S_t · 一屏指纹'],
     ['scale', '尺度', '跨尺度分歧检测'],
     ['relation', '关系', '层间耦合台账'],
     ['audit', '体检', '框架一致性']
@@ -3343,7 +3344,8 @@ function renderSignalFramework(c) {
 function _renderSignalTab(tab) {
   const body = document.getElementById('signalTabBody');
   if (!body) return;
-  if (tab === 'scale') body.innerHTML = _renderScaleTab();
+  if (tab === 'state') body.innerHTML = _renderStateTab();
+  else if (tab === 'scale') body.innerHTML = _renderScaleTab();
   else if (tab === 'relation') body.innerHTML = _renderRelationTab();
   else if (tab === 'audit') body.innerHTML = _renderAuditTab();
   else body.innerHTML = _thesisTabHtml();
@@ -3357,6 +3359,61 @@ function _thesisTabHtml() {
   const tmp = document.createElement('div');
   renderMacroSignal(tmp);
   return tmp.innerHTML;
+}
+
+// ===== 状态 tab：统一状态向量 S_t · 一屏指纹 =====
+function _renderStateTab() {
+  const d = DATA.stateVector || {};
+  const E = function (v) { return String(v === null || v === undefined || v === '' ? '—' : v).replace(/"/g, '&quot;'); };
+  const dims = d.dimensions || [];
+  const ST = function (v) {
+    if (v === true) return '<span style="font-size:10px;padding:2px 7px;border-radius:9px;background:#e6f6ee;color:#0f6e56;">跨源一致</span>';
+    if (v === false) return '<span style="font-size:10px;padding:2px 7px;border-radius:9px;background:#fcebeb;color:#a32d2d;">跨源背离</span>';
+    return '<span style="font-size:10px;padding:2px 7px;border-radius:9px;background:#f1f2f4;color:#6b7280;">单源/未判</span>';
+  };
+  let h = '<div style="margin:6px 0 14px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
+    + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;margin-bottom:6px;">统一状态向量 S_t · ' + E(d.dimensionCount) + ' 维 × 短/中/长尺度 <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#e8ecff;color:#4361ee;">〔模型假设〕</span></div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.75;">' + E(d.purpose) + '</div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:11px;color:#6b7280;">'
+    + '<span>跨源一致 <b style="color:#0f6e56;">' + E(d.crossSourceAgree) + '/' + E(d.crossSourceTotal) + '</b> 维（' + E(d.crossSourcePct) + '%）</span>'
+    + '<span>尺度分歧 <b style="color:#b45309;">' + E(d.scaleConflictCount) + '</b> 处</span>'
+    + '<span>事实型耦合边 <b style="color:#185FA5;">' + E(d.couplingEdgeCount) + '</b> 条</span></div>'
+    + '<div style="font-size:11px;color:#92400e;margin-top:8px;">一屏指纹只描述「当前状态」，不产出方向结论或配置建议；单源维度不参与跨源一致性判定。</div></div>';
+
+  h += sectionH('状态指纹', '8 个宏观维度 · 状态标签 / 尺度证据 / 板块信号');
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:18px;">';
+  dims.forEach(function (r) {
+    const ev = r.scaleEvidence || [];
+    const brd = r.boards || [];
+    h += '<div style="background:#fff;border:1px solid #d3d1c7;border-radius:10px;padding:13px 15px;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+      + '<span style="font-size:13px;font-weight:600;color:#1a1d29;">' + E(r.name) + '</span>'
+      + ST(r.crossSourceAgree) + '</div>'
+      + '<div style="font-size:12px;color:#185FA5;margin:8px 0;font-weight:600;">状态 ' + E(r.status) + '</div>'
+      + '<div style="font-size:10px;color:#9ca3af;margin-bottom:8px;">锚来源 ' + E(r.statusSource) + '</div>'
+      + '<div style="font-size:11px;color:#5f5e5a;line-height:1.7;">';
+    brd.forEach(function (b) {
+      h += '<div>板块 <b>' + E(b.board) + '</b> → ' + E(b.signal) + ' · ' + E(b.label) + '</div>';
+    });
+    if (!brd.length) h += '<div style="color:#9ca3af;">无板块信号锚</div>';
+    ev.forEach(function (x) {
+      const sc = x.scales || {};
+      const texts = ['d', 'w', 'm', 'h6'].filter(function (k) { return sc[k]; }).map(function (k) {
+        return sc[k].label + ' ' + E(sc[k].text);
+      }).join(' · ');
+      h += '<div style="margin-top:4px;"><b>' + E(x.label || x.key) + '</b> · 分位 ' + E(x.pctl)
+        + (x.conflict ? ' <span style="color:#b45309;">[尺度分歧]</span>' : '')
+        + '<div style="color:#6b7280;font-size:10px;">' + texts + '</div></div>';
+    });
+    h += '</div></div>';
+  });
+  h += '</div>';
+
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.7;">'
+    + '口径：状态标签取配置四轴 / 宏观复合量 / 板块 regime 的现成输出，尺度证据取 scaleSignals 四窗口现算；'
+    + '跨源一致按 signal 字面相等判定，不跨词表映射。数据日 ' + E(d.asOf) + ' · ' + E(d.note)
+    + '</div>';
+  return h;
 }
 
 // ===== 尺度 tab：时间尺度矩阵 + 冲突检测 =====
@@ -4130,7 +4187,9 @@ function renderTradeRadar(c) {
        ['证伪', f(tr.falsified, 0)], ['证伪率', f(tr.falsifyRate, 1, '%')],
        ['平均到期收益', pct(tr.avgReturnPct, 2)], ['待结算', f(tr.pending, 0)]]
       .map(function (x) { return '<span style="padding:4px 10px;border-radius:8px;background:#f7f8fa;font-size:11px;color:#5f5e5a;">' + x[0] + ' <b style="color:#1a1d29;">' + x[1] + '</b></span>'; }).join('')
-    + '</div>';
+    + (tr.nextSettlement ? '<span style="padding:4px 10px;border-radius:8px;background:#e6f1fb;font-size:11px;color:#0c447c;">下一批到期 <b>' + esc(tr.nextSettlement.date) + ' · ' + f(tr.nextSettlement.count, 0) + ' 笔</b></span>' : '')
+    + '</div>'
+    + (tr.settleRule ? '<div style="font-size:10px;color:#9ca3af;line-height:1.6;margin-bottom:6px;">' + esc(tr.settleRule) + '</div>' : '');
   const bks = tr.byBucket || [];
   if (bks.length) {
     h += '<div style="font-size:11px;color:#5f5e5a;margin-bottom:5px;">按入场评分分组（检验评分是否真有区分度）</div>'

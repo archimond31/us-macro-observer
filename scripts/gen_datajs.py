@@ -4358,6 +4358,23 @@ for _sn in reversed(_snaps):
     if len(_recent) >= 12:
         break
 _track['recent'] = _recent
+# 到期透明度: pending 不是「无期限」, 给出下一批到期日与笔数(到期日按各自快照日+horizonDays)。
+_due_groups = {}
+for _sn in _snaps:
+    for _p in _sn.get('candidates', []):
+        if _p.get('resolved'):
+            continue
+        try:
+            _d0 = (datetime.date.fromisoformat(_sn.get('date', ''))
+                   + datetime.timedelta(days=int(_p.get('horizonDays', 10)))).isoformat()
+        except Exception:
+            continue
+        _due_groups[_d0] = _due_groups.get(_d0, 0) + 1
+_due_sorted = sorted(_due_groups.items())
+_track['nextSettlement'] = {'date': _due_sorted[0][0], 'count': _due_sorted[0][1]} if _due_sorted else None
+_track['settlementSchedule'] = [{'date': d, 'count': n} for d, n in _due_sorted[:6]]
+_track['settleRule'] = ('到期日 = 快照日 + horizonDays(信号灯黄灯时 7 天); 到期取序列首个 >= 到期日的收盘价结算, '
+                        '期间触及 falsifyPrice 判证伪; 全部现算, 不手工填结果。')
 
 _ai_val = _build_ai_valuation_gap()
 DATA['tradeRadar'] = {
@@ -6817,28 +6834,47 @@ print('[gen_datajs] relationLedger OK (%d 条: %s)'
       % (len(_rel_rows), ','.join('%s=%d' % (k, v) for k, v in sorted(_rel_by_status.items()))), file=sys.stderr, flush=True)
 
 # ---------- 方向五: 框架一致性体检 ----------
-# 指标1 评分归因复现: 生产 stance 与全量重算 stance 的一致率(需评分历史有同日双算记录才计)
+# 指标1 评分归因复现: 历史生产 stance vs 当前配置从落盘归因分量独立重算的 stance 一致率。
+#   路径A(不可改): 评分历史落盘当时的生产 stance。
+#   路径B(当下算): 仅用落盘 scoreParts + 当前 scoreWeights/阈值重算, 不读取路径A。
+#   含义: 检验「归因链是否完整 + 配置是否稳定」; 权重改过则历史复现率下降。不检验预测能力。
 # 指标2 板块解读一致性: 配置四轴状态 vs 宏观信号复合量, 检查是否互相打脸
 # 指标3 关系台账 verified 占比
+def _stance_from_parts(_parts):
+    """独立重算 stance: 只用落盘归因分量 + 当前权重/阈值, 不读生产 stance。
+    四个分量必须齐备, 否则返回 None(不臆造)。"""
+    if not isinstance(_parts, dict):
+        return None
+    if not all(isinstance(_parts.get(k), (int, float)) for k in ('regime', 'valuation', 'trend', 'carry')):
+        return None
+    _s = sum(_ARW.get(k, 0) * _parts.get(k, 0) for k in _ARW) / _ARWS
+    return ('overweight' if _s >= _AR.get('overweightCut', 62) else
+            'underweight' if _s <= _AR.get('underweightCut', 38) else 'neutral')
+
 try:
     _SHIST = json.load(open(SCRIPT_DIR / 'allocation_score_history.json', encoding='utf-8'))
 except Exception:
     _SHIST = {'snapshots': []}
-_repro_total = 0; _repro_match = 0; _repro_note = '评分历史无双算记录, 无法计算复现率'
+_repro_total = 0; _repro_match = 0; _repro_mismatch = []
 for _snap in (_SHIST.get('snapshots') or []):
     for _p in (_snap.get('positions') or []):
-        # 生产 stance 与 score 所隐含 stance 的一致性由历史落盘字段给出; 缺字段则跳过(不臆造)
         _prod = _p.get('stance')
-        _recomputed = _p.get('stanceRecomputed')
+        _recomputed = _p.get('stanceRecomputed') or _stance_from_parts(_p.get('scoreParts'))
         if _prod and _recomputed:
             _repro_total += 1
             if _prod == _recomputed:
                 _repro_match += 1
+            else:
+                _repro_mismatch.append('%s %s:%s→%s' % (
+                    _snap.get('date', '?'), _p.get('class', '?'), _prod, _recomputed))
 if _repro_total:
     _repro_rate = round(_repro_match / _repro_total * 100, 1)
-    _repro_note = '%d/%d 条同日双算一致' % (_repro_match, _repro_total)
+    _repro_note = '%d/%d 条归因可复现' % (_repro_match, _repro_total)
+    if _repro_mismatch:
+        _repro_note += '；不一致: ' + '、'.join(_repro_mismatch[:3])
 else:
     _repro_rate = None
+    _repro_note = '评分历史缺可重算的归因分量, 无法计算复现率'
 
 # 板块解读一致性: 宏观复合量 growth/inflation 与配置四轴 status 的方向对照
 _ax = ((DATA.get('allocationRadar') or {}).get('axes') or {})
@@ -6902,7 +6938,9 @@ DATA['frameworkAudit'] = {
         {'id': 'reproduction', 'label': '评分归因复现率',
          'value': _repro_rate, 'unit': '%', 'status': ('ok' if _repro_rate is not None and _repro_rate >= 80 else ('warn' if _repro_rate is not None else 'na')),
          'detail': _repro_note,
-         'note': '生产 stance 与全量重算 stance 的同日一致率；无双算落盘时不臆造数值。'},
+         'recomputedFrom': 'scoreParts + 当前 scoreWeights/阈值',
+         'note': ('路径A=历史落盘当时的生产 stance(不可改); 路径B=当下仅用落盘归因分量与当前权重阈值独立重算。'
+                  '衡量归因链完整性与配置稳定性(权重改过则复现率下降), 不是预测胜率; 分量缺失时跳过不臆造。')},
         {'id': 'consistency', 'label': '板块解读一致性',
          'value': (sum(1 for c in _consistency_checks if c['agree'])), 'unit': '项',
          'status': ('ok' if all(c['agree'] for c in _consistency_checks) else 'warn'),
@@ -7139,6 +7177,96 @@ DATA['couplingEdges'] = {
 print('[gen_datajs] couplingEdges OK (%d 条: %s; 触发传导 %d/%d)'
       % (len(_coupling), ','.join('%s=%d' % (k, v) for k, v in DATA['couplingEdges']['byType'].items()),
          _triggered, len(_active)), file=sys.stderr, flush=True)
+
+# ============ 统一状态向量 S_t (一屏状态指纹) ============
+# 把并列板块的状态收敛到 8 个宏观维度, 每维给状态标签 + 短/中/长三尺度证据 + 跨源对照。
+# 铁律: 只描述「状态」不产出「方向结论」。所有维度 modelAssumption=True, direction 字段不存在。
+# 尺度证据来自已现算的 scaleSignals(d/w/m/h6) 与板块 regime, 不新造数据。
+_SV_SCALE = {s.get('key'): s for s in (DATA.get('scaleSignals') or {}).get('signals', [])}
+_SV_COMP = ((DATA.get('macroSignal') or {}).get('dominantMeta') or {}).get('composites') or {}
+_SV_AX = ((DATA.get('allocationRadar') or {}).get('axes') or {})
+
+def _sv_scale(key):
+    """从 scaleSignals 取一个变量的四尺度文本; 缺失返回 None(不臆造)。"""
+    s = _SV_SCALE.get(key)
+    if not s:
+        return None
+    ch = s.get('changes') or {}
+    out = {}
+    for short, full in (('d', '日'), ('w', '周'), ('m', '月'), ('h6', '半年')):
+        v = ch.get(short)
+        if isinstance(v, dict) and v.get('text'):
+            out[short] = {'label': full, 'text': v['text']}
+    return {'label': s.get('label'), 'unit': s.get('unit'),
+            'pctl': s.get('pctl'), 'conflict': bool(s.get('conflict')), 'scales': out} or None
+
+def _sv_board(board):
+    reg = (DATA.get(board) or {}).get('regime') or {}
+    if not isinstance(reg, dict):
+        return None
+    return {'signal': reg.get('signal'), 'label': reg.get('label')}
+
+# 维度定义: id / 名称 / 来源板块 / 状态锚(配置轴或复合量) / 尺度证据键
+_SV_DIMS = [
+    ('growth', '增长', ['economy', 'assets'], (_SV_AX.get('growth') or {}).get('status') or _SV_COMP.get('growth'), []),
+    ('inflation', '通胀', ['economy', 'rates'], (_SV_AX.get('inflation') or {}).get('status') or _SV_COMP.get('inflation'), ['bei10']),
+    ('rates', '利率', ['rates', 'fed'], (_SV_AX.get('rates') or {}).get('status'), ['dgs10', 'tips10']),
+    ('liquidity', '流动性', ['liquidity'], (_SV_AX.get('liquidity') or {}).get('status') or _SV_COMP.get('liquidity'), []),
+    ('credit', '信用', ['credit'], ('stress' if _SV_COMP.get('creditStress') else None), ['hy']),
+    ('volatility', '波动率', ['volatility'], _sv_board('volatility').get('signal') if _sv_board('volatility') else None, []),
+    ('breadth', '市场广度', ['assets'], _SV_COMP.get('breadth'), ['spx']),
+    # 美元/风险偏好没有单一权威状态锚: recession.signal=bullish 含义是「衰退风险低」, 不是美元方向。
+    # 故状态留空, 只呈现板块 signal 与尺度证据, 避免把跨维度语义错配成方向状态。
+    ('dollarRisk', '美元与风险偏好', ['crypto', 'recession'], None, ['dxy', 'gold', 'btc']),
+]
+_sv_rows = []
+for _id, _name, _boards, _status, _keys in _SV_DIMS:
+    _ev = []
+    for _k in _keys:
+        _sc = _sv_scale(_k)
+        if _sc:
+            _ev.append(dict(_sc, key=_k))
+    _brd = []
+    for _b in _boards:
+        _rb = _sv_board(_b)
+        if _rb and _rb.get('signal'):
+            _brd.append(dict(_rb, board=_b))
+    # 跨源对照: 板块 regime signal 的字面一致度(与体检矩阵同口径, 不跨词表映射)
+    _sigs = [x['signal'] for x in _brd]
+    _agree = len(set(_sigs)) <= 1 if _sigs else None
+    _sv_rows.append({
+        'id': _id, 'name': _name, 'status': _status,
+        'boards': _brd, 'scaleEvidence': _ev,
+        'boardCount': len(_brd),
+        'crossSourceAgree': _agree,
+        'statusSource': ('allocationRadar.axes' if _status and _id in ('growth', 'inflation', 'rates', 'liquidity')
+                         else 'macroSignal.composites' if _status else
+                         ('regime.signal' if _status else '无单一状态锚(仅列证据)')),
+    })
+# 跨源一致只统计 >=2 个板块的维度; 单板块的「一致」不构成跨源验证, 标 None。
+for _r in _sv_rows:
+    if _r['boardCount'] < 2:
+        _r['crossSourceAgree'] = None
+_sv_agree_n = sum(1 for r in _sv_rows if r['crossSourceAgree'] is True)
+_sv_agree_total = sum(1 for r in _sv_rows if r['crossSourceAgree'] is not None)
+DATA['stateVector'] = {
+    'asOf': GEN_DATE,
+    'modelAssumption': True,
+    'purpose': ('一屏状态指纹: 把并列板块收敛到 8 个宏观维度 × 短/中/长尺度, '
+                '每维标注状态、证据来源与跨源一致性。只描述状态, 不产出方向结论或配置建议。'),
+    'dimensions': _sv_rows,
+    'dimensionCount': len(_sv_rows),
+    'crossSourceAgree': _sv_agree_n,
+    'crossSourceTotal': _sv_agree_total,
+    'crossSourcePct': round(_sv_agree_n / _sv_agree_total * 100, 1) if _sv_agree_total else None,
+    'scaleConflictCount': (DATA.get('scaleSignals') or {}).get('conflictCount', 0),
+    'couplingEdgeCount': (DATA.get('couplingEdges') or {}).get('total', 0),
+    'note': ('状态标签来自配置四轴/宏观复合量/板块 regime 的现成输出; 尺度证据来自 scaleSignals 四窗口现算。'
+             '跨源一致只按 signal 字面相等判定, 不跨词表映射。无方向字段, 不构成投资建议。'),
+}
+print('[gen_datajs] stateVector OK (%d 维, 跨源一致 %d/%d, 尺度冲突 %d)'
+      % (len(_sv_rows), _sv_agree_n, _sv_agree_total, DATA['stateVector']['scaleConflictCount']),
+      file=sys.stderr, flush=True)
 
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'

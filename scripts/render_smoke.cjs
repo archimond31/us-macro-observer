@@ -311,9 +311,9 @@ for (const sec of SECTIONS) {
   }
 }
 
-/* signal 板块四个子标签全覆盖: 默认只渲染「推导」，尺度/关系/体检需显式切换后扫描,
+/* signal 板块五个子标签全覆盖: 默认只渲染「推导」，状态/尺度/关系/体检需显式切换后扫描,
  * 否则新增子标签内容会成为脏数据扫描盲区 (同 2026-09-24 AI 板块两段式渲染的教训)。 */
-for (const tab of ['scale', 'relation', 'audit', 'thesis']) {
+for (const tab of ['state', 'scale', 'relation', 'audit', 'thesis']) {
   Object.keys(idRegistry).forEach(k => { idRegistry[k]._innerHTML = ''; });
   try {
     sandbox._renderSignalTab(tab);
@@ -409,6 +409,21 @@ const scaleOK = (scm.signals || []).length >= 5
 results.push(['尺度矩阵四窗口完整',
   scaleOK ? 'OK: ' + (scm.signals || []).length + ' 信号 / ' + (scm.conflicts || []).length + ' 冲突' : 'FAIL: 尺度字段缺失']);
 if (!scaleOK) failures++;
+/* 统一状态向量守卫: 只描述状态, 不得含 direction 字段; 跨源一致只统计 >=2 板块维度。 */
+const sv = D.stateVector || {};
+const svDims = sv.dimensions || [];
+const svOK = svDims.length >= 6
+  && svDims.every(r => r.id && r.name && !('direction' in r)
+                    && typeof r.crossSourceAgree === (r.boardCount >= 2 ? 'boolean' : 'object')
+                    && (r.boardCount >= 2 || r.crossSourceAgree === null))
+  && (sv.crossSourceTotal === svDims.filter(r => r.boardCount >= 2).length)
+  && sv.modelAssumption === true;
+results.push(['状态向量无方向且跨源口径正确',
+  svOK ? 'OK: ' + svDims.length + ' 维 / 跨源 ' + sv.crossSourceAgree + '/' + sv.crossSourceTotal : 'FAIL: 状态向量字段异常']);
+if (!svOK) failures++;
+const reproReal = repro && repro.value !== null && /归因可复现/.test(repro.detail || '');
+results.push(['复现率双算落地(不再是无数据)',
+  reproReal ? 'OK: ' + repro.value + '% / ' + repro.detail : 'INFO: 仍无双算数据']);
 
 /* 事实型耦合守卫: 血缘/状态一致/条件触发三种边一律 direction=null 且不可进结论;
  * 血缘消费方不得混入 meta/globalRegime; 条件判定不得把需人工判读的行标成 true/false。 */
