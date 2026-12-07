@@ -3419,6 +3419,51 @@ function _renderRelationTab() {
       }).join('')
     + '</div></div>';
 
+  // 层契约（L0-L4）
+  const layers = d.layers || {};
+  const layerKeys = Object.keys(layers);
+  if (layerKeys.length) {
+    h += sectionH('层契约', 'L0 原始序列 → L4 兑现 · 每条关系标明起止层');
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
+    layerKeys.forEach(function (lk) {
+      const L = layers[lk];
+      h += '<div style="flex:1 1 150px;background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:9px 11px;">'
+        + '<div style="font-size:12px;font-weight:600;color:#185FA5;">' + E(lk) + ' · ' + E(L.name) + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.5;margin-top:3px;">' + E(L.desc) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  // 事实型层间耦合（血缘/状态一致/条件触发）— 不承载方向
+  const ce = DATA.couplingEdges || {};
+  const bt = ce.byType || {};
+  h += sectionH('事实型层间耦合', (ce.total || 0) + ' 条可观测边 · 全部无方向结论');
+  h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
+    + [['structural', '数据血缘', '#185FA5'], ['observed', '状态一致', '#0f6e56'], ['conditional', '条件触发', '#b45309']].map(function (t) {
+        return '<span style="font-size:11px;padding:3px 9px;border-radius:11px;background:#f1f2f4;color:' + t[2] + ';">' + t[1] + ' ' + (bt[t[0]] || 0) + '</span>';
+      }).join('')
+    + '</div>'
+    + '<div style="font-size:11px;color:#5f5e5a;line-height:1.7;">' + E(ce.note) + '</div>'
+    + '<details style="margin-top:8px;"><summary style="cursor:pointer;font-size:11px;color:#6b7280;">展开共享序列 Top 与当前触发的条件边</summary>';
+  const shared = ((ce.lineage || {}).sharedSeries || []).slice(0, 10);
+  if (shared.length) {
+    h += '<div style="font-size:11px;color:#374151;line-height:1.8;margin-top:6px;"><b>共享序列（L0 被多板块消费）：</b><br>';
+    shared.forEach(function (x) {
+      h += E(x.key) + ' · ' + E(x.sectionCount) + ' 板块（' + E(x.sections.slice(0, 5).join(' / ')) + '）<br>';
+    });
+    h += '</div>';
+  }
+  const condEdges = (ce.edges || []).filter(function (e) { return e.evidenceType === 'conditional'; }).slice(0, 8);
+  if (condEdges.length) {
+    h += '<div style="font-size:11px;color:#374151;line-height:1.8;margin-top:6px;"><b>当前触发的传导边（仅开关位置，非方向）：</b><br>';
+    condEdges.forEach(function (x) {
+      h += E(x.from) + ' → ' + E(x.to) + ' · ' + E(x.detail) + '<br>';
+    });
+    h += '</div>';
+  }
+  h += '</details></div>';
+
   // 决策可用关系（verified / conditional）
   const usable = (d.relations || []).filter(function (r) { return r.displayable; });
   h += sectionH('进入结论的关系', '仅 verified / conditional · 边界已标明');
@@ -3491,6 +3536,21 @@ function _renderAuditTab() {
         + '<td style="font-size:11px;color:#5f5e5a;line-height:1.6;">' + E(x.note) + '</td></tr>';
     });
     h += '</tbody></table></div>';
+  }
+
+  // 9 板块 regime 字面一致矩阵
+  const rm = cm && cm.regimeMatrix;
+  if (rm && (rm.boards || []).length) {
+    h += sectionH('板块状态矩阵', (rm.boards || []).length + ' 板块 · 字面一致度 ' + E(rm.alignPct) + '%');
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>板块</th><th>状态标签</th><th>regime</th></tr></thead><tbody>';
+    rm.boards.forEach(function (b) {
+      h += '<tr><td style="font-weight:600;color:#1a1d29;">' + E(b.board) + '</td>'
+        + '<td>' + (b.signal === 'risk-off' ? '<span style="font-size:10px;color:#a32d2d;">' : '<span style="font-size:10px;color:#0f6e56;">') + E(b.signal) + '</span></td>'
+        + '<td style="font-size:11px;color:#5f5e5a;line-height:1.6;">' + E(b.label) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:6px;">'
+      + '同标签 ' + E(rm.sameSignalPairs) + ' 对 / 总 ' + E(rm.totalPairs) + ' 对 · ' + E(rm.note) + '</div>';
   }
   h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:10px;">截至 ' + E(d.asOf) + ' · 体检指标不构成投资建议。</div>';
   return h;

@@ -410,6 +410,29 @@ results.push(['尺度矩阵四窗口完整',
   scaleOK ? 'OK: ' + (scm.signals || []).length + ' 信号 / ' + (scm.conflicts || []).length + ' 冲突' : 'FAIL: 尺度字段缺失']);
 if (!scaleOK) failures++;
 
+/* 事实型耦合守卫: 血缘/状态一致/条件触发三种边一律 direction=null 且不可进结论;
+ * 血缘消费方不得混入 meta/globalRegime; 条件判定不得把需人工判读的行标成 true/false。 */
+const ce = D.couplingEdges || {};
+const edges = ce.edges || [];
+const covOK = ce.total === edges.length
+  && ce.directionFree === true
+  && edges.length > 0
+  && edges.every(e => ['structural','observed','conditional'].includes(e.evidenceType)
+                   && e.direction === null && e.displayable === false);
+results.push(['事实型耦合方向自由', covOK ? 'OK: ' + edges.length + ' 条 / ' + JSON.stringify(ce.byType || {}) : 'FAIL: 方向字段或身份异常']);
+if (!covOK) failures++;
+const lin = ce.lineage || {};
+const badSec = Object.keys(lin.sectionKeys || {}).filter(s => ['meta','globalRegime','couplingEdges'].includes(s));
+const linOK = (lin.sharedSeries || []).length > 0 && badSec.length === 0;
+results.push(['血缘消费方为观测板块', linOK ? 'OK: ' + Object.keys(lin.sectionKeys || {}).length + ' 板块 / ' + (lin.sharedSeries || []).length + ' 共享序列' : 'FAIL: 混入汇总层 ' + badSec.join(',')]);
+if (!linOK) failures++;
+const atx = ce.activeTransmission || {};
+const atxOK = (atx.edges || []).length > 0
+  && (atx.edges || []).every(a => (a.matched === true || a.matched === false || a.matched === null)
+                                && typeof a.basis === 'string' && a.basis.length > 0);
+results.push(['条件传导不臆造判读', atxOK ? 'OK: 触发 ' + atx.triggered + ' / 人工判读 ' + atx.manualRead : 'FAIL: 条件判读字段异常']);
+if (!atxOK) failures++;
+
 /* 观测层数据守卫（已并入 signal 板块）: 影子期只输出观测层, 不得出现方向结论卡或裸脏值。
  * 虽不再有独立导航入口, 数据 key 仍保留, 守卫继续覆盖合并后的证据区。 */
 const ts = D.transmissionSignal || {};

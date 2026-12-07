@@ -6791,18 +6791,27 @@ for _r in _REL.get('relations', []):
 _rel_by_status = {}
 for _r in _rel_rows:
     _rel_by_status[_r['status']] = _rel_by_status.get(_r['status'], 0) + 1
+_rel_by_evidence = {}
+for _r in _rel_rows:
+    _et = _r.get('evidenceType', 'return')
+    _rel_by_evidence[_et] = _rel_by_evidence.get(_et, 0) + 1
 
 DATA['relationLedger'] = {
     'asOf': _REL.get('asOf', GEN_DATE),
     'purpose': _REL.get('purpose', ''),
     'statusRule': _REL.get('statusRule', {}),
+    'layers': _REL.get('layers', {}),
+    'evidenceTypes': _REL.get('evidenceTypes', {}),
+    'directionRule': _REL.get('directionRule', ''),
     'relations': _rel_rows,
     'byStatus': _rel_by_status,
+    'byEvidenceType': _rel_by_evidence,
     'total': len(_rel_rows),
     'verifiedCount': _rel_by_status.get('verified', 0),
     'modelAssumption': True,
     'note': ('身份为预注册结论，非当日样本推断；rejected 的关系留档但不进结论，'
-             'untested 只显示状态不给方向。禁止事后改标签迁就样本。'),
+             'untested 只显示状态不给方向。禁止事后改标签迁就样本。'
+             '事实型耦合（血缘/状态一致/条件触发）见 couplingEdges，一律不承载方向结论。'),
 }
 print('[gen_datajs] relationLedger OK (%d 条: %s)'
       % (len(_rel_rows), ','.join('%s=%d' % (k, v) for k, v in sorted(_rel_by_status.items()))), file=sys.stderr, flush=True)
@@ -6856,6 +6865,34 @@ if _infl_ax and _infl_ms:
         'note': ('两处口径一致' if _agree else '两处口径不同：配置=%s / 宏观信号=%s。核心 PCE 与 CPI 加速度阈值不同，需并写。' % (_infl_ax, _infl_ms)),
     })
 
+# 板块状态一致性矩阵(事实型观测): 9 板块 regime.signal 同向/背离计数。
+# 口径提示: 各板块 signal 词表不同(risk-off/mixed/bullish/reflation...), 只做标签一致度而非方向结论。
+_REGIME_BOARDS = ['assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'crypto']
+_regime_rows = []
+for _b in _REGIME_BOARDS:
+    _reg = (DATA.get(_b) or {}).get('regime') or {}
+    _sig = _reg.get('signal') if isinstance(_reg, dict) else None
+    _lab = _reg.get('label') if isinstance(_reg, dict) else None
+    if _sig:
+        _regime_rows.append({'board': _b, 'label': _lab, 'signal': _sig})
+# 同向只按 signal 字面相等判定; 不引入跨词表的方向映射(那是模型假设, 会制造伪一致)
+_sig_groups = {}
+for _row in _regime_rows:
+    _sig_groups.setdefault(_row['signal'], []).append(_row['board'])
+_same_pairs = sum(len(v) * (len(v) - 1) // 2 for v in _sig_groups.values())
+_total_pairs = len(_regime_rows) * (len(_regime_rows) - 1) // 2
+_diff_pairs = max(_total_pairs - _same_pairs, 0)
+_regime_matrix = {
+    'boards': _regime_rows,
+    'groups': {k: v for k, v in sorted(_sig_groups.items(), key=lambda x: -len(x[1]))},
+    'sameSignalPairs': _same_pairs,
+    'totalPairs': _total_pairs,
+    'divergentPairs': _diff_pairs,
+    'alignPct': round(_same_pairs / _total_pairs * 100, 1) if _total_pairs else None,
+    'note': ('按 regime.signal 字面一致计数，非方向结论；各板块 signal 词表不同，'
+             '字面相同才记同向，避免引入跨词表映射制造伪一致。属事实型观测 evidence=observed。'),
+}
+
 _rel_verified = len(_rel_rows)
 _verified_n = _rel_by_status.get('verified', 0)
 DATA['frameworkAudit'] = {
@@ -6871,18 +6908,237 @@ DATA['frameworkAudit'] = {
          'status': ('ok' if all(c['agree'] for c in _consistency_checks) else 'warn'),
          'detail': '%d/%d 项口径一致' % (sum(1 for c in _consistency_checks if c['agree']), len(_consistency_checks)),
          'checks': _consistency_checks,
-         'note': '配置四轴状态与宏观信号复合量的方向对照；口径不同不是错误，但必须并写，不得互相替代。'},
+         'regimeMatrix': _regime_matrix,
+         'note': '配置四轴状态与宏观信号复合量的方向对照；口径不同不是错误，但必须并写，不得互相替代。另附 9 板块 regime 字面一致矩阵（事实型观测，非方向结论）。'},
         {'id': 'verified', 'label': '关系台账已验证占比',
          'value': round(_verified_n / _rel_verified * 100, 1) if _rel_verified else None, 'unit': '%',
          'status': ('ok' if _rel_verified and _verified_n / _rel_verified >= 0.5 else 'warn'),
          'detail': '%d/%d 条 verified' % (_verified_n, _rel_verified),
-         'note': '预注册身份中 verified 的占比；当前多条关系处于 rejected/untested，属诚实披露，非缺陷。'},
+         'byEvidence': _rel_by_evidence,
+         'note': ('仅统计 return 类预注册关系的 verified 占比；事实型耦合（血缘/状态一致/条件触发）'
+                  '不计入此项（它们无方向结论，无需回测验证）。rejected/untested 属诚实披露，非缺陷。')},
     ],
     'note': ('体检指标用于暴露框架自身的不自洽，不构成投资建议。口径不一致会明确标注并写要求，'
              '不会静默取其一。评分复现率在双算记录积累前保持「无数据」而非用旧诊断数充当。'),
 }
 print('[gen_datajs] frameworkAudit OK (repro=%s, consistency=%d项, verified=%d/%d)'
       % (_repro_rate, len(_consistency_checks), _verified_n, _rel_verified), file=sys.stderr, flush=True)
+
+# ============ 事实型层间耦合 (structural / observed / conditional) ============
+# 铁律: 这三种证据都只是观测, 不承载方向结论. couplingEdges 每条 direction=None, displayable=False.
+# 唯一可承载方向的是 relationLedger 里 return 类且 status=verified/conditional 的关系.
+
+# ---------- 动作2: 数据血缘 (源码静态扫描, 一层变量回溯, 不改生产逻辑) ----------
+try:
+    _SRC = open(SCRIPT_DIR / 'gen_datajs.py', encoding='utf-8').read()
+except Exception:
+    _SRC = ''
+# 截断点: 血缘代码自身之后的段落不参与扫描(避免自指), 只扫到 frameworkAudit 打印前
+_CUT = _SRC.find('# ============ 事实型层间耦合')
+if _CUT > 0:
+    _SRC = _SRC[:_CUT]
+# 只有真正的观测板块算"消费方"; meta/globalRegime 等是汇总层, couplingEdges 是新增元数据层
+_OBS_SECTIONS = {'assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility',
+                 'recession', 'crypto', 'tradeRadar', 'aiChain', 'macroSignal',
+                 'marketPositioning', 'allocationRadar', 'transmissionSignal', 'signalThesis', 'scaleSignals'}
+_GET_FNS = 'val|pct|tfm|s|g|series90|series30|date_of|yoy|raw_calc_pct'
+_SRC_LINES = _SRC.split('\n')
+# 每个 DATA['section'] 赋值所在行号; 一个序列/变量归到"其后最近的 DATA 块" (变量先算, 板块后消费)
+_assign_line = []   # (line_no, section)
+for _ln, _line in enumerate(_SRC_LINES, 1):
+    _am = re.search(r"DATA\['(\w+)'\]\s*=", _line)
+    if _am:
+        _assign_line.append((_ln, _am.group(1)))
+
+def _owner_section(line_no):
+    """取该行之后最近的 DATA 赋值块; 无后续块则返回 None."""
+    _cand = [sec for ln, sec in _assign_line if ln > line_no]
+    return _cand[0] if _cand else None
+
+_key_sections = {}   # key -> set(section)
+_section_keys = {}   # section -> set(key)
+
+def _add(sec, key):
+    if sec and sec in _OBS_SECTIONS and (key in C or key in RAW):
+        _section_keys.setdefault(sec, set()).add(key)
+        _key_sections.setdefault(key, set()).add(sec)
+
+# 1) 直接取值调用: val('k') 出现在第 n 行, 归到其后最近的 DATA 块
+for _ln, _line in enumerate(_SRC_LINES, 1):
+    _sec = _owner_section(_ln)
+    if not _sec:
+        continue
+    for _fn, _k in re.findall(r"\b(" + _GET_FNS + r")\(\s*'([^']+)'", _line):
+        _add(_sec, _k)
+# 2) 变量定义 name=fn('k'): 归到定义行之后最近的 DATA 块, 再把该变量在下游块的使用归到同块
+_var_owner = {}   # var -> section (按定义行归属)
+for _ln, _line in enumerate(_SRC_LINES, 1):
+    _dm = re.match(r"^(\w+)\s*=\s*(" + _GET_FNS + r")\(\s*'([^']+)'", _line)
+    if _dm:
+        _var_owner[_dm.group(1)] = (_owner_section(_ln), _dm.group(3))
+# 变量被哪个(些)块使用: 出现该变量的行, 归到其后最近的 DATA 块
+for _var, (_def_sec, _k) in _var_owner.items():
+    if not _def_sec:
+        continue
+    _used_secs = set()
+    for _ln, _line in enumerate(_SRC_LINES, 1):
+        if re.search(r"\b" + re.escape(_var) + r"\b", _line):
+            _u = _owner_section(_ln)
+            if _u:
+                _used_secs.add(_u)
+    for _u in _used_secs:
+        _add(_u, _k)
+
+# 被 >=2 个板块消费的序列 = 客观共享节点
+_shared = sorted([(k, sorted(v)) for k, v in _key_sections.items() if len(v) >= 2],
+                 key=lambda x: (-len(x[1]), x[0]))
+_top_shared = _shared[:18]
+_lineage = {
+    'asOf': GEN_DATE,
+    'method': ('源码静态扫描 gen_datajs.py: 每个取值调用/变量定义按"其后最近的 DATA 赋值块"归属, '
+               '变量再按实际使用行归到下游消费块。只保留 computed/raw 真实存在的序列键。'
+               '不改生产逻辑, 不推断因果, 不含方向。'),
+    'totalKeys': len(_key_sections),
+    'sharedCount': len(_shared),
+    'sharedSeries': [{'key': k, 'sections': secs, 'sectionCount': len(secs)} for k, secs in _top_shared],
+    'sectionKeys': {sec: sorted(keys) for sec, keys in sorted(_section_keys.items())},
+    'modelAssumption': False,
+    'note': ('数据血缘是代码结构事实, 表示"哪些板块读了同一条序列", 不等于经济因果或方向传导。'
+             '变量回溯只做一层, 多层间接引用可能漏计, 属已知的保守偏差。'),
+}
+
+# ---------- 动作4: 条件传导现算 (受限解析表, 模糊条件标需人工判读) ----------
+# tag -> (computed key, 判定类型). 只用 computed 里真实存在的键.
+_TAG_MAP = {
+    '2Y': ('dgs2', 'dir'), '10Y': ('dgs10', 'dir'), 'TIPS': ('tips10', 'dir'),
+    'BEI': ('bei10', 'dir'), 'RRP': ('rrp', 'dir'), 'TGA': ('tga', 'dir'),
+    'SOFR': ('sofr', 'thr'), 'NetLiq': ('netliq', 'dir'), 'Res': ('resbal', 'dir'),
+    'VIX': ('vix', 'thr'), 'VVIX': ('vvix', 'thr'), 'MOVE': ('move', 'thr'),
+    'OVX': ('ovx', 'thr'), 'Spread': ('spread10_2', 'sign'), 'Term': ('vix3m', 'dir'),
+}
+# 阈值类 when -> (比较符, 阈值). 只对明确的数值条件解析, 其余需人工判读.
+_THR_PARSE = {
+    '>20': ('gt', 20), '>50': ('gt', 50), '>110': ('gt', 110), '>120': ('gt', 120),
+    '低于3万亿': ('lt', 3000),  # netliq 以 $B 计, 3万亿=3000B
+    '耗尽': ('lt_pct', 40),      # RRP 用分位低于 40 近似"缓冲耗尽", 明确标注为代理判据
+}
+_DIR_WORDS = ('上行', '上升', '回升', '转正', '陡峭化', '飙升')
+
+def _eval_condition(when, tag, board):
+    """返回 (matched, basis); matched=None 表示需人工判读, 绝不臆断."""
+    _mp = _TAG_MAP.get(tag)
+    if not _mp:
+        return None, 'tag「%s」无可解析的序列映射, 需人工判读' % tag
+    _key, _kind = _mp
+    if _key == 'spread10_2':
+        _a, _b = (C.get('dgs10') or {}).get('value'), (C.get('dgs2') or {}).get('value')
+        if _a is None or _b is None:
+            return None, '10Y-2Y 序列缺失'
+        _v, _p, _w = _a - _b, None, None
+    else:
+        _c = C.get(_key) or {}
+        _v, _p, _w = _c.get('value'), _c.get('pct'), (_c.get('tf') or {}).get('w')
+    if when in _DIR_WORDS:
+        if _w is None:
+            return None, '%s 周变化缺失, 需人工判读' % _key
+        _m = _w > 0
+        return _m, '%s 周变化 %+.4g (%s)' % (_key, _w, '上行' if _m else '非上行')
+    _tp = _THR_PARSE.get(when)
+    if _tp:
+        _op, _th = _tp
+        if _op == 'lt_pct':
+            if _p is None:
+                return None, '%s 分位缺失' % _key
+            _m = _p < _th
+            return _m, '%s 分位 %s < %s (代理判据, 非官方定义)' % (_key, _p, _th)
+        if _v is None:
+            return None, '%s 数值缺失' % _key
+        _m = _v > _th if _op == 'gt' else _v < _th
+        return _m, '%s = %s %s %s' % (_key, _v, '>' if _op == 'gt' else '<', _th)
+    return None, '条件「%s」不在受限解析表内, 需人工判读' % when
+
+_active = []
+for _board in ('rates', 'liquidity', 'volatility'):
+    _tm = (DATA.get(_board) or {}).get('transmissionMap') or {}
+    for _ind in (_tm.get('indicators') or []):
+        _tag = _ind.get('tag')
+        for _imp in (_ind.get('impact') or []):
+            _when = _imp.get('when')
+            if not _when:
+                continue
+            _matched, _basis = _eval_condition(_when, _tag, _board)
+            _active.append({
+                'board': _board, 'channel': _imp.get('channel') or _ind.get('channel'),
+                'channelLabel': next((ch.get('label') for ch in (_tm.get('channels') or []) if ch.get('key') == (_imp.get('channel') or _ind.get('channel'))), None),
+                'tag': _tag, 'indicator': _ind.get('name'),
+                'condition': _when, 'asset': _imp.get('asset'),
+                'statedDirection': _imp.get('dir'), 'statedWhy': _imp.get('why'),
+                'matched': _matched, 'basis': _basis,
+            })
+_triggered = sum(1 for a in _active if a['matched'] is True)
+_manual = sum(1 for a in _active if a['matched'] is None)
+_active_tx = {
+    'asOf': GEN_DATE,
+    'totalEdges': len(_active),
+    'triggered': _triggered,
+    'notTriggered': sum(1 for a in _active if a['matched'] is False),
+    'manualRead': _manual,
+    'edges': _active,
+    'modelAssumption': True,
+    'note': ('把 transmissionMap 的 when 条件与当日 computed 读数比对, 只输出"机制开关位置"。'
+             '受限解析表只判定明确条件; 模糊条件标 matched=null 需人工判读, 绝不臆断。'
+             'statedDirection 是策展文案里的条件方向, 不是本模块给出的方向结论, 也不进入结论。'),
+}
+
+# ---------- 汇总: 事实型耦合边 (全部 direction=null, displayable=False) ----------
+_coupling = []
+# structural: 每条共享序列生成一条边 (L0 序列 -> 消费它的板块集合)
+for _k, _secs in _top_shared:
+    _coupling.append({
+        'id': 'S-' + _k, 'evidenceType': 'structural', 'layer': 'L0→L1/L2',
+        'from': _k, 'to': ' / '.join(_secs[:6]) + ('…' if len(_secs) > 6 else ''),
+        'detail': '同一序列被 %d 个板块消费' % len(_secs),
+        'strength': len(_secs), 'direction': None, 'displayable': False,
+        'modelAssumption': False,
+    })
+# observed: 同 signal 的板块组生成边
+for _sig, _boards in sorted(_regime_matrix['groups'].items(), key=lambda x: -len(x[1])):
+    if len(_boards) < 2:
+        continue
+    _coupling.append({
+        'id': 'O-' + _sig, 'evidenceType': 'observed', 'layer': 'L2→L2',
+        'from': ' / '.join(_boards[:6]) + ('…' if len(_boards) > 6 else ''),
+        'to': '共同状态 ' + _sig,
+        'detail': '%d 个板块 regime.signal 字面同为「%s」' % (len(_boards), _sig),
+        'strength': len(_boards), 'direction': None, 'displayable': False,
+        'modelAssumption': False,
+    })
+# conditional: 当前触发的传导边
+for _a in [x for x in _active if x['matched'] is True]:
+    _coupling.append({
+        'id': 'C-' + str(len(_coupling)), 'evidenceType': 'conditional', 'layer': 'L1→L2',
+        'from': _a['board'] + ' · ' + str(_a['tag']),
+        'to': str(_a['asset']) + ' (' + str(_a['condition']) + ')',
+        'detail': _a['basis'], 'strength': 1, 'direction': None, 'displayable': False,
+        'modelAssumption': True,
+    })
+DATA['couplingEdges'] = {
+    'asOf': GEN_DATE,
+    'total': len(_coupling),
+    'byType': {t: sum(1 for e in _coupling if e['evidenceType'] == t)
+               for t in ('structural', 'observed', 'conditional')},
+    'directionFree': all(e['direction'] is None and e['displayable'] is False for e in _coupling),
+    'edges': _coupling,
+    'lineage': _lineage,
+    'activeTransmission': _active_tx,
+    'modelAssumption': True,
+    'note': ('事实型层间耦合 = 数据血缘 + 状态一致 + 条件触发, 共 %d 条可观测边。'
+             '每条方向字段留空、不可进入结论展示，只描述"层与层之间此刻存在的可观测量", '
+             '不构成任何方向结论。唯一可承载方向的仍是 relationLedger 中 return 类已验证关系。' % len(_coupling)),
+}
+print('[gen_datajs] couplingEdges OK (%d 条: %s; 触发传导 %d/%d)'
+      % (len(_coupling), ','.join('%s=%d' % (k, v) for k, v in DATA['couplingEdges']['byType'].items()),
+         _triggered, len(_active)), file=sys.stderr, flush=True)
 
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
