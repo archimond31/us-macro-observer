@@ -7593,7 +7593,7 @@ DATA['riskBudget'] = {
 
 # ============ 今日焦点 (focus) ============
 # 单一入口: 把"今天最该看的异常"聚合到一屏, 每条保留来源期次与跳转目标。
-# 排序只按严重度/意外幅度, 不做方向排序; 无异常时明确写"无"。
+# 异常条目按严重度/意外幅度降序; 健康与分歧项权重为 0, 置于末尾。不做方向排序; 无异常时明确写"无"。
 _focus_items = []
 for _t in (_tp_obj.get('items') or [])[:3]:
     _focus_items.append({
@@ -7639,6 +7639,10 @@ if not _focus_items:
     _focus_items.append({'kind': '状态说明', 'badge': '今日焦点', 'title': '无新增异常',
                          'detail': '张力池、数据公布与数据健康均未触发展示阈值；这不代表风险消失。',
                          'asOf': GEN_DATE, 'target': 'signal', 'weight': 0})
+_focus_ranked = sorted([x for x in _focus_items if x['weight'] > 0],
+                       key=lambda x: x['weight'], reverse=True)
+_focus_notes = [x for x in _focus_items if x['weight'] <= 0]
+_focus_items = _focus_ranked + _focus_notes
 for _fi in _focus_items:
     _fi['weight'] = round(_fi['weight'], 2)
 
