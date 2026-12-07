@@ -147,14 +147,14 @@
      "scoreParts": {
       "regime": 50.0,
       "valuation": 94.8,
-      "trend": 15.2,
+      "trend": 15.0,
       "carry": 40.0
      },
      "tiltRaw": 0.0,
      "valuationPct": 5.0,
-     "r63": -14.51,
-     "r126": -13.03,
-     "entry": 3794.8,
+     "r63": -14.57,
+     "r126": -13.09,
+     "entry": 3792.1001,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "stale": false,
@@ -245,9 +245,9 @@
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 15.2,
+        "score": 15.0,
         "weight": 0.2,
-        "contribution": -6.96
+        "contribution": -7.0
        },
        {
         "factor": "carry",
