@@ -15,14 +15,14 @@
     },
     {
      "id": "discount",
-     "score": 76.7,
+     "score": 76.1,
      "spread": 96.8,
      "state": "split"
     },
     {
      "id": "fx",
-     "score": 92.2,
-     "spread": 12.3,
+     "score": 92.4,
+     "spread": 12.7,
      "state": "stress"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
      "id": "volatility",
-     "score": 80.4,
+     "score": 80.0,
      "spread": 17.0,
      "state": "stress"
     },
@@ -51,8 +51,8 @@
     },
     {
      "id": "real",
-     "score": 81.6,
-     "spread": 52.4,
+     "score": 82.3,
+     "spread": 48.8,
      "state": "stress"
     }
    ],
@@ -61,7 +61,7 @@
      "from": "volatility",
      "to": "breadth",
      "kind": "传导弱化",
-     "upstream": 80.4,
+     "upstream": 80.0,
      "downstream": 63.3
     },
     {
