@@ -366,7 +366,7 @@
      "scoreParts": {
       "regime": 50.0,
       "valuation": 94.8,
-      "trend": 15.6,
+      "trend": 15.3,
       "carry": 40.0
      },
      "stance": "neutral",
@@ -411,7 +411,7 @@
      "scoreParts": {
       "regime": 50.0,
       "valuation": 0.4,
-      "trend": 64.4,
+      "trend": 64.3,
       "carry": 50.0
      },
      "stance": "neutral",

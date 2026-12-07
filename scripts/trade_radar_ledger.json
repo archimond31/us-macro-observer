@@ -2071,23 +2071,23 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 99.13793103448276,
-     "entry": 3.517,
+     "entry": 3.52,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "points": 503,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 3.14",
-     "falsifyPrice": 3.1361,
-     "falsify": "收盘越过 3.14（现价 3.52，距离 -10.83%）→ 假设作废",
-     "distancePct": -10.83,
+     "falsifyPrice": 3.1362,
+     "falsify": "收盘越过 3.14（现价 3.52，距离 -10.90%）→ 假设作废",
+     "distancePct": -10.9,
      "asymmetry": {
       "score": 5,
-      "note": "上行空间 112.1% / 下行空间 28.3%"
+      "note": "上行空间 111.9% / 下行空间 28.3%"
      },
      "evidenceFor": [
-      "21日收益 19.3%",
+      "21日收益 19.4%",
       "横截面 99 分位",
-      "90日 z-score 2.06"
+      "90日 z-score 2.07"
      ],
      "evidenceAgainst": [
       "50日均线下方即失效",
@@ -2096,8 +2096,8 @@
      "exposures": {
       "infl": 1
      },
-     "upsidePct": 112.11,
-     "downsidePct": 28.26,
+     "upsidePct": 111.93,
+     "downsidePct": 28.32,
      "score": 75.7,
      "scoreParts": {
       "signal": 99.1,
@@ -2109,15 +2109,15 @@
      "confidence": "high",
      "driver": "momentum",
      "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 19.3%; 横截面 99 分位",
-     "bet": "动量领跑: 21日收益 19.3%; 横截面 99 分位",
+     "thesis": "动量领跑: 21日收益 19.4%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 19.4%; 横截面 99 分位",
      "falsifyRules": [
       {
        "id": "momentum_natgas_20261207_stop",
-       "desc": "收盘越过 3.14（现价 3.52，距离 -10.83%）→ 假设作废",
+       "desc": "收盘越过 3.14（现价 3.52，距离 -10.90%）→ 假设作废",
        "key": "natgas",
        "dir": "below",
-       "val": 3.1361
+       "val": 3.1362
       }
      ],
      "resolved": false,
