@@ -2071,23 +2071,23 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 99.13793103448276,
-     "entry": 3.486,
+     "entry": 3.483,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "points": 502,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 3.14",
-     "falsifyPrice": 3.1355,
-     "falsify": "收盘越过 3.14（现价 3.49，距离 -10.06%）→ 假设作废",
-     "distancePct": -10.06,
+     "falsifyPrice": 3.1354,
+     "falsify": "收盘越过 3.14（现价 3.48，距离 -9.98%）→ 假设作废",
+     "distancePct": -9.98,
      "asymmetry": {
       "score": 5,
-      "note": "上行空间 114.0% / 下行空间 27.6%"
+      "note": "上行空间 114.2% / 下行空间 27.6%"
      },
      "evidenceFor": [
-      "21日收益 18.3%",
+      "21日收益 18.2%",
       "横截面 99 分位",
-      "90日 z-score 1.94"
+      "90日 z-score 1.93"
      ],
      "evidenceAgainst": [
       "50日均线下方即失效",
@@ -2096,8 +2096,8 @@
      "exposures": {
       "infl": 1
      },
-     "upsidePct": 114.0,
-     "downsidePct": 27.62,
+     "upsidePct": 114.18,
+     "downsidePct": 27.56,
      "score": 75.7,
      "scoreParts": {
       "signal": 99.1,
@@ -2109,15 +2109,15 @@
      "confidence": "high",
      "driver": "momentum",
      "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 18.3%; 横截面 99 分位",
-     "bet": "动量领跑: 21日收益 18.3%; 横截面 99 分位",
+     "thesis": "动量领跑: 21日收益 18.2%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 18.2%; 横截面 99 分位",
      "falsifyRules": [
       {
        "id": "momentum_natgas_20261207_stop",
-       "desc": "收盘越过 3.14（现价 3.49，距离 -10.06%）→ 假设作废",
+       "desc": "收盘越过 3.14（现价 3.48，距离 -9.98%）→ 假设作废",
        "key": "natgas",
        "dir": "below",
-       "val": 3.1355
+       "val": 3.1354
       }
      ],
      "resolved": false,
@@ -2324,7 +2324,7 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 88.79310344827587,
-     "entry": 160.728,
+     "entry": 160.73,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "points": 516,
@@ -2335,7 +2335,7 @@
      "distancePct": -1.34,
      "asymmetry": {
       "score": 3,
-      "note": "上行空间 2.0% / 下行空间 5.1%"
+      "note": "上行空间 1.9% / 下行空间 5.1%"
      },
      "evidenceFor": [
       "21日收益 2.1%",

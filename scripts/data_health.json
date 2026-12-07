@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 07:47",
+  "generated_at": "2026-12-07 07:52",
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -839,14 +839,15 @@
       "ageBasis": "release_date"
     },
     "debt_total": {
-      "status": "STALE",
-      "source": "FRED:GFDEBTN",
-      "last_date": "2026-04-01",
-      "age": 250,
-      "value": 39462398.0,
+      "status": "OK",
+      "source": "Treasury:debt_to_penny\u2192\u5b63\u672b + FRED:GFDEBTN (\u53e3\u5f84\u4e00\u81f4)",
+      "last_date": "2026-12-03",
+      "age": 4,
+      "value": 40809295.871,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "note": "FRED \u6ede\u540e, \u7528 Treasury Fiscal Data \u5b63\u672b\u503c\u8865\u9f50; \u9010\u70b9\u6838\u5bf9\u4e0e GFDEBTN \u543b\u5408"
     },
     "default_rate": {
       "status": "OK",
@@ -933,7 +934,7 @@
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3796.300048828125,
+      "value": 3794.800048828125,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -943,7 +944,7 @@
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 46.040000915527344,
+      "value": 46.04999923706055,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -953,7 +954,7 @@
       "source": "Yahoo:NG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3.4860000610351562,
+      "value": 3.4830000400543213,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -963,7 +964,7 @@
       "source": "Yahoo:HG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 5.602499961853027,
+      "value": 5.604499816894531,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -973,7 +974,7 @@
       "source": "Yahoo:DX-Y.NYB",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 104.91799926757812,
+      "value": 104.9280014038086,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -983,7 +984,7 @@
       "source": "Yahoo:CL=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 84.31999969482422,
+      "value": 84.29000091552734,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -993,7 +994,7 @@
       "source": "Yahoo:BZ=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 92.80999755859375,
+      "value": 92.76000213623047,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -1013,7 +1014,7 @@
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 1.2991230487823486,
+      "value": 1.2991737127304077,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -1023,7 +1024,7 @@
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 160.72799682617188,
+      "value": 160.72999572753906,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7
@@ -1033,7 +1034,7 @@
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 6.666800022125244,
+      "value": 6.666609764099121,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7

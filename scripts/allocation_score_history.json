@@ -362,16 +362,16 @@
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
-     "score": 53.3,
+     "score": 53.2,
      "scoreParts": {
       "regime": 50.0,
       "valuation": 94.8,
-      "trend": 15.3,
+      "trend": 15.2,
       "carry": 40.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.3
+     "delta": 0.2
     },
     {
      "class": "商品",
