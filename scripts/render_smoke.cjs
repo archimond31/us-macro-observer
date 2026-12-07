@@ -311,6 +311,22 @@ for (const sec of SECTIONS) {
   }
 }
 
+/* signal 板块四个子标签全覆盖: 默认只渲染「推导」，尺度/关系/体检需显式切换后扫描,
+ * 否则新增子标签内容会成为脏数据扫描盲区 (同 2026-09-24 AI 板块两段式渲染的教训)。 */
+for (const tab of ['scale', 'relation', 'audit', 'thesis']) {
+  Object.keys(idRegistry).forEach(k => { idRegistry[k]._innerHTML = ''; });
+  try {
+    sandbox._renderSignalTab(tab);
+    const html = collectHtml();
+    const dirty = scanHtml('signal/' + tab, html);
+    if (dirty.length) throw new Error('HTML 含脏数据: ' + dirty.join(', '));
+    results.push(['渲染 signal/' + tab, 'OK (' + html.length + ' 字符)']);
+  } catch (e) {
+    results.push(['渲染 signal/' + tab, 'FAIL: ' + (e.stack || e.message).split('\n').slice(0, 3).join(' | ')]);
+    failures++;
+  }
+}
+
 /* 图表配置有效性:每个 Chart 都应有 type+data */
 let badCharts = 0;
 for (const c of chartInstances) {
@@ -366,6 +382,33 @@ const rbOK = rb.scope === 'risk-only' && typeof rb.cap === 'number'
 results.push(['配置层风险预算(risk-only, cap 0.35~1)',
   rbOK ? 'OK: cap=' + rb.cap : 'FAIL: scope=' + rb.scope + ' cap=' + rb.cap]);
 if (!rbOK) failures++;
+
+/* 框架层守卫 (2026-12-07): 关系身份只能取预注册四值, rejected 不得 displayable;
+ * 体检复现率无双算记录时必须为 null (不得用旧诊断数充当)。 */
+const rl = D.relationLedger || {};
+const validStatuses = ['verified', 'conditional', 'rejected', 'untested'];
+const relRows = rl.relations || [];
+const relOK = relRows.length >= 4
+  && relRows.every(r => validStatuses.includes(r.status)
+                     && typeof r.displayable === 'boolean'
+                     && (r.displayable === (r.status === 'verified' || r.status === 'conditional'))
+                     && r.hypothesis && r.evidence && r.decision);
+results.push(['关系台账身份合法(rejected不进结论)',
+  relOK ? 'OK: ' + relRows.length + ' 条 / ' + JSON.stringify(rl.byStatus || {}) : 'FAIL: 身份或 displayable 不一致']);
+if (!relOK) failures++;
+const fa = D.frameworkAudit || {};
+const repro = (fa.metrics || []).find(m => m.id === 'reproduction');
+const reproOK = repro && (repro.value === null || (typeof repro.value === 'number' && repro.value >= 0 && repro.value <= 100));
+results.push(['体检复现率不臆造(无数据=null)',
+  reproOK ? 'OK: value=' + repro.value + ' / ' + repro.detail : 'FAIL: 复现率字段异常']);
+if (!reproOK) failures++;
+const scm = D.scaleSignals || {};
+const scaleOK = (scm.signals || []).length >= 5
+  && (scm.signals || []).every(s => s.changes && ['d', 'w', 'm', 'h6'].every(h => s.changes[h])
+                              && typeof s.conflict === 'boolean');
+results.push(['尺度矩阵四窗口完整',
+  scaleOK ? 'OK: ' + (scm.signals || []).length + ' 信号 / ' + (scm.conflicts || []).length + ' 冲突' : 'FAIL: 尺度字段缺失']);
+if (!scaleOK) failures++;
 
 /* 观测层数据守卫（已并入 signal 板块）: 影子期只输出观测层, 不得出现方向结论卡或裸脏值。
  * 虽不再有独立导航入口, 数据 key 仍保留, 守卫继续覆盖合并后的证据区。 */

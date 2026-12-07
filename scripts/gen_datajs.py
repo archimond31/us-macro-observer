@@ -6697,6 +6697,193 @@ DATA['signalThesis'] = {
 print('[gen_datajs] signalThesis OK (breaks=%d, consensus=%d, divergence=%d)'
       % (len(_BREAK_ROWS), len(_CONSENSUS), len(_DIVERGENCE)), file=sys.stderr, flush=True)
 
+# ==================== 分析框架层: 尺度 / 关系台账 / 体检 ====================
+# 三个方向对应此前评估的三处结构性缺陷:
+#   方向一 时间尺度一等公民 —— 同一变量跨尺度反向, 从散落叙述升级为结构化冲突检测
+#   方向二 层间关系台账     —— 每条耦合带预注册身份, rejected 不参与结论
+#   方向五 框架一致性体检   —— 评分归因复现 / 板块解读一致性 / verified 占比
+# 全部数据驱动, 每次运行现算; 身份(status)来自预注册契约, 禁止按当日样本反改。
+
+# ---------- 方向一: 时间尺度标签与尺度冲突检测 ----------
+# 利率类序列的 tfm 变化是百分点(需 ×100 为 bp), 价格/指数类是百分比;
+# 用 rates 集合区分单位。四类尺度: d 日 / w 周 / m 月 / h6 半年。
+_TSCALE_SPECS = [
+    ('dgs10',  '10Y 国债收益率',  'rate',  True),
+    ('tips10', '10Y 实际利率',   'rate',  True),
+    ('bei10',  '10Y 盈亏平衡通胀', 'rate',  True),
+    ('spx',    '标普 500',       'price', False),
+    ('hy',     '高收益债 OAS',   'spread', True),
+    ('dxy',    '美元指数',       'price', False),
+    ('gold',   '黄金',           'price', False),
+    ('btc',    '比特币',         'price', False),
+]
+
+def _scale_change(key, kind, as_bp):
+    """返回 {d,w,m,h6} 各尺度变化与统一显示的数值串/方向。"""
+    tf = tfm(key) or {}
+    out = {}
+    for h in ('d', 'w', 'm', 'h6'):
+        v = tf.get(h)
+        if v is None or not _math.isfinite(float(v)):
+            out[h] = {'raw': None, 'text': '—', 'dir': None}
+            continue
+        raw = float(v)
+        disp = raw * 100 if as_bp else raw          # 利率/OAS: 百分点→bp; 价格: 百分比
+        unit = 'bp' if as_bp else '%'
+        txt = ('+' if disp > 0 else '') + ('%.0f' if as_bp else '%.2f') % disp + unit
+        out[h] = {'raw': round(disp, 3), 'text': txt, 'dir': ('up' if raw > 0 else 'down' if raw < 0 else 'flat')}
+    return out
+
+_scale_signals = []
+_scale_conflicts = []
+for _k, _label, _kind, _bp in _TSCALE_SPECS:
+    if not (RAW.get(_k) or series90(_k)):
+        continue
+    _chg = _scale_change(_k, _kind, _bp)
+    _dirs = {h: (_chg[h]['dir'] if _chg[h]['dir'] else None) for h in ('d', 'w', 'm', 'h6')}
+    # 冲突判定: 周线与月线反号(一正一负), 或有 3 个及以上尺度方向不一致
+    _wm_conflict = (_dirs['w'] and _dirs['m'] and _dirs['w'] != _dirs['m'])
+    _vals = [v for v in _dirs.values() if v]
+    _spread_dirs = len(set(_vals)) >= 3
+    _is_conflict = bool(_wm_conflict or _spread_dirs)
+    _signal = {
+        'key': _k, 'label': _label, 'kind': _kind,
+        'unit': 'bp' if _bp else '%',
+        'asOf': date_of(_k),
+        'pctl': round(pct(_k), 1),
+        'changes': _chg,
+        'conflict': _is_conflict,
+        'conflictType': ('周月反向' if _wm_conflict else ('多尺度分化' if _spread_dirs else None)),
+    }
+    _scale_signals.append(_signal)
+    if _is_conflict:
+        _scale_conflicts.append({
+            'key': _k, 'label': _label,
+            'type': _signal['conflictType'],
+            'week': _chg['w']['text'], 'month': _chg['m']['text'],
+            'day': _chg['d']['text'], 'h6': _chg['h6']['text'],
+            'note': _signal['conflictType'] + '：同一变量在不同时间窗上方向相反，属定价尺度分歧，不构成方向结论。',
+        })
+
+DATA['scaleSignals'] = {
+    'asOf': GEN_DATE,
+    'modelAssumption': True,
+    'method': ('四类尺度 d/w/m/h6 由各序列现算；利率与 OAS 的变化从百分点换算为 bp，'
+               '价格与指数为百分比；周线与月线反号记「周月反向」，三个及以上尺度方向不一致记「多尺度分化」。'
+               '冲突只描述定价状态，不推导方向或收敛。'),
+    'signals': _scale_signals,
+    'conflicts': _scale_conflicts,
+    'conflictCount': len(_scale_conflicts),
+}
+print('[gen_datajs] scaleSignals OK (%d 信号 / %d 尺度冲突)' % (len(_scale_signals), len(_scale_conflicts)), file=sys.stderr, flush=True)
+
+# ---------- 方向二: 层间关系台账 ----------
+# 身份(status)来自 relations.json 预注册契约, 只做结构校验与计数, 不按当日数据反改。
+try:
+    _REL = json.load(open(SCRIPT_DIR / 'relations.json', encoding='utf-8'))
+except Exception:
+    _REL = {'relations': [], 'statusRule': {}}
+_rel_rows = []
+for _r in _REL.get('relations', []):
+    _row = dict(_r)
+    _row['displayable'] = _r.get('status') in ('verified', 'conditional')
+    _rel_rows.append(_row)
+_rel_by_status = {}
+for _r in _rel_rows:
+    _rel_by_status[_r['status']] = _rel_by_status.get(_r['status'], 0) + 1
+
+DATA['relationLedger'] = {
+    'asOf': _REL.get('asOf', GEN_DATE),
+    'purpose': _REL.get('purpose', ''),
+    'statusRule': _REL.get('statusRule', {}),
+    'relations': _rel_rows,
+    'byStatus': _rel_by_status,
+    'total': len(_rel_rows),
+    'verifiedCount': _rel_by_status.get('verified', 0),
+    'modelAssumption': True,
+    'note': ('身份为预注册结论，非当日样本推断；rejected 的关系留档但不进结论，'
+             'untested 只显示状态不给方向。禁止事后改标签迁就样本。'),
+}
+print('[gen_datajs] relationLedger OK (%d 条: %s)'
+      % (len(_rel_rows), ','.join('%s=%d' % (k, v) for k, v in sorted(_rel_by_status.items()))), file=sys.stderr, flush=True)
+
+# ---------- 方向五: 框架一致性体检 ----------
+# 指标1 评分归因复现: 生产 stance 与全量重算 stance 的一致率(需评分历史有同日双算记录才计)
+# 指标2 板块解读一致性: 配置四轴状态 vs 宏观信号复合量, 检查是否互相打脸
+# 指标3 关系台账 verified 占比
+try:
+    _SHIST = json.load(open(SCRIPT_DIR / 'allocation_score_history.json', encoding='utf-8'))
+except Exception:
+    _SHIST = {'snapshots': []}
+_repro_total = 0; _repro_match = 0; _repro_note = '评分历史无双算记录, 无法计算复现率'
+for _snap in (_SHIST.get('snapshots') or []):
+    for _p in (_snap.get('positions') or []):
+        # 生产 stance 与 score 所隐含 stance 的一致性由历史落盘字段给出; 缺字段则跳过(不臆造)
+        _prod = _p.get('stance')
+        _recomputed = _p.get('stanceRecomputed')
+        if _prod and _recomputed:
+            _repro_total += 1
+            if _prod == _recomputed:
+                _repro_match += 1
+if _repro_total:
+    _repro_rate = round(_repro_match / _repro_total * 100, 1)
+    _repro_note = '%d/%d 条同日双算一致' % (_repro_match, _repro_total)
+else:
+    _repro_rate = None
+
+# 板块解读一致性: 宏观复合量 growth/inflation 与配置四轴 status 的方向对照
+_ax = ((DATA.get('allocationRadar') or {}).get('axes') or {})
+_comp = ((DATA.get('macroSignal') or {}).get('dominantMeta') or {}).get('composites') or {}
+_consistency_checks = []
+_growth_map = {'expansion': 'strong', 'slowdown': 'weak', 'contraction': 'weak'}
+_g_ax = (_ax.get('growth') or {}).get('status')
+_g_ms = _comp.get('growth')
+if _g_ax and _g_ms:
+    _agree = (_growth_map.get(_g_ax) == _g_ms) or (_g_ax == 'slowdown' and _g_ms == 'weak')
+    _consistency_checks.append({
+        'axis': '增长', 'allocation': _g_ax, 'macroSignal': _g_ms,
+        'agree': bool(_agree),
+        'note': ('两处口径一致' if _agree else '两处口径不同：配置=%s / 宏观信号=%s。四轴投票制与复合量阈值不同，属口径差异，需并写不可互相替代。' % (_g_ax, _g_ms)),
+    })
+_infl_ax = (_ax.get('inflation') or {}).get('status')
+_infl_ms = _comp.get('inflation')
+if _infl_ax and _infl_ms:
+    _infl_map = {'rising': 'high', 'stable': 'mod', 'falling': 'low'}
+    _agree = _infl_map.get(_infl_ax) == _infl_ms
+    _consistency_checks.append({
+        'axis': '通胀', 'allocation': _infl_ax, 'macroSignal': _infl_ms,
+        'agree': bool(_agree),
+        'note': ('两处口径一致' if _agree else '两处口径不同：配置=%s / 宏观信号=%s。核心 PCE 与 CPI 加速度阈值不同，需并写。' % (_infl_ax, _infl_ms)),
+    })
+
+_rel_verified = len(_rel_rows)
+_verified_n = _rel_by_status.get('verified', 0)
+DATA['frameworkAudit'] = {
+    'asOf': GEN_DATE,
+    'modelAssumption': True,
+    'metrics': [
+        {'id': 'reproduction', 'label': '评分归因复现率',
+         'value': _repro_rate, 'unit': '%', 'status': ('ok' if _repro_rate is not None and _repro_rate >= 80 else ('warn' if _repro_rate is not None else 'na')),
+         'detail': _repro_note,
+         'note': '生产 stance 与全量重算 stance 的同日一致率；无双算落盘时不臆造数值。'},
+        {'id': 'consistency', 'label': '板块解读一致性',
+         'value': (sum(1 for c in _consistency_checks if c['agree'])), 'unit': '项',
+         'status': ('ok' if all(c['agree'] for c in _consistency_checks) else 'warn'),
+         'detail': '%d/%d 项口径一致' % (sum(1 for c in _consistency_checks if c['agree']), len(_consistency_checks)),
+         'checks': _consistency_checks,
+         'note': '配置四轴状态与宏观信号复合量的方向对照；口径不同不是错误，但必须并写，不得互相替代。'},
+        {'id': 'verified', 'label': '关系台账已验证占比',
+         'value': round(_verified_n / _rel_verified * 100, 1) if _rel_verified else None, 'unit': '%',
+         'status': ('ok' if _rel_verified and _verified_n / _rel_verified >= 0.5 else 'warn'),
+         'detail': '%d/%d 条 verified' % (_verified_n, _rel_verified),
+         'note': '预注册身份中 verified 的占比；当前多条关系处于 rejected/untested，属诚实披露，非缺陷。'},
+    ],
+    'note': ('体检指标用于暴露框架自身的不自洽，不构成投资建议。口径不一致会明确标注并写要求，'
+             '不会静默取其一。评分复现率在双算记录积累前保持「无数据」而非用旧诊断数充当。'),
+}
+print('[gen_datajs] frameworkAudit OK (repro=%s, consistency=%d项, verified=%d/%d)'
+      % (_repro_rate, len(_consistency_checks), _verified_n, _rel_verified), file=sys.stderr, flush=True)
+
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
 with open(REPO_DIR / 'data.js', 'w', encoding='utf-8', newline='\n') as f:

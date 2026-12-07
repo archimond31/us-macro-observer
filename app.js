@@ -54,6 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const d = DATA.aiChain || { layers: [], bestValuePicks: [], summary: {}, meta: {} };
     _renderAiTab(t.getAttribute('data-ai-tab'), d);
   });
+  // 矛盾信号板块内子页面切换 (data-signal-tab)：推导 / 尺度 / 关系 / 体检
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-signal-tab]');
+    if (!t) return;
+    e.preventDefault();
+    _renderSignalTab(t.getAttribute('data-signal-tab'));
+  });
   switchSection('assets');
 });
 
@@ -85,7 +92,7 @@ function switchSection(section) {
     liquidity: renderLiquidity, economy: renderEconomy,
     credit: renderCredit, volatility: renderVolatility,
     crypto: renderCrypto, recession: renderRecession, risk: renderRisk,
-    ai: renderAiChain, signal: renderMacroSignal,
+    ai: renderAiChain, signal: renderSignalFramework,
     tradeRadar: renderTradeRadar, allocationRadar: renderAllocationRadar,
     positioning: renderPositioning
   };
@@ -3313,6 +3320,180 @@ function renderMacroSignal(c) {
      + transmissionEvidenceHtml(ts) + '</div>';
 
   c.innerHTML = h;
+}
+
+// ===== 矛盾信号板块外壳：推导 / 尺度 / 关系 / 体检 四个子标签 =====
+// 复用 AI 板块的 ai-subnav 样式，不新增 nav 入口。默认「推导」沿用原 renderMacroSignal。
+function renderSignalFramework(c) {
+  const tabs = [
+    ['thesis', '推导', '主要矛盾 / 共识 / 分歧'],
+    ['scale', '尺度', '跨尺度分歧检测'],
+    ['relation', '关系', '层间耦合台账'],
+    ['audit', '体检', '框架一致性']
+  ];
+  let h = '<div class="ai-subnav" id="signalSubnav">';
+  tabs.forEach(function (t, i) {
+    h += '<button class="ai-subnav-btn' + (i === 0 ? ' active' : '') + '" data-signal-tab="' + t[0] + '" title="' + t[2] + '">' + t[1] + '</button>';
+  });
+  h += '</div><div id="signalTabBody"></div>';
+  c.innerHTML = h;
+  _renderSignalTab('thesis');
+}
+
+function _renderSignalTab(tab) {
+  const body = document.getElementById('signalTabBody');
+  if (!body) return;
+  if (tab === 'scale') body.innerHTML = _renderScaleTab();
+  else if (tab === 'relation') body.innerHTML = _renderRelationTab();
+  else if (tab === 'audit') body.innerHTML = _renderAuditTab();
+  else body.innerHTML = _thesisTabHtml();
+  document.querySelectorAll('#signalSubnav .ai-subnav-btn').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-signal-tab') === tab);
+  });
+}
+
+// 「推导」tab：复用原 renderMacroSignal 的输出（渲染进临时容器再取 HTML）
+function _thesisTabHtml() {
+  const tmp = document.createElement('div');
+  renderMacroSignal(tmp);
+  return tmp.innerHTML;
+}
+
+// ===== 尺度 tab：时间尺度矩阵 + 冲突检测 =====
+function _renderScaleTab() {
+  const d = DATA.scaleSignals || {};
+  const E = function (v) { return String(v === null || v === undefined || v === '' ? '—' : v).replace(/"/g, '&quot;'); };
+  let h = '<div style="margin:6px 0 14px;padding:14px 18px;border-radius:12px;background:' + (d.conflictCount ? '#fff8ed' : '#f7f8fa') + ';border:1px solid ' + (d.conflictCount ? '#fed7aa' : '#d3d1c7') + ';">'
+    + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;margin-bottom:6px;">时间尺度 · 同一变量，四个窗口 <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#e8ecff;color:#4361ee;">' + E(d.conflictCount) + ' 处尺度分歧</span></div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.75;">' + E(d.method) + '</div>'
+    + '<div style="font-size:11px;color:#92400e;margin-top:8px;">尺度分歧是定价状态，不是方向信号：周线反弹与月线回落可以同时成立，两者都是事实。</div></div>';
+
+  if ((d.conflicts || []).length) {
+    h += sectionH('尺度分歧', '周月反向 / 多尺度分化 · 只描述状态');
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px;">';
+    (d.conflicts || []).forEach(function (x) {
+      h += '<div style="background:#fff;border:1px solid #fed7aa;border-left:4px solid #b45309;border-radius:10px;padding:12px 14px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:baseline;">'
+        + '<span style="font-size:13px;font-weight:600;color:#1a1d29;">' + E(x.label) + '</span>'
+        + '<span style="font-size:10px;padding:2px 7px;border-radius:9px;background:#fef3e2;color:#b45309;">' + E(x.type) + '</span></div>'
+        + '<div style="font-size:11px;color:#6b7280;margin:8px 0 6px;">日 ' + E(x.day) + ' · 周 <b style="color:#b45309;">' + E(x.week) + '</b> · 月 <b style="color:#b45309;">' + E(x.month) + '</b> · 半年 ' + E(x.h6) + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.6;">' + E(x.note) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  h += sectionH('全量尺度矩阵', 'd 日 / w 周 / m 月 / h6 半年 · 利率与 OAS 为 bp，价格类为 %');
+  h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>变量</th><th>日</th><th>周</th><th>月</th><th>半年</th><th>分位</th><th>状态</th></tr></thead><tbody>';
+  (d.signals || []).forEach(function (s) {
+    const c = s.changes || {};
+    const dirColor = function (v) { return (v && v.dir === 'up') ? '#a32d2d' : (v && v.dir === 'down') ? '#0f6e56' : '#6b7280'; };
+    h += '<tr>'
+      + '<td style="font-weight:600;color:#1a1d29;">' + E(s.label) + '<div style="font-size:10px;color:#9ca3af;">' + E(s.key) + '</div></td>'
+      + ['d', 'w', 'm', 'h6'].map(function (k) { return '<td class="mono" style="color:' + dirColor(c[k]) + ';">' + E(c[k] && c[k].text) + '</td>'; }).join('')
+      + '<td class="mono">' + (s.pctl != null ? E(s.pctl) : '—') + '</td>'
+      + '<td>' + (s.conflict ? '<span style="padding:2px 7px;border-radius:9px;font-size:10px;background:#fef3e2;color:#b45309;">' + E(s.conflictType) + '</span>' : '<span style="font-size:10px;color:#9ca3af;">一致</span>') + '</td>'
+      + '</tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">数据日 ' + E(d.asOf) + ' · 分位按 252 日窗口 · 不构成方向建议。</div>';
+  return h;
+}
+
+// ===== 关系 tab：层间耦合台账 =====
+function _renderRelationTab() {
+  const d = DATA.relationLedger || {};
+  const E = function (v) { return String(v === null || v === undefined || v === '' ? '—' : v).replace(/"/g, '&quot;'); };
+  const ST = {
+    verified:    { c: '#0f6e56', bg: '#e6f6ee', label: '已验证' },
+    conditional: { c: '#185FA5', bg: '#e6f1fb', label: '条件成立' },
+    rejected:    { c: '#a32d2d', bg: '#fcebeb', label: '已证伪' },
+    untested:    { c: '#6b7280', bg: '#f1f2f4', label: '未检验' }
+  };
+  const badge = function (s) { const x = ST[s] || ST.untested; return '<span style="padding:2px 8px;border-radius:9px;font-size:10px;font-weight:600;background:' + x.bg + ';color:' + x.c + ';">' + x.label + '</span>'; };
+  let h = '<div style="margin:6px 0 14px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
+    + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;margin-bottom:6px;">层间关系台账 · ' + E(d.total) + ' 条耦合</div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + E(d.purpose) + '</div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">'
+    + ['verified', 'conditional', 'rejected', 'untested'].map(function (s) {
+        return '<span style="font-size:11px;padding:3px 9px;border-radius:11px;background:' + ST[s].bg + ';color:' + ST[s].c + ';">' + ST[s].label + ' ' + ((d.byStatus || {})[s] || 0) + '</span>';
+      }).join('')
+    + '</div></div>';
+
+  // 决策可用关系（verified / conditional）
+  const usable = (d.relations || []).filter(function (r) { return r.displayable; });
+  h += sectionH('进入结论的关系', '仅 verified / conditional · 边界已标明');
+  if (!usable.length) {
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#6b7280;font-size:12px;">当前无达到「已验证」或「条件成立」的层间关系。空白是诚实结果，不用假设填充。</div>';
+  } else {
+    usable.forEach(function (r) {
+      h += '<div style="background:#fff;border:1px solid #e5e7eb;border-left:4px solid ' + (ST[r.status] || ST.untested).c + ';border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+        + '<div style="font-size:13px;font-weight:600;color:#1a1d29;">' + E(r.from) + ' → ' + E(r.to) + '</div>'
+        + badge(r.status) + '</div>'
+        + '<div style="font-size:11px;color:#6b7280;margin:5px 0;">' + E(r.layer) + ' · 尺度 ' + E((r.horizonDays || []).join('/')) + ' 日'
+        + (r.modelAssumption ? ' · <span style="color:#9ca3af;">〔模型假设〕</span>' : '') + '</div>'
+        + '<div style="font-size:12px;color:#374151;line-height:1.7;"><b>假设：</b>' + E(r.hypothesis) + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.7;margin-top:4px;"><b>证据：</b>' + E(r.evidence) + '</div>'
+        + '<div style="font-size:11px;color:#185FA5;margin-top:6px;"><b>边界：</b>' + E(r.decision) + '</div></div>';
+    });
+  }
+
+  // 留档关系（rejected / untested）
+  const archived = (d.relations || []).filter(function (r) { return !r.displayable; });
+  if (archived.length) {
+    h += sectionH('留档关系', '已证伪 / 未检验 · 不参与结论，保留以供审计');
+    h += '<details style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:8px 14px;">'
+      + '<summary style="cursor:pointer;font-size:12px;color:#5f5e5a;">展开 ' + archived.length + ' 条留档关系（含证伪证据）</summary>';
+    archived.forEach(function (r) {
+      h += '<div style="padding:12px 2px;border-top:1px solid #f0f1f3;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+        + '<div style="font-size:12px;font-weight:600;color:#374151;">' + E(r.from) + ' → ' + E(r.to) + '</div>'
+        + badge(r.status) + '</div>'
+        + '<div style="font-size:11px;color:#6b7280;margin:4px 0;line-height:1.6;"><b>假设：</b>' + E(r.hypothesis) + '</div>'
+        + '<div style="font-size:11px;color:#5f5e5a;line-height:1.7;"><b>证据：</b>' + E(r.evidence) + '</div>'
+        + '<div style="font-size:11px;color:#a32d2d;margin-top:4px;"><b>处理：</b>' + E(r.decision) + '</div></div>';
+    });
+    h += '</details>';
+  }
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:10px;">' + E(d.note) + '</div>';
+  return h;
+}
+
+// ===== 体检 tab：框架一致性三指标 =====
+function _renderAuditTab() {
+  const d = DATA.frameworkAudit || {};
+  const E = function (v) { return String(v === null || v === undefined || v === '' ? '—' : v).replace(/"/g, '&quot;'); };
+  const SC = { ok: ['#0f6e56', '#e6f6ee'], warn: ['#b45309', '#fef3e2'], na: ['#6b7280', '#f1f2f4'] };
+  let h = '<div style="margin:6px 0 16px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
+    + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;margin-bottom:6px;">框架体检 · 让框架报告自己哪里不自洽</div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + E(d.note) + '</div></div>';
+
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px;">';
+  (d.metrics || []).forEach(function (m) {
+    const sc = SC[m.status] || SC.na;
+    const val = (m.value == null) ? '无数据' : (E(m.value) + '<span style="font-size:13px;color:#9ca3af;"> ' + E(m.unit) + '</span>');
+    h += '<div style="background:#fff;border:1px solid #e5e7eb;border-top:3px solid ' + sc[0] + ';border-radius:10px;padding:14px 16px;">'
+      + '<div style="font-size:12px;color:#6b7280;">' + E(m.label) + '</div>'
+      + '<div style="font-size:24px;font-weight:600;color:' + sc[0] + ';margin:6px 0;">' + val + '</div>'
+      + '<div style="font-size:11px;color:#5f5e5a;line-height:1.6;">' + E(m.detail) + '</div></div>';
+  });
+  h += '</div>';
+
+  // 一致性检查明细
+  const cm = (d.metrics || []).filter(function (m) { return m.id === 'consistency'; })[0];
+  if (cm && (cm.checks || []).length) {
+    h += sectionH('口径对照', '配置四轴 vs 宏观信号复合量');
+    h += '<div class="table-wrap"><table class="data-table"><thead><tr><th>维度</th><th>配置四轴</th><th>宏观信号</th><th>口径</th><th>说明</th></tr></thead><tbody>';
+    cm.checks.forEach(function (x) {
+      h += '<tr><td style="font-weight:600;color:#1a1d29;">' + E(x.axis) + '</td>'
+        + '<td>' + E(x.allocation) + '</td><td>' + E(x.macroSignal) + '</td>'
+        + '<td>' + (x.agree ? '<span style="font-size:10px;color:#0f6e56;">一致</span>' : '<span style="font-size:10px;color:#b45309;">不同</span>') + '</td>'
+        + '<td style="font-size:11px;color:#5f5e5a;line-height:1.6;">' + E(x.note) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:10px;">截至 ' + E(d.asOf) + ' · 体检指标不构成投资建议。</div>';
+  return h;
 }
 
 // 渲染指定子页面 (总览 / 各分层 index / china)
