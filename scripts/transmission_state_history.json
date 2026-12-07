@@ -21,8 +21,8 @@
     },
     {
      "id": "fx",
-     "score": 93.7,
-     "spread": 11.9,
+     "score": 93.4,
+     "spread": 12.3,
      "state": "stress"
     },
     {
@@ -51,8 +51,8 @@
     },
     {
      "id": "real",
-     "score": 82.0,
-     "spread": 51.2,
+     "score": 81.8,
+     "spread": 52.0,
      "state": "stress"
     }
    ],
