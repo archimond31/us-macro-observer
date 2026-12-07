@@ -30,6 +30,7 @@ const SECTION_CONFIG = {
   crypto:     { title: '加密货币',   subtitle: 'Crypto · BTC/ETH/ETF/比率' },
   ai:         { title: 'AI产业链',   subtitle: 'AI Chain · 五层蛋糕价值挖掘' },
   signal:     { title: '矛盾信号',   subtitle: 'Signal · 主导矛盾/领先确认/交叉验证' },
+  transmissionSignal: { title: '传导矛盾', subtitle: 'Transmission · 通道压力/张力对/链条断点（观测层）' },
   tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 全市场跨资产扫描 + 滚动预测台账' },
   allocationRadar: { title: '配置雷达', subtitle: 'Allocation · 季度级宏观状态与资产倾斜' },
   positioning: { title: '市场定位',   subtitle: 'Positioning · 谁在动/定价到什么程度' },
@@ -85,7 +86,8 @@ function switchSection(section) {
     liquidity: renderLiquidity, economy: renderEconomy,
     credit: renderCredit, volatility: renderVolatility,
     crypto: renderCrypto, recession: renderRecession, risk: renderRisk,
-    ai: renderAiChain, signal: renderMacroSignal, tradeRadar: renderTradeRadar,
+    ai: renderAiChain, signal: renderMacroSignal,
+    transmissionSignal: renderTransmissionSignal, tradeRadar: renderTradeRadar,
     allocationRadar: renderAllocationRadar,
     positioning: renderPositioning
   };
@@ -3715,6 +3717,124 @@ function renderAllocationRadar(c) {
     + '超配类上涨记 +1，低配类上涨记 −1（反向计分）；中性立场不计分。台账用同一序列在到期日结算，不靠记忆。'
     + '<br><b style="color:#2c2c2a">方法：</b>' + (d.method || '') + '</div></div>';
 
+  c.innerHTML = h;
+}
+
+function renderTransmissionSignal(c) {
+  const d = DATA.transmissionSignal || {};
+  const esc = function (x) {
+    return String(x === undefined || x === null || x === '' ? '—' : x).replace(/"/g, '&quot;');
+  };
+  const num = function (x, dg) {
+    const v = Number(x);
+    return isFinite(v) ? v.toFixed(dg === undefined ? 1 : dg) : '—';
+  };
+  const tone = function (st) {
+    return st === 'stress' ? '#a32d2d' : st === 'split' ? '#b45309'
+      : st === 'calm' ? '#0f6e56' : '#5f5e5a';
+  };
+  const bg = function (st) {
+    return st === 'stress' ? '#fdecea' : st === 'split' ? '#fef3e2'
+      : st === 'calm' ? '#e7f5f3' : '#f1f2f4';
+  };
+  let h = '';
+
+  h += '<div style="margin:6px 0 12px;padding:14px 18px;border-radius:12px;background:#f7f8fa;border:1px solid #d3d1c7;">'
+    + '<div style="font-size:13px;font-weight:500;color:#2c2c2a;margin-bottom:6px;">跨资产传导 · 观测层 · 数据日 ' + esc(d.asOf) + '</div>'
+    + '<div style="font-size:12px;color:#5f5e5a;line-height:1.7;">' + esc(d.summary) + '</div>'
+    + '<div style="font-size:11px;color:#888;margin-top:8px;">' + esc(d.note) + '</div></div>';
+
+  const sh = d.shadow || {};
+  if (sh.enabled) {
+    h += '<div style="margin-bottom:12px;padding:10px 16px;border-radius:8px;background:#fff8ed;border-left:4px solid #b45309;font-size:12px;color:#5f5e5a;line-height:1.7">'
+      + '<b style="color:#2c2c2a">影子期（' + esc(sh.days) + ' 日）：</b>只落盘观测层用于前瞻验证，'
+      + '不生成方向结论卡；断点假设未经 5/20/60 日对照组检验前，不构成任何交易建议。'
+      + '<div style="font-size:11px;color:#888;margin-top:4px">' + esc(sh.note) + '</div>'
+      + '<div style="font-size:11px;color:#a32d2d;margin-top:6px">验证状态：' + esc(d.validationStatus)
+      + ' · ' + esc(d.validationNote) + '</div></div>';
+  }
+
+  h += sectionH('L1 · 通道状态', '252 日分位等权 · 内部分化≥60 判 split · 失效序列跳过');
+  h += '<div class="chart-row two-col">';
+  for (const ch of (d.channels || [])) {
+    const col = tone(ch.state), bgc = bg(ch.state);
+    h += '<div class="chart-card"><div class="chart-header" style="align-items:flex-start">'
+      + '<div><div class="chart-title">' + esc(ch.label) + '</div>'
+      + '<div class="chart-subtitle">' + esc(ch.stateLabel) + ' · ' + (ch.drivers || []).length + ' 项指标</div></div>'
+      + '<div style="font-size:22px;font-weight:500;color:' + col + '">' + num(ch.score) + '</div></div>'
+      + '<div style="padding:0 16px 14px;font-size:12px;color:#5f5e5a">'
+      + '<div style="display:flex;justify-content:space-between;color:#888;margin-bottom:6px">'
+      + '<span>压力分</span><span>内部分化 ' + num(ch.spread) + '</span></div>';
+    for (const v of (ch.drivers || []).slice(0, 4)) {
+      const p = Math.max(2, Math.min(100, Number(v.pressure) || 0));
+      h += '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid var(--border)">'
+        + '<span>' + esc(v.label) + ' <span style="color:#888;font-size:11px">' + esc(v.direction) + '</span></span>'
+        + '<span class="mono">' + esc(v.value) + ' <span style="color:' + col + ';margin-left:6px">' + num(v.pressure) + '</span></span></div>'
+        + '<div style="height:4px;background:#edf0f2;border-radius:2px;margin:3px 0 6px">'
+        + '<div style="height:4px;width:' + p + '%;background:' + col + ';border-radius:2px"></div></div>';
+    }
+    h += '<div style="font-size:11px;color:#888;margin-top:6px">证伪：' + esc(ch.falsify) + '</div>'
+      + '</div></div>';
+  }
+  h += '</div>';
+
+  const byId = {};
+  for (const ch of (d.channels || [])) byId[ch.id] = ch;
+  const breaks = d.breaks || [];
+  h += sectionH('L3 · 传导链与断点', esc(d.chainNote));
+  h += '<div class="chart-card" style="margin-bottom:10px"><div class="chart-card-body" style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">';
+  const chain = d.chain || [];
+  for (let i = 0; i < chain.length; i++) {
+    const ch = byId[chain[i]];
+    if (!ch) continue;
+    h += '<div style="padding:8px 10px;border-radius:8px;text-align:center;min-width:92px;background:' + bg(ch.state) + ';color:' + tone(ch.state) + '">'
+      + '<div style="font-size:12px">' + esc(ch.label) + '</div>'
+      + '<div class="mono" style="font-size:15px">' + num(ch.score) + '</div></div>';
+    const nxt = chain[i + 1];
+    if (!nxt) continue;
+    const br = breaks.filter(function (b) { return b.from === chain[i] && b.to === nxt; })[0];
+    h += '<div style="font-size:11px;max-width:80px;text-align:center;line-height:1.2;color:' + (br ? '#b45309' : '#888') + '">'
+      + esc(br ? br.kind : '→') + '</div>';
+  }
+  h += '</div></div>';
+
+  if (breaks.length) {
+    h += '<div class="chart-card" style="margin-bottom:10px"><div class="chart-card-body" style="padding:6px 16px 12px">'
+      + '<table style="width:100%;border-collapse:collapse;font-size:12px">'
+      + '<tr style="color:#888;text-align:left"><th style="padding:7px 4px">环节</th><th>判定</th><th>压力变化</th><th>含义</th></tr>';
+    for (const b of breaks) {
+      h += '<tr style="border-top:0.5px solid var(--border)"><td style="padding:7px 4px">' + esc(b.fromLabel) + ' → ' + esc(b.toLabel) + '</td>'
+        + '<td style="color:#b45309">' + esc(b.kind) + '</td>'
+        + '<td class="mono">' + num(b.upstream) + ' → ' + num(b.downstream) + '</td>'
+        + '<td style="color:#5f5e5a">' + esc(b.meaning) + '</td></tr>';
+    }
+    h += '</table></div></div>';
+  }
+
+  h += sectionH('L2 · 张力对', '两端分位差达阈值才展示 · 解读为模型假设，不是交易信号');
+  h += '<div class="chart-card" style="margin-bottom:10px"><div class="chart-card-body" style="padding:6px 16px 12px">'
+    + '<table style="width:100%;border-collapse:collapse;font-size:12px">'
+    + '<tr style="color:#888;text-align:left"><th style="padding:7px 4px">张力</th><th>端点 A</th><th>端点 B</th><th>差值</th><th>解读〔模型假设〕</th></tr>';
+  for (const t of (d.tensions || [])) {
+    h += '<tr style="border-top:0.5px solid var(--border)"><td style="padding:7px 4px">' + esc(t.label) + '</td>'
+      + '<td>' + esc(t.a) + ' <span class="mono">' + num(t.aPctl) + '</span></td>'
+      + '<td>' + esc(t.b) + ' <span class="mono">' + num(t.bPctl) + '</span></td>'
+      + '<td class="mono" style="color:#a32d2d">' + num(t.gap) + '</td>'
+      + '<td style="color:#5f5e5a">' + esc(t.interpretation) + '</td></tr>';
+  }
+  if (!(d.tensions || []).length) {
+    h += '<tr><td colspan="5" style="color:#888;padding:10px 4px">当前无张力对达到阈值</td></tr>';
+  }
+  h += '</table>';
+  const cf = d.confirmations || [];
+  if (cf.length) {
+    h += '<div style="font-size:11px;color:#888;border-top:0.5px solid var(--border);padding-top:8px;margin-top:6px">一致性确认（不计入张力）：'
+      + cf.map(function (t) { return esc(t.label) + ' 差值 ' + num(t.gap) + ' · ' + esc(t.interpretation); }).join('；') + '</div>';
+  }
+  h += '</div></div>';
+
+  h += '<div class="chart-card"><div class="chart-card-body" style="padding:12px 16px;font-size:11px;color:#888;line-height:1.8">'
+    + '<b style="color:#5f5e5a">方法：</b>' + esc(d.method) + '</div></div>';
   c.innerHTML = h;
 }
 

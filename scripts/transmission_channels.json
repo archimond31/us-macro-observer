@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "asOf": "2026-12-07",
+  "purpose": "矛盾信号板块 v2 的数据契约：把判定对象从单一主导标签改为跨资产传导链上的断点。只输出观测层（通道状态/张力对/断点），不输出方向建议或结论卡。",
+  "modelAssumption": true,
+  "assumptionNote": "传导顺序、指标方向符号、分位等权与断点阈值均为策展的模型假设，不是数据实证得出的规律。",
+
+  "params": {
+    "pctlWindow": 252,
+    "minHistory": 30,
+    "staleDays": 7,
+    "splitSpread": 60,
+    "stressCut": 75,
+    "calmCut": 25,
+    "breakCut": 50,
+    "reverseGap": 25,
+    "tensionMinGap": 30
+  },
+
+  "chain": ["liquidity", "discount", "fx", "credit", "volatility", "breadth", "crypto", "real"],
+  "chainNote": "〔模型假设〕资金量价 → 折现率 → 美元 → 信用 → 波动率 → 广度 → 加密/边缘 → 实物。顺序用于定位断点，不代表统计因果。",
+
+  "channels": [
+    {
+      "id": "liquidity",
+      "label": "资金量价",
+      "mechanism": "资金价格上行或准备金/逆回购缓冲下降 → 融资条件收紧 → 风险资产折现率抬升",
+      "falsify": "SOFR 分位回落至 50 以下且准备金分位回到 50 以上",
+      "indicators": [
+        {"key": "sofr", "label": "资金价格", "sign": 1, "direction": "高=压力"},
+        {"key": "rrp", "label": "逆回购余额", "sign": -1, "direction": "低=压力"},
+        {"key": "resbal", "label": "准备金", "sign": -1, "direction": "低=压力"},
+        {"key": "nfci", "label": "金融状况", "sign": -1, "direction": "高分位=宽松=压力低"}
+      ]
+    },
+    {
+      "id": "discount",
+      "label": "折现率 / 实际利率",
+      "mechanism": "实际利率上行 → 无风险折现率抬升 → 长久期与高估值资产承压",
+      "falsify": "tips10 与 dgs10 分位同步回落至 50 以下",
+      "indicators": [
+        {"key": "tips10", "label": "实际利率", "sign": 1, "direction": "高=压力"},
+        {"key": "dgs10", "label": "名义长端", "sign": 1, "direction": "高=压力"},
+        {"key": "dgs2", "label": "名义短端", "sign": 1, "direction": "高=压力"},
+        {"key": "dgs30", "label": "超长端", "sign": 1, "direction": "高=压力"},
+        {"key": "t5y5y", "label": "远期通胀预期代理", "sign": 1, "direction": "高=压力"}
+      ]
+    },
+    {
+      "id": "fx",
+      "label": "美元 / 跨境",
+      "mechanism": "美元走强 → 跨境融资与美元计价资产压力上升 → 新兴市场与商品承压",
+      "falsify": "DXY 与广义美元分位回落至 50 以下",
+      "indicators": [
+        {"key": "dxy", "label": "美元指数", "sign": 1, "direction": "高=压力"},
+        {"key": "dxy_broad", "label": "广义美元", "sign": 1, "direction": "高=压力"},
+        {"key": "usdjpy", "label": "美元兑日元", "sign": 1, "direction": "高=压力"}
+      ]
+    },
+    {
+      "id": "credit",
+      "label": "信用分层",
+      "mechanism": "利差走阔 → 融资成本上升 → 风险资产折现率抬升",
+      "falsify": "hy 分位回落至 50 以下且 HYG 收复 50 日均线",
+      "indicators": [
+        {"key": "hy", "label": "高收益利差", "sign": 1, "direction": "高=压力"},
+        {"key": "ig", "label": "投资级利差", "sign": 1, "direction": "高=压力"},
+        {"key": "aaa", "label": "AAA 利差", "sign": 1, "direction": "高=压力"},
+        {"key": "bb", "label": "BB 利差", "sign": 1, "direction": "高=压力"},
+        {"key": "b", "label": "B 利差", "sign": 1, "direction": "高=压力"},
+        {"key": "ccc", "label": "CCC 利差", "sign": 1, "direction": "高=压力"},
+        {"key": "hyg", "label": "HYG ETF", "sign": -1, "direction": "低=压力"},
+        {"key": "lqd", "label": "LQD ETF", "sign": -1, "direction": "低=压力"}
+      ]
+    },
+    {
+      "id": "volatility",
+      "label": "波动率 / 尾部",
+      "mechanism": "波动率与尾部定价抬升 → 风险预算被迫压缩 → 去杠杆压力扩散",
+      "falsify": "VIX 与 MOVE 分位同步回落至 50 以下",
+      "indicators": [
+        {"key": "vix", "label": "基准波动", "sign": 1, "direction": "高=压力"},
+        {"key": "vix3m", "label": "中期波动", "sign": 1, "direction": "高=压力"},
+        {"key": "vvix", "label": "波动率之波动", "sign": 1, "direction": "高=压力"},
+        {"key": "skew", "label": "偏斜", "sign": 1, "direction": "高=压力"},
+        {"key": "move", "label": "利率波动", "sign": 1, "direction": "高=压力"}
+      ]
+    },
+    {
+      "id": "breadth",
+      "label": "广度 / 风险偏好",
+      "mechanism": "股指与高贝塔资产价格分位下降 → 风险偏好收缩 → 上游压力获得现货确认",
+      "falsify": "SPX / NDX / RUT 分位同步回到 50 以上",
+      "indicators": [
+        {"key": "spx", "label": "大盘", "sign": -1, "direction": "低=压力"},
+        {"key": "ndx", "label": "科技大盘", "sign": -1, "direction": "低=压力"},
+        {"key": "rut", "label": "小盘", "sign": -1, "direction": "低=压力"},
+        {"key": "sc_smh", "label": "半导体ETF", "sign": -1, "direction": "低=压力"},
+        {"key": "sc_arkk", "label": "高贝塔成长", "sign": -1, "direction": "低=压力"}
+      ]
+    },
+    {
+      "id": "crypto",
+      "label": "加密 / 边缘风险",
+      "mechanism": "边缘资产价格分位下降 → 高杠杆部位率先去风险 → 风险可能向核心资产扩散",
+      "falsify": "BTC / ETH 分位回到 50 以上",
+      "indicators": [
+        {"key": "btc", "label": "比特币", "sign": -1, "direction": "低=压力"},
+        {"key": "eth", "label": "以太坊", "sign": -1, "direction": "低=压力"}
+      ]
+    },
+    {
+      "id": "real",
+      "label": "通胀预期 / 实物",
+      "mechanism": "通胀预期与实物价格分位下降 → 再通胀定价不足 → 周期资产承压",
+      "falsify": "BEI 与铜/油分位同步回到 50 以上",
+      "indicators": [
+        {"key": "bei10", "label": "通胀预期", "sign": -1, "direction": "低=压力"},
+        {"key": "brent_rt", "label": "原油", "sign": -1, "direction": "低=压力"},
+        {"key": "copper", "label": "铜", "sign": -1, "direction": "低=压力"},
+        {"key": "gold", "label": "黄金", "sign": -1, "direction": "低=压力"}
+      ]
+    }
+  ],
+
+  "tensions": [
+    {
+      "id": "real_vs_bei",
+      "label": "实际利率 vs 通胀预期",
+      "a": {"key": "tips10", "mode": "raw", "label": "实际利率原始分位"},
+      "b": {"key": "bei10", "mode": "raw", "label": "通胀预期原始分位"},
+      "minGap": 30,
+      "interpretation": "名义高息主要由实际利率驱动，不是通胀定价〔模型假设〕"
+    },
+    {
+      "id": "credit_vs_equity",
+      "label": "信用 vs 核心股指",
+      "a": {"key": "hy", "mode": "stress", "label": "信用压力分"},
+      "b": {"key": "spx", "mode": "stress", "label": "股指压力分"},
+      "minGap": 25,
+      "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
+    },
+    {
+      "id": "price_vs_fincond",
+      "label": "资金价格 vs 金融状况",
+      "a": {"key": "sofr", "mode": "stress", "label": "资金价格压力分"},
+      "b": {"key": "nfci", "mode": "stress", "label": "金融状况压力分"},
+      "minGap": 30,
+      "interpretation": "资金价格偏紧与金融状况指数宽松并存〔模型假设〕"
+    },
+    {
+      "id": "crypto_vs_spx",
+      "label": "边缘资产 vs 核心指数",
+      "a": {"key": "btc", "mode": "stress", "label": "加密压力分"},
+      "b": {"key": "spx", "mode": "stress", "label": "股指压力分"},
+      "minGap": 30,
+      "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
+    },
+    {
+      "id": "ethbtc_vs_btc",
+      "label": "加密内部相对强弱 vs 绝对价格",
+      "a": {"key": "eth_btc_ratio", "mode": "raw", "label": "ETH/BTC 原始分位"},
+      "b": {"key": "btc", "mode": "raw", "label": "BTC 原始分位"},
+      "minGap": 30,
+      "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
+    }
+  ],
+
+  "confirmations": [
+    {
+      "id": "dxy_vs_copper",
+      "label": "美元 vs 实物价格",
+      "a": {"key": "dxy", "mode": "raw"},
+      "b": {"key": "copper", "mode": "raw"},
+      "minGap": 40,
+      "note": "强美元压制实物价格属于链条正常传导，只作确认项，不计入张力。"
+    }
+  ],
+
+  "shadow": {
+    "enabled": true,
+    "days": 30,
+    "historyFile": "transmission_state_history.json",
+    "note": "影子期只落盘观测层，不生成方向结论卡。结论卡需等前瞻对照验证通过。",
+    "conclusionEnabled": false
+  },
+
+  "validation": {
+    "status": "mechanism-rejected",
+    "date": "2026-12-07",
+    "hypothesis": "断点出现后，下游通道压力分在 5/20/60 个交易日内向上游收敛（两端差距缩小）。",
+    "horizons": [5, 20, 60],
+    "target": "gapShrink = |up_t - down_t| - |up_{t+h} - down_{t+h}|，正值代表收敛",
+    "controls": {
+      "BASE": "全部交易日的同期平均 gapShrink",
+      "STATE": "仅上游压力分达到 stressCut 的交易日",
+      "TENSION": "仅至少一组张力对达到 minGap 的交易日"
+    },
+    "passCriteria": [
+      "断点组 gapShrink 均值在 20 日与 60 日均大于三个对照组",
+      "按信号日整块 bootstrap 的 95% 区间下界大于 0",
+      "样本内/样本外两个子区间同号"
+    ],
+    "gapShrinkResult": {
+      "window": "2026-01-01 至 2026-09-15，36 信号日 / 250 相邻对 / 86 断点事件",
+      "breakAvg": {"h5": 3.566, "h20": 15.477, "h60": 26.956},
+      "baseAvg": {"h5": -0.006, "h20": 0.516, "h60": 4.604},
+      "stateAvg": {"h5": 0.755, "h20": 6.747, "h60": 12.276},
+      "tensionAvg": {"h5": 0.15, "h20": 1.431, "h60": 4.675},
+      "bootstrapVsBase": {"h20": [7.56, 17.118], "h60": [15.721, 22.406]},
+      "isOosSameSign": true,
+      "formalCriteriaPass": true
+    },
+    "falsification": {
+      "method": "把 gapShrink 拆成上游自身变化与下游自身变化；若下游变化不为正，则收敛只是两端分位向均值回归，不是压力向下游传导。",
+      "breakDownDelta": {"h5": -0.976, "h20": -5.085, "h60": -8.481},
+      "breakUpDelta": {"h5": -0.005, "h20": -5.464, "h60": -13.344},
+      "breakDownFollowRate": {"h5": 48.8, "h20": 40.7, "h60": 41.9},
+      "trueBreakOnly": {
+        "events": 27,
+        "distinctDays": 21,
+        "h20DownDelta": 3.662,
+        "h20BootstrapCI": [-6.102, 13.864],
+        "h20BootstrapPGt0": 0.77
+      },
+      "conclusion": "gapShrink 显著来自极端分位的均值回归（上下游同时向中间回落），不是下游确认；细分真断点的下游跟进区间跨零。"
+    },
+    "decision": "只上线观测层（通道状态/张力对/断点），不启用方向结论卡；继续影子期积累日更历史。不得反向调参迁就样本。",
+    "next": "若继续，需换目标量：检验下游自身的绝对上升（而非两端差距），并把上游变化作为协变量；或等影子期满 30 日后用真实日更快照重跑。"
+  }
+}

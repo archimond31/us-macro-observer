@@ -73,7 +73,7 @@ class El {
 
 /* ---------- document / Chart 桩 ---------- */
 const SECTIONS = ['assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'risk',
-                  'crypto', 'signal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
+                  'crypto', 'signal', 'transmissionSignal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
 /* getElementById 拿到的元素全部登记在此。
  * 用途不只是"返回一个元素" —— 逐板块扫描时要靠它回收「二次填充」的容器内容,
  * 见下方 collectHtml() 的说明。 */
@@ -164,7 +164,8 @@ try {
  * 描述「无激活情景」请写「未达成」(与前端 activeScenario 为空时的展示同词)。 */
 const CURATED_FILES = ['macro_signal.json', 'ai_chain.json', 'ai_scissors.json',
                        'crypto_meta.json', 'positioning.json',
-                       'economic_releases.json', 'events.json', 'trade_universe.json'];
+                       'economic_releases.json', 'events.json', 'trade_universe.json',
+                       'transmission_channels.json'];
 const CURATED_BAD = [/NaN/, /undefined/, /[^a-zA-Z]null[^a-zA-Z]/];
 function scanCuratedSources() {
   const hits = [];
@@ -362,6 +363,38 @@ const rbOK = rb.scope === 'risk-only' && typeof rb.cap === 'number'
 results.push(['配置层风险预算(risk-only, cap 0.35~1)',
   rbOK ? 'OK: cap=' + rb.cap : 'FAIL: scope=' + rb.scope + ' cap=' + rb.cap]);
 if (!rbOK) failures++;
+
+/* 传导矛盾板块守卫: 影子期只输出观测层, 不得出现方向结论卡或裸脏值。 */
+const ts = D.transmissionSignal || {};
+const tsChannels = ts.channels || [];
+const tsOK = ts.enabled === true
+  && ts.shadow && ts.shadow.conclusionEnabled === false
+  && !Object.prototype.hasOwnProperty.call(ts, 'conclusion')
+  && tsChannels.length >= 6
+  && tsChannels.every(ch => typeof ch.score === 'number' && isFinite(ch.score)
+                          && ch.score >= 0 && ch.score <= 100
+                          && typeof ch.spread === 'number' && isFinite(ch.spread)
+                          && ch.spread >= 0 && ch.spread <= 100);
+results.push(['传导板块观测层(影子期无结论卡)',
+  tsOK ? 'OK: ' + tsChannels.length + ' 通道 / ' + (ts.breaks || []).length + ' 断点'
+       : 'FAIL: enabled=' + ts.enabled + ' conclusionEnabled=' + ((ts.shadow || {}).conclusionEnabled)]);
+if (!tsOK) failures++;
+
+const tsDirKeys = ['stance', 'tone', 'verdict', 'action', 'recommendation', 'signal'];
+const tsDirHits = [];
+for (const ch of tsChannels) {
+  for (const k of tsDirKeys) {
+    if (Object.prototype.hasOwnProperty.call(ch, k)) tsDirHits.push(ch.id + '.' + k);
+  }
+}
+for (const t of (ts.tensions || [])) {
+  for (const k of tsDirKeys) {
+    if (Object.prototype.hasOwnProperty.call(t, k)) tsDirHits.push((t.id || '?') + '.' + k);
+  }
+}
+results.push(['传导板块无方向建议字段',
+  tsDirHits.length === 0 ? 'OK' : 'FAIL: ' + tsDirHits.join(', ')]);
+if (tsDirHits.length) failures++;
 
 report();
 

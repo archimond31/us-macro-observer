@@ -6335,6 +6335,270 @@ DATA['allocationRadar'] = {
 print('[gen_datajs] allocationRadar OK (regime=%s, ow=%d, uw=%d, resolved=%d)'
       % (_regime, len(_ows), len(_uws), len(_all_ar)), file=sys.stderr, flush=True)
 
+# =====================================================================
+# 矛盾信号板块 v2 · 跨资产传导链（观测层）
+# 数据契约: scripts/transmission_channels.json
+# 只输出通道状态 / 张力对 / 断点，不输出方向建议或结论卡（影子期）。
+# 所有分位由 date<=GEN_DATE 的序列现算；失效/滞后序列直接跳过，不用均值掩盖。
+# =====================================================================
+_TS_CFG = {}
+try:
+    _TS_CFG = _ar_json.load(open(SCRIPT_DIR / 'transmission_channels.json', encoding='utf-8'))
+except Exception as _e:
+    print('[transmission] 契约文件缺失/损坏: %s' % _e, file=sys.stderr, flush=True)
+
+_TS_P = _TS_CFG.get('params') or {}
+_TS_WINDOW = int(_TS_P.get('pctlWindow', 252))
+_TS_MINHIST = int(_TS_P.get('minHistory', 60))
+_TS_STALE = int(_TS_P.get('staleDays', 7))
+_TS_SPLIT = float(_TS_P.get('splitSpread', 60))
+_TS_STRESS = float(_TS_P.get('stressCut', 75))
+_TS_CALM = float(_TS_P.get('calmCut', 25))
+_TS_BREAK = float(_TS_P.get('breakCut', 50))
+_TS_REVGAP = float(_TS_P.get('reverseGap', 25))
+_TS_SERIES = {}
+
+
+def _ts_rows(key):
+    """取序列并裁到生成日；RAW 优先，computed.series90 回退。元素可能是 list/tuple。"""
+    if key in _TS_SERIES:
+        return _TS_SERIES[key]
+    arr = RAW.get(key) or []
+    if not arr:
+        cv = C.get(key) or {}
+        arr = cv.get('series90') or []
+    rows = []
+    for x in arr:
+        if not isinstance(x, (list, tuple)) or len(x) < 2:
+            continue
+        d = str(x[0])
+        if len(d) != 10 or d > GEN_DATE:
+            continue
+        try:
+            v = float(x[1])
+        except (TypeError, ValueError):
+            continue
+        if v == v:
+            rows.append((d, v))
+    _TS_SERIES[key] = rows
+    return rows
+
+
+def _ts_pctl(rows, idx=None):
+    """252 日滚动分位；历史不足 minHistory 时返回 None，避免短序列冒充分位。"""
+    if not rows:
+        return None
+    i = len(rows) - 1 if idx is None else idx
+    lo = max(0, i - _TS_WINDOW + 1)
+    win = [v for _, v in rows[lo:i + 1]]
+    if len(win) < _TS_MINHIST:
+        return None
+    v = rows[i][1]
+    return round(sum(1 for x in win if x <= v) / len(win) * 100, 1)
+
+
+def _ts_indicator(key):
+    rows = _ts_rows(key)
+    if len(rows) < _TS_MINHIST:
+        return None
+    p = _ts_pctl(rows)
+    if p is None:
+        return None
+    last_d, last_v = rows[-1]
+    try:
+        stale = (datetime.date.fromisoformat(GEN_DATE) - datetime.date.fromisoformat(last_d)).days
+    except Exception:
+        stale = None
+    chg20 = None
+    if len(rows) > 20 and rows[-21][1]:
+        chg20 = round((last_v / rows[-21][1] - 1) * 100, 2)
+    return {'key': key, 'date': last_d, 'value': round(last_v, 4), 'pctl': p,
+            'chg20': chg20, 'staleDays': stale,
+            'usable': stale is not None and stale <= _TS_STALE}
+
+
+_TS_IND = {}
+
+
+def _ts_get(key):
+    if key not in _TS_IND:
+        _TS_IND[key] = _ts_indicator(key)
+    return _TS_IND[key]
+
+
+def _ts_pressure(key, mode):
+    """mode=raw 取原始分位；mode=stress 按指标 sign 转成压力分位。"""
+    ind = _ts_get(key)
+    if not ind or not ind['usable'] or ind['pctl'] is None:
+        return None, None
+    if mode == 'raw':
+        return ind['pctl'], ind
+    sign = 1
+    for ch in (_TS_CFG.get('channels') or []):
+        for d in (ch.get('indicators') or []):
+            if d.get('key') == key:
+                sign = int(d.get('sign', 1))
+                break
+    return (round(ind['pctl'] if sign > 0 else 100 - ind['pctl'], 1), ind)
+
+
+def _ts_state(score, spread):
+    if spread >= _TS_SPLIT:
+        return 'split', '内部分化'
+    if score >= _TS_STRESS:
+        return 'stress', '高压'
+    if score <= _TS_CALM:
+        return 'calm', '低压'
+    return 'neutral', '中性'
+
+
+def _ts_channels():
+    out = []
+    for ch in (_TS_CFG.get('channels') or []):
+        drivers = []
+        for d in (ch.get('indicators') or []):
+            ind = _ts_get(d.get('key'))
+            if not ind or not ind['usable']:
+                continue
+            sign = int(d.get('sign', 1))
+            pressure = round(ind['pctl'] if sign > 0 else 100 - ind['pctl'], 1)
+            drivers.append({'key': d['key'], 'label': d.get('label', d['key']),
+                            'value': ind['value'], 'pctl': ind['pctl'],
+                            'pressure': pressure, 'chg20': ind['chg20'],
+                            'date': ind['date'], 'sign': sign,
+                            'direction': d.get('direction', '')})
+        if not drivers:
+            continue
+        pressures = [d['pressure'] for d in drivers]
+        score = round(sum(pressures) / len(pressures), 1)
+        spread = round(max(pressures) - min(pressures), 1)
+        st, stl = _ts_state(score, spread)
+        drivers.sort(key=lambda x: -x['pressure'])
+        out.append({'id': ch['id'], 'label': ch.get('label', ch['id']),
+                    'state': st, 'stateLabel': stl, 'score': score, 'spread': spread,
+                    'drivers': drivers, 'mechanism': ch.get('mechanism', ''),
+                    'falsify': ch.get('falsify', ''), 'modelAssumption': True})
+    return out
+
+
+def _ts_pairs(items):
+    out = []
+    for t in (items or []):
+        a, b = t.get('a') or {}, t.get('b') or {}
+        pa, ia = _ts_pressure(a.get('key'), a.get('mode', 'raw'))
+        pb, ib = _ts_pressure(b.get('key'), b.get('mode', 'raw'))
+        if pa is None or pb is None:
+            continue
+        gap = round(pa - pb, 1)
+        if gap < float(t.get('minGap', 30)):
+            continue
+        out.append({'id': t.get('id'), 'label': t.get('label', ''),
+                    'a': a.get('label', a.get('key')), 'aPctl': pa,
+                    'b': b.get('label', b.get('key')), 'bPctl': pb,
+                    'gap': gap, 'interpretation': t.get('interpretation', ''),
+                    'modelAssumption': True})
+    return out
+
+
+def _ts_chain_breaks(channels):
+    by_id = {c['id']: c for c in channels}
+    chain = _TS_CFG.get('chain') or []
+    out = []
+    for i in range(len(chain) - 1):
+        a, b = chain[i], chain[i + 1]
+        if a not in by_id or b not in by_id:
+            continue
+        sa, sb = by_id[a]['score'], by_id[b]['score']
+        kind = None
+        if sa >= _TS_STRESS and sb < _TS_BREAK:
+            kind = '断点'
+        elif sa >= _TS_STRESS and sb < _TS_STRESS:
+            kind = '传导弱化'
+        elif sb >= _TS_STRESS and sb - sa >= _TS_REVGAP:
+            kind = '顺序反转（下游先动）'
+        if not kind:
+            continue
+        out.append({'from': a, 'fromLabel': by_id[a]['label'],
+                    'to': b, 'toLabel': by_id[b]['label'], 'kind': kind,
+                    'upstream': sa, 'downstream': sb,
+                    'meaning': ('下游未确认，属于当前主要矛盾' if kind == '断点'
+                                else ('压力从下游先出现，链条顺序异常' if kind.startswith('顺序')
+                                      else '传导仍在进行但衰减'))})
+    return out
+
+
+_TS_CHANNELS = _ts_channels()
+_TS_TENSIONS = _ts_pairs(_TS_CFG.get('tensions'))
+_TS_CONFIRMS = _ts_pairs(_TS_CFG.get('confirmations'))
+_TS_BREAKS = _ts_chain_breaks(_TS_CHANNELS)
+_TS_SHADOW = _TS_CFG.get('shadow') or {}
+_TS_ENABLED = bool(_TS_CHANNELS)
+
+# --- 影子期历史: 只落观测层, 供前瞻 5/20/60 日验证校准, 不生成结论卡 ---
+_TS_HIST_PATH = SCRIPT_DIR / (_TS_SHADOW.get('historyFile') or 'transmission_state_history.json')
+if _TS_ENABLED:
+    try:
+        _TS_HIST = _ar_json.load(open(_TS_HIST_PATH, encoding='utf-8'))
+        if not isinstance(_TS_HIST.get('snapshots'), list):
+            raise ValueError('snapshots 不是列表')
+    except Exception:
+        _TS_HIST = {'version': 1, 'keepDays': 500, 'shadowDays': int(_TS_SHADOW.get('days', 30)),
+                    'conclusionEnabled': False, 'snapshots': []}
+    _TS_HIST['version'] = 1
+    _TS_HIST['keepDays'] = int(_TS_HIST.get('keepDays', 500))
+    _TS_HIST['shadowDays'] = int(_TS_SHADOW.get('days', 30))
+    _TS_HIST['conclusionEnabled'] = False
+    _TS_HIST['updatedAt'] = GEN_DATE
+    if not _TS_HIST.get('shadowStart'):
+        _TS_HIST['shadowStart'] = GEN_DATE
+    _TS_HIST['snapshots'] = [x for x in _TS_HIST['snapshots'] if x.get('date') != GEN_DATE]
+    _TS_HIST['snapshots'].append({
+        'date': GEN_DATE,
+        'channels': [{'id': c['id'], 'score': c['score'], 'spread': c['spread'],
+                      'state': c['state']} for c in _TS_CHANNELS],
+        'breaks': [{'from': b['from'], 'to': b['to'], 'kind': b['kind'],
+                    'upstream': b['upstream'], 'downstream': b['downstream']} for b in _TS_BREAKS],
+        'tensions': [{'id': t['id'], 'gap': t['gap']} for t in _TS_TENSIONS],
+    })
+    _TS_HIST['snapshots'] = _TS_HIST['snapshots'][-_TS_HIST['keepDays']:]
+    try:
+        with open(_TS_HIST_PATH, 'w', encoding='utf-8') as _f:
+            _ar_json.dump(_TS_HIST, _f, ensure_ascii=False, indent=1)
+    except Exception as _e:
+        print('[transmission] 影子历史写入失败: %s' % _e, file=sys.stderr, flush=True)
+
+_TS_BREAK_LABEL = '、'.join(b['fromLabel'] + '→' + b['toLabel'] + ' ' + b['kind'] for b in _TS_BREAKS) or '未发现断点'
+DATA['transmissionSignal'] = {
+    'asOf': GEN_DATE,
+    'enabled': _TS_ENABLED,
+    'modelAssumption': True,
+    'shadow': {'enabled': bool(_TS_SHADOW.get('enabled', True)),
+               'days': int(_TS_SHADOW.get('days', 30)),
+               'conclusionEnabled': False,
+               'note': _TS_SHADOW.get('note', '')},
+    'summary': ('%d 个通道现算压力分；%d 组张力达阈值；链条判定：%s。'
+                '影子期只展示观测层，不生成方向结论。'
+                % (len(_TS_CHANNELS), len(_TS_TENSIONS), _TS_BREAK_LABEL)),
+    'chain': _TS_CFG.get('chain') or [],
+    'chainNote': _TS_CFG.get('chainNote', ''),
+    'validationStatus': (_TS_CFG.get('validation') or {}).get('status', 'pending'),
+    'validationNote': (_TS_CFG.get('validation') or {}).get('decision', ''),
+    'channels': _TS_CHANNELS,
+    'tensions': _TS_TENSIONS,
+    'confirmations': _TS_CONFIRMS,
+    'breaks': _TS_BREAKS,
+    'method': ('压力分=各指标 252 日分位按预注册符号等权均值；分化≥%g 判 split；'
+               '上游≥%g 且下游<%g 记断点，上游≥%g 且下游<%g 记传导弱化，'
+               '下游≥%g 且高于上游≥%g 记顺序反转。链条顺序与符号均为〔模型假设〕；'
+               '滞后或缺失序列直接跳过，不参与均值。'
+               % (_TS_SPLIT, _TS_STRESS, _TS_BREAK, _TS_STRESS, _TS_STRESS,
+                  _TS_STRESS, _TS_REVGAP)),
+    'note': ('不构成方向建议。断点假设需通过前瞻 5/20/60 日对照组验证后才可启用结论卡；'
+             '当前处于影子期。'),
+}
+print('[gen_datajs] transmissionSignal OK (channels=%d, tensions=%d, breaks=%d)'
+      % (len(_TS_CHANNELS), len(_TS_TENSIONS), len(_TS_BREAKS)), file=sys.stderr, flush=True)
+
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
 with open(REPO_DIR / 'data.js', 'w', encoding='utf-8', newline='\n') as f:
