@@ -949,8 +949,10 @@ def fetch_debt_total_treasury(days=1500):
     口径经核对与 FRED GFDEBTN 完全一致; 失败返回 [] 不阻塞。"""
     import datetime as _dt
     start = (_dt.datetime.now() - _dt.timedelta(days=days)).strftime('%Y-%m-%d')
+    # 注意: URL 含 page[size] 方括号, curl 默认启用 URL globbing 会报 exit 3 (URL using bad/illegal format)。
+    # http_get 无法传 -g, 故用 %5B/%5D 百分号编码绕过 (urllib/curl 均正确解码)。
     url = ('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny'
-           f'?filter=record_date:gte:{start}&sort=-record_date&page[size]=1000'
+           f'?filter=record_date:gte:{start}&sort=-record_date&page%5Bsize%5D=1000'
            '&fields=record_date,tot_pub_debt_out_amt')
     try:
         data = json.loads(http_get(url, timeout=30))
