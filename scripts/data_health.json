@@ -1,5 +1,37 @@
 {
-  "generated_at": "2026-12-07 08:07",
+  "generated_at": "2026-12-07 08:30",
+  "slaRules": {
+    "annual": {
+      "max_age": 560,
+      "label": "\u5e74\u5ea6",
+      "release_lag": 300
+    },
+    "quarterly": {
+      "max_age": 250,
+      "label": "\u5b63\u5ea6",
+      "release_lag": 120
+    },
+    "slow_monthly": {
+      "max_age": 110,
+      "label": "\u6162\u53d1\u5e03\u6708\u5ea6",
+      "release_lag": 75
+    },
+    "monthly": {
+      "max_age": 78,
+      "label": "\u6708\u5ea6",
+      "release_lag": 45
+    },
+    "weekly": {
+      "max_age": 14,
+      "label": "\u5468\u5ea6",
+      "release_lag": 4
+    },
+    "daily": {
+      "max_age": 7,
+      "label": "\u65e5\u5ea6",
+      "release_lag": 3
+    }
+  },
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -9,7 +41,9 @@
       "value": 4.29,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs3mo": {
       "status": "OK",
@@ -19,7 +53,9 @@
       "value": 4.34,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs6mo": {
       "status": "OK",
@@ -29,7 +65,9 @@
       "value": 4.52,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs1": {
       "status": "OK",
@@ -39,7 +77,9 @@
       "value": 4.71,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs2": {
       "status": "OK",
@@ -49,7 +89,9 @@
       "value": 4.86,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1022,
+      "minSample": 30
     },
     "dgs3": {
       "status": "OK",
@@ -59,7 +101,9 @@
       "value": 4.89,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs5": {
       "status": "OK",
@@ -69,7 +113,9 @@
       "value": 4.92,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs7": {
       "status": "OK",
@@ -79,7 +125,9 @@
       "value": 4.99,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs10": {
       "status": "OK",
@@ -89,7 +137,9 @@
       "value": 5.08,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1022,
+      "minSample": 30
     },
     "dgs20": {
       "status": "OK",
@@ -99,7 +149,9 @@
       "value": 5.47,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "dgs30": {
       "status": "OK",
@@ -109,7 +161,9 @@
       "value": 5.42,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1022,
+      "minSample": 30
     },
     "tips5": {
       "status": "OK",
@@ -119,7 +173,9 @@
       "value": 2.77,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "tips10": {
       "status": "OK",
@@ -129,7 +185,9 @@
       "value": 2.95,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1022,
+      "minSample": 30
     },
     "tips30": {
       "status": "OK",
@@ -139,7 +197,9 @@
       "value": 3.3,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "bei10": {
       "status": "OK",
@@ -149,7 +209,9 @@
       "value": 2.11,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1023,
+      "minSample": 30
     },
     "ffr_up": {
       "status": "OK",
@@ -159,7 +221,9 @@
       "value": 4.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 380,
+      "minSample": 30
     },
     "ffr_lo": {
       "status": "OK",
@@ -169,7 +233,9 @@
       "value": 3.75,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 380,
+      "minSample": 30
     },
     "iorb": {
       "status": "OK",
@@ -179,7 +245,9 @@
       "value": 3.9,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 381,
+      "minSample": 30
     },
     "disc": {
       "status": "OK",
@@ -189,7 +257,9 @@
       "value": 4.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 269,
+      "minSample": 30
     },
     "ffr_eff": {
       "status": "OK",
@@ -199,7 +269,9 @@
       "value": 3.88,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 25,
+      "minSample": 12
     },
     "walcl": {
       "status": "OK",
@@ -209,7 +281,9 @@
       "value": 6737773.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 54,
+      "minSample": 30
     },
     "treast": {
       "status": "OK",
@@ -219,7 +293,9 @@
       "value": 4596870.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 54,
+      "minSample": 30
     },
     "mbst": {
       "status": "OK",
@@ -229,7 +305,9 @@
       "value": 1869590.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 54,
+      "minSample": 30
     },
     "resbal": {
       "status": "OK",
@@ -239,7 +317,9 @@
       "value": 2905422.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 214,
+      "minSample": 30
     },
     "rrp": {
       "status": "OK",
@@ -249,7 +329,9 @@
       "value": 0.504,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 257,
+      "minSample": 30
     },
     "ig": {
       "status": "OK",
@@ -259,7 +341,9 @@
       "value": 0.93,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 785,
+      "minSample": 30
     },
     "bbb": {
       "status": "OK",
@@ -269,7 +353,9 @@
       "value": 1.17,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 786,
+      "minSample": 30
     },
     "hy": {
       "status": "OK",
@@ -279,7 +365,9 @@
       "value": 3.48,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 786,
+      "minSample": 30
     },
     "bb": {
       "status": "OK",
@@ -289,7 +377,9 @@
       "value": 2.04,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 271,
+      "minSample": 30
     },
     "b": {
       "status": "OK",
@@ -299,7 +389,9 @@
       "value": 3.81,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 271,
+      "minSample": 30
     },
     "ccc": {
       "status": "OK",
@@ -309,7 +401,9 @@
       "value": 13.5,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 271,
+      "minSample": 30
     },
     "aaa": {
       "status": "OK",
@@ -319,7 +413,9 @@
       "value": 0.46,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 786,
+      "minSample": 30
     },
     "aa": {
       "status": "OK",
@@ -329,7 +425,9 @@
       "value": 0.66,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 271,
+      "minSample": 30
     },
     "a": {
       "status": "OK",
@@ -339,7 +437,9 @@
       "value": 0.77,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 271,
+      "minSample": 30
     },
     "nfci": {
       "status": "OK",
@@ -349,7 +449,9 @@
       "value": -0.407,
       "fallback": false,
       "frequency": "weekly",
-      "slaDays": 14
+      "slaDays": 14,
+      "sampleSize": 213,
+      "minSample": 12
     },
     "spx": {
       "status": "OK",
@@ -360,6 +462,8 @@
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
+      "sampleSize": 1028,
+      "minSample": 30,
       "merged": true
     },
     "ndx_comp": {
@@ -370,7 +474,9 @@
       "value": 24186.78,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1028,
+      "minSample": 30
     },
     "dji": {
       "status": "OK",
@@ -380,7 +486,9 @@
       "value": 50760.79,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1028,
+      "minSample": 30
     },
     "wti": {
       "status": "OK",
@@ -390,7 +498,9 @@
       "value": 86.72,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 256,
+      "minSample": 30
     },
     "brent": {
       "status": "OK",
@@ -400,7 +510,9 @@
       "value": 98.28,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 259,
+      "minSample": 30
     },
     "dxy_broad": {
       "status": "OK",
@@ -410,7 +522,9 @@
       "value": 123.9881,
       "fallback": false,
       "frequency": "weekly",
-      "slaDays": 14
+      "slaDays": 14,
+      "sampleSize": 1019,
+      "minSample": 12
     },
     "btc": {
       "status": "OK",
@@ -420,7 +534,9 @@
       "value": 45904.19,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 380,
+      "minSample": 30
     },
     "eth": {
       "status": "OK",
@@ -430,7 +546,9 @@
       "value": 1420.97,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 380,
+      "minSample": 30
     },
     "unrate": {
       "status": "OK",
@@ -440,7 +558,9 @@
       "value": 4.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "payems": {
       "status": "OK",
@@ -450,7 +570,9 @@
       "value": 159209.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 25,
+      "minSample": 12
     },
     "cpi": {
       "status": "OK",
@@ -460,7 +582,9 @@
       "value": 337.476,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "core_cpi": {
       "status": "OK",
@@ -470,7 +594,9 @@
       "value": 339.9,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "cpi_nsa": {
       "status": "OK",
@@ -480,7 +606,9 @@
       "value": 337.511,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "core_cpi_nsa": {
       "status": "OK",
@@ -490,7 +618,9 @@
       "value": 339.921,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "core_pce": {
       "status": "OK",
@@ -500,7 +630,9 @@
       "value": 131.312,
       "fallback": false,
       "frequency": "slow_monthly",
-      "slaDays": 110
+      "slaDays": 110,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "pce": {
       "status": "OK",
@@ -510,7 +642,9 @@
       "value": 132.703,
       "fallback": false,
       "frequency": "slow_monthly",
-      "slaDays": 110
+      "slaDays": 110,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "gdp": {
       "status": "OK",
@@ -520,7 +654,9 @@
       "value": 33056.203,
       "fallback": false,
       "frequency": "quarterly",
-      "slaDays": 250
+      "slaDays": 250,
+      "sampleSize": 16,
+      "minSample": 8
     },
     "gdp_real": {
       "status": "OK",
@@ -530,7 +666,9 @@
       "value": 24665.201,
       "fallback": false,
       "frequency": "quarterly",
-      "slaDays": 250
+      "slaDays": 250,
+      "sampleSize": 16,
+      "minSample": 8
     },
     "wei": {
       "status": "OK",
@@ -540,7 +678,9 @@
       "value": 3.75,
       "fallback": false,
       "frequency": "weekly",
-      "slaDays": 14
+      "slaDays": 14,
+      "sampleSize": 54,
+      "minSample": 12
     },
     "pce_real": {
       "status": "OK",
@@ -550,7 +690,9 @@
       "value": 17003.0,
       "fallback": false,
       "frequency": "slow_monthly",
-      "slaDays": 110
+      "slaDays": 110,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "retail": {
       "status": "OK",
@@ -560,7 +702,9 @@
       "value": 748220.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "umich": {
       "status": "OK",
@@ -570,7 +714,9 @@
       "value": 48.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "claims": {
       "status": "OK",
@@ -580,7 +726,9 @@
       "value": 181000.0,
       "fallback": false,
       "frequency": "weekly",
-      "slaDays": 14
+      "slaDays": 14,
+      "sampleSize": 54,
+      "minSample": 12
     },
     "durables": {
       "status": "OK",
@@ -590,7 +738,9 @@
       "value": 346848.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "cpi_energy": {
       "status": "OK",
@@ -600,7 +750,9 @@
       "value": 340.197,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "cpi_food": {
       "status": "OK",
@@ -610,7 +762,9 @@
       "value": 352.134,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "cpi_shelter": {
       "status": "OK",
@@ -620,7 +774,9 @@
       "value": 433.224,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "cpi_core_svcs": {
       "status": "OK",
@@ -630,7 +786,9 @@
       "value": 450.247,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "cpi_core_goods": {
       "status": "OK",
@@ -640,7 +798,9 @@
       "value": 168.631,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "jolts": {
       "status": "OK",
@@ -650,7 +810,9 @@
       "value": 7739.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "quits_rate": {
       "status": "OK",
@@ -660,7 +822,9 @@
       "value": 1.5,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "wage_yoy": {
       "status": "OK",
@@ -670,7 +834,9 @@
       "value": 38.1,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 25,
+      "minSample": 12
     },
     "participation": {
       "status": "OK",
@@ -680,7 +846,9 @@
       "value": 61.8,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "cont_claims": {
       "status": "OK",
@@ -690,7 +858,9 @@
       "value": 1730000.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 107,
+      "minSample": 12
     },
     "sahm_real": {
       "status": "OK",
@@ -700,7 +870,9 @@
       "value": -0.03,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "recession_prob": {
       "status": "OK",
@@ -710,7 +882,9 @@
       "value": 1.18,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "t10y3m": {
       "status": "OK",
@@ -720,7 +894,9 @@
       "value": 0.67,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 258,
+      "minSample": 30
     },
     "stlfsi": {
       "status": "OK",
@@ -730,7 +906,9 @@
       "value": -0.143,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 108,
+      "minSample": 12
     },
     "t5y5y": {
       "status": "OK",
@@ -740,7 +918,9 @@
       "value": 2.1,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1023,
+      "minSample": 30
     },
     "mich_infl": {
       "status": "OK",
@@ -750,7 +930,9 @@
       "value": 4.7,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "mortgage30": {
       "status": "OK",
@@ -760,7 +942,9 @@
       "value": 7.21,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 109,
+      "minSample": 12
     },
     "housing_starts": {
       "status": "OK",
@@ -770,7 +954,9 @@
       "value": 1309.0,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "case_shiller": {
       "status": "OK",
@@ -780,7 +966,9 @@
       "value": 335.754,
       "fallback": false,
       "frequency": "slow_monthly",
-      "slaDays": 110
+      "slaDays": 110,
+      "sampleSize": 23,
+      "minSample": 12
     },
     "permits": {
       "status": "OK",
@@ -790,7 +978,9 @@
       "value": 108.1,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "supercore": {
       "status": "OK",
@@ -800,7 +990,9 @@
       "value": 135.7,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "philly": {
       "status": "OK",
@@ -810,7 +1002,9 @@
       "value": 6.3,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 25,
+      "minSample": 12
     },
     "indpro": {
       "status": "OK",
@@ -820,7 +1014,9 @@
       "value": 102.2421,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 24,
+      "minSample": 12
     },
     "deficit_gdp": {
       "status": "OK",
@@ -831,11 +1027,13 @@
       "fallback": false,
       "frequency": "annual",
       "slaDays": 560,
+      "sampleSize": 4,
+      "minSample": 5,
+      "note": "\u5e74\u5ea6\u5e8f\u5217: FRED \u53c2\u8003\u671f\u4e3a\u8d22\u5e74\u8d77\u70b9, \u5b9e\u9645\u53d1\u5e03\u5728\u6b21\u5e7410\u6708; age \u6309\u53d1\u5e03\u65e5\u800c\u975e\u53c2\u8003\u671f\u5224\u8bfb",
       "referenceDate": "2025-01-01",
       "referenceLabel": "FY2025",
       "releasedAt": "2026-10-28",
       "nextRelease": "2026-12-23",
-      "note": "\u5e74\u5ea6\u5e8f\u5217: FRED \u53c2\u8003\u671f\u4e3a\u8d22\u5e74\u8d77\u70b9, \u5b9e\u9645\u53d1\u5e03\u5728\u6b21\u5e7410\u6708; age \u6309\u53d1\u5e03\u65e5\u800c\u975e\u53c2\u8003\u671f\u5224\u8bfb",
       "ageBasis": "release_date"
     },
     "debt_total": {
@@ -847,6 +1045,8 @@
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
+      "sampleSize": 20,
+      "minSample": 8,
       "note": "FRED \u6ede\u540e, \u7528 Treasury Fiscal Data \u5b63\u672b\u503c\u8865\u9f50; \u9010\u70b9\u6838\u5bf9\u4e0e GFDEBTN \u543b\u5408"
     },
     "default_rate": {
@@ -857,7 +1057,9 @@
       "value": 1.81,
       "fallback": false,
       "frequency": "quarterly",
-      "slaDays": 250
+      "slaDays": 250,
+      "sampleSize": 16,
+      "minSample": 8
     },
     "sofr": {
       "status": "OK",
@@ -867,7 +1069,9 @@
       "value": 3.93,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 500,
+      "minSample": 30
     },
     "tga": {
       "status": "OK",
@@ -877,7 +1081,9 @@
       "value": 888.126,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 286,
+      "minSample": 30
     },
     "spx_yahoo": {
       "status": "OK",
@@ -887,7 +1093,9 @@
       "value": 7297.06982421875,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "ndx": {
       "status": "OK",
@@ -897,7 +1105,9 @@
       "value": 26895.390625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "rut": {
       "status": "OK",
@@ -907,7 +1117,9 @@
       "value": 2772.909912109375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "dji_yahoo": {
       "status": "OK",
@@ -917,7 +1129,9 @@
       "value": 50760.7890625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sox": {
       "status": "OK",
@@ -927,117 +1141,142 @@
       "value": 9362.48046875,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "gold": {
       "status": "OK",
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3792.10009765625,
+      "value": 3819.699951171875,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "silver": {
       "status": "OK",
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 45.939998626708984,
+      "value": 46.349998474121094,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "natgas": {
       "status": "OK",
       "source": "Yahoo:NG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3.496000051498413,
+      "value": 3.502000093460083,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "copper": {
       "status": "OK",
       "source": "Yahoo:HG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 5.598999977111816,
+      "value": 5.61899995803833,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "dxy": {
       "status": "OK",
       "source": "Yahoo:DX-Y.NYB",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 104.9280014038086,
+      "value": 104.7959976196289,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "wti_rt": {
       "status": "OK",
       "source": "Yahoo:CL=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 84.44999694824219,
+      "value": 84.62000274658203,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "brent_rt": {
       "status": "OK",
       "source": "Yahoo:BZ=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 92.94999694824219,
+      "value": 93.05999755859375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "eurusd": {
       "status": "OK",
       "source": "Yahoo:EURUSD=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 1.0840108394622803,
+      "value": 1.0851871967315674,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 516,
+      "minSample": 30
     },
     "gbpusd": {
       "status": "OK",
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 1.3001872301101685,
+      "value": 1.3012869358062744,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 516,
+      "minSample": 30
     },
     "usdjpy": {
       "status": "OK",
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 160.6300048828125,
+      "value": 160.593994140625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 516,
+      "minSample": 30
     },
     "usdcnh": {
-      "status": "OK",
+      "status": "INSUFFICIENT",
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 6.665900230407715,
+      "value": 6.664720058441162,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1,
+      "minSample": 30,
+      "note": "\u4ec5 1 \u4e2a\u89c2\u6d4b\u70b9\uff0c\u4e0d\u8db3 30 \u70b9\u4e0b\u9650\uff0c\u65e0\u6cd5\u505a\u5206\u4f4d/\u8d8b\u52bf\u5224\u65ad\uff1b\u5c5e\u53d1\u5e03\u8282\u594f\u6216\u53d6\u6570\u7a97\u53e3\u7684\u56fa\u6709\u5c5e\u6027\uff0c\u975e\u6293\u53d6\u5931\u8d25\u3002"
     },
     "tlt": {
       "status": "OK",
@@ -1047,7 +1286,9 @@
       "value": 80.51000213623047,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "ief": {
       "status": "OK",
@@ -1057,7 +1298,9 @@
       "value": 90.87999725341797,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "lqd": {
       "status": "OK",
@@ -1067,7 +1310,9 @@
       "value": 103.23999786376953,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "hyg": {
       "status": "OK",
@@ -1077,7 +1322,9 @@
       "value": 76.3499984741211,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "spy": {
       "status": "OK",
@@ -1087,7 +1334,9 @@
       "value": 728.0800170898438,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "qqq": {
       "status": "OK",
@@ -1097,7 +1346,9 @@
       "value": 654.4099731445312,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vvix": {
       "status": "OK",
@@ -1107,7 +1358,9 @@
       "value": 101.44000244140625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "move": {
       "status": "OK",
@@ -1117,7 +1370,9 @@
       "value": 90.43000030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 497,
+      "minSample": 30
     },
     "skew": {
       "status": "OK",
@@ -1127,7 +1382,9 @@
       "value": 152.22999572753906,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vix3m": {
       "status": "OK",
@@ -1137,7 +1394,9 @@
       "value": 22.540000915527344,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vix9d": {
       "status": "OK",
@@ -1147,7 +1406,9 @@
       "value": 22.549999237060547,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vix": {
       "status": "OK",
@@ -1157,7 +1418,9 @@
       "value": 21.670000076293945,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 502,
+      "minSample": 30
     },
     "ovx": {
       "status": "OK",
@@ -1167,7 +1430,9 @@
       "value": 41.45000076293945,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "gvz": {
       "status": "OK",
@@ -1177,7 +1442,9 @@
       "value": 30.260000228881836,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "tyx": {
       "status": "OK",
@@ -1187,7 +1454,9 @@
       "value": 5.377999782562256,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 1027,
+      "minSample": 30
     },
     "sc_xlk": {
       "status": "OK",
@@ -1197,7 +1466,9 @@
       "value": 160.80999755859375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlf": {
       "status": "OK",
@@ -1207,7 +1478,9 @@
       "value": 56.45000076293945,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xle": {
       "status": "OK",
@@ -1217,7 +1490,9 @@
       "value": 62.90999984741211,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlv": {
       "status": "OK",
@@ -1227,7 +1502,9 @@
       "value": 185.3800048828125,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xli": {
       "status": "OK",
@@ -1237,7 +1514,9 @@
       "value": 170.64999389648438,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xly": {
       "status": "OK",
@@ -1247,7 +1526,9 @@
       "value": 119.94999694824219,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlp": {
       "status": "OK",
@@ -1257,7 +1538,9 @@
       "value": 92.62000274658203,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlu": {
       "status": "OK",
@@ -1267,7 +1550,9 @@
       "value": 44.40999984741211,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlb": {
       "status": "OK",
@@ -1277,7 +1562,9 @@
       "value": 52.59000015258789,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlre": {
       "status": "OK",
@@ -1287,7 +1574,9 @@
       "value": 44.36000061035156,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xlc": {
       "status": "OK",
@@ -1297,7 +1586,9 @@
       "value": 108.02999877929688,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_smh": {
       "status": "OK",
@@ -1307,7 +1598,9 @@
       "value": 440.7900085449219,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_ita": {
       "status": "OK",
@@ -1317,7 +1610,9 @@
       "value": 73.16999816894531,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_xbi": {
       "status": "OK",
@@ -1327,7 +1622,9 @@
       "value": 164.49000549316406,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_arkk": {
       "status": "OK",
@@ -1337,7 +1634,9 @@
       "value": 71.98999786376953,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_efa": {
       "status": "OK",
@@ -1347,7 +1646,9 @@
       "value": 101.55999755859375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_eem": {
       "status": "OK",
@@ -1357,7 +1658,9 @@
       "value": 59.130001068115234,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_vgk": {
       "status": "OK",
@@ -1367,7 +1670,9 @@
       "value": 86.25,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_ewj": {
       "status": "OK",
@@ -1377,7 +1682,9 @@
       "value": 90.76000213623047,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_fxi": {
       "status": "OK",
@@ -1387,7 +1694,9 @@
       "value": 31.059999465942383,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_shy": {
       "status": "OK",
@@ -1397,7 +1706,9 @@
       "value": 81.23999786376953,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_tip": {
       "status": "OK",
@@ -1407,7 +1718,9 @@
       "value": 104.20999908447266,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_bnd": {
       "status": "OK",
@@ -1417,7 +1730,9 @@
       "value": 70.91000366210938,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_mub": {
       "status": "OK",
@@ -1427,7 +1742,9 @@
       "value": 103.55000305175781,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_gld": {
       "status": "OK",
@@ -1437,7 +1754,9 @@
       "value": 346.9100036621094,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_slv": {
       "status": "OK",
@@ -1447,7 +1766,9 @@
       "value": 41.720001220703125,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_uso": {
       "status": "OK",
@@ -1457,7 +1778,9 @@
       "value": 138.5800018310547,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_dbc": {
       "status": "OK",
@@ -1467,7 +1790,9 @@
       "value": 29.760000228881836,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_dba": {
       "status": "OK",
@@ -1477,7 +1802,9 @@
       "value": 26.479999542236328,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_cper": {
       "status": "OK",
@@ -1487,7 +1814,9 @@
       "value": 33.54999923706055,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_uup": {
       "status": "OK",
@@ -1497,7 +1826,9 @@
       "value": 30.010000228881836,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_fxe": {
       "status": "OK",
@@ -1507,7 +1838,9 @@
       "value": 99.93000030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_fxy": {
       "status": "OK",
@@ -1517,7 +1850,9 @@
       "value": 57.060001373291016,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_ibit": {
       "status": "OK",
@@ -1527,7 +1862,9 @@
       "value": 27.549999237060547,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "sc_etha": {
       "status": "OK",
@@ -1537,7 +1874,9 @@
       "value": 34.709999084472656,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "msft": {
       "status": "OK",
@@ -1547,7 +1886,9 @@
       "value": 450.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "crm": {
       "status": "OK",
@@ -1557,7 +1898,9 @@
       "value": 180.22999572753906,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "now": {
       "status": "OK",
@@ -1567,7 +1910,9 @@
       "value": 84.45999908447266,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "pltr": {
       "status": "OK",
@@ -1577,7 +1922,9 @@
       "value": 177.9199981689453,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "adbe": {
       "status": "OK",
@@ -1587,7 +1934,9 @@
       "value": 218.60000610351562,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "snow": {
       "status": "OK",
@@ -1597,7 +1946,9 @@
       "value": 293.19000244140625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "googl": {
       "status": "OK",
@@ -1607,7 +1958,9 @@
       "value": 285.3900146484375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "meta": {
       "status": "OK",
@@ -1617,7 +1970,9 @@
       "value": 625.7000122070312,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "amzn": {
       "status": "OK",
@@ -1627,7 +1982,9 @@
       "value": 254.52000427246094,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "orcl": {
       "status": "OK",
@@ -1637,7 +1994,9 @@
       "value": 97.5199966430664,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "crwv": {
       "status": "OK",
@@ -1647,7 +2006,9 @@
       "value": 47.939998626708984,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 425,
+      "minSample": 30
     },
     "anet": {
       "status": "OK",
@@ -1657,7 +2018,9 @@
       "value": 196.0500030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vrt": {
       "status": "OK",
@@ -1667,7 +2030,9 @@
       "value": 191.5399932861328,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "dell": {
       "status": "OK",
@@ -1677,7 +2042,9 @@
       "value": 355.1700134277344,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "nvda": {
       "status": "OK",
@@ -1687,7 +2054,9 @@
       "value": 138.80999755859375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "amd": {
       "status": "OK",
@@ -1697,7 +2066,9 @@
       "value": 451.1400146484375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "avgo": {
       "status": "OK",
@@ -1707,7 +2078,9 @@
       "value": 317.17999267578125,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "tsm": {
       "status": "OK",
@@ -1717,7 +2090,9 @@
       "value": 358.4100036621094,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "arm": {
       "status": "OK",
@@ -1727,7 +2102,9 @@
       "value": 161.38999938964844,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "mrvl": {
       "status": "OK",
@@ -1737,7 +2114,9 @@
       "value": 151.91000366210938,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "amat": {
       "status": "OK",
@@ -1747,7 +2126,9 @@
       "value": 321.6000061035156,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "asml": {
       "status": "OK",
@@ -1757,7 +2138,9 @@
       "value": 1323.3499755859375,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "mu": {
       "status": "OK",
@@ -1767,7 +2150,9 @@
       "value": 727.0800170898438,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "cohr": {
       "status": "OK",
@@ -1777,7 +2162,9 @@
       "value": 244.3000030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "lite": {
       "status": "OK",
@@ -1787,7 +2174,9 @@
       "value": 577.8699951171875,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "ceg": {
       "status": "OK",
@@ -1797,7 +2186,9 @@
       "value": 248.0500030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "vst": {
       "status": "OK",
@@ -1807,7 +2198,9 @@
       "value": 129.0500030517578,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "nee": {
       "status": "OK",
@@ -1817,7 +2210,9 @@
       "value": 87.44000244140625,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "gev": {
       "status": "OK",
@@ -1827,7 +2222,9 @@
       "value": 785.1699829101562,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "tln": {
       "status": "OK",
@@ -1837,7 +2234,9 @@
       "value": 380.7799987792969,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "ccj": {
       "status": "OK",
@@ -1847,7 +2246,9 @@
       "value": 66.05000305175781,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "oklo": {
       "status": "OK",
@@ -1857,7 +2258,9 @@
       "value": 19.760000228881836,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "etn": {
       "status": "OK",
@@ -1867,7 +2270,9 @@
       "value": 342.7799987792969,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 501,
+      "minSample": 30
     },
     "zhongji": {
       "status": "OK",
@@ -1877,7 +2282,9 @@
       "value": 409.6000061035156,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "xys": {
       "status": "OK",
@@ -1887,7 +2294,9 @@
       "value": 180.6300048828125,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "fii": {
       "status": "OK",
@@ -1897,7 +2306,9 @@
       "value": 38.279998779296875,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "inspur": {
       "status": "OK",
@@ -1907,7 +2318,9 @@
       "value": 47.79999923706055,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "huadian": {
       "status": "OK",
@@ -1917,7 +2330,9 @@
       "value": 77.9800033569336,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "iflytek": {
       "status": "OK",
@@ -1927,7 +2342,9 @@
       "value": 36.040000915527344,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "cambricon": {
       "status": "OK",
@@ -1937,7 +2354,9 @@
       "value": 1005.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "hygon": {
       "status": "OK",
@@ -1947,7 +2366,9 @@
       "value": 193.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "ssamsung": {
       "status": "OK",
@@ -1957,7 +2378,9 @@
       "value": 185500.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "skhynix": {
       "status": "OK",
@@ -1967,7 +2390,9 @@
       "value": 1234000.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "hansmi": {
       "status": "OK",
@@ -1977,7 +2402,9 @@
       "value": 167500.0,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 484,
+      "minSample": 30
     },
     "mfg_pmi": {
       "status": "OK",
@@ -1987,7 +2414,9 @@
       "value": 53.8,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 21,
+      "minSample": 12
     },
     "svc_pmi": {
       "status": "OK",
@@ -1997,7 +2426,9 @@
       "value": 53.8,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 21,
+      "minSample": 12
     },
     "empire": {
       "status": "OK",
@@ -2007,7 +2438,9 @@
       "value": 7.8,
       "fallback": false,
       "frequency": "monthly",
-      "slaDays": 78
+      "slaDays": 78,
+      "sampleSize": 21,
+      "minSample": 12
     },
     "eth_btc_ratio": {
       "status": "OK",
@@ -2017,7 +2450,9 @@
       "value": 0.030955,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 380,
+      "minSample": 30
     },
     "netliq": {
       "status": "OK",
@@ -2027,7 +2462,9 @@
       "value": 5848.707,
       "fallback": false,
       "frequency": "daily",
-      "slaDays": 7
+      "slaDays": 7,
+      "sampleSize": 258,
+      "minSample": 30
     },
     "rrp_api": {
       "status": "RETIRED",
