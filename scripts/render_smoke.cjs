@@ -311,9 +311,9 @@ for (const sec of SECTIONS) {
   }
 }
 
-/* signal 板块五个子标签全覆盖: 默认只渲染「推导」，状态/尺度/关系/体检需显式切换后扫描,
+/* signal 板块六个子标签全覆盖: 默认只渲染「推导」，状态/尺度/关系/体检/数据需显式切换后扫描,
  * 否则新增子标签内容会成为脏数据扫描盲区 (同 2026-09-24 AI 板块两段式渲染的教训)。 */
-for (const tab of ['state', 'scale', 'relation', 'audit', 'thesis']) {
+for (const tab of ['state', 'scale', 'relation', 'audit', 'data', 'thesis']) {
   Object.keys(idRegistry).forEach(k => { idRegistry[k]._innerHTML = ''; });
   try {
     sandbox._renderSignalTab(tab);
@@ -424,6 +424,26 @@ if (!svOK) failures++;
 const reproReal = repro && repro.value !== null && /归因可复现/.test(repro.detail || '');
 results.push(['复现率双算落地(不再是无数据)',
   reproReal ? 'OK: ' + repro.value + '% / ' + repro.detail : 'INFO: 仍无双算数据']);
+
+/* 数据健康守卫: 计数自洽 + 问题清单无脏值 + 年度序列按发布日口径标注。
+ * 频率分级 SLA 是数据新鲜度判据, 不得被当成信号有效性结论。 */
+const dh = D.dataHealth || {};
+const dhS = dh.summary || {};
+const dhIssues = dh.issues || [];
+const dhSumOK = Number.isFinite(dhS.total)
+  && dhS.total === (dhS.ok || 0) + (dhS.stale || 0) + (dhS.noData || 0) + (dhS.retired || 0)
+  && dh.byFrequency && typeof dh.byFrequency === 'object' && !Array.isArray(dh.byFrequency)
+  && dhIssues.every(r => r && r.key && !(String(r.age).includes('NaN')) && !(String(r.slaDays).includes('NaN')));
+results.push(['数据健康计数自洽且无脏值',
+  dhSumOK ? 'OK: ' + dhS.total + ' 条 / 需关注 ' + dhIssues.length
+          : 'FAIL: dataHealth 计数或字段异常']);
+if (!dhSumOK) failures++;
+const dhSpecial = (dh.specialNotes || []).find(x => x && x.key === 'deficit_gdp');
+const dhAnnualOK = !dhSpecial || (dhSpecial.releasedAt && dhSpecial.nextRelease);
+results.push(['年度财政序列按发布日口径标注',
+  dhAnnualOK ? 'OK: ' + (dhSpecial ? dhSpecial.releasedAt + ' → ' + dhSpecial.nextRelease : '无需标注')
+             : 'FAIL: 年度序列缺发布日/下次发布']);
+if (!dhAnnualOK) failures++;
 
 /* 事实型耦合守卫: 血缘/状态一致/条件触发三种边一律 direction=null 且不可进结论;
  * 血缘消费方不得混入 meta/globalRegime; 条件判定不得把需人工判读的行标成 true/false。 */

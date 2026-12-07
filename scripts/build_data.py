@@ -894,16 +894,100 @@ MONTHLY = {'unrate', 'payems', 'cpi', 'core_cpi', 'cpi_nsa', 'core_cpi_nsa', 'co
            'jolts', 'quits_rate', 'wage_yoy', 'participation', 'cont_claims',
            'sahm_real', 'recession_prob', 'stlfsi', 'indpro',
            'mich_infl', 'mortgage30', 'housing_starts', 'case_shiller', 'permits',
-           'mfg_pmi', 'svc_pmi', 'supercore', 'philly',}
+           'mfg_pmi', 'svc_pmi', 'supercore', 'philly',
+           # 补充: FEDFUNDS 月度末发布, Empire State 月度调查, 此前漏归类被按日度误判
+           'ffr_eff', 'empire'}
 # 周度序列: WEI(实时周度经济指数) 每周六更新, 用更宽阈值避免误报"过期"
-WEEKLY = {'wei', 'gdpnow'}
+WEEKLY = {'wei', 'gdpnow', 'nfci', 'claims', 'dxy_broad'}
 # 慢发布序列: PCE 系列通常滞后 ~45-60 天发布, 用更宽阈值避免误报"过期"
-SLOW_RELEASE = {'core_pce', 'pce', 'pce_real'}
+SLOW_RELEASE = {'core_pce', 'pce', 'pce_real',
+                'case_shiller'}  # Case-Shiller 房价滞后 ~2-3 月发布 (9月数据 12月初才出)
+
+# ============ 新鲜度 SLA (按频率分级) ============
+# FRED fredgraph.csv 只提供 observation_date(数据参考期), 不提供 release date。
+# 月度序列的参考期是月初, 实际发布滞后约 30-45 天; 季度参考期是季初, 发布滞后约 90-120 天。
+# 因此 age 一律按"参考期"计算, SLA 阈值 = 发布滞后 + 一个发布间隔 + 少量缓冲,
+# 否则每一条正常月度序列都会被误报为"过期"(2026-12 实测 23 条 67 天月度序列假警报)。
+ANNUAL = {'deficit_gdp'}   # 财政年度序列, 次年秋季才发布
+FREQ_SLA = {
+    'annual':       {'max_age': 560, 'label': '年度',       'release_lag': 300},
+    'quarterly':    {'max_age': 250, 'label': '季度',       'release_lag': 120},
+    'slow_monthly': {'max_age': 110, 'label': '慢发布月度', 'release_lag': 75},
+    'monthly':      {'max_age': 78,  'label': '月度',       'release_lag': 45},
+    'weekly':       {'max_age': 14,  'label': '周度',       'release_lag': 4},
+    'daily':        {'max_age': 7,   'label': '日度',       'release_lag': 3},
+}
+def freq_of(key):
+    if key in ANNUAL: return 'annual'
+    if key in QUARTERLY: return 'quarterly'
+    if key in SLOW_RELEASE: return 'slow_monthly'
+    if key in MONTHLY: return 'monthly'
+    if key in WEEKLY: return 'weekly'
+    return 'daily'
+
+# 核心分位数/regime 序列: 需要 ~1000 个交易日 (约 4 年) 支撑 252 日滚动分位与 1000 点历史中位数。
+# 此前所有日频统一 380 天 (≈252 交易日), 只能勉强覆盖一个 252 窗口, 无法做跨周期分位。
+# 仅对以下被 gen_datajs 做 hist_pct_rank / _ts_pctl / 跨周期比较的序列拉长, 其余保持 380 天以控制 raw_series 体积。
+LONG_HISTORY = {
+    'dgs10', 'dgs2', 'dgs30', 'tips10', 't5y5y', 'bei10', 'real',
+    'sofr', 'nfci', 'dxy_broad', 'dxy', 'resbal',
+    'spx', 'ndx_comp', 'dji', 'vix', 'vvix', 'move', 'skew',
+    'hyg', 'lqd', 'credit', 'hy', 'ig', 'aaa', 'bbb',
+}
 for fid, key in FRED_IDS.items():
-    days = 1500 if key in QUARTERLY else (760 if key in MONTHLY else 380)
+    days = 1500 if key in QUARTERLY else (760 if key in MONTHLY
+            else (1500 if key in LONG_HISTORY else 380))
     S[key] = fred(fid, days=days)
     d, v = last(S[key])
     print(f'  FRED {fid:14s} → {len(S[key]):4d} pts, latest {d} = {v}')
+
+# ---------- 财政序列时效修复 ----------
+# GFDEBTN (debt_total) 在 FRED 常滞后 1-2 季; Treasury Fiscal Data 的 debt_to_penny 为日度且次日更新。
+# 实测季末值与 GFDEBTN 逐点吻合 (2026-03-31: 39,065,421 $M 两边一致), 故用 Treasury 季末值补齐。
+def fetch_debt_total_treasury(days=1500):
+    """取 debt_to_penny 的日度总额, 按日历季末重采样为 $M (百万美元) 季度序列。
+    口径经核对与 FRED GFDEBTN 完全一致; 失败返回 [] 不阻塞。"""
+    import datetime as _dt
+    start = (_dt.datetime.now() - _dt.timedelta(days=days)).strftime('%Y-%m-%d')
+    url = ('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny'
+           f'?filter=record_date:gte:{start}&sort=-record_date&page[size]=1000'
+           '&fields=record_date,tot_pub_debt_out_amt')
+    try:
+        data = json.loads(http_get(url, timeout=30))
+        rows = data.get('data', [])
+    except Exception as e:
+        print(f'  [debt_to_penny] FAIL {e}')
+        return []
+    qend = {}
+    for x in rows:  # 已按 record_date 降序, 每个季度首个即季末交易日
+        try:
+            d = _dt.date.fromisoformat(x['record_date'])
+            v = float(x['tot_pub_debt_out_amt']) / 1e6  # $ → $M
+        except Exception:
+            continue
+        q = (d.year, (d.month - 1) // 3)
+        if q not in qend:
+            qend[q] = (x['record_date'], round(v, 3))
+    out = sorted(qend.values())
+    print(f'  [debt_to_penny] {len(out)} 季末点, 最新 {out[-1] if out else None}')
+    return out
+
+_treasury_debt = fetch_debt_total_treasury()
+if _treasury_debt:
+    _fred_debt = dict(S.get('debt_total', []))
+    merged = dict(_treasury_debt)
+    for d, v in _fred_debt.items():
+        merged.setdefault(d, v)  # FRED 历史打底, Treasury 覆盖相同日期(口径一致)
+    S['debt_total'] = sorted(merged.items())
+    print(f'  [debt_total] Treasury 补齐 → {len(S["debt_total"])} pts, latest {last(S["debt_total"])}')
+
+# FYFSGDA188S 是年度序列, FRED 用"财年起点"作参考期(如 2025-01-01 代表 FY2025),
+# 实际发布在次年 10 月(2026-10-28 发布 FY2025), 下一发布 2026-12-23。
+# 因此 age 按参考期算会虚增到 ~700 天, 属于口径误判而非抓取失败。此处登记发布元数据,
+# 供 health / 前端展示"年频, 已发布"而非"过期"。值仍以 FRED 官方为准, 不手填。
+_FYFSGDA_META = {'referenceDate': '2025-01-01', 'referenceLabel': 'FY2025',
+                 'releasedAt': '2026-10-28', 'nextRelease': '2026-12-23',
+                 'note': '年度序列: FRED 参考期为财年起点, 实际发布在次年10月; age 按发布日而非参考期判读'}
 
 # PMI (FRED 已下架 ISM; 改用 S&P Global 美国 PMI, 经 Trading Economics)
 print('  -- PMI (S&P Global via Trading Economics) --')
@@ -1116,23 +1200,31 @@ def reg(key, series, is_pct=False, unit='', digits=2):
         _age = (datetime.now() - datetime.strptime(d, '%Y-%m-%d')).days
     except Exception:
         _age = 0
-    # 时效性阈值: 季度(250d) > 慢发布月度(60d) > 普通月度(40d) > 日度(5d)
-    _max_age = 250 if key in QUARTERLY else (60 if key in SLOW_RELEASE else (40 if key in MONTHLY else (12 if key in WEEKLY else 5)))
+    # 时效性阈值: 按频率分级, 阈值已含"参考期→发布日"的自然滞后 (见 FREQ_SLA)
+    _freq = freq_of(key)
+    _sla = FREQ_SLA[_freq]
+    _max_age = _sla['max_age']
     _stale = _age > _max_age
     R[key] = {
         'date': d, 'value': v, 'pct': percentile(series),
         'tf': tf(series, is_pct), 'series30': [round(v, 4) for _, v in series[-30:]],
         'series90': [round(v, 4) for _, v in series[-90:]],
-        'unit': unit, 'digits': digits, 'stale': _stale, 'age': _age
+        'unit': unit, 'digits': digits, 'stale': _stale, 'age': _age,
+        'frequency': _freq, 'slaDays': _max_age,
     }
     if _stale:
-        print(f'  [过期警告] {key} 最新 {d} 距今 {_age} 天 (> {_max_age}), 可能抓取失败+缓存回补')
+        print(f'  [过期警告] {key} [{_sla["label"]}] 最新 {d} 距今 {_age} 天 (> {_max_age}), 可能抓取失败+缓存回补')
 
 print('\n-- 计算变化与分位 --')
 # FRED 中的资产价格序列用百分比变化(与 Yahoo 资产口径一致), 利率/余额类仍用点位/绝对差
 FRED_PCT_ASSETS = {'spx', 'ndx_comp', 'dji', 'wti', 'brent', 'dxy_broad', 'btc', 'eth'}
 for k in FRED_IDS.values(): reg(k, S[k], is_pct=(k in FRED_PCT_ASSETS))
-for k in ['sofr', 'rrp_api', 'srf', 'tga']: reg(k, S[k])
+for k in ['sofr', 'tga']: reg(k, S[k])
+# rrp_api / srf 为已退役的 NY Fed 旧 API 抓取尝试 (动态页已不可抓, 长期 0 点);
+# 实际 RRP 余额由 FRED RRPONTSYD (key='rrp') 提供, SRF 仅作叙事信号不依赖序列值。
+# 保留 S 键以兼容 rrp_api→rrp 的回退分支, 但不进 reg/health 的 NO_DATA 告警。
+_RETIRED_SERIES = {'rrp_api': 'NY Fed RRP 旧API(动态页停抓) → 实际用 FRED RRPONTSYD(rrp)',
+                   'srf': 'NY Fed SRF 旧API(动态页停抓) → 仅叙事信号, 不依赖序列值'}
 # 波动率指数用点位差(pt)而非百分比, 与 FRED 的 VIX 口径一致
 YH_LEVEL = {'vvix', 'move', 'skew', 'vix9d', 'vix3m', 'vix', 'ovx', 'gvz', 'tyx'}
 for k in YH_IDS.values(): reg(k, S[k], is_pct=(k not in YH_LEVEL))
@@ -1228,18 +1320,47 @@ def _age_of(d):
     except Exception: return 0
 
 for k, r in R.items():
+    _freq = freq_of(k)
     if r is None:
-        HEALTH[k] = {'status': 'NO_DATA', 'source': _src_of(k)}
+        HEALTH[k] = {'status': 'NO_DATA', 'source': _src_of(k),
+                     'frequency': _freq, 'slaDays': FREQ_SLA[_freq]['max_age']}
         continue
     HEALTH[k] = {'status': 'STALE' if r.get('stale') else 'OK', 'source': _src_of(k),
                  'last_date': r['date'], 'age': r.get('age'), 'value': r.get('value'),
-                 'fallback': r.get('fallback', False)}
+                 'fallback': r.get('fallback', False),
+                 'frequency': r.get('frequency', _freq), 'slaDays': r.get('slaDays', FREQ_SLA[_freq]['max_age'])}
+
+# 已退役序列: 显式登记, 不计入 NO_DATA 告警 (前端健康面板展示为"已退役")
+if '_RETIRED_SERIES' in globals():
+    for _k, _why in _RETIRED_SERIES.items():
+        HEALTH[_k] = {'status': 'RETIRED', 'source': _why, 'note': _why}
+
+# debt_total: Treasury 季末值补齐后, 标注为双源 (口径经核对与 FRED GFDEBTN 一致)
+if _treasury_debt and 'debt_total' in HEALTH:
+    HEALTH['debt_total']['source'] = 'Treasury:debt_to_penny→季末 + FRED:GFDEBTN (口径一致)'
+    HEALTH['debt_total']['note'] = 'FRED 滞后, 用 Treasury Fiscal Data 季末值补齐; 逐点核对与 GFDEBTN 吻合'
 
 # FRED 打底 + Yahoo 覆盖末点的股指: 来源标注改为双源, 避免 data_health 仍显示 FRED 滞后口径
 for _k, _s in (_MERGED_SRC or {}).items():
     if HEALTH.get(_k):
         HEALTH[_k]['source'] = _s
         HEALTH[_k]['merged'] = True
+
+# 年度财政序列: age 按"发布日"重算, 而非财年起点参考期 (FYFSGDA188S 参考期 2025-01-01 实际 2026-10-28 发布)
+if R.get('deficit_gdp') and '_FYFSGDA_META' in globals():
+    _rel = _FYFSGDA_META['releasedAt']
+    _rel_age = (datetime.now() - datetime.strptime(_rel, '%Y-%m-%d')).days
+    R['deficit_gdp'].update({'age': _rel_age, 'stale': False,
+                             'referenceDate': _FYFSGDA_META['referenceDate']})
+    HEALTH['deficit_gdp'].update({
+        'age': _rel_age, 'status': 'OK',
+        'referenceDate': _FYFSGDA_META['referenceDate'],
+        'referenceLabel': _FYFSGDA_META['referenceLabel'],
+        'releasedAt': _rel, 'nextRelease': _FYFSGDA_META['nextRelease'],
+        'note': _FYFSGDA_META['note'],
+        'ageBasis': 'release_date',  # 区别于其他序列的 reference_date 口径
+    })
+    print(f'  [deficit_gdp] 年度序列按发布日 {_rel} 判读 (age {_rel_age}d), 参考期 {_FYFSGDA_META["referenceLabel"]}, 下次发布 {_FYFSGDA_META["nextRelease"]}')
 
 # IORB 反推的目标区间: 修正来源标注, 便于审计该数值是"官方直出"还是"推导"
 if _FFR_DERIVED:
@@ -1285,8 +1406,9 @@ if AUCT:
 with open(SCRIPT_DIR / 'data_health.json', 'w') as f:
     json.dump({'generated_at': datetime.now().strftime('%Y-%m-%d %H:%M'),
                'series': HEALTH}, f, indent=2, default=str)
+_retired = [k for k, v in HEALTH.items() if v['status'] == 'RETIRED']
 _stale = [k for k, v in HEALTH.items() if v['status'] == 'STALE' or v['status'] == 'NO_DATA']
-print(f'[数据源自检] 共 {len(HEALTH)} 个序列, 健康 {len(HEALTH)-len(_stale)}, 需关注 {len(_stale)}')
+print(f'[数据源自检] 共 {len(HEALTH)} 个序列 (退役 {len(_retired)}), 健康 {len(HEALTH)-len(_stale)-len(_retired)}, 需关注 {len(_stale)}')
 if _stale:
     print(f'[数据源自检] 需关注: {", ".join(_stale)}')
 

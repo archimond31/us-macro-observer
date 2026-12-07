@@ -3322,7 +3322,7 @@ function renderMacroSignal(c) {
   c.innerHTML = h;
 }
 
-// ===== 矛盾信号板块外壳：推导 / 状态 / 尺度 / 关系 / 体检 五个子标签 =====
+// ===== 矛盾信号板块外壳：推导 / 状态 / 尺度 / 关系 / 体检 / 数据 六个子标签 =====
 // 复用 AI 板块的 ai-subnav 样式，不新增 nav 入口。默认「推导」沿用原 renderMacroSignal。
 function renderSignalFramework(c) {
   const tabs = [
@@ -3330,7 +3330,8 @@ function renderSignalFramework(c) {
     ['state', '状态', '统一状态向量 S_t · 一屏指纹'],
     ['scale', '尺度', '跨尺度分歧检测'],
     ['relation', '关系', '层间耦合台账'],
-    ['audit', '体检', '框架一致性']
+    ['audit', '体检', '框架一致性'],
+    ['data', '数据', '数据时效与覆盖自检']
   ];
   let h = '<div class="ai-subnav" id="signalSubnav">';
   tabs.forEach(function (t, i) {
@@ -3348,6 +3349,7 @@ function _renderSignalTab(tab) {
   else if (tab === 'scale') body.innerHTML = _renderScaleTab();
   else if (tab === 'relation') body.innerHTML = _renderRelationTab();
   else if (tab === 'audit') body.innerHTML = _renderAuditTab();
+  else if (tab === 'data') body.innerHTML = _renderDataHealthTab();
   else body.innerHTML = _thesisTabHtml();
   document.querySelectorAll('#signalSubnav .ai-subnav-btn').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-signal-tab') === tab);
@@ -3610,6 +3612,91 @@ function _renderAuditTab() {
       + '同标签 ' + E(rm.sameSignalPairs) + ' 对 / 总 ' + E(rm.totalPairs) + ' 对 · ' + E(rm.note) + '</div>';
   }
   h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:10px;">截至 ' + E(d.asOf) + ' · 体检指标不构成投资建议。</div>';
+  return h;
+}
+
+// ===== 数据 tab：数据时效与覆盖自检 =====
+function _renderDataHealthTab() {
+  const d = DATA.dataHealth || {};
+  const E = function (v) { return String(v === null || v === undefined || v === '' ? '—' : v).replace(/"/g, '&quot;'); };
+  const s = d.summary || {};
+  const issues = d.issues || [];
+  const retired = d.retiredSeries || [];
+  const special = d.specialNotes || [];
+  let h = '<div class="card"><div class="card-head"><h2>数据时效与覆盖 · 自检</h2></div><div class="card-body">';
+  h += '<div style="font-size:12px;color:var(--text-secondary);line-height:1.7;margin-bottom:14px;">' + E(d.purpose) + '</div>';
+  // 摘要卡
+  h += '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">';
+  const cards = [
+    ['序列总数', s.total, 'var(--text-primary)'],
+    ['正常', s.ok, '#0f6e56'],
+    ['需关注', s.stale, '#b45309'],
+    ['无数据', s.noData, '#a32d2d'],
+    ['已退役', s.retired, '#6b7280']
+  ];
+  cards.forEach(function (c) {
+    h += '<div style="flex:1;min-width:96px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;">'
+      + '<div style="font-size:11px;color:var(--text-secondary);">' + c[0] + '</div>'
+      + '<div style="font-size:20px;font-weight:600;color:' + c[2] + ';">' + E(c[1]) + '</div></div>';
+  });
+  h += '</div>';
+  // 频率分布
+  const bf = d.byFrequency || {};
+  const fk = Object.keys(bf);
+  if (fk.length) {
+    h += '<div style="font-size:12px;font-weight:600;margin:10px 0 6px;">按频率</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">';
+    fk.forEach(function (f) {
+      const x = bf[f];
+      h += '<span style="font-size:11px;padding:4px 9px;border-radius:9px;background:var(--bg-hover);color:var(--text-secondary);">'
+        + E(x.label) + ' ' + E(x.total) + (x.stale ? ' · 需关注 ' + E(x.stale) : '') + '</span>';
+    });
+    h += '</div>';
+  }
+  // 需关注
+  h += '<div style="font-size:12px;font-weight:600;margin:14px 0 6px;">需关注序列 · ' + E(issues.length) + ' 条</div>';
+  if (issues.length) {
+    h += '<div style="max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px;">'
+      + '<table style="width:100%;font-size:11px;border-collapse:collapse;">'
+      + '<thead><tr style="position:sticky;top:0;background:var(--bg-hover);">'
+      + '<th style="text-align:left;padding:6px 8px;">序列</th><th style="text-align:left;padding:6px 8px;">频率</th>'
+      + '<th style="text-align:left;padding:6px 8px;">最新</th><th style="text-align:left;padding:6px 8px;">age/SLA</th>'
+      + '<th style="text-align:left;padding:6px 8px;">原因</th></tr></thead><tbody>';
+    issues.forEach(function (x) {
+      const ageSla = (x.age === null || x.age === undefined) ? '—' : (E(x.age) + ' / ' + E(x.slaDays) + ' 天');
+      h += '<tr style="border-top:1px solid var(--border);">'
+        + '<td style="padding:5px 8px;font-family:monospace;">' + E(x.key) + '</td>'
+        + '<td style="padding:5px 8px;">' + E(x.frequency) + '</td>'
+        + '<td style="padding:5px 8px;">' + E(x.lastDate) + '</td>'
+        + '<td style="padding:5px 8px;color:#b45309;">' + ageSla + '</td>'
+        + '<td style="padding:5px 8px;color:var(--text-secondary);">' + E(x.reason) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  } else {
+    h += '<div style="font-size:11px;color:#0f6e56;">全部序列在各自频率的 SLA 内。</div>';
+  }
+  // 特别说明 (年度财政序列等)
+  if (special.length) {
+    h += '<div style="font-size:12px;font-weight:600;margin:14px 0 6px;">口径特别说明</div>';
+    special.forEach(function (x) {
+      h += '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:6px;">'
+        + '<span style="font-family:monospace;color:var(--text-primary);">' + E(x.key) + '</span> · '
+        + E(x.note)
+        + (x.releasedAt ? ' · 发布日 ' + E(x.releasedAt) : '')
+        + (x.nextRelease ? ' · 下次 ' + E(x.nextRelease) : '')
+        + (x.referenceLabel ? ' · ' + E(x.referenceLabel) : '') + '</div>';
+    });
+  }
+  // 已退役
+  if (retired.length) {
+    h += '<div style="font-size:12px;font-weight:600;margin:14px 0 6px;">已退役序列 · ' + E(retired.length) + ' 条</div>';
+    retired.forEach(function (x) {
+      h += '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">'
+        + '<span style="font-family:monospace;color:var(--text-primary);">' + E(x.key) + '</span> · ' + E(x.reason) + '</div>';
+    });
+  }
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:12px;">' + E(d.slaRule) + '</div>';
+  h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;">截至 ' + E(d.asOf) + ' · SLA 衡量数据新鲜度, 不代表信号有效性。</div>';
+  h += '</div></div>';
   return h;
 }
 

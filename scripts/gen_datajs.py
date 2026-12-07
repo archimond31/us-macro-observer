@@ -7268,6 +7268,73 @@ print('[gen_datajs] stateVector OK (%d 维, 跨源一致 %d/%d, 尺度冲突 %d)
       % (len(_sv_rows), _sv_agree_n, _sv_agree_total, DATA['stateVector']['scaleConflictCount']),
       file=sys.stderr, flush=True)
 
+# ---------- 数据健康面板 (消费 build_data 生成的 data_health.json) ----------
+# 把数据时效与覆盖显式暴露到前端: 频率分级 SLA、需关注序列的真实原因、已退役序列的替代路径。
+# 不展示 200 条 OK 明细, 只给摘要 + 问题清单, 避免噪声。
+try:
+    H = json.load(open(SCRIPT_DIR / 'data_health.json', encoding='utf-8'))
+    _hseries = H.get('series', {})
+    _freq_labels = {'annual': '年度', 'quarterly': '季度', 'slow_monthly': '慢发布月度',
+                    'monthly': '月度', 'weekly': '周度', 'daily': '日度'}
+    _status_count = {}
+    _by_freq = {}
+    _issues, _retired = [], []
+    for _k, _v in _hseries.items():
+        _st = _v.get('status', '?')
+        _status_count[_st] = _status_count.get(_st, 0) + 1
+        _f = _v.get('frequency', '?')
+        _by_freq.setdefault(_f, {'label': _freq_labels.get(_f, _f), 'total': 0, 'stale': 0})
+        _by_freq[_f]['total'] += 1
+        if _st == 'STALE':
+            _by_freq[_f]['stale'] += 1
+            _issues.append({
+                'key': _k, 'status': _st,
+                'frequency': _freq_labels.get(_f, _f),
+                'age': _v.get('age'), 'slaDays': _v.get('slaDays'),
+                'lastDate': _v.get('last_date'), 'source': _v.get('source'),
+                'reason': _v.get('note') or ('最新数据距今 %s 天, 超过 %s 天 SLA'
+                                             % (_v.get('age'), _v.get('slaDays'))),
+            })
+        elif _st == 'NO_DATA':
+            _issues.append({'key': _k, 'status': _st, 'frequency': _freq_labels.get(_f, _f),
+                            'source': _v.get('source'), 'reason': '无可用数据'})
+        elif _st == 'RETIRED':
+            _retired.append({'key': _k, 'reason': _v.get('note') or _v.get('source')})
+    _special = []
+    for _k in ('deficit_gdp', 'debt_total'):
+        _v = _hseries.get(_k)
+        if _v and (_v.get('note') or _v.get('releasedAt')):
+            _special.append({'key': _k, 'note': _v.get('note', ''),
+                             'source': _v.get('source', ''),
+                             'releasedAt': _v.get('releasedAt'),
+                             'nextRelease': _v.get('nextRelease'),
+                             'referenceLabel': _v.get('referenceLabel')})
+    DATA['dataHealth'] = {
+        'asOf': H.get('generated_at'),
+        'summary': {
+            'total': len(_hseries),
+            'ok': _status_count.get('OK', 0) + len([v for v in _hseries.values() if str(v.get('status', '')).startswith('OK(')]),
+            'stale': _status_count.get('STALE', 0),
+            'noData': _status_count.get('NO_DATA', 0),
+            'retired': len(_retired),
+        },
+        'byFrequency': _by_freq,
+        'issues': _issues,
+        'retiredSeries': _retired,
+        'specialNotes': _special,
+        'slaRule': ('age 按数据参考期计算 (FRED fredgraph.csv 只给 observation_date)。'
+                    '阈值 = 发布滞后 + 一个发布间隔: 日 7 / 周 14 / 月 78 / 慢发布月度 110 / 季 250 / 年 560 天。'
+                    '年度财政序列按发布日判读, 单独标注。'),
+        'purpose': ('数据时效与覆盖的自检披露: 已退役序列注明替代路径, 需关注序列给出真实原因。'
+                    'SLA 是"数据新鲜度"判据, 不代表信号有效性。'),
+    }
+    print('[gen_datajs] dataHealth OK (%d 条: OK=%d STALE=%d NO_DATA=%d RETIRED=%d)'
+          % (len(_hseries), DATA['dataHealth']['summary']['ok'],
+             _status_count.get('STALE', 0), _status_count.get('NO_DATA', 0), len(_retired)),
+          file=sys.stderr, flush=True)
+except Exception as _e:
+    print('[gen_datajs] dataHealth SKIP: %s' % _e, file=sys.stderr, flush=True)
+
 _norm_neg_zero(DATA)
 out = HEADER + 'const DATA = ' + json.dumps(DATA, ensure_ascii=False, indent=2) + ';\n'
 with open(REPO_DIR / 'data.js', 'w', encoding='utf-8', newline='\n') as f:
