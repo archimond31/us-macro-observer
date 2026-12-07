@@ -3300,6 +3300,10 @@ function renderMacroSignal(c) {
   }).join('');
   if (!divAll.length) h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#9ca3af;font-size:13px;">当前无达阈值的分歧证据。</div>';
 
+  // ===== 数据发现的张力池：自动发现与已有板块分歧同屏 =====
+  h += sectionH('张力池 · 自动发现', '不预设变量对 · 每天从序列分位与两两关系现算 · 每条带证伪线');
+  h += tensionPoolHtml(DATA.tensionPool || {});
+
   // ===== 可证伪观察清单 =====
   h += sectionH('可证伪观察清单', '哪些读数会推翻上述推导');
   h += '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:18px;">'
@@ -4186,6 +4190,67 @@ function renderAllocationRadar(c) {
     + '<br><b style="color:#2c2c2a">方法：</b>' + (d.method || '') + '</div></div>';
 
   c.innerHTML = h;
+}
+
+// 统一张力池：自动发现 + 已有板块分歧同屏。无方向字段，只描述不相容。
+function tensionPoolHtml(p) {
+  const E = function (x) {
+    return String(x === undefined || x === null || x === '' ? '—' : x).replace(/"/g, '&quot;');
+  };
+  const N = function (x, dg) {
+    if (x === null || x === undefined || x === '') return '—';
+    const v = Number(x);
+    return isFinite(v) ? v.toFixed(dg === undefined ? 1 : dg) : '—';
+  };
+  if (!p || !p.items || !p.items.length) {
+    return '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;color:#9ca3af;font-size:13px;">当前未发现达到阈值的张力。</div>';
+  }
+  const hue = {
+    corr_break: '#6d28d9', extreme_opposition: '#b45309',
+    cross_source: '#2563eb', scale_conflict: '#0f766e', data_vs_price: '#a32d2d'
+  };
+  const autoKinds = { corr_break: 1, extreme_opposition: 1, data_vs_price: 1 };
+  let h = '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:14px;">';
+  h += '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'
+    + '<div style="font-size:13px;font-weight:600;color:#1a1d29;">数据发现的张力池 · 共 ' + E(p.count) + ' 条</div>'
+    + '<div style="font-size:11px;color:#9ca3af;">截至 ' + E(p.asOf) + ' · 不预设变量对 · 无方向结论</div></div>';
+  h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px;">';
+  const bk = p.byKind || {};
+  for (const k of Object.keys(bk).sort()) {
+    h += '<span style="font-size:11px;padding:3px 9px;border-radius:9px;background:'
+      + (hue[k] || '#6b7280') + '18;color:' + (hue[k] || '#6b7280') + ';">'
+      + E(k) + ' ' + E(bk[k]) + '</span>';
+  }
+  h += '</div>';
+  h += '<div style="font-size:11px;color:#6b7280;line-height:1.7;margin-bottom:10px;">' + E(p.purpose) + '</div>';
+  h += '<table style="width:100%;border-collapse:collapse;font-size:12px;">'
+    + '<tr style="color:#888;text-align:left;">'
+    + '<th style="padding:6px 4px;width:24px;">#</th><th>类别</th><th>端点 A</th><th>端点 B</th>'
+    + '<th>分化</th><th>稀有度</th><th>Δ5</th><th>Δ20</th><th>持续</th></tr>';
+  for (const t of (p.items || [])) {
+    const col = hue[t.kind] || '#6b7280';
+    h += '<tr style="border-top:0.5px solid var(--border);vertical-align:top;">'
+      + '<td style="padding:7px 4px;color:#9ca3af;">' + E(t.rank) + '</td>'
+      + '<td style="padding:7px 4px;"><span style="color:' + col + ';font-weight:600;">' + E(t.kindLabel || t.kind) + '</span>'
+      + (autoKinds[t.kind] ? '<div style="font-size:10px;color:#9ca3af;">自动发现</div>' : '<div style="font-size:10px;color:#9ca3af;">已有板块</div>') + '</td>'
+      + '<td style="padding:7px 4px;">' + E(t.a) + (t.aPctl === null || t.aPctl === undefined ? '' : ' <span class="mono">' + N(t.aPctl) + '</span>') + '</td>'
+      + '<td style="padding:7px 4px;">' + E(t.b) + (t.bPctl === null || t.bPctl === undefined ? '' : ' <span class="mono">' + N(t.bPctl) + '</span>') + '</td>'
+      + '<td class="mono" style="padding:7px 4px;color:' + col + ';">' + N(t.gap) + '</td>'
+      + '<td class="mono" style="padding:7px 4px;">' + N(t.rarity) + '%</td>'
+      + '<td class="mono" style="padding:7px 4px;color:' + (Number(t.delta5) >= 0 ? '#a32d2d' : '#0f6e56') + ';">' + N(t.delta5) + '</td>'
+      + '<td class="mono" style="padding:7px 4px;color:' + (Number(t.delta20) >= 0 ? '#a32d2d' : '#0f6e56') + ';">' + N(t.delta20) + '</td>'
+      + '<td style="padding:7px 4px;color:#6b7280;">' + E(t.durationDays) + '日<div style="font-size:10px;color:#9ca3af;">' + E(t.trend) + '</div></td></tr>';
+    h += '<tr><td colspan="9" style="padding:0 4px 8px 30px;color:#5f5e5a;font-size:11px;line-height:1.65;">'
+      + E(t.interpretation)
+      + '<div style="color:#a32d2d;">证伪：' + E(t.falsify) + '</div></td></tr>';
+  }
+  h += '</table>';
+  h += '<div style="font-size:10.5px;color:#9ca3af;line-height:1.7;margin-top:10px;padding-top:8px;border-top:0.5px dashed #e5e7eb;">'
+    + '严重度 = ' + E(p.severityFormula) + ' 发现规则：'
+    + (p.discoveryRules || []).map(function (r) { return E(r.label) + '（' + E(r.rule) + '）'; }).join('；')
+    + '<br>' + E(p.note) + '</div>';
+  h += '</div>';
+  return h;
 }
 
 // 观测层证据（原「传导矛盾」独立板块）：由 DATA.transmissionSignal 渲染为 HTML 片段，

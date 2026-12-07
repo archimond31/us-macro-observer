@@ -592,6 +592,57 @@ results.push(['传导卡片期次与最新公布一致',
                      : 'FAIL: ' + tmBad.join(', ')]);
 if (tmBad.length) failures++;
 
+/* 统一张力池守卫: 自动发现不得带方向字段/裸值; 端点唯一; 历史快照全字段且日期单调 */
+const tp = D.tensionPool || {};
+const tpItems = tp.items || [];
+const tpBad = [];
+const tpKinds = ['corr_break', 'extreme_opposition', 'cross_source', 'scale_conflict', 'data_vs_price'];
+if (!tpItems.length) tpBad.push('张力池为空');
+const tpIds = {}, tpLabels = {};
+for (const x of tpItems) {
+  if (!x || !x.id || !x.kind || !x.kindLabel || tpKinds.indexOf(x.kind) < 0) {
+    tpBad.push('身份字段缺失'); continue;
+  }
+  if (tpIds[x.id]) tpBad.push('id重复:' + x.id);
+  tpIds[x.id] = 1;
+  for (const k of ['direction', 'signal', 'action', 'recommendation', 'stance']) {
+    if (x[k] !== undefined) tpBad.push(x.id + ':方向字段' + k);
+  }
+  for (const k of ['interpretation', 'falsify', 'a', 'b', 'kindLabel', 'trend']) {
+    if (typeof x[k] === 'string' && /null|undefined|NaN/.test(x[k])) tpBad.push(x.id + ':裸值' + k);
+  }
+  for (const k of ['gap', 'aPctl', 'bPctl', 'rarity', 'delta5', 'delta20', 'severity', 'durationDays']) {
+    if (x[k] !== null && x[k] !== undefined && !Number.isFinite(x[k])) tpBad.push(x.id + ':脏值' + k);
+  }
+  if (typeof x.falsify !== 'string' || x.falsify.length < 10) tpBad.push(x.id + ':缺证伪线');
+  if (x.kind === 'corr_break' || x.kind === 'extreme_opposition') {
+    for (const k of [x.a, x.b]) {
+      if (tpLabels[k]) tpBad.push('端点重复:' + k);
+      tpLabels[k] = 1;
+    }
+  }
+}
+const tpP = tp.params || {};
+for (const k of ['window', 'minHistory', 'gapMin', 'corrMin', 'zMin', 'noveltyMin', 'displayQuota']) {
+  if (tpP[k] === undefined || tpP[k] === null) tpBad.push('参数缺失:' + k);
+}
+const tpH = tp.history || {};
+const tpSnaps = tpH.snapshots || [];
+if (!tpSnaps.length) tpBad.push('历史快照为空');
+const tpLast = tpSnaps[tpSnaps.length - 1] || {};
+if (tpLast.date !== tp.asOf) tpBad.push('快照日期≠数据日');
+if (!Array.isArray(tpLast.items) || tpLast.items.length !== tpItems.length) tpBad.push('快照条数≠当前池');
+if ((tpLast.items || []).some(r => !r || !('aPctl' in r) || !('rarity' in r) || !('delta20' in r) || !('kind' in r)))
+  tpBad.push('快照字段不全');
+for (let i = 1; i < tpSnaps.length; i++) {
+  if (tpSnaps[i].date <= tpSnaps[i - 1].date) tpBad.push('快照日期非单调');
+}
+results.push(['张力池自动发现守卫',
+  tpBad.length === 0 ? 'OK: ' + tpItems.length + ' 条 / ' + tpSnaps.length + ' 快照 / '
+      + Object.keys(tp.byKind || {}).length + ' 类'
+                     : 'FAIL: ' + tpBad.join(', ')]);
+if (tpBad.length) failures++;
+
 report();
 
 function report(forceExit) {

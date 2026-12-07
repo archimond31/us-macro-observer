@@ -6643,7 +6643,10 @@ if _TS_ENABLED:
                       'state': c['state']} for c in _TS_CHANNELS],
         'breaks': [{'from': b['from'], 'to': b['to'], 'kind': b['kind'],
                     'upstream': b['upstream'], 'downstream': b['downstream']} for b in _TS_BREAKS],
-        'tensions': [{'id': t['id'], 'gap': t['gap']} for t in _TS_TENSIONS],
+        # 全字段快照：端点分位/稀有度/解读都落盘，避免"只存 gap 无法追溯张力何时消失"。
+        'tensions': [{'id': t['id'], 'gap': t['gap'], 'a': t['a'], 'b': t['b'],
+                      'aPctl': t['aPctl'], 'bPctl': t['bPctl'],
+                      'interpretation': t['interpretation']} for t in _TS_TENSIONS],
     })
     _TS_HIST['snapshots'] = _TS_HIST['snapshots'][-_TS_HIST['keepDays']:]
     try:
@@ -7379,6 +7382,30 @@ DATA['stateVector'] = {
 print('[gen_datajs] stateVector OK (%d 维, 跨源一致 %d/%d, 尺度冲突 %d)'
       % (len(_sv_rows), _sv_agree_n, _sv_agree_total, DATA['stateVector']['scaleConflictCount']),
       file=sys.stderr, flush=True)
+
+# ---------- 张力发现池 v2 ----------
+# 与上面预设白名单的 transmissionSignal.tensions 并存但职责不同：
+# 白名单是"验证已知怀疑"，这里是"从当下事实里发现新的不相容"。
+# 任何条目都不带方向字段，也不进入情景概率/配置建议。
+try:
+    import tension_discovery as _TD
+    _td_labels = {}
+    for _ch in (_TS_CFG.get('channels') or []):
+        for _d in (_ch.get('indicators') or []):
+            if _d.get('key') and _d.get('label'):
+                _td_labels[_d['key']] = _d['label']
+    DATA['tensionPool'] = _TD.discover(
+        RAW, GEN_DATE, SCRIPT_DIR,
+        releases=DATA['economy'].get('releases') or [],
+        state_vector=DATA.get('stateVector') or {},
+        scale_signals=DATA.get('scaleSignals') or {},
+        labels=_td_labels)
+    print('[gen_datajs] tensionPool OK (%d 条: %s, history=%d 快照)'
+          % (DATA['tensionPool']['count'],
+             ','.join('%s=%d' % kv for kv in sorted(DATA['tensionPool']['byKind'].items())),
+             DATA['tensionPool']['history']['snapshotCount']), file=sys.stderr, flush=True)
+except Exception as _e:
+    print('[gen_datajs] tensionPool SKIP: %s' % _e, file=sys.stderr, flush=True)
 
 # ---------- 数据健康面板 (消费 build_data 生成的 data_health.json) ----------
 # 把数据时效与覆盖显式暴露到前端: 频率分级 SLA、需关注序列的真实原因、已退役序列的替代路径。
