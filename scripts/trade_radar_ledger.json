@@ -2071,15 +2071,15 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 99.13793103448276,
-     "entry": 3.501,
+     "entry": 3.5,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "points": 502,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 3.14",
      "falsifyPrice": 3.1358,
-     "falsify": "收盘越过 3.14（现价 3.50，距离 -10.43%）→ 假设作废",
-     "distancePct": -10.43,
+     "falsify": "收盘越过 3.14（现价 3.50，距离 -10.41%）→ 假设作废",
+     "distancePct": -10.41,
      "asymmetry": {
       "score": 5,
       "note": "上行空间 113.1% / 下行空间 27.9%"
@@ -2096,8 +2096,8 @@
      "exposures": {
       "infl": 1
      },
-     "upsidePct": 113.08,
-     "downsidePct": 27.93,
+     "upsidePct": 113.14,
+     "downsidePct": 27.91,
      "score": 75.7,
      "scoreParts": {
       "signal": 99.1,
@@ -2114,7 +2114,7 @@
      "falsifyRules": [
       {
        "id": "momentum_natgas_20261207_stop",
-       "desc": "收盘越过 3.14（现价 3.50，距离 -10.43%）→ 假设作废",
+       "desc": "收盘越过 3.14（现价 3.50，距离 -10.41%）→ 假设作废",
        "key": "natgas",
        "dir": "below",
        "val": 3.1358
@@ -2324,14 +2324,14 @@
      "ruleLabel": "动量领跑",
      "direction": "long",
      "signal": 88.79310344827587,
-     "entry": 160.706,
+     "entry": 160.697,
      "entryDate": "2026-12-07",
      "ageDays": 0,
      "points": 516,
      "horizonDays": 7,
      "trigger": "收盘站稳 50 日均线 158.58",
-     "falsifyPrice": 158.5784,
-     "falsify": "收盘越过 158.58（现价 160.71，距离 -1.32%）→ 假设作废",
+     "falsifyPrice": 158.5782,
+     "falsify": "收盘越过 158.58（现价 160.70，距离 -1.32%）→ 假设作废",
      "distancePct": -1.32,
      "asymmetry": {
       "score": 3,
@@ -2340,7 +2340,7 @@
      "evidenceFor": [
       "21日收益 2.0%",
       "横截面 89 分位",
-      "90日 z-score 1.60"
+      "90日 z-score 1.59"
      ],
      "evidenceAgainst": [
       "50日均线下方即失效",
@@ -2351,7 +2351,7 @@
       "liq": -1
      },
      "upsidePct": 1.97,
-     "downsidePct": 5.14,
+     "downsidePct": 5.13,
      "score": 62.1,
      "scoreParts": {
       "signal": 88.8,
@@ -2368,10 +2368,10 @@
      "falsifyRules": [
       {
        "id": "momentum_usdjpy_20261207_stop",
-       "desc": "收盘越过 158.58（现价 160.71，距离 -1.32%）→ 假设作废",
+       "desc": "收盘越过 158.58（现价 160.70，距离 -1.32%）→ 假设作废",
        "key": "usdjpy",
        "dir": "below",
-       "val": 158.5784
+       "val": 158.5782
       }
      ],
      "resolved": false,
