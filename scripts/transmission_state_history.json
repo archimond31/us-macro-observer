@@ -21,8 +21,8 @@
     },
     {
      "id": "fx",
-     "score": 92.4,
-     "spread": 12.7,
+     "score": 92.2,
+     "spread": 12.3,
      "state": "stress"
     },
     {
@@ -75,19 +75,39 @@
    "tensions": [
     {
      "id": "real_vs_bei",
-     "gap": 99.6
+     "gap": 99.6,
+     "a": "实际利率原始分位",
+     "b": "通胀预期原始分位",
+     "aPctl": 100.0,
+     "bPctl": 0.4,
+     "interpretation": "名义高息主要由实际利率驱动，不是通胀定价〔模型假设〕"
     },
     {
      "id": "credit_vs_equity",
-     "gap": 40.4
+     "gap": 40.4,
+     "a": "信用压力分",
+     "b": "股指压力分",
+     "aPctl": 96.4,
+     "bPctl": 56.0,
+     "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
     },
     {
      "id": "crypto_vs_spx",
-     "gap": 42.8
+     "gap": 42.8,
+     "a": "加密压力分",
+     "b": "股指压力分",
+     "aPctl": 98.8,
+     "bPctl": 56.0,
+     "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
     },
     {
      "id": "ethbtc_vs_btc",
-     "gap": 75.8
+     "gap": 75.8,
+     "a": "ETH/BTC 原始分位",
+     "b": "BTC 原始分位",
+     "aPctl": 77.0,
+     "bPctl": 1.2,
+     "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
     }
    ]
   }
