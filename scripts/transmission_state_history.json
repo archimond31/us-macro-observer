@@ -33,7 +33,7 @@
     },
     {
      "id": "volatility",
-     "score": 80.0,
+     "score": 80.2,
      "spread": 17.0,
      "state": "stress"
     },
@@ -51,8 +51,8 @@
     },
     {
      "id": "real",
-     "score": 82.3,
-     "spread": 48.8,
+     "score": 82.0,
+     "spread": 50.0,
      "state": "stress"
     }
    ],
@@ -61,7 +61,7 @@
      "from": "volatility",
      "to": "breadth",
      "kind": "传导弱化",
-     "upstream": 80.0,
+     "upstream": 80.2,
      "downstream": 63.3
     },
     {
