@@ -72,8 +72,11 @@ class El {
 }
 
 /* ---------- document / Chart 桩 ---------- */
+/* 2026-12-07: 原独立板块 transmissionSignal 已并入 signal（矛盾信号）板块末尾的
+ * 「观测层证据」区, 导航与渲染入口只保留 signal 一个。数据 key DATA.transmissionSignal
+ * 仍由 gen_datajs 输出, 供 signalThesis 派生与下方数据守卫使用, 故不从此列表移除数据守卫。 */
 const SECTIONS = ['assets', 'rates', 'fed', 'liquidity', 'economy', 'credit', 'volatility', 'recession', 'risk',
-                  'crypto', 'signal', 'transmissionSignal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
+                  'crypto', 'signal', 'ai', 'tradeRadar', 'allocationRadar', 'positioning'];
 /* getElementById 拿到的元素全部登记在此。
  * 用途不只是"返回一个元素" —— 逐板块扫描时要靠它回收「二次填充」的容器内容,
  * 见下方 collectHtml() 的说明。 */
@@ -364,7 +367,8 @@ results.push(['配置层风险预算(risk-only, cap 0.35~1)',
   rbOK ? 'OK: cap=' + rb.cap : 'FAIL: scope=' + rb.scope + ' cap=' + rb.cap]);
 if (!rbOK) failures++;
 
-/* 传导矛盾板块守卫: 影子期只输出观测层, 不得出现方向结论卡或裸脏值。 */
+/* 观测层数据守卫（已并入 signal 板块）: 影子期只输出观测层, 不得出现方向结论卡或裸脏值。
+ * 虽不再有独立导航入口, 数据 key 仍保留, 守卫继续覆盖合并后的证据区。 */
 const ts = D.transmissionSignal || {};
 const tsChannels = ts.channels || [];
 const tsOK = ts.enabled === true

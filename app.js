@@ -29,8 +29,7 @@ const SECTION_CONFIG = {
   volatility: { title: '波动率',     subtitle: 'Volatility · 跨资产波动分化' },
   crypto:     { title: '加密货币',   subtitle: 'Crypto · BTC/ETH/ETF/比率' },
   ai:         { title: 'AI产业链',   subtitle: 'AI Chain · 五层蛋糕价值挖掘' },
-  signal:     { title: '矛盾信号',   subtitle: 'Signal · 传导推导/主要矛盾/共识与分歧' },
-  transmissionSignal: { title: '传导矛盾', subtitle: 'Transmission · 通道压力/张力对/链条断点（观测层）' },
+  signal:     { title: '矛盾信号',   subtitle: 'Signal · 传导推导/主要矛盾/共识/分歧 + 观测层证据' },
   tradeRadar: { title: '交易雷达',   subtitle: 'Radar · 全市场跨资产扫描 + 滚动预测台账' },
   allocationRadar: { title: '配置雷达', subtitle: 'Allocation · 季度级宏观状态与资产倾斜' },
   positioning: { title: '市场定位',   subtitle: 'Positioning · 谁在动/定价到什么程度' },
@@ -87,8 +86,7 @@ function switchSection(section) {
     credit: renderCredit, volatility: renderVolatility,
     crypto: renderCrypto, recession: renderRecession, risk: renderRisk,
     ai: renderAiChain, signal: renderMacroSignal,
-    transmissionSignal: renderTransmissionSignal, tradeRadar: renderTradeRadar,
-    allocationRadar: renderAllocationRadar,
+    tradeRadar: renderTradeRadar, allocationRadar: renderAllocationRadar,
     positioning: renderPositioning
   };
   renderers[section](content);
@@ -3306,6 +3304,14 @@ function renderMacroSignal(c) {
   h += '<div style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:8px;">'
      + '数据来源 transmissionSignal · 截至 ' + S(d.asOf) + ' · 机制验证 ' + S(d.validationStatus) + ' · 不构成投资建议。</div>';
 
+  // ===== 观测层证据（原「传导矛盾」板块，已并入本板块） =====
+  const ts = DATA.transmissionSignal || {};
+  h += '<div style="margin:26px 0 4px;padding:12px 16px;border-radius:10px 10px 0 0;background:#eef0f5;border:1px solid #d3d1c7;border-bottom:none;">'
+     + '<div style="font-size:13px;font-weight:600;color:#2c2c2a;">观测层证据 · 通道压力 / 张力对 / 传导链断点</div>'
+     + '<div style="font-size:11px;color:#6b7280;margin-top:3px;">以下为上述推导的原始观测：影子期只展示截面读数，不生成方向结论。数据日 ' + S(ts.asOf) + '</div></div>'
+     + '<div style="border:1px solid #d3d1c7;border-radius:0 0 10px 10px;padding:12px 14px 14px;background:#fafbfc;">'
+     + transmissionEvidenceHtml(ts) + '</div>';
+
   c.innerHTML = h;
 }
 
@@ -3672,8 +3678,9 @@ function renderAllocationRadar(c) {
   c.innerHTML = h;
 }
 
-function renderTransmissionSignal(c) {
-  const d = DATA.transmissionSignal || {};
+// 观测层证据（原「传导矛盾」独立板块）：由 DATA.transmissionSignal 渲染为 HTML 片段，
+// 聚合进「矛盾信号」板块末尾，不再单独占用导航入口。数据 key 保留供派生与冒烟守卫。
+function transmissionEvidenceHtml(d) {
   const esc = function (x) {
     return String(x === undefined || x === null || x === '' ? '—' : x).replace(/"/g, '&quot;');
   };
@@ -3787,7 +3794,7 @@ function renderTransmissionSignal(c) {
 
   h += '<div class="chart-card"><div class="chart-card-body" style="padding:12px 16px;font-size:11px;color:#888;line-height:1.8">'
     + '<b style="color:#5f5e5a">方法：</b>' + esc(d.method) + '</div></div>';
-  c.innerHTML = h;
+  return h;
 }
 
 function renderTradeRadar(c) {
