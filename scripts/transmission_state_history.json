@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "keepDays": 500,
+ "shadowDays": 30,
+ "conclusionEnabled": false,
+ "snapshots": [
+  {
+   "date": "2026-12-07",
+   "channels": [
+    {
+     "id": "liquidity",
+     "score": 82.7,
+     "spread": 25.4,
+     "state": "stress"
+    },
+    {
+     "id": "discount",
+     "score": 76.7,
+     "spread": 96.8,
+     "state": "split"
+    },
+    {
+     "id": "fx",
+     "score": 93.7,
+     "spread": 11.9,
+     "state": "stress"
+    },
+    {
+     "id": "credit",
+     "score": 94.4,
+     "spread": 9.1,
+     "state": "stress"
+    },
+    {
+     "id": "volatility",
+     "score": 80.2,
+     "spread": 17.0,
+     "state": "stress"
+    },
+    {
+     "id": "breadth",
+     "score": 63.3,
+     "spread": 27.3,
+     "state": "neutral"
+    },
+    {
+     "id": "crypto",
+     "score": 98.8,
+     "spread": 0.0,
+     "state": "stress"
+    },
+    {
+     "id": "real",
+     "score": 82.1,
+     "spread": 50.8,
+     "state": "stress"
+    }
+   ],
+   "breaks": [
+    {
+     "from": "volatility",
+     "to": "breadth",
+     "kind": "传导弱化",
+     "upstream": 80.2,
+     "downstream": 63.3
+    },
+    {
+     "from": "breadth",
+     "to": "crypto",
+     "kind": "顺序反转（下游先动）",
+     "upstream": 63.3,
+     "downstream": 98.8
+    }
+   ],
+   "tensions": [
+    {
+     "id": "real_vs_bei",
+     "gap": 99.6
+    },
+    {
+     "id": "credit_vs_equity",
+     "gap": 40.4
+    },
+    {
+     "id": "crypto_vs_spx",
+     "gap": 42.8
+    },
+    {
+     "id": "ethbtc_vs_btc",
+     "gap": 75.8
+    }
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-07",
+ "shadowStart": "2026-12-07"
+}
