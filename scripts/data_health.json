@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 07:30",
+  "generated_at": "2026-12-07 07:47",
   "series": {
     "dgs1mo": {
       "status": "OK",
@@ -7,7 +7,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.29,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs3mo": {
       "status": "OK",
@@ -15,7 +17,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.34,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs6mo": {
       "status": "OK",
@@ -23,7 +27,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.52,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs1": {
       "status": "OK",
@@ -31,7 +37,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.71,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs2": {
       "status": "OK",
@@ -39,7 +47,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.86,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs3": {
       "status": "OK",
@@ -47,7 +57,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.89,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs5": {
       "status": "OK",
@@ -55,7 +67,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.92,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs7": {
       "status": "OK",
@@ -63,7 +77,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.99,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs10": {
       "status": "OK",
@@ -71,7 +87,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 5.08,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs20": {
       "status": "OK",
@@ -79,7 +97,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 5.47,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dgs30": {
       "status": "OK",
@@ -87,7 +107,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 5.42,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tips5": {
       "status": "OK",
@@ -95,7 +117,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 2.77,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tips10": {
       "status": "OK",
@@ -103,7 +127,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 2.95,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tips30": {
       "status": "OK",
@@ -111,7 +137,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 3.3,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "bei10": {
       "status": "OK",
@@ -119,7 +147,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 2.11,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ffr_up": {
       "status": "OK",
@@ -127,7 +157,9 @@
       "last_date": "2026-12-06",
       "age": 1,
       "value": 4.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ffr_lo": {
       "status": "OK",
@@ -135,7 +167,9 @@
       "last_date": "2026-12-06",
       "age": 1,
       "value": 3.75,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "iorb": {
       "status": "OK",
@@ -143,7 +177,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 3.9,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "disc": {
       "status": "OK",
@@ -151,15 +187,19 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 4.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ffr_eff": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:FEDFUNDS",
       "last_date": "2026-11-01",
       "age": 36,
       "value": 3.88,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "walcl": {
       "status": "OK",
@@ -167,7 +207,9 @@
       "last_date": "2026-12-02",
       "age": 5,
       "value": 6737773.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "treast": {
       "status": "OK",
@@ -175,7 +217,9 @@
       "last_date": "2026-12-02",
       "age": 5,
       "value": 4596870.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "mbst": {
       "status": "OK",
@@ -183,7 +227,9 @@
       "last_date": "2026-12-02",
       "age": 5,
       "value": 1869590.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "resbal": {
       "status": "OK",
@@ -191,7 +237,9 @@
       "last_date": "2026-12-02",
       "age": 5,
       "value": 2905422.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "rrp": {
       "status": "OK",
@@ -199,7 +247,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 0.504,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ig": {
       "status": "OK",
@@ -207,7 +257,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 0.93,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "bbb": {
       "status": "OK",
@@ -215,7 +267,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 1.17,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "hy": {
       "status": "OK",
@@ -223,7 +277,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 3.48,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "bb": {
       "status": "OK",
@@ -231,7 +287,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 2.04,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "b": {
       "status": "OK",
@@ -239,7 +297,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 3.81,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ccc": {
       "status": "OK",
@@ -247,7 +307,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 13.5,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "aaa": {
       "status": "OK",
@@ -255,7 +317,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 0.46,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "aa": {
       "status": "OK",
@@ -263,7 +327,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 0.66,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "a": {
       "status": "OK",
@@ -271,15 +337,19 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 0.77,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "nfci": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:NFCI",
       "last_date": "2026-11-27",
       "age": 10,
       "value": -0.407,
-      "fallback": false
+      "fallback": false,
+      "frequency": "weekly",
+      "slaDays": 14
     },
     "spx": {
       "status": "OK",
@@ -288,6 +358,8 @@
       "age": 3,
       "value": 7297.06982421875,
       "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7,
       "merged": true
     },
     "ndx_comp": {
@@ -296,7 +368,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 24186.78,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dji": {
       "status": "OK",
@@ -304,31 +378,39 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 50760.79,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "wti": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:DCOILWTICO",
       "last_date": "2026-12-01",
       "age": 6,
       "value": 86.72,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "brent": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:DCOILBRENTEU",
       "last_date": "2026-12-01",
       "age": 6,
       "value": 98.28,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dxy_broad": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:DTWEXBGS",
       "last_date": "2026-11-27",
       "age": 10,
       "value": 123.9881,
-      "fallback": false
+      "fallback": false,
+      "frequency": "weekly",
+      "slaDays": 14
     },
     "btc": {
       "status": "OK",
@@ -336,7 +418,9 @@
       "last_date": "2026-12-06",
       "age": 1,
       "value": 45904.19,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "eth": {
       "status": "OK",
@@ -344,7 +428,9 @@
       "last_date": "2026-12-06",
       "age": 1,
       "value": 1420.97,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "unrate": {
       "status": "OK",
@@ -352,7 +438,9 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 4.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "payems": {
       "status": "OK",
@@ -360,55 +448,69 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 159209.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPIAUCSL",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 337.476,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "core_cpi": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPILFESL",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 339.9,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_nsa": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPIAUCNS",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 337.511,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "core_cpi_nsa": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPILFENS",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 339.921,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "core_pce": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:PCEPILFE",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 131.312,
-      "fallback": false
+      "fallback": false,
+      "frequency": "slow_monthly",
+      "slaDays": 110
     },
     "pce": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:PCEPI",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 132.703,
-      "fallback": false
+      "fallback": false,
+      "frequency": "slow_monthly",
+      "slaDays": 110
     },
     "gdp": {
       "status": "OK",
@@ -416,7 +518,9 @@
       "last_date": "2026-07-01",
       "age": 159,
       "value": 33056.203,
-      "fallback": false
+      "fallback": false,
+      "frequency": "quarterly",
+      "slaDays": 250
     },
     "gdp_real": {
       "status": "OK",
@@ -424,7 +528,9 @@
       "last_date": "2026-07-01",
       "age": 159,
       "value": 24665.201,
-      "fallback": false
+      "fallback": false,
+      "frequency": "quarterly",
+      "slaDays": 250
     },
     "wei": {
       "status": "OK",
@@ -432,103 +538,129 @@
       "last_date": "2026-11-28",
       "age": 9,
       "value": 3.75,
-      "fallback": false
+      "fallback": false,
+      "frequency": "weekly",
+      "slaDays": 14
     },
     "pce_real": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:PCEC96",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 17003.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "slow_monthly",
+      "slaDays": 110
     },
     "retail": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:RSAFS",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 748220.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "umich": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:UMCSENT",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 48.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "claims": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:ICSA",
       "last_date": "2026-11-28",
       "age": 9,
       "value": 181000.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "weekly",
+      "slaDays": 14
     },
     "durables": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:DGORDER",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 346848.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_energy": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPIENGSL",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 340.197,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_food": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CPIUFDSL",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 352.134,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_shelter": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CUSR0000SAH1",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 433.224,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_core_svcs": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CUSR0000SASLE",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 450.247,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cpi_core_goods": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CUSR0000SACL1E",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 168.631,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "jolts": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:JTSJOL",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 7739.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "quits_rate": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:JTS3000QUR",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 1.5,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "wage_yoy": {
       "status": "OK",
@@ -536,7 +668,9 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 38.1,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "participation": {
       "status": "OK",
@@ -544,7 +678,9 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 61.8,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "cont_claims": {
       "status": "OK",
@@ -552,7 +688,9 @@
       "last_date": "2026-11-21",
       "age": 16,
       "value": 1730000.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "sahm_real": {
       "status": "OK",
@@ -560,15 +698,19 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": -0.03,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "recession_prob": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:RECPROUSM156N",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 1.18,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "t10y3m": {
       "status": "OK",
@@ -576,7 +718,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 0.67,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "stlfsi": {
       "status": "OK",
@@ -584,7 +728,9 @@
       "last_date": "2026-11-27",
       "age": 10,
       "value": -0.143,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "t5y5y": {
       "status": "OK",
@@ -592,15 +738,19 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 2.1,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "mich_infl": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:MICH",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 4.7,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "mortgage30": {
       "status": "OK",
@@ -608,39 +758,49 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 7.21,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "housing_starts": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:HOUST",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 1309.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "case_shiller": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:CSUSHPINSA",
       "last_date": "2026-09-01",
       "age": 97,
       "value": 335.754,
-      "fallback": false
+      "fallback": false,
+      "frequency": "slow_monthly",
+      "slaDays": 110
     },
     "permits": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:PERMITNSA",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 108.1,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "supercore": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:IA001260M",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 135.7,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "philly": {
       "status": "OK",
@@ -648,23 +808,35 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 6.3,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "indpro": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:INDPRO",
       "last_date": "2026-10-01",
       "age": 67,
       "value": 102.2421,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "deficit_gdp": {
-      "status": "STALE",
+      "status": "OK",
       "source": "FRED:FYFSGDA188S",
       "last_date": "2025-01-01",
-      "age": 705,
+      "age": 40,
       "value": -5.7527,
-      "fallback": false
+      "fallback": false,
+      "frequency": "annual",
+      "slaDays": 560,
+      "referenceDate": "2025-01-01",
+      "referenceLabel": "FY2025",
+      "releasedAt": "2026-10-28",
+      "nextRelease": "2026-12-23",
+      "note": "\u5e74\u5ea6\u5e8f\u5217: FRED \u53c2\u8003\u671f\u4e3a\u8d22\u5e74\u8d77\u70b9, \u5b9e\u9645\u53d1\u5e03\u5728\u6b21\u5e7410\u6708; age \u6309\u53d1\u5e03\u65e5\u800c\u975e\u53c2\u8003\u671f\u5224\u8bfb",
+      "ageBasis": "release_date"
     },
     "debt_total": {
       "status": "STALE",
@@ -672,7 +844,9 @@
       "last_date": "2026-04-01",
       "age": 250,
       "value": 39462398.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "default_rate": {
       "status": "OK",
@@ -680,7 +854,9 @@
       "last_date": "2026-07-01",
       "age": 159,
       "value": 1.81,
-      "fallback": false
+      "fallback": false,
+      "frequency": "quarterly",
+      "slaDays": 250
     },
     "sofr": {
       "status": "OK",
@@ -688,15 +864,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 3.93,
-      "fallback": false
-    },
-    "rrp_api": {
-      "status": "NO_DATA",
-      "source": "NYFed:RRP"
-    },
-    "srf": {
-      "status": "NO_DATA",
-      "source": "NYFed:SRF"
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tga": {
       "status": "OK",
@@ -704,7 +874,9 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 888.126,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "spx_yahoo": {
       "status": "OK",
@@ -712,7 +884,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 7297.06982421875,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ndx": {
       "status": "OK",
@@ -720,7 +894,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 26895.390625,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "rut": {
       "status": "OK",
@@ -728,7 +904,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 2772.909912109375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dji_yahoo": {
       "status": "OK",
@@ -736,7 +914,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 50760.7890625,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sox": {
       "status": "OK",
@@ -744,95 +924,119 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 9362.48046875,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "gold": {
       "status": "OK",
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3789.39990234375,
-      "fallback": false
+      "value": 3796.300048828125,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "silver": {
       "status": "OK",
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 45.93000030517578,
-      "fallback": false
+      "value": 46.040000915527344,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "natgas": {
       "status": "OK",
       "source": "Yahoo:NG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 3.5,
-      "fallback": false
+      "value": 3.4860000610351562,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "copper": {
       "status": "OK",
       "source": "Yahoo:HG=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 5.6020002365112305,
-      "fallback": false
+      "value": 5.602499961853027,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dxy": {
       "status": "OK",
       "source": "Yahoo:DX-Y.NYB",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 104.91899871826172,
-      "fallback": false
+      "value": 104.91799926757812,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "wti_rt": {
       "status": "OK",
       "source": "Yahoo:CL=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 84.5,
-      "fallback": false
+      "value": 84.31999969482422,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "brent_rt": {
       "status": "OK",
       "source": "Yahoo:BZ=F",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 93.08000183105469,
-      "fallback": false
+      "value": 92.80999755859375,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "eurusd": {
       "status": "OK",
       "source": "Yahoo:EURUSD=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 1.0831888914108276,
-      "fallback": false
+      "value": 1.0829542875289917,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "gbpusd": {
       "status": "OK",
       "source": "Yahoo:GBPUSD=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 1.2993087768554688,
-      "fallback": false
+      "value": 1.2991230487823486,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "usdjpy": {
       "status": "OK",
       "source": "Yahoo:USDJPY=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 160.69700622558594,
-      "fallback": false
+      "value": 160.72799682617188,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "usdcnh": {
       "status": "OK",
       "source": "Yahoo:USDCNH=X",
       "last_date": "2026-12-07",
       "age": 0,
-      "value": 6.6663498878479,
-      "fallback": false
+      "value": 6.666800022125244,
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tlt": {
       "status": "OK",
@@ -840,7 +1044,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 80.51000213623047,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ief": {
       "status": "OK",
@@ -848,7 +1054,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 90.87999725341797,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "lqd": {
       "status": "OK",
@@ -856,7 +1064,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 103.23999786376953,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "hyg": {
       "status": "OK",
@@ -864,7 +1074,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 76.3499984741211,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "spy": {
       "status": "OK",
@@ -872,7 +1084,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 728.0800170898438,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "qqq": {
       "status": "OK",
@@ -880,7 +1094,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 654.4099731445312,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vvix": {
       "status": "OK",
@@ -888,7 +1104,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 101.44000244140625,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "move": {
       "status": "OK",
@@ -896,7 +1114,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 90.43000030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "skew": {
       "status": "OK",
@@ -904,7 +1124,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 152.22999572753906,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vix3m": {
       "status": "OK",
@@ -912,7 +1134,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 22.540000915527344,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vix9d": {
       "status": "OK",
@@ -920,7 +1144,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 22.549999237060547,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vix": {
       "status": "OK",
@@ -928,7 +1154,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 21.670000076293945,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ovx": {
       "status": "OK",
@@ -936,7 +1164,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 41.45000076293945,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "gvz": {
       "status": "OK",
@@ -944,7 +1174,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 30.260000228881836,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tyx": {
       "status": "OK",
@@ -952,7 +1184,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 5.377999782562256,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlk": {
       "status": "OK",
@@ -960,7 +1194,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 160.80999755859375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlf": {
       "status": "OK",
@@ -968,7 +1204,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 56.45000076293945,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xle": {
       "status": "OK",
@@ -976,7 +1214,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 62.90999984741211,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlv": {
       "status": "OK",
@@ -984,7 +1224,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 185.3800048828125,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xli": {
       "status": "OK",
@@ -992,7 +1234,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 170.64999389648438,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xly": {
       "status": "OK",
@@ -1000,7 +1244,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 119.94999694824219,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlp": {
       "status": "OK",
@@ -1008,7 +1254,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 92.62000274658203,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlu": {
       "status": "OK",
@@ -1016,7 +1264,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 44.40999984741211,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlb": {
       "status": "OK",
@@ -1024,7 +1274,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 52.59000015258789,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlre": {
       "status": "OK",
@@ -1032,7 +1284,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 44.36000061035156,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xlc": {
       "status": "OK",
@@ -1040,7 +1294,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 108.02999877929688,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_smh": {
       "status": "OK",
@@ -1048,7 +1304,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 440.7900085449219,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_ita": {
       "status": "OK",
@@ -1056,7 +1314,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 73.16999816894531,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_xbi": {
       "status": "OK",
@@ -1064,7 +1324,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 164.49000549316406,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_arkk": {
       "status": "OK",
@@ -1072,7 +1334,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 71.98999786376953,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_efa": {
       "status": "OK",
@@ -1080,7 +1344,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 101.55999755859375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_eem": {
       "status": "OK",
@@ -1088,7 +1354,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 59.130001068115234,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_vgk": {
       "status": "OK",
@@ -1096,7 +1364,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 86.25,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_ewj": {
       "status": "OK",
@@ -1104,7 +1374,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 90.76000213623047,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_fxi": {
       "status": "OK",
@@ -1112,7 +1384,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 31.059999465942383,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_shy": {
       "status": "OK",
@@ -1120,7 +1394,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 81.23999786376953,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_tip": {
       "status": "OK",
@@ -1128,7 +1404,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 104.20999908447266,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_bnd": {
       "status": "OK",
@@ -1136,7 +1414,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 70.91000366210938,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_mub": {
       "status": "OK",
@@ -1144,7 +1424,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 103.55000305175781,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_gld": {
       "status": "OK",
@@ -1152,7 +1434,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 346.9100036621094,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_slv": {
       "status": "OK",
@@ -1160,7 +1444,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 41.720001220703125,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_uso": {
       "status": "OK",
@@ -1168,7 +1454,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 138.5800018310547,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_dbc": {
       "status": "OK",
@@ -1176,7 +1464,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 29.760000228881836,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_dba": {
       "status": "OK",
@@ -1184,7 +1474,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 26.479999542236328,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_cper": {
       "status": "OK",
@@ -1192,7 +1484,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 33.54999923706055,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_uup": {
       "status": "OK",
@@ -1200,7 +1494,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 30.010000228881836,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_fxe": {
       "status": "OK",
@@ -1208,7 +1504,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 99.93000030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_fxy": {
       "status": "OK",
@@ -1216,7 +1514,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 57.060001373291016,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_ibit": {
       "status": "OK",
@@ -1224,7 +1524,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 27.549999237060547,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "sc_etha": {
       "status": "OK",
@@ -1232,7 +1534,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 34.709999084472656,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "msft": {
       "status": "OK",
@@ -1240,7 +1544,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 450.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "crm": {
       "status": "OK",
@@ -1248,7 +1554,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 180.22999572753906,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "now": {
       "status": "OK",
@@ -1256,7 +1564,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 84.45999908447266,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "pltr": {
       "status": "OK",
@@ -1264,7 +1574,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 177.9199981689453,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "adbe": {
       "status": "OK",
@@ -1272,7 +1584,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 218.60000610351562,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "snow": {
       "status": "OK",
@@ -1280,7 +1594,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 293.19000244140625,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "googl": {
       "status": "OK",
@@ -1288,7 +1604,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 285.3900146484375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "meta": {
       "status": "OK",
@@ -1296,7 +1614,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 625.7000122070312,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "amzn": {
       "status": "OK",
@@ -1304,7 +1624,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 254.52000427246094,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "orcl": {
       "status": "OK",
@@ -1312,7 +1634,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 97.5199966430664,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "crwv": {
       "status": "OK",
@@ -1320,7 +1644,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 47.939998626708984,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "anet": {
       "status": "OK",
@@ -1328,7 +1654,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 196.0500030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vrt": {
       "status": "OK",
@@ -1336,7 +1664,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 191.5399932861328,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "dell": {
       "status": "OK",
@@ -1344,7 +1674,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 355.1700134277344,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "nvda": {
       "status": "OK",
@@ -1352,7 +1684,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 138.80999755859375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "amd": {
       "status": "OK",
@@ -1360,7 +1694,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 451.1400146484375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "avgo": {
       "status": "OK",
@@ -1368,7 +1704,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 317.17999267578125,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tsm": {
       "status": "OK",
@@ -1376,7 +1714,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 358.4100036621094,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "arm": {
       "status": "OK",
@@ -1384,7 +1724,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 161.38999938964844,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "mrvl": {
       "status": "OK",
@@ -1392,7 +1734,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 151.91000366210938,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "amat": {
       "status": "OK",
@@ -1400,7 +1744,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 321.6000061035156,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "asml": {
       "status": "OK",
@@ -1408,7 +1754,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 1323.3499755859375,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "mu": {
       "status": "OK",
@@ -1416,7 +1764,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 727.0800170898438,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "cohr": {
       "status": "OK",
@@ -1424,7 +1774,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 244.3000030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "lite": {
       "status": "OK",
@@ -1432,7 +1784,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 577.8699951171875,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ceg": {
       "status": "OK",
@@ -1440,7 +1794,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 248.0500030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "vst": {
       "status": "OK",
@@ -1448,7 +1804,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 129.0500030517578,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "nee": {
       "status": "OK",
@@ -1456,7 +1814,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 87.44000244140625,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "gev": {
       "status": "OK",
@@ -1464,7 +1824,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 785.1699829101562,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "tln": {
       "status": "OK",
@@ -1472,7 +1834,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 380.7799987792969,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ccj": {
       "status": "OK",
@@ -1480,7 +1844,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 66.05000305175781,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "oklo": {
       "status": "OK",
@@ -1488,7 +1854,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 19.760000228881836,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "etn": {
       "status": "OK",
@@ -1496,7 +1864,9 @@
       "last_date": "2026-12-04",
       "age": 3,
       "value": 342.7799987792969,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "zhongji": {
       "status": "OK",
@@ -1504,7 +1874,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 409.6000061035156,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "xys": {
       "status": "OK",
@@ -1512,7 +1884,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 180.6300048828125,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "fii": {
       "status": "OK",
@@ -1520,7 +1894,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 38.279998779296875,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "inspur": {
       "status": "OK",
@@ -1528,7 +1904,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 47.79999923706055,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "huadian": {
       "status": "OK",
@@ -1536,7 +1914,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 77.9800033569336,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "iflytek": {
       "status": "OK",
@@ -1544,7 +1924,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 36.040000915527344,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "cambricon": {
       "status": "OK",
@@ -1552,7 +1934,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 1005.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "hygon": {
       "status": "OK",
@@ -1560,7 +1944,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 193.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "ssamsung": {
       "status": "OK",
@@ -1568,7 +1954,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 185500.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "skhynix": {
       "status": "OK",
@@ -1576,7 +1964,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 1234000.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "hansmi": {
       "status": "OK",
@@ -1584,7 +1974,9 @@
       "last_date": "2026-12-07",
       "age": 0,
       "value": 167500.0,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "mfg_pmi": {
       "status": "OK",
@@ -1592,7 +1984,9 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 53.8,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "svc_pmi": {
       "status": "OK",
@@ -1600,15 +1994,19 @@
       "last_date": "2026-11-01",
       "age": 36,
       "value": 53.8,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "empire": {
-      "status": "STALE",
+      "status": "OK",
       "source": "?",
       "last_date": "2026-11-01",
       "age": 36,
       "value": 7.8,
-      "fallback": false
+      "fallback": false,
+      "frequency": "monthly",
+      "slaDays": 78
     },
     "eth_btc_ratio": {
       "status": "OK",
@@ -1616,7 +2014,9 @@
       "last_date": "2026-12-06",
       "age": 1,
       "value": 0.030955,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
     },
     "netliq": {
       "status": "OK",
@@ -1624,7 +2024,19 @@
       "last_date": "2026-12-03",
       "age": 4,
       "value": 5848.707,
-      "fallback": false
+      "fallback": false,
+      "frequency": "daily",
+      "slaDays": 7
+    },
+    "rrp_api": {
+      "status": "RETIRED",
+      "source": "NY Fed RRP \u65e7API(\u52a8\u6001\u9875\u505c\u6293) \u2192 \u5b9e\u9645\u7528 FRED RRPONTSYD(rrp)",
+      "note": "NY Fed RRP \u65e7API(\u52a8\u6001\u9875\u505c\u6293) \u2192 \u5b9e\u9645\u7528 FRED RRPONTSYD(rrp)"
+    },
+    "srf": {
+      "status": "RETIRED",
+      "source": "NY Fed SRF \u65e7API(\u52a8\u6001\u9875\u505c\u6293) \u2192 \u4ec5\u53d9\u4e8b\u4fe1\u53f7, \u4e0d\u4f9d\u8d56\u5e8f\u5217\u503c",
+      "note": "NY Fed SRF \u65e7API(\u52a8\u6001\u9875\u505c\u6293) \u2192 \u4ec5\u53d9\u4e8b\u4fe1\u53f7, \u4e0d\u4f9d\u8d56\u5e8f\u5217\u503c"
     },
     "treasury_auctions": {
       "status": "OK",
