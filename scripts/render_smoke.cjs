@@ -673,12 +673,14 @@ results.push(['今日焦点与风险预算守卫',
                      : 'FAIL: ' + frBad.join(', ')]);
 if (frBad.length) failures++;
 
-/* 交易雷达非对称评分 v2: 必须落在 1-5 且带可审计方法；downside=0 不得误判为最差 */
+/* 交易雷达非对称评分 v2: 必须落在 1-5 且带可审计方法；downside=0 不得误判为最差
+   方法白名单: 单边候选=20日波动归一+有界压缩; 相对价值(pairbreak)=规则固定中性 */
 const asymBad = [];
+const ASYM_METHODS = ['有界压缩', '规则固定中性'];
 for (const cd of ((D.tradeRadar || {}).candidates || [])) {
   const a = cd.asymmetry || {};
   if (!Number.isFinite(a.score) || a.score < 1 || a.score > 5) asymBad.push(cd.id + ':分数越界');
-  if (typeof a.method !== 'string' || a.method.indexOf('有界压缩') < 0) asymBad.push(cd.id + ':缺方法');
+  if (typeof a.method !== 'string' || !ASYM_METHODS.some(k => a.method.indexOf(k) >= 0)) asymBad.push(cd.id + ':缺合法方法');
   if (cd.downsidePct === 0 && a.score === 1) asymBad.push(cd.id + ':downside=0误给1分');
 }
 results.push(['非对称评分 v2 守卫',
