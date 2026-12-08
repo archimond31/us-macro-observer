@@ -2744,7 +2744,7 @@
      "evidenceFor": [
       "21日收益 -27.5%",
       "90日 z-score -2.53",
-      "252日分位 7"
+      "252日分位 8"
      ],
      "evidenceAgainst": [
       "趋势仍向下",
@@ -2809,7 +2809,7 @@
      "evidenceFor": [
       "21日收益 -21.2%",
       "90日 z-score -2.03",
-      "252日分位 7"
+      "252日分位 8"
      ],
      "evidenceAgainst": [
       "趋势仍向下",
@@ -2848,6 +2848,70 @@
      "outcome": "pending"
     },
     {
+     "id": "momentum_natgas_20261208",
+     "key": "natgas",
+     "symbol": "",
+     "name": "天然气",
+     "class": "商品",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 99.13793103448276,
+     "entry": 3.624,
+     "entryDate": "2026-12-08",
+     "ageDays": 0,
+     "points": 503,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 3.15",
+     "falsifyPrice": 3.1478,
+     "falsify": "收盘越过 3.15（现价 3.62，距离 -13.14%）→ 假设作废",
+     "distancePct": -13.14,
+     "asymmetry": {
+      "score": 4,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 105.8% / 下行空间 30.4% · 评分 4/5 (归一尺度 17.44%)"
+     },
+     "evidenceFor": [
+      "21日收益 20.9%",
+      "横截面 99 分位",
+      "90日 z-score 2.40"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-08"
+     ],
+     "exposures": {
+      "infl": 1
+     },
+     "upsidePct": 105.85,
+     "downsidePct": 30.38,
+     "score": 74.7,
+     "scoreParts": {
+      "signal": 99.1,
+      "breadth": 0.0,
+      "asymmetry": 80.0,
+      "freshness": 100.0,
+      "liquidity": 100.0
+     },
+     "confidence": "high",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 20.9%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 20.9%; 横截面 99 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_natgas_20261208_stop",
+       "desc": "收盘越过 3.15（现价 3.62，距离 -13.14%）→ 假设作废",
+       "key": "natgas",
+       "dir": "below",
+       "val": 3.1478
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
      "id": "reversal_sc_cper_20261208",
      "key": "sc_cper",
      "symbol": "CPER",
@@ -2856,7 +2920,7 @@
      "rule": "reversal",
      "ruleLabel": "超卖反转",
      "direction": "long",
-     "signal": 90.51724137931035,
+     "signal": 88.79310344827586,
      "entry": 33.09,
      "entryDate": "2026-12-07",
      "ageDays": 1,
@@ -2886,9 +2950,9 @@
      },
      "upsidePct": 25.2,
      "downsidePct": 2.24,
-     "score": 75.3,
+     "score": 74.7,
      "scoreParts": {
-      "signal": 90.5,
+      "signal": 88.8,
       "breadth": 28.0,
       "asymmetry": 80.0,
       "freshness": 80.0,
@@ -2913,70 +2977,6 @@
      "outcome": "pending"
     },
     {
-     "id": "momentum_natgas_20261208",
-     "key": "natgas",
-     "symbol": "",
-     "name": "天然气",
-     "class": "商品",
-     "rule": "momentum",
-     "ruleLabel": "动量领跑",
-     "direction": "long",
-     "signal": 99.13793103448276,
-     "entry": 3.529,
-     "entryDate": "2026-12-08",
-     "ageDays": 0,
-     "points": 503,
-     "horizonDays": 10,
-     "trigger": "收盘站稳 50 日均线 3.15",
-     "falsifyPrice": 3.1459,
-     "falsify": "收盘越过 3.15（现价 3.53，距离 -10.86%）→ 假设作废",
-     "distancePct": -10.86,
-     "asymmetry": {
-      "score": 4,
-      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
-      "note": "上行空间 111.4% / 下行空间 28.5% · 评分 4/5 (归一尺度 17.15%)"
-     },
-     "evidenceFor": [
-      "21日收益 17.7%",
-      "横截面 99 分位",
-      "90日 z-score 2.05"
-     ],
-     "evidenceAgainst": [
-      "50日均线下方即失效",
-      "数据截止 2026-12-08"
-     ],
-     "exposures": {
-      "infl": 1
-     },
-     "upsidePct": 111.39,
-     "downsidePct": 28.51,
-     "score": 74.7,
-     "scoreParts": {
-      "signal": 99.1,
-      "breadth": 0.0,
-      "asymmetry": 80.0,
-      "freshness": 100.0,
-      "liquidity": 100.0
-     },
-     "confidence": "high",
-     "driver": "momentum",
-     "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 17.7%; 横截面 99 分位",
-     "bet": "动量领跑: 21日收益 17.7%; 横截面 99 分位",
-     "falsifyRules": [
-      {
-       "id": "momentum_natgas_20261208_stop",
-       "desc": "收盘越过 3.15（现价 3.53，距离 -10.86%）→ 假设作废",
-       "key": "natgas",
-       "dir": "below",
-       "val": 3.1459
-      }
-     ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
-    },
-    {
      "id": "reversal_sc_fxi_20261208",
      "key": "sc_fxi",
      "symbol": "FXI",
@@ -2985,7 +2985,7 @@
      "rule": "reversal",
      "ruleLabel": "超卖反转",
      "direction": "long",
-     "signal": 85.3448275862069,
+     "signal": 87.06896551724138,
      "entry": 31.32,
      "entryDate": "2026-12-07",
      "ageDays": 1,
@@ -3003,7 +3003,7 @@
      "evidenceFor": [
       "21日收益 -10.4%",
       "90日 z-score -1.91",
-      "252日分位 11"
+      "252日分位 12"
      ],
      "evidenceAgainst": [
       "趋势仍向下",
@@ -3015,9 +3015,9 @@
      },
      "upsidePct": 30.2,
      "downsidePct": 0.83,
-     "score": 73.5,
+     "score": 74.1,
      "scoreParts": {
-      "signal": 85.3,
+      "signal": 87.1,
       "breadth": 28.0,
       "asymmetry": 80.0,
       "freshness": 80.0,
@@ -3105,6 +3105,70 @@
      "outcome": "pending"
     },
     {
+     "id": "momentum_vix_20261208",
+     "key": "vix",
+     "symbol": "",
+     "name": "VIX",
+     "class": "波动率",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 97.41379310344827,
+     "entry": 22.28,
+     "entryDate": "2026-12-08",
+     "ageDays": 0,
+     "points": 504,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 20.19",
+     "falsifyPrice": 20.1948,
+     "falsify": "收盘越过 20.19（现价 22.28，距离 -9.36%）→ 假设作废",
+     "distancePct": -9.36,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 61.1% / 下行空间 39.5% · 评分 3/5 (归一尺度 53.77%)"
+     },
+     "evidenceFor": [
+      "21日收益 11.8%",
+      "横截面 97 分位",
+      "90日 z-score 1.01"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-08"
+     ],
+     "exposures": {
+      "haven": 1
+     },
+     "upsidePct": 61.09,
+     "downsidePct": 39.54,
+     "score": 69.1,
+     "scoreParts": {
+      "signal": 97.4,
+      "breadth": 0.0,
+      "asymmetry": 60.0,
+      "freshness": 100.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 11.8%; 横截面 97 分位",
+     "bet": "动量领跑: 21日收益 11.8%; 横截面 97 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_vix_20261208_stop",
+       "desc": "收盘越过 20.19（现价 22.28，距离 -9.36%）→ 假设作废",
+       "key": "vix",
+       "dir": "below",
+       "val": 20.1948
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
      "id": "pairbreak_copper_dxy_20261208",
      "key": "dxy",
      "symbol": "",
@@ -3113,14 +3177,14 @@
      "rule": "pairbreak",
      "ruleLabel": "相关性断裂",
      "direction": "long",
-     "signal": 45.2,
-     "entry": 18.6057,
+     "signal": 46.6,
+     "entry": 18.6416,
      "entryDate": "2026-12-08",
      "ageDays": 0,
      "points": 503,
      "horizonDays": 10,
      "trigger": "相关性回到原符号区间前, 相对强弱延续时持有",
-     "falsifyPrice": 16.5931,
+     "falsifyPrice": 16.5937,
      "falsify": "两资产 20 日相关性回到 -0.09 附近 → 相对价值假设作废",
      "distancePct": 0.0,
      "asymmetry": {
@@ -3129,8 +3193,8 @@
       "note": "相对价值: 赌相关性回归而非单边方向"
      },
      "evidenceFor": [
-      "20日相关 0.36 vs 120日 -0.09",
-      "断裂幅度 0.45"
+      "20日相关 0.37 vs 120日 -0.09",
+      "断裂幅度 0.47"
      ],
      "evidenceAgainst": [
       "20日窗口短, 可反复",
@@ -3621,14 +3685,14 @@
       ],
       [
        "2026-12-08",
-       0.053746907455055185
+       0.053643357079277296
       ]
      ],
      "upsidePct": 0.0,
      "downsidePct": 0.0,
-     "score": 68.4,
+     "score": 68.9,
      "scoreParts": {
-      "signal": 45.2,
+      "signal": 46.6,
       "breadth": 88.0,
       "asymmetry": 60.0,
       "freshness": 100.0,
@@ -3637,80 +3701,15 @@
      "confidence": "mid",
      "driver": "pairbreak",
      "source": "market_scan",
-     "thesis": "相关性断裂: 20日相关 0.36 vs 120日 -0.09; 断裂幅度 0.45",
-     "bet": "相关性断裂: 20日相关 0.36 vs 120日 -0.09; 断裂幅度 0.45",
+     "thesis": "相关性断裂: 20日相关 0.37 vs 120日 -0.09; 断裂幅度 0.47",
+     "bet": "相关性断裂: 20日相关 0.37 vs 120日 -0.09; 断裂幅度 0.47",
      "falsifyRules": [
       {
        "id": "pairbreak_copper_dxy_20261208_stop",
        "desc": "两资产 20 日相关性回到 -0.09 附近 → 相对价值假设作废",
        "key": "dxy",
        "dir": "below",
-       "val": 16.5931
-      }
-     ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
-    },
-    {
-     "id": "momentum_sc_ita_20261208",
-     "key": "sc_ita",
-     "symbol": "ITA",
-     "name": "国防军工",
-     "class": "行业ETF",
-     "rule": "momentum",
-     "ruleLabel": "动量领跑",
-     "direction": "long",
-     "signal": 95.6896551724138,
-     "entry": 71.94,
-     "entryDate": "2026-12-07",
-     "ageDays": 1,
-     "points": 500,
-     "horizonDays": 10,
-     "trigger": "收盘站稳 50 日均线 69.81",
-     "falsifyPrice": 69.8093,
-     "falsify": "收盘越过 69.81（现价 71.94，距离 -2.96%）→ 假设作废",
-     "distancePct": -2.96,
-     "asymmetry": {
-      "score": 3,
-      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
-      "note": "上行空间 17.3% / 下行空间 8.0% · 评分 3/5 (归一尺度 8.04%)"
-     },
-     "evidenceFor": [
-      "21日收益 5.6%",
-      "横截面 96 分位",
-      "90日 z-score -0.25"
-     ],
-     "evidenceAgainst": [
-      "50日均线下方即失效",
-      "数据截止 2026-12-07"
-     ],
-     "exposures": {
-      "growth": 1,
-      "haven": 1
-     },
-     "upsidePct": 17.33,
-     "downsidePct": 8.02,
-     "score": 66.5,
-     "scoreParts": {
-      "signal": 95.7,
-      "breadth": 0.0,
-      "asymmetry": 60.0,
-      "freshness": 80.0,
-      "liquidity": 100.0
-     },
-     "confidence": "mid",
-     "driver": "momentum",
-     "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 5.6%; 横截面 96 分位",
-     "bet": "动量领跑: 21日收益 5.6%; 横截面 96 分位",
-     "falsifyRules": [
-      {
-       "id": "momentum_sc_ita_20261208_stop",
-       "desc": "收盘越过 69.81（现价 71.94，距离 -2.96%）→ 假设作废",
-       "key": "sc_ita",
-       "dir": "below",
-       "val": 69.8093
+       "val": 16.5937
       }
      ],
      "resolved": false,
