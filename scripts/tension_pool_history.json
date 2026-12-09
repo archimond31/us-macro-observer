@@ -380,6 +380,19 @@
    "date": "2026-12-09",
    "items": [
     {
+     "id": "er:GDP",
+     "kind": "data_vs_price",
+     "gap": 94.4,
+     "severity": 92.9,
+     "aPctl": null,
+     "bPctl": 97.2,
+     "rarity": null,
+     "delta5": null,
+     "delta20": null,
+     "trend": "待确认",
+     "z": null
+    },
+    {
      "id": "auto:opp:dxy_broad|eth",
      "kind": "extreme_opposition",
      "gap": 99.2,
@@ -458,43 +471,30 @@
      "z": null
     },
     {
-     "id": "auto:opp:dxy|etn",
+     "id": "auto:opp:b|amat",
      "kind": "extreme_opposition",
-     "gap": 90.1,
-     "severity": 73.4,
-     "aPctl": 98.8,
-     "bPctl": 8.7,
-     "rarity": 97.2,
-     "delta5": 11.9,
-     "delta20": 27.8,
-     "trend": "扩张",
-     "z": null
-    },
-    {
-     "id": "auto:opp:aaa|adbe",
-     "kind": "extreme_opposition",
-     "gap": 93.6,
-     "severity": 73.1,
-     "aPctl": 99.6,
-     "bPctl": 6.0,
-     "rarity": 99.2,
-     "delta5": 8.7,
-     "delta20": 16.6,
+     "gap": 84.9,
+     "severity": 72.9,
+     "aPctl": 97.6,
+     "bPctl": 12.7,
+     "rarity": 99.0,
+     "delta5": 14.7,
+     "delta20": 30.5,
      "trend": "扩张",
      "z": null
     },
     {
      "id": "auto:brk:rut|sc_xbi",
      "kind": "corr_break",
-     "gap": -45.6,
-     "severity": 60.4,
-     "aPctl": 37.7,
-     "bPctl": 83.3,
-     "rarity": 96.8,
-     "delta5": 1.3,
-     "delta20": -23.8,
+     "gap": -50.4,
+     "severity": 63.8,
+     "aPctl": 40.5,
+     "bPctl": 90.9,
+     "rarity": 99.2,
+     "delta5": -1.2,
+     "delta20": -30.9,
      "trend": "收敛",
-     "z": 3.01
+     "z": 3.29
     },
     {
      "id": "auto:brk:t10y3m|tips10",
@@ -551,15 +551,15 @@
     {
      "id": "auto:brk:amd|anet",
      "kind": "corr_break",
-     "gap": -40.4,
-     "severity": 53.0,
-     "aPctl": 42.9,
-     "bPctl": 83.3,
-     "rarity": 100.0,
-     "delta5": -6.7,
-     "delta20": -34.8,
+     "gap": -38.5,
+     "severity": 52.1,
+     "aPctl": 46.0,
+     "bPctl": 84.5,
+     "rarity": 99.6,
+     "delta5": -1.2,
+     "delta20": -36.1,
      "trend": "收敛",
-     "z": 3.01
+     "z": 2.82
     }
    ]
   }
