@@ -235,7 +235,7 @@
     },
     {
      "id": "fx",
-     "score": 95.5,
+     "score": 95.4,
      "spread": 11.5,
      "state": "stress"
     },
@@ -248,7 +248,7 @@
     {
      "id": "volatility",
      "score": 73.3,
-     "spread": 34.1,
+     "spread": 34.5,
      "state": "neutral"
     },
     {
@@ -265,8 +265,8 @@
     },
     {
      "id": "real",
-     "score": 82.9,
-     "spread": 41.6,
+     "score": 83.4,
+     "spread": 40.1,
      "state": "stress"
     }
    ],

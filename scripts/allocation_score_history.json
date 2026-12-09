@@ -646,16 +646,16 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "score": 40.5,
+     "score": 40.6,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 1.2,
-      "trend": 63.4,
+      "valuation": 1.6,
+      "trend": 63.3,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": -0.1
+     "delta": 0.0
     },
     {
      "class": "股票",
