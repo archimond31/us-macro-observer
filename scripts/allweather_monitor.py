@@ -278,9 +278,11 @@ def proxy_desc(uni):
     )
 
 
+# sync 侧资产腿已改为与全天候六资产同名同序，这里直接同名读取；
+# 商品/CTA 无真实产品序列，走 PROXY 回退（与 sync 的铜/标普500 代理口径一致）。
 SYNC_LEG = {
-    'cn_equity': 'cn_eq1000', 'cn_rates': 'cn_bond',
-    'us_equity': 'us_ndx', 'gold': 'cn_gold',
+    'cn_equity': 'cn_equity', 'cn_rates': 'cn_rates',
+    'us_equity': 'us_equity', 'gold': 'gold',
 }
 
 
