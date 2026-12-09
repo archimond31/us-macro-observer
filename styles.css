@@ -81,6 +81,18 @@ body {
 .nav-item.active { background: rgba(67,97,238,0.2); color: var(--text-sidebar-active); }
 .nav-divider-above { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 8px; padding-top: 14px; }
 .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+/* 独立子页面入口: 刻意不用 .nav-item, 避免被 app.js 的单页切换拦截 */
+.nav-externals { padding: 10px 8px 4px; border-top: 1px solid rgba(255,255,255,0.08); }
+.nav-externals-label { font-size: 10px; color: var(--text-sidebar-dim); padding: 0 12px 6px; letter-spacing: 0.5px; }
+.nav-external {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; margin-bottom: 2px;
+  border-radius: var(--radius-sm);
+  color: var(--text-sidebar); text-decoration: none; font-size: 12px;
+  transition: all .15s;
+}
+.nav-external:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav-ext-arrow { margin-left: auto; font-size: 11px; color: var(--text-sidebar-dim); }
 
 .sidebar-footer {
   padding: 16px 20px;
@@ -327,7 +339,7 @@ body {
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .sidebar { width: 60px; }
-  .nav-label, .logo-sub, .sidebar-footer { display: none; }
+  .nav-label, .logo-sub, .sidebar-footer, .nav-externals-label, .nav-ext-arrow { display: none; }
   .logo { font-size: 14px; }
   .main { margin-left: 60px; }
   .chart-row.two-col { grid-template-columns: 1fr; }
