@@ -435,28 +435,32 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
         return {"ok": False}
 
     W = RR_WIN
-    dates = sorted(set(tips) & set(ndx) & set(copper) & set(spx) & set(eq1000)
-                   & set(cgold) & set(cn10) & set(us10))
-    if len(dates) < W * 8:
+    # 两条时间轴，区别很重要：
+    #   dates_all — 除商品外七条序列的交集（约 4 年）。各腿 beta 用这条轴，
+    #               因为敏感度是"单腿 vs 实际利率"，没有理由要求商品同时在场。
+    #   dates     — 六条腿同时在场（受铜序列所限仅约 2 年），只用于四情形矩阵，
+    #               因为矩阵要求同一窗口里六条腿都可观测。
+    # 混用这两条轴会把铜的历史不足传染给全部腿，让 β 被单一行情放大数倍。
+    dates_all = sorted(set(tips) & set(ndx) & set(spx) & set(eq1000) & set(cgold)
+                       & set(cn10) & set(us10))
+    dates = sorted(set(dates_all) & set(copper))
+    if len(dates_all) < W * 8 or len(dates) < W * 4:
         return {"ok": False}
 
-    def leg_ret(k, px, i, j):
-        """腿在 dates[i] → dates[j] 的百分比收益。中债走收益率-久期折价。"""
-        if i is None or j is None or j >= len(dates) or i < 0:
+    def leg_ret(k, px, i, j, ax):
+        """腿在 ax[i] → ax[j] 的百分比收益。中债走收益率-久期折价。"""
+        if i is None or j is None or j >= len(ax) or i < 0:
             return None
         if k == "cn_rates":
-            a, b = cn10.get(dates[i]), cn10.get(dates[j])
+            a, b = cn10.get(ax[i]), cn10.get(ax[j])
             return None if (a is None or b is None) else -(b - a) * 100 * BOND_DUR / 100
-        a, b = px.get(dates[i]), px.get(dates[j])
+        a, b = px.get(ax[i]), px.get(ax[j])
         return (b / a - 1) * 100 if (a and b) else None
 
-    def ret(k, px, i):
-        return leg_ret(k, px, i - W, i)
-
-    def rr_move_bp(i):
+    def rr_move_bp(ax, i):
         if i - W < 0:
             return None
-        a, b = tips.get(dates[i - W]), tips.get(dates[i])
+        a, b = tips.get(ax[i - W]), tips.get(ax[i])
         return None if (a is None or b is None) else (b - a) * 100
 
     # 与全天候六资产一一对应：前两条为国内腿，后四条与全天候同名同序
@@ -467,32 +471,59 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
             ("us_equity", "海外权益", ndx, "纳指 · 真实日收盘"),
             ("gold", "黄金", cgold, fallback.get("gold", "沪金ETF · 真实日收盘")))
 
-    # ---------- beta：实际利率变动 100bp 对应的腿收益（%） ----------
-    xs, ys = [], {k: [] for k, *_ in LEGS}
-    for i in range(W, len(dates)):
-        x = rr_move_bp(i)
-        if x is None:
-            continue
-        row = {k: ret(k, px, i) for k, _, px, _ in LEGS}
-        if any(v is None for v in row.values()):
-            continue
-        xs.append(x)
-        for k in ys:
-            ys[k].append(row[k])
+    # ---------- beta：实际利率变动 100bp 对应的腿收益（%），每腿用自身最长样本 ----------
+    def ols(xa, ya, lag=W):
+        """OLS 斜率 + Newey-West 标准误。
 
-    def slope(xa, ya):
+        必须用 NW 标准误：窗口重叠（相邻两期共享 19 天）会让朴素标准误严重偏小，
+        看起来"显著"其实未必。滞后阶取 W（窗口长度）。
+        """
         n = len(xa)
         if n < 60:
             return None
         mx, my = sum(xa) / n, sum(ya) / n
         sxx = sum((v - mx) ** 2 for v in xa)
         sxy = sum((p - mx) * (q - my) for p, q in zip(xa, ya))
-        return (sxy / sxx) * 100 if sxx else None      # 每 100bp
+        syy = sum((q - my) ** 2 for q in ya)
+        if not sxx or not syy:
+            return None
+        b = sxy / sxx
+        a = my - b * mx
+        res = [q - (a + b * p) for p, q in zip(xa, ya)]
+        se = math.sqrt((sum(r * r for r in res) / (n - 2)) / sxx)
+        u = [r * p for r, p in zip(res, xa)]
+        S = sum(v * v for v in u)
+        for L in range(1, lag + 1):
+            w = 1 - L / (lag + 1)
+            for i in range(L, n):
+                S += 2 * w * u[i] * u[i - L]
+        se_nw = math.sqrt(S / sxx ** 2) if S > 0 else se
+        return {"b": b * 100, "se": se_nw * 100,
+                "t": (b / se_nw) if se_nw else None,
+                "r2": 1 - sum(r * r for r in res) / syy, "n": n}
+
+    def beta_one(k, px):
+        """单腿 beta。商品用 dates（铜序列只有 2 年），其余腿用 dates_all（约 4 年）。"""
+        ax = dates if k == "commodity" else dates_all
+        xa, ya = [], []
+        for i in range(W, len(ax)):
+            x = rr_move_bp(ax, i)
+            if x is None:
+                continue
+            y = leg_ret(k, px, i - W, i, ax)
+            if y is None:
+                continue
+            xa.append(x)
+            ya.append(y)
+        st = ols(xa, ya)
+        if st:
+            st["from"], st["to"] = ax[W], ax[-1]
+        return st
 
     # ---------- 全样本基准（用于把趋势漂移从情形收益里剥掉） ----------
     base_ret = {k: [] for k, *_ in LEGS}
     for i in range(W, len(dates)):
-        row = {k: ret(k, px, i) for k, _, px, _ in LEGS}
+        row = {k: leg_ret(k, px, i - W, i, dates) for k, _, px, _ in LEGS}
         if any(v is None for v in row.values()):
             continue
         for k in base_ret:
@@ -501,7 +532,7 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
 
     # ---------- 情形矩阵：实际利率方向 × 中美是否同步（同期 20 日收益） ----------
     def regime_at(i):
-        rr = rr_move_bp(i)
+        rr = rr_move_bp(dates, i)
         if rr is None or i - W < 0:
             return None, None
         if rr > RR_THR:
@@ -528,14 +559,16 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
              ("down", "div", "实际利率下行 · 中美分化")]
     agg = {c[:2]: {k: [] for k, *_ in LEGS} for c in CELLS}
     cnt = {c[:2]: 0 for c in CELLS}
+    n_win = 0
     for i in range(W, len(dates)):
         d, s = regime_at(i)
         key = (d, s)
         if key not in agg:
             continue
-        row = {k: ret(k, px, i) for k, _, px, _ in LEGS}
+        row = {k: leg_ret(k, px, i - W, i, dates) for k, _, px, _ in LEGS}
         if any(v is None for v in row.values()):
             continue
+        n_win += 1
         cnt[key] += 1
         for k in agg[key]:
             agg[key][k].append(row[k])
@@ -566,7 +599,7 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
         a = tips.get(dates[i])
         return (tv - a) * 100 if a else None
 
-    leg_now = {k: {"beta": slope(xs, ys[k])} for k, _, _, _ in LEGS}
+    leg_now = {k: {"beta": beta_one(k, px)} for k, _, px, _ in LEGS}
 
     # 3M / 12M 收益（按价格回溯，不依赖 W）
     PXMAP = {"cn_equity": eq1000, "commodity": copper, "cta": spx,
@@ -604,12 +637,19 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
                  "series": [(d, tips[d]) for d in dates[-400:] if d in tips]},
         "nominal": {"us10": us10_now, "be": be_now},
         "cn_real": cn_real,
-        "legs": [{"key": k, "name": n, "note": note, "beta": leg_now[k]["beta"],
+        "legs": [{"key": k, "name": n, "note": note,
+                  "beta": (leg_now[k]["beta"] or {}).get("b"),
+                  "bt": (leg_now[k]["beta"] or {}).get("t"),
+                  "br2": (leg_now[k]["beta"] or {}).get("r2"),
+                  "bn": (leg_now[k]["beta"] or {}).get("n"),
+                  "bspan": ({ "from": leg_now[k]["beta"].get("from"), "to": leg_now[k]["beta"].get("to")}
+                            if leg_now[k]["beta"] else None),
                   "r3m": leg_now[k]["r3m"], "r12m": leg_now[k]["r12m"]}
                  for k, n, _, note in LEGS],
         "matrix": matrix, "cur": cur_key, "baseline": baseline,
-        "n": len(xs), "win": W, "thr": RR_THR, "rate_thr": RATE_THR, "dur": BOND_DUR,
+        "n": n_win, "win": W, "thr": RR_THR, "rate_thr": RATE_THR, "dur": BOND_DUR,
         "span": {"from": dates[0], "to": dates[-1], "n": len(dates)},
+        "span_all": {"from": dates_all[0], "to": dates_all[-1], "n": len(dates_all)},
         "proxyFallback": fallback,
     }
 
@@ -811,10 +851,16 @@ def build_html(S, state_log=None):
         for L in rr["legs"]:
             b = L["beta"]
             bcls = "up" if (b is not None and b > 0) else ("down" if b is not None else "neu")
+            tv_ = L.get("bt")
+            sig = (tv_ is not None and abs(tv_) >= 1.96)
             leg_rows += ("<tr><td><b>" + L["name"] + '</b><span class="dim">　' + L["note"] + "</span></td>"
-                         + '<td class="' + bcls + '">' + signed(b, 2, "%") + "</td>"
-                         + "<td>" + signed(L["r3m"], 1, "%") + "</td>"
-                         + "<td>" + signed(L["r12m"], 1, "%") + "</td></tr>")
+                         + '<td class="' + bcls + ' num">' + signed(b, 2, "%") + "</td>"
+                         + '<td class="num' + (" dim" if (tv_ is None or not sig) else "") + '">'
+                         + (signed(tv_, 2, "") if tv_ is not None else "—")
+                         + ("" if (tv_ is None or sig) else '<span class="dim"> 不显著</span>') + "</td>"
+                         + '<td class="num dim">' + (str(L["bn"]) if L.get("bn") else "—") + "</td>"
+                         + '<td class="num">' + signed(L["r3m"], 1, "%") + "</td>"
+                         + '<td class="num">' + signed(L["r12m"], 1, "%") + "</td></tr>")
 
         # 与全天候六资产同名同序：中国权益 / 利率债 / 商品 / CTA / 海外权益 / 黄金
         LK = [("cn_equity", "中国权益"), ("cn_rates", "利率债"), ("commodity", "商品"),
@@ -853,6 +899,9 @@ def build_html(S, state_log=None):
                     .replace("{{RR_SPAN_N}}", str(rr.get("span", {}).get("n", "—")))
                     .replace("{{RR_SPAN}}", (rr.get("span", {}).get("from", "—") + " ~ "
                                              + rr.get("span", {}).get("to", "—")))
+                    .replace("{{RR_SPAN_ALL}}", (rr.get("span_all", {}).get("from", "—") + " ~ "
+                                                 + rr.get("span_all", {}).get("to", "—")
+                                                 + "（" + str(rr.get("span_all", {}).get("n", "—")) + " 个交易日）"))
                     .replace("{{RR_WIN}}", str(rr["win"]))
                     .replace("{{RR_THR}}", fmt(rr["thr"], 0))
                     .replace("{{RR_DUR}}", fmt(rr["dur"], 0)))
@@ -946,6 +995,7 @@ h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:ce
 h2::before{content:"";width:3px;height:13px;background:#4361ee;border-radius:2px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{text-align:left;color:#9ca3af;font-weight:500;font-size:11px;padding:6px 8px;border-bottom:1px solid #eef0f4}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 td{padding:8px;border-bottom:1px solid #f5f7fa;vertical-align:top}
 tr:last-child td{border-bottom:none}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
@@ -1102,11 +1152,14 @@ TEMPLATE_RR = """
   <div style="margin-top:14px">{{RR_SPARK}}</div>
   <div class="sec-t">各腿对实际利率的敏感度（OLS 斜率：实际利率每变动 100bp 对应的腿收益）</div>
   <table>
-    <thead><tr><th>资产腿</th><th>敏感度（每 100bp）</th><th>近 3 个月</th><th>近 12 个月</th></tr></thead>
+    <thead><tr><th>资产腿</th><th class="num">敏感度（每 100bp）</th><th class="num">t 值</th><th class="num">样本 n</th><th class="num">近 3 个月</th><th class="num">近 12 个月</th></tr></thead>
     <tbody>{{RR_LEGROWS}}</tbody>
   </table>
   <div class="note" style="margin-top:10px">
-    敏感度为负＝实际利率上行时该腿受损，为正＝受益。它衡量的是<b>统计关联，不是因果通道</b>——利率债那一行接近零，恰恰说明它的定价锚在国内政策，而不在美元实际利率。<b>敏感度绝对值越大，这条腿越像一笔「美元实际利率的空头」。</b>
+    敏感度为负＝实际利率上行时该腿受损，为正＝受益。它衡量的是<b>统计关联，不是因果通道</b>——利率债那一行接近零，恰恰说明它的定价锚在国内政策，而不在美元实际利率。<b>敏感度绝对值越大，这条腿越像一笔「美元实际利率的空头」。</b><br>
+    <b>怎么算：</b>取 20 个交易日窗口，<b>横轴</b>=10Y TIPS 实际利率的 20 日变动（bp），<b>纵轴</b>=该腿同窗口收益（%），全样本最小二乘回归（含截距）取斜率，再×100 折算成「每 100bp」。
+    t 值已用 <b>Newey-West 标准误</b>（滞后 {{RR_WIN}} 期）修正窗口重叠，标「不显著」表示 |t|&lt;2——即这条腿与实际利率的关系在统计上尚不能与被噪声区分。<br>
+    <b>各腿样本不同：</b>除商品外的五条腿用 {{RR_SPAN_ALL}}；商品用铜代理，只有 {{RR_SPAN}}，故其 n 明显更小，参照时请降权。
   </div>
 </div>
 
@@ -1120,7 +1173,7 @@ TEMPLATE_RR = """
   <div class="note" style="margin-top:10px">
     <b>超额 = 该情形下的平均 {{RR_WIN}} 日收益 − 全样本平均。</b>全样本基准：{{RR_BASE}}。之所以要减基准，是因为样本期内资产普涨——不减会把趋势漂移读成传导效应。<br>
     <b>情形判定：</b>实际利率 {{RR_WIN}} 日变动超过 ±{{RR_THR}}bp 才计入上行/下行；中美 10Y 同向记为同步、反向记为分化；两国都不足 ±{{RR_THR}}bp 记为「双双按住」，不进矩阵。<br>
-    <b>样本限制：</b>对齐后 {{RR_N}} 个 {{RR_WIN}} 日窗口、共同交易日 {{RR_SPAN_N}} 天（{{RR_SPAN}}）；各格为<b>重叠窗口</b>，有效独立样本约为 n/{{RR_WIN}}，单格结论不宜单独用来择时。利率债腿收益按久期 {{RR_DUR}} 折算，属假设值。<br>
+    <b>样本限制：</b>矩阵要求同一窗口里六条腿都可观测，故只能用 {{RR_SPAN_N}} 个共同交易日（{{RR_SPAN}}）——瓶颈是铜序列只有约 2 年，不是实际利率本身（TIPS 可回溯到 2022-10）。每个窗口的斜率见上表 t 值；各格为<b>重叠窗口</b>，有效独立样本约为 n/{{RR_WIN}}，单格结论不宜单独用来择时。利率债腿收益按久期 {{RR_DUR}} 折算，属假设值。<br>
     <b>资产腿与全天候板块同步：</b>中国权益=中证1000、利率债=中债10Y、海外权益=纳指、黄金=沪金ETF（真实日收盘）；商品=铜、CTA=标普500（趋势代理，与全天候页代理口径相同）。代理腿历史较短，故共同样本期较此前缩短，不把代理读数当真实产品收益。
   </div>
 </div>
