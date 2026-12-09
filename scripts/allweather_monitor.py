@@ -221,6 +221,31 @@ def liquidity_state(sync, raw, computed):
     }
 
 
+def interpretation_guard(raw, liquidity, sync):
+    """象限之外的当期约束: 第二维流动性方向 + 实际利率分位 + 美元/信用边际。
+    象限只判水平(ISM/PCE 是否越阈), 市场交易边际; 缺这一层会把「增长↑通胀↑」
+    误读成股商必涨。全部现算落盘, 不写死方向。"""
+    tips = raw.get('tips10') if isinstance(raw, dict) else None
+    tips_d, tips_v = s_point(tips)
+    tips_pct = pct_rank(s_vals(tips, 756), tips_v)
+    us, cn = liquidity['US'], liquidity['CN']
+    return {
+        'rule': '四象限判水平(越阈), 资产交易边际; 第二维与实际利率可否决第一维的方向直觉',
+        'liquidity': {
+            'US': {'state': us['state'], 'delta': us['value'], 'basis': us['basis']},
+            'CN': {'state': cn['state'], 'delta': cn['value'], 'basis': cn['basis']},
+        },
+        'realRate': {'value': tips_v, 'pct': tips_pct, 'date': tips_d,
+                     'label': '10Y TIPS 实际利率', 'basis': '近 756 观测分位'},
+        'dxyD20': chg(raw.get('dxy'), 20),
+        'notes': [
+            '象限标的是相对占优环境(非方向): 增长↑通胀↑ 只描述水平, 不代表股票/商品当期必涨',
+            '市场交易边际与折现率: 实际利率处高位或流动性收紧时, 估值端先受压',
+            'CTA 在四象限都可能占优, 风险在趋势是否被 interruption, 不按方向给结论',
+        ],
+    }
+
+
 PROXY = {
     'cn_equity': 'spx', 'cn_rates': 'ief', 'commodity': 'copper',
     'cta': 'spx', 'us_equity': 'ndx', 'gold': 'gold',
@@ -297,6 +322,13 @@ tr:last-child td{border-bottom:none}
 .m.on{background:#eef3ff;border-color:#4361ee}
 .m .mh{font-weight:600;font-size:11px;color:#6b7280}
 .warnbox{background:#fff8e6;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.75}
+.guard{background:#eef3ff;border:1px solid #c7d2fe;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12px;line-height:1.7}
+.guard b{color:#312e81}
+.guard .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.guard .gi{background:#fff;border:1px solid #e0e7ff;border-radius:6px;padding:8px 10px}
+.guard .gk{font-size:10.5px;color:#6b7280;letter-spacing:.3px}
+.guard .gv{font-size:12.5px;font-weight:600;margin-top:2px;color:#1a1d29}
+@media(max-width:900px){.guard .gl{grid-template-columns:1fr}}
 .foot{color:#9ca3af;font-size:11px;text-align:center;margin-top:26px;line-height:1.8}
 """
 
@@ -374,8 +406,8 @@ def asset_html(assets, uni, leverage):
             f'<div class="kv"><span class="k">组合角色</span><span class="v">{a["role"]}</span>'
             f'<span class="k">对应环境</span><span class="v">{a["environment"]}</span>'
             f'<span class="k">失效条件</span><span class="v down">{a["failure"]}</span>'
-            f'<span class="k">主场象限</span><span class="v">{home}</span>'
-            f'<span class="k">风险象限</span><span class="v">{risk}</span></div>'
+            f'<span class="k">相对占优象限</span><span class="v">{home}</span>'
+            f'<span class="k">相对不占优象限</span><span class="v">{risk}</span></div>'
             f'<div class="anchors"><table><tr><th>侧</th><th>定价锚</th><th>当前</th><th>状态</th><th>依据</th></tr>'
             f'{"".join(rows)}</table></div>'
             f'<div class="anchors"><div class="side">收益来源 · 流动性方向 × 杠杆</div>'
@@ -398,10 +430,39 @@ def risk_html(uni, cycle):
         us = '◉ US' if cycle['US']['id'] == q['id'] else ''
         out.append(
             f'<div class="q"><div class="qt">{q["label"]} {cn} {us}</div>'
-            f'<div class="qa">主场：{"、".join(home) if home else "—"}</div>'
-            f'<div class="qk">失效：{"、".join(risk) if risk else "本象限无明确失效腿"}</div></div>'
+            f'<div class="qa">相对占优：{"、".join(home) if home else "—"}</div>'
+            f'<div class="qk">相对不占优：{"、".join(risk) if risk else "本象限无明确不占优腿"}</div></div>'
         )
     return ''.join(out)
+
+
+def guard_html(D):
+    g = D.get('interpretationGuard') or {}
+    liq = g.get('liquidity') or {}
+    us, cn = liq.get('US') or {}, liq.get('CN') or {}
+    rr = g.get('realRate') or {}
+    dxy = g.get('dxyD20')
+    items = (
+        ('第二维 · 流动性方向',
+         f'US {us.get("state", "—")} · CN {cn.get("state", "—")}',
+         f'{us.get("basis", "—")} {signed(us.get("delta"))} / {cn.get("basis", "—")} {signed(cn.get("delta"))}'),
+        ('实际利率 · 折现率',
+         f'{rr.get("label", "实际利率")} {f(rr.get("value"), 2)}%',
+         f'{rr.get("basis", "—")} 分位 {f(rr.get("pct"), 1, "%")}（{rr.get("date") or "—"}）'),
+        ('边际 · 美元 20 日',
+         f'{signed(dxy, 2, "%")}',
+         '强美元压制商品与黄金定价，与象限水平判定无关'),
+    )
+    cells = ''.join(
+        f'<div class="gi"><div class="gk">{k}</div><div class="gv">{v}</div>'
+        f'<div class="gk" style="margin-top:4px">{s}</div></div>' for k, v, s in items
+    )
+    notes = ''.join(f'<div>· {n}</div>' for n in g.get('notes', []))
+    return (
+        f'<div class="guard"><b>怎么读这张表 · 象限是相对占优环境，不是方向预测</b>'
+        f'<div style="margin-top:5px">{notes}</div>'
+        f'<div class="gl">{cells}</div></div>'
+    )
 
 
 def build_html(D, uni):
@@ -419,16 +480,19 @@ def build_html(D, uni):
 <span class="chip">分化度 <b>{f(D["sync"].get("D"),1)}</b></span>
 </div>
 <div class="card"><h2>中美周期定位 · 增长 × 通胀四象限</h2>
+<div class="note" style="margin-bottom:10px">下面是<b>水平判定</b>（ISM 53.8 是否高于 50、PCE 是否高于 2.5%）。
+它描述环境，不是边际变化，也不是涨跌结论。</div>
 <div class="grid2">{quad_html(D["cycle"], uni)}</div>
 <div class="note">四象限口径取自宣传材料 P5：增长高于/低于预期 × 通胀高于/低于预期。
 阈值（PMI/ISM 50、CPI 2%、PCE 2.5%）为本页固定判定，与产品内部模型无关。</div></div>
+{guard_html(D)}
 <div class="card"><h2>收益来源 · 流动性方向 × 杠杆</h2>{matrix_html(D["assets"], D["liquidity"], uni)}
 <div class="note" style="margin-top:10px">{uni["meta"]["basis"]}：收益 = 通胀 × 杠杆 + 增强。
 通胀来自结构，杠杆来自配平，只有增强依赖主动管理；择时不在这个公式里。</div></div>
-<div class="card"><h2>风险来源 · 四象限主场 / 失效</h2>
+<div class="card"><h2>风险来源 · 四象限相对占优 / 相对不占优（非方向）</h2>
 <div class="quad">{risk_html(uni, D["cycle"])}</div>
 <div class="note" style="margin-top:10px">六类资产同时持有，不预测哪一格出现；单押一类判断错则整体错。
-此处只标结构上的主场与失效条件，不给方向与仓位建议。</div></div>
+此处只标结构上的相对占优与相对不占优环境，<b>不给方向与仓位建议</b>。CTA 在四象限都可能占优，不按方向给结论。</div></div>
 <h2 style="margin-top:20px">逐资产监控 · 中美定价锚</h2>
 <div class="grid2">{asset_html(D["assets"], uni, D["leverage"])}</div>
 <div class="card"><h2>口径与来源</h2><div class="note">
@@ -467,6 +531,7 @@ def main():
         'generatedAt': dt.datetime.now().strftime('%Y-%m-%d %H:%M'),
         'cycle': cycle_quadrant(sync),
         'liquidity': liquidity_state(sync, raw, computed),
+        'interpretationGuard': interpretation_guard(raw, liquidity_state(sync, raw, computed), sync),
         'sync': {'D': num(sync.get('D')),
                  'src': sync.get('src') or {},
                  'as_of': sync.get('as_of') or {}},
