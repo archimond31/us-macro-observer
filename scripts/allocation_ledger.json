@@ -16,14 +16,14 @@
      "scoreParts": {
       "regime": 75.0,
       "valuation": 94.4,
-      "trend": 20.5,
+      "trend": 20.6,
       "carry": 40.0
      },
      "tiltRaw": 1.0,
      "valuationPct": 6.0,
-     "r63": -14.07,
-     "r126": -8.37,
-     "entry": 3787.2,
+     "r63": -14.05,
+     "r126": -8.35,
+     "entry": 3788.1001,
      "entryDate": "2026-12-09",
      "ageDays": 0,
      "stale": false,
@@ -121,9 +121,9 @@
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 20.5,
+        "score": 20.6,
         "weight": 0.2,
-        "contribution": -5.9
+        "contribution": -5.88
        },
        {
         "factor": "carry",
@@ -485,7 +485,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.0,
+          "value": 7.1,
           "unit": ""
          },
          {
@@ -597,7 +597,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.0,
+          "value": 7.1,
           "unit": ""
          },
          {
@@ -671,14 +671,14 @@
      "scoreParts": {
       "regime": 50.0,
       "valuation": 1.2,
-      "trend": 63.4,
+      "trend": 63.5,
       "carry": 50.0
      },
      "tiltRaw": 0.0,
      "valuationPct": 99.0,
-     "r63": 5.74,
-     "r126": 4.83,
-     "entry": 104.78,
+     "r63": 5.75,
+     "r126": 4.84,
+     "entry": 104.791,
      "entryDate": "2026-12-09",
      "ageDays": 0,
      "stale": false,
@@ -747,7 +747,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.0,
+          "value": 7.1,
           "unit": ""
          },
          {
@@ -769,9 +769,9 @@
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 63.4,
+        "score": 63.5,
         "weight": 0.2,
-        "contribution": 2.68
+        "contribution": 2.7
        },
        {
         "factor": "regime",
