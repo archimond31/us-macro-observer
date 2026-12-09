@@ -236,12 +236,12 @@ def interpretation_guard(raw, liquidity, sync):
             'CN': {'state': cn['state'], 'delta': cn['value'], 'basis': cn['basis']},
         },
         'realRate': {'value': tips_v, 'pct': tips_pct, 'date': tips_d,
-                     'label': '10Y TIPS 实际利率', 'basis': '近 756 观测分位'},
+                     'label': '10Y TIPS 实际利率', 'basis': '近 756 观测'},
         'dxyD20': chg(raw.get('dxy'), 20),
         'notes': [
             '象限标的是相对占优环境(非方向): 增长↑通胀↑ 只描述水平, 不代表股票/商品当期必涨',
             '市场交易边际与折现率: 实际利率处高位或流动性收紧时, 估值端先受压',
-            'CTA 在四象限都可能占优, 风险在趋势是否被 interruption, 不按方向给结论',
+            'CTA 在四象限都可能占优, 风险在趋势是否被打断, 不按方向给结论',
         ],
     }
 
@@ -250,6 +250,18 @@ PROXY = {
     'cn_equity': 'spx', 'cn_rates': 'ief', 'commodity': 'copper',
     'cta': 'spx', 'us_equity': 'ndx', 'gold': 'gold',
 }
+# 呈现层标签：内部序列 key → 可读名，避免枚举/字典原样泄漏到页面
+PROXY_LABEL = {
+    'spx': '标普500', 'ief': '美债7-10Y ETF', 'copper': '铜',
+    'ndx': '纳指100', 'gold': '黄金',
+}
+
+
+def proxy_desc(uni):
+    name = {a['id']: a['name'] for a in uni['assets']}
+    return '、'.join(
+        f'{name.get(k, k)}代理 {PROXY_LABEL.get(v, v)}' for k, v in PROXY.items()
+    )
 
 
 def leverage_state(asset_id, raw):
@@ -395,6 +407,7 @@ def asset_html(assets, uni, leverage):
                     f'<td class="dim">{pct_s}</td></tr>'
                 )
         qmap = {q['id']: q['label'] for q in uni['quadrants']}
+        gmap = {g['id']: f'{g["liquidity"]} × {g["leverage"]}' for g in uni['liquidityGrid']}
         home = ' / '.join(qmap.get(x, x) for x in a['homeQuadrants']) or '全象限（趋势属性）'
         risk = ' / '.join(qmap.get(x, x) for x in a['riskQuadrants']) or '—'
         rs = a['returnSource']
@@ -411,11 +424,11 @@ def asset_html(assets, uni, leverage):
             f'<div class="anchors"><table><tr><th>侧</th><th>定价锚</th><th>当前</th><th>状态</th><th>依据</th></tr>'
             f'{"".join(rows)}</table></div>'
             f'<div class="anchors"><div class="side">收益来源 · 流动性方向 × 杠杆</div>'
-            f'<div class="kv"><span class="k">落点</span><span class="v">{rs["gridBias"]}</span>'
+            f'<div class="kv"><span class="k">默认落点</span><span class="v">{gmap.get(rs["gridBias"], rs["gridBias"])}</span>'
             f'<span class="k">beta</span><span class="v">{rs["beta"]}</span>'
             f'<span class="k">alpha</span><span class="v">{rs["alpha"]}</span>'
             f'<span class="k">杠杆</span><span class="v">{rs["leverage"]}</span>'
-            f'<span class="k">杠杆代理</span><span class="v">{lev["state"]}（vol20 {f(lev["vol20"],1,"%")}，分位 {f(lev["pct"],0,"%")}，代理 {lev["proxy"]}）</span>'
+            f'<span class="k">杠杆代理</span><span class="v">{lev["state"]}（vol20 {f(lev["vol20"],1,"%")}，分位 {f(lev["pct"],0,"%")}，代理 {PROXY_LABEL.get(lev["proxy"], lev["proxy"])}）</span>'
             f'<span class="k">说明</span><span class="v">{rs["note"]}</span></div></div></div>'
         )
     return ''.join(cards)
@@ -441,7 +454,16 @@ def guard_html(D):
     liq = g.get('liquidity') or {}
     us, cn = liq.get('US') or {}, liq.get('CN') or {}
     rr = g.get('realRate') or {}
-    dxy = g.get('dxyD20')
+    dxy = num(g.get('dxyD20'))
+    # 美元边际文案随方向动态选句, 不写死"强美元压制"
+    if dxy is None:
+        dxy_note = '美元 20 日方向待更新，与象限水平判定无关'
+    elif dxy > 0.5:
+        dxy_note = '美元近 20 日走强，压制美元计价商品与黄金，与象限水平判定无关'
+    elif dxy < -0.5:
+        dxy_note = '美元近 20 日走弱，对美元计价商品与黄金的压制减轻，与象限水平判定无关'
+    else:
+        dxy_note = '美元近 20 日基本持平，边际影响有限，与象限水平判定无关'
     items = (
         ('第二维 · 流动性方向',
          f'US {us.get("state", "—")} · CN {cn.get("state", "—")}',
@@ -451,7 +473,7 @@ def guard_html(D):
          f'{rr.get("basis", "—")} 分位 {f(rr.get("pct"), 1, "%")}（{rr.get("date") or "—"}）'),
         ('边际 · 美元 20 日',
          f'{signed(dxy, 2, "%")}',
-         '强美元压制商品与黄金定价，与象限水平判定无关'),
+         dxy_note),
     )
     cells = ''.join(
         f'<div class="gi"><div class="gk">{k}</div><div class="gv">{v}</div>'
@@ -465,7 +487,25 @@ def guard_html(D):
     )
 
 
-def build_html(D, uni):
+def state_log_html(log, cap=12):
+    """复用 china_us_sync.py 落盘的状态切换日志，用本页样式渲染。"""
+    if not isinstance(log, dict):
+        return '<div class="note">状态日志尚未生成。</div>'
+    ev = sorted(log.get('events') or [], key=lambda e: str(e.get('date', '')), reverse=True)[:cap]
+    if not ev:
+        return '<div class="note">暂无状态变档记录。</div>'
+    rows = ''
+    for e in ev:
+        rows += (
+            f'<tr><td>{e.get("date","—")}</td><td>{e.get("dim","—")}</td>'
+            f'<td><span class="dim">{e.get("from","—")}</span> → <b>{e.get("to","—")}</b></td>'
+            f'<td class="dim">{e.get("detail","")}</td></tr>'
+        )
+    return ('<table><tr><th>日期</th><th>维度</th><th>切换</th><th>依据</th></tr>'
+            f'{rows}</table>')
+
+
+def build_html(D, uni, state_log=None):
     gen = D['generatedAt']
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -495,11 +535,14 @@ def build_html(D, uni):
 此处只标结构上的相对占优与相对不占优环境，<b>不给方向与仓位建议</b>。CTA 在四象限都可能占优，不按方向给结论。</div></div>
 <h2 style="margin-top:20px">逐资产监控 · 中美定价锚</h2>
 <div class="grid2">{asset_html(D["assets"], uni, D["leverage"])}</div>
+<div class="card"><h2>状态切换日志 · 观察沉淀</h2>
+<div class="note" style="margin-bottom:8px">只记录状态<b>变档</b>的日期（象限落点 / 分化度区间 / 政策方向 / 相关性档位），不记每日数值；同状态重复运行不追加。最近 12 条，完整日志见 scripts/monitor_state_log.json。</div>
+{state_log_html(state_log)}</div>
 <div class="card"><h2>口径与来源</h2><div class="note">
 <b>定价锚</b>：{uni["meta"]["anchorRule"]}<br>
 <b>中国侧</b>：china_us_sync.json（PMI / CPI / LPR / 10Y / 汇率，每日 CI 刷新）。<br>
 <b>美国侧</b>：scripts/raw_series.json + computed.json（ISM / PCE / 10Y / TIPS / 纳指 / 商品 / 美元指数 / VIX）。<br>
-<b>杠杆</b>：{PROXY} 等标的的 20 日实现波动倒数代理，不是产品真实杠杆或目标权重。<br>
+<b>杠杆</b>：{proxy_desc(uni)}，取各标的 20 日实现波动倒数作代理，不是产品真实杠杆或目标权重。<br>
 <b>周期阈值</b>：{D["cycle"]["CN"]["rule"]}；{D["cycle"]["US"]["rule"]}。<br>
 <b>免责声明</b>：{uni["meta"]["disclaimer"]}
 </div></div>
@@ -543,10 +586,11 @@ def main():
         q = next((x for x in uni['quadrants'] if x['id'] == lid), None)
         D['cycle'][eco]['label'] = q['label'] if q else lid
 
+    state_log = load('monitor_state_log.json') or {}
     with open(os.path.join(HERE, 'allweather_monitor.json'), 'w', encoding='utf-8') as f:
         json.dump(D, f, ensure_ascii=False, indent=2)
     with open(os.path.join(REPO, 'allweather-monitor.html'), 'w', encoding='utf-8') as f:
-        f.write(build_html(D, uni))
+        f.write(build_html(D, uni, state_log))
 
     print(f'[allweather] assets={len(assets)} anchors='
           f'{sum(len(a["anchors"]["cn"]) + len(a["anchors"]["us"]) for a in assets)} '

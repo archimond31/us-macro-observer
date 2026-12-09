@@ -469,11 +469,14 @@ def real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m):
     cn_real = {"v": rp[-1][1] if rp else None, "asof": rp[-1][0] if rp else None,
                "d3m": (rp[-1][1] - rp[-4][1]) if len(rp) >= 4 else None}
 
+    # 分位口径与全天候页统一：近 756 个观测（约 3 年），不用全样本，
+    # 否则同一 TIPS 读数在两页分别显示 99 与 98.3，团队无法对齐。
+    tips_recent = [v for _, v in sorted(tips.items())[-756:] if v is not None]
     return {
         "ok": True,
         "tips": {"v": tv, "asof": dates[-1], "d3m": dxx(i3), "d12m": dxx(i12),
-                 "pct": pct_rank([v for _, v in sorted(tips.items())], tv),
-                 "min": min(tips.values()), "max": max(tips.values()),
+                 "pct": pct_rank(tips_recent, tv),
+                 "min": min(tips_recent), "max": max(tips_recent),
                  "series": [(d, tips[d]) for d in dates[-400:] if d in tips]},
         "nominal": {"us10": us10_now, "be": be_now},
         "cn_real": cn_real,
@@ -549,7 +552,24 @@ POL_LABEL = {
 }
 
 
-def build_html(S):
+def state_log_table(log, cap=12):
+    """状态切换日志表格（倒序，最近 cap 条）。两页共用结构，样式类各自兼容。"""
+    if not isinstance(log, dict):
+        return '<div class="note">状态日志尚未生成。</div>'
+    ev = sorted(log.get("events") or [], key=lambda e: str(e.get("date", "")), reverse=True)[:cap]
+    if not ev:
+        return '<div class="note">暂无状态变档记录。</div>'
+    rows = ""
+    for e in ev:
+        frm, to = esc(e.get("from", "—")), esc(e.get("to", "—"))
+        rows += (f"<tr><td>{esc(e.get('date', '—'))}</td><td>{esc(e.get('dim', '—'))}</td>"
+                 f"<td><span class=dim>{frm}</span> → <b>{to}</b></td>"
+                 f"<td class=dim>{esc(e.get('detail', ''))}</td></tr>")
+    return ('<table><thead><tr><th>日期</th><th>维度</th><th>切换</th><th>依据</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>')
+
+
+def build_html(S, state_log=None):
     C, D = S["components"], S["D"]
     regime = "divergent" if (D or 0) > D_DIVERGE_MIN else ("synced" if (D or 0) < D_SYNC_MAX else "mixed")
     rname, rcolor, rdesc = REGIME[regime]
@@ -653,8 +673,8 @@ def build_html(S):
         kv = [
             ("3 个月变动", signed(t["d3m"], 1, " bp")),
             ("12 个月变动", signed(t["d12m"], 1, " bp")),
-            ("历史分位（本样本内）", "—" if t["pct"] is None else "%.0f" % t["pct"]),
-            ("样本区间", fmt(t["min"], 2, "%") + " ~ " + fmt(t["max"], 2, "%")),
+            ("近3年分位（756观测）", "—" if t["pct"] is None else "%.0f" % t["pct"]),
+            ("近3年区间", fmt(t["min"], 2, "%") + " ~ " + fmt(t["max"], 2, "%")),
             ("名义 10Y / 隐含通胀", fmt(nm["us10"], 2, "%") + " / " + fmt(nm["be"], 2, "%")),
             ("中国实际利率（10Y − CPI）",
              fmt(cr["v"], 2, "%") + ("（" + cr["asof"] + "）" if cr["asof"] else "")),
@@ -737,6 +757,8 @@ def build_html(S):
         "{{SRC_US}}": esc(S["src"].get("us", "")),
         "{{SPREAD_N}}": str(C["spread"]["n"]), "{{GROWTH_N}}": str(C["growth"]["n"]),
         "{{INFL_N}}": str(C["infl"]["n"]),
+        "{{STATELOG}}": state_log_table(state_log),
+        "{{STATELOG_FILE}}": STATE_LOG_FILE,
     }
     for k, v in rep.items():
         html = html.replace(k, v)
@@ -901,13 +923,20 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
 </div>
 
 <div class="card">
+  <h2>状态切换日志 · 观察沉淀</h2>
+  <div class="note" style="margin-bottom:8px">只记录状态<b>变档</b>的日期（象限落点 / 分化度区间 / 政策方向 / 相关性档位），不记每日数值；同状态重复运行不追加。最近 12 条，完整日志见 scripts/{{STATELOG_FILE}}。</div>
+  {{STATELOG}}
+</div>
+
+<div class="card">
   <h2>口径、阈值与已知偏差</h2>
   <div class="note">
   <b>分化度</b> = 三项「绝对水平历史分位」的等权平均，非加权、非模型拟合。分位 < {{D_SYNC_MAX}} 判同步区，> {{D_DIVERGE_MIN}} 判分化区，之间为过渡区。<br>
   <b>样本量</b>：利差 n={{SPREAD_N}}（2021-07 起）、增长差 n={{GROWTH_N}}、通胀差 n={{INFL_N}}。后两项受美国 ISM 与核心 PCE 在本地缓存中的长度限制，样本偏短，解释时应降权。<br>
   <b>利差项的结构性偏差</b>：中国利率长期低于美国，利差恒为正，因此该项的「绝对水平分位」长期偏高，属结构性而非异常。看该项时请优先读<b>水平与 3 个月变化</b>，而不是分位。<br>
   <b>数据源</b>：{{SRC_CN10}}；{{SRC_PMI}}；{{SRC_LPR}}；{{SRC_FX}}；{{SRC_LEGS}}；美国侧 {{SRC_US}}。<br>
-  <b>实际利率传导</b>：实际利率取 10Y TIPS（真实收益率，非名义减 CPI 估算）；敏感度为「实际利率 20 日变动 vs 各腿 20 日收益」的全样本 OLS 斜率；中债腿按久期 {{RR_DUR}} 把收益率变动折成价格收益，属假设值。矩阵用同口径，样本期 2022-11 起。
+  <b>实际利率传导</b>：实际利率取 10Y TIPS（真实收益率，非名义减 CPI 估算）；敏感度为「实际利率 20 日变动 vs 各腿 20 日收益」的全样本 OLS 斜率；中债腿按久期 {{RR_DUR}} 把收益率变动折成价格收益，属假设值。矩阵用同口径，样本期 2022-11 起。<br>
+  <b>分位口径</b>：实际利率分位取近 756 个观测（约 3 年），与全天候页一致；敏感度/情形矩阵仍用全样本（样本期 2022-11 起），两者窗口不同属刻意区分。
   </div>
   <div class="warnbox">
   <b>一处口径更正。</b>此前书面稿引用「2026 年 9 月股债 60 日相关性 +0.48，为 1997 年以来最高」。用<b>收益口径</b>复算，2026-09 读数为 −0.30；+0.48 量级只有在「标普水平 vs 收益率水平」的<b>水平对水平</b>算法下才出现（该算法对两条趋势序列会产生伪相关，不能作为风险指标）。<br>
@@ -962,6 +991,93 @@ TEMPLATE_RR = """
 """
 
 
+# ---------------------------------------------------------------- 状态切换日志
+# 把两页的"状态"按变档记下来, 沉淀为团队可回溯的观察资产。
+# 只记状态切换(不记每日数值), 幂等: 同日同状态不重复追加。
+STATE_LOG_FILE = "monitor_state_log.json"
+STATE_LOG_CAP = 120
+QUAD_LABEL = {
+    "growth_up_infl_down": "增长高于预期 · 通胀低于预期",
+    "growth_up_infl_up": "增长高于预期 · 通胀高于预期",
+    "growth_down_infl_down": "增长低于预期 · 通胀低于预期",
+    "growth_down_infl_up": "增长低于预期 · 通胀高于预期",
+}
+
+
+def _quad_id(growth_up, infl_up):
+    return f"growth_{'up' if growth_up else 'down'}_infl_{'up' if infl_up else 'down'}"
+
+
+def div_zone(D):
+    if D is None: return "—"
+    if D > D_DIVERGE_MIN: return "分化区"
+    if D < D_SYNC_MAX: return "同步区"
+    return "过渡区"
+
+
+def corr_band(v):
+    if v is None: return "—"
+    if v > CORR_PINCH: return "已明显压缩"
+    if v > CORR_WARN: return "开始压缩"
+    return "尚未压缩"
+
+
+def current_states(S):
+    """当前 5 个状态维度 → (值, 触发依据)。与两页判定口径一致。"""
+    r = S.get("raw") or {}
+    pmi, cpi = num(r.get("pmi")), num(r.get("cn_cpi"))
+    ism, pce = num(r.get("ism")), num(r.get("pce_yoy"))
+    cnq = QUAD_LABEL.get(_quad_id(pmi is not None and pmi >= 50,
+                                  cpi is not None and cpi >= 2.0), "—")
+    usq = QUAD_LABEL.get(_quad_id(ism is not None and ism >= 50,
+                                  pce is not None and pce >= 2.5), "—")
+    pol = S.get("policy") or {}
+    pname = POL_LABEL.get(pol.get("state"), POL_LABEL["na"])[0]
+    cv = num((S.get("corr") or {}).get("last"))
+
+    def n(v, nd=1, su=""):
+        return "—" if v is None else f"{v:.{nd}f}{su}"
+
+    def sg(v, nd=2, su=""):
+        return "—" if v is None else f"{v:+.{nd}f}{su}"
+
+    return {
+        "CN 象限": (cnq, f"PMI {n(pmi)} / CPI {n(cpi)}"),
+        "US 象限": (usq, f"ISM {n(ism)} / PCE {n(pce)}"),
+        "分化度区间": (div_zone(S.get("D")), f"D={n(num(S.get('D')))}"),
+        "政策方向": (pname, f"FFR {sg(num(pol.get('d_ffr')))}pp / LPR {sg(num(pol.get('d_lpr')))}pp"),
+        "相关性档位": (corr_band(cv), f"corr {sg(cv,3)}"),
+    }
+
+
+def update_state_log(S):
+    today = dt.date.today().isoformat()
+    p = os.path.join(HERE, STATE_LOG_FILE)
+    log = None
+    try:
+        with open(p, encoding="utf-8") as fh:
+            log = json.load(fh)
+    except Exception:
+        pass
+    if not isinstance(log, dict):
+        log = {"meta": {"desc": "周期与资产监控的状态变档日志（append-only，仅记状态切换，不记每日数值）",
+                        "since": today}, "events": [], "state": {}}
+    cur = current_states(S)
+    prev = log.get("state") or {}
+    added = 0
+    for dim, (val, detail) in cur.items():
+        if prev.get(dim) != val:
+            log["events"].append({"date": today, "dim": dim,
+                                  "from": prev.get(dim) or "（起始）", "to": val,
+                                  "detail": detail})
+            added += 1
+    log["state"] = {d: v for d, (v, _) in cur.items()}
+    log["events"] = log["events"][-STATE_LOG_CAP:]
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(log, fh, ensure_ascii=False, indent=1)
+    return log, added
+
+
 def main():
     print("· 抓取中国侧数据 ...")
     cn = fetch_cn()
@@ -969,11 +1085,13 @@ def main():
     S = compute(cn)
     with open(os.path.join(HERE, "china_us_sync.json"), "w", encoding="utf-8") as f:
         json.dump(S, f, ensure_ascii=False, indent=1)
-    html = build_html(S)
+    state_log, added = update_state_log(S)
+    html = build_html(S, state_log)
     with open(os.path.join(REPO, "china-us-sync.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print(f"· 完成：D={S['D']:.1f}  利差={S['components']['spread']['v']:.0f}bp  "
-          f"政策={S['policy']['state']}  股债相关={S['corr']['last']:+.3f}")
+          f"政策={S['policy']['state']}  股债相关={S['corr']['last']:+.3f}  "
+          f"状态变档 +{added}")
 
 
 if __name__ == "__main__":
