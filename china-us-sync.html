@@ -71,7 +71,7 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
     <h1>中美周期同步 / 分化监控</h1>
     <div class="sub">用利差、增长、通胀三个可验证维度衡量两国周期分离程度，并给出对全天候结构的含义</div>
   </div>
-  <div class="sub">生成于 2026-12-09 09:12</div>
+  <div class="sub">生成于 2026-12-09 09:37</div>
 </div>
 
 <div class="chips"><span class="chip">中国 10Y <b>2026-12</b></span><span class="chip">美国 10Y <b>2026-12</b></span><span class="chip">10Y TIPS <b>2.89%</b></span><span class="chip">ISM <b>2026-11</b></span><span class="chip">中国 PMI <b>2026-11</b></span><span class="chip">核心 PCE <b>2026-10</b></span><span class="chip">中国 CPI <b>2026-11</b></span><span class="chip">LPR <b>2026-11-20</b></span><span class="chip">中间价 <b>2026-12-09</b></span><span class="chip">股债相关 <b>2026-12-08</b></span></div>
@@ -159,6 +159,7 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
 
 <div class="card">
   <h2>全球实际利率 → 资产腿传导</h2>
+  
   <div class="hero" style="gap:24px">
     <div style="min-width:140px">
       <div class="big" style="font-size:34px">2.89%</div>
@@ -172,10 +173,10 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
   <div class="sec-t">各腿对实际利率的敏感度（OLS 斜率：实际利率每变动 100bp 对应的腿收益）</div>
   <table>
     <thead><tr><th>资产腿</th><th>敏感度（每 100bp）</th><th>近 3 个月</th><th>近 12 个月</th></tr></thead>
-    <tbody><tr><td><b>中债 10Y</b><span class="dim">　久期 8 折价</span></td><td class="up">+0.44%</td><td>+1.1%</td><td>+2.4%</td></tr><tr><td><b>沪深 300</b><span class="dim">　A 股大盘</span></td><td class="down">-2.18%</td><td>-12.4%</td><td>-13.6%</td></tr><tr><td><b>中证 1000</b><span class="dim">　A 股小盘</span></td><td class="down">-3.93%</td><td>-21.9%</td><td>-19.4%</td></tr><tr><td><b>沪金</b><span class="dim">　人民币计价黄金</span></td><td class="down">-5.50%</td><td>-15.3%</td><td>-15.9%</td></tr><tr><td><b>纳指</b><span class="dim">　美元计价科技股</span></td><td class="down">-5.57%</td><td>-9.8%</td><td>+1.2%</td></tr></tbody>
+    <tbody><tr><td><b>中国权益</b><span class="dim">　中证1000 · 真实日收盘</span></td><td class="down">-21.60%</td><td>-21.9%</td><td>-19.4%</td></tr><tr><td><b>利率债</b><span class="dim">　中债10Y · 久期8折价</span></td><td class="up">+1.16%</td><td>+1.1%</td><td>+2.4%</td></tr><tr><td><b>商品</b><span class="dim">　铜 · 商品代理</span></td><td class="down">-8.59%</td><td>-18.8%</td><td>+1.9%</td></tr><tr><td><b>CTA</b><span class="dim">　标普500 · 趋势代理</span></td><td class="down">-4.07%</td><td>-5.9%</td><td>+5.5%</td></tr><tr><td><b>海外权益</b><span class="dim">　纳指 · 真实日收盘</span></td><td class="down">-2.46%</td><td>-9.8%</td><td>+1.2%</td></tr><tr><td><b>黄金</b><span class="dim">　沪金ETF · 真实日收盘</span></td><td class="down">-17.58%</td><td>-15.3%</td><td>-15.9%</td></tr></tbody>
   </table>
   <div class="note" style="margin-top:10px">
-    敏感度为负＝实际利率上行时该腿受损，为正＝受益。它衡量的是<b>统计关联，不是因果通道</b>——中债那一行接近零，恰恰说明它的定价锚在国内政策，而不在美元实际利率。<b>敏感度绝对值越大，这条腿越像一笔「美元实际利率的空头」。</b>
+    敏感度为负＝实际利率上行时该腿受损，为正＝受益。它衡量的是<b>统计关联，不是因果通道</b>——利率债那一行接近零，恰恰说明它的定价锚在国内政策，而不在美元实际利率。<b>敏感度绝对值越大，这条腿越像一笔「美元实际利率的空头」。</b>
   </div>
 </div>
 
@@ -183,13 +184,14 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
   <h2>四种情形下的腿表现（同期 20 日超额收益，%）</h2>
   <div class="badge" style="background:#4361ee;font-size:12px">实际利率上行 · 中美分化（当前）</div>
   <table style="margin-top:12px">
-    <thead><tr><th>情形</th><th>n</th><th>中债</th><th>沪深 300</th><th>中证 1000</th><th>沪金</th><th>纳指</th></tr></thead>
-    <tbody><tr><td>实际利率上行 · 中美同步</td><td class="dim">102</td><td class="down">-0.45</td><td class="up">+0.94</td><td class="up">+1.51</td><td class="down">-2.04</td><td class="down">-1.28</td></tr><tr class="rowcur"><td><b>实际利率上行 · 中美分化</b></td><td class="dim">227</td><td class="up">+0.43</td><td class="down">-1.53</td><td class="down">-2.67</td><td class="down">-1.04</td><td class="down">-0.82</td></tr><tr><td>实际利率下行 · 中美同步</td><td class="dim">153</td><td class="up">+0.33</td><td class="down">-2.36</td><td class="down">-2.12</td><td class="up">+0.27</td><td class="up">+0.14</td></tr><tr><td>实际利率下行 · 中美分化</td><td class="dim">92</td><td class="down">-0.91</td><td class="up">+3.51</td><td class="up">+4.86</td><td class="up">+1.30</td><td class="up">+0.52</td></tr></tbody>
+    <thead><tr><th>情形</th><th>n</th><th>中国权益</th><th>利率债</th><th>商品</th><th>CTA</th><th>海外权益</th><th>黄金</th></tr></thead>
+    <tbody><tr><td>实际利率上行 · 中美同步</td><td class="dim">50</td><td class="down">-3.85</td><td class="down">-0.10</td><td class="down">-2.09</td><td class="down">-0.05</td><td class="up">+0.45</td><td class="down">-4.73</td></tr><tr class="rowcur"><td><b>实际利率上行 · 中美分化</b></td><td class="dim">87</td><td class="down">-4.91</td><td class="up">+0.43</td><td class="down">-1.93</td><td class="down">-1.13</td><td class="down">-1.06</td><td class="down">-2.67</td></tr><tr><td>实际利率下行 · 中美同步</td><td class="dim">38</td><td class="down">-1.48</td><td class="up">+0.39</td><td class="up">+1.36</td><td class="down">-0.03</td><td class="down">-1.32</td><td class="up">+0.26</td></tr><tr><td>实际利率下行 · 中美分化</td><td class="dim">51</td><td class="up">+6.65</td><td class="down">-0.83</td><td class="down">-3.14</td><td class="down">-0.90</td><td class="down">-1.54</td><td class="up">+2.63</td></tr></tbody>
   </table>
   <div class="note" style="margin-top:10px">
-    <b>超额 = 该情形下的平均 20 日收益 − 全样本平均。</b>全样本基准：中债 +0.20%　沪深 300 +0.27%　中证 1000 +0.14%　沪金 +1.60%　纳指 +1.88%。之所以要减基准，是因为样本期内资产普涨——不减会把趋势漂移读成传导效应。<br>
+    <b>超额 = 该情形下的平均 20 日收益 − 全样本平均。</b>全样本基准：中国权益 +0.30%　利率债 +0.05%　商品 +1.88%　CTA +1.02%　海外权益 +1.14%　黄金 +1.39%。之所以要减基准，是因为样本期内资产普涨——不减会把趋势漂移读成传导效应。<br>
     <b>情形判定：</b>实际利率 20 日变动超过 ±8bp 才计入上行/下行；中美 10Y 同向记为同步、反向记为分化；两国都不足 ±8bp 记为「双双按住」，不进矩阵。<br>
-    <b>样本限制：</b>对齐后 932 个交易日（2022-11 起，受 TIPS 序列长度限制）；各格为<b>重叠窗口</b>，有效独立样本约为 n/20，单格结论不宜单独用来择时。中债腿收益按久期 8 折算，属假设值。
+    <b>样本限制：</b>对齐后 443 个 20 日窗口、共同交易日 463 天（2024-12-09 ~ 2026-12-07）；各格为<b>重叠窗口</b>，有效独立样本约为 n/20，单格结论不宜单独用来择时。利率债腿收益按久期 8 折算，属假设值。<br>
+    <b>资产腿与全天候板块同步：</b>中国权益=中证1000、利率债=中债10Y、海外权益=纳指、黄金=沪金ETF（真实日收盘）；商品=铜、CTA=标普500（趋势代理，与全天候页代理口径相同）。代理腿历史较短，故共同样本期较此前缩短，不把代理读数当真实产品收益。
   </div>
 </div>
 
@@ -224,9 +226,9 @@ tr.rowcur td{border-bottom-color:#e3ebfb}
   <b>分化度</b> = 三项「绝对水平历史分位」的等权平均，非加权、非模型拟合。分位 < 40 判同步区，> 70 判分化区，之间为过渡区。<br>
   <b>样本量</b>：利差 n=51（2021-07 起）、增长差 n=25、通胀差 n=14。后两项受美国 ISM 与核心 PCE 在本地缓存中的长度限制，样本偏短，解释时应降权。<br>
   <b>利差项的结构性偏差</b>：中国利率长期低于美国，利差恒为正，因此该项的「绝对水平分位」长期偏高，属结构性而非异常。看该项时请优先读<b>水平与 3 个月变化</b>，而不是分位。<br>
-  <b>数据源</b>：东方财富 · 中债国债到期收益率(10Y)；国家统计局 / 东方财富；中国货币网 · 贷款市场报价利率；中国货币网 · 人民币兑美元中间价；新浪财经 · 沪深300 / 中证1000 / 黄金ETF(518880) 日收盘；美国侧 FRED / Treasury（raw_series.json，CI 每日刷新）。<br>
-  <b>实际利率传导</b>：实际利率取 10Y TIPS（真实收益率，非名义减 CPI 估算）；敏感度为「实际利率 20 日变动 vs 各腿 20 日收益」的全样本 OLS 斜率；中债腿按久期 8 把收益率变动折成价格收益，属假设值。矩阵用同口径，样本期 2022-11 起。<br>
-  <b>分位口径</b>：实际利率分位取近 756 个观测（约 3 年），与全天候页一致；敏感度/情形矩阵仍用全样本（样本期 2022-11 起），两者窗口不同属刻意区分。
+  <b>数据源</b>：东方财富 · 中债国债到期收益率(10Y)；国家统计局 / 东方财富；中国货币网 · 贷款市场报价利率；中国货币网 · 人民币兑美元中间价；新浪财经 · 中证1000 / 黄金ETF(518880) 日收盘；美国侧纳指、铜、标普500 来自本地多源序列；中债 10Y 为收益率久期折价；美国侧 FRED / Treasury（raw_series.json，CI 每日刷新）。<br>
+  <b>实际利率传导</b>：实际利率取 10Y TIPS（真实收益率，非名义减 CPI 估算）；敏感度为「实际利率 20 日变动 vs 各腿 20 日收益」的全样本 OLS 斜率；利率债腿按久期 8 把收益率变动折成价格收益，属假设值。矩阵用同口径，六条资产腿与全天候板块同名同序（商品=铜、CTA=标普500 为代理），样本期见传导卡片标注。<br>
+  <b>分位口径</b>：实际利率分位取近 756 个观测（约 3 年），与全天候页一致；敏感度/情形矩阵用传导卡片标注的较长样本，两者窗口不同属刻意区分。
   </div>
   <div class="warnbox">
   <b>一处口径更正。</b>此前书面稿引用「2026 年 9 月股债 60 日相关性 +0.48，为 1997 年以来最高」。用<b>收益口径</b>复算，2026-09 读数为 −0.30；+0.48 量级只有在「标普水平 vs 收益率水平」的<b>水平对水平</b>算法下才出现（该算法对两条趋势序列会产生伪相关，不能作为风险指标）。<br>
