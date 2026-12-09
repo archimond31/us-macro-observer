@@ -1,0 +1,579 @@
+{
+  "generatedAt": "2026-12-09 15:54",
+  "cycle": {
+    "CN": {
+      "growth": "down",
+      "infl": "down",
+      "id": "growth_down_infl_down",
+      "inputs": {
+        "pmi": 49.4,
+        "cpi": 0.6
+      },
+      "rule": "PMI≥50 / CPI≥2%",
+      "label": "增长低于预期 · 通胀低于预期"
+    },
+    "US": {
+      "growth": "up",
+      "infl": "up",
+      "id": "growth_up_infl_up",
+      "inputs": {
+        "ism": 53.8,
+        "pce": 3.26111744583808
+      },
+      "rule": "ISM≥50 / PCE≥2.5%",
+      "label": "增长高于预期 · 通胀高于预期"
+    }
+  },
+  "liquidity": {
+    "US": {
+      "value": 0.1599999999999997,
+      "basis": "FFR 相对基线",
+      "state": "收紧",
+      "netliq": 5865.557000000001,
+      "netliq_d20": null
+    },
+    "CN": {
+      "value": 0.0,
+      "basis": "LPR 相对基线",
+      "state": "中性"
+    }
+  },
+  "sync": {
+    "D": 81.53688141923436,
+    "src": {
+      "cn10": "东方财富 · 中债国债到期收益率(10Y)",
+      "cn_pmi": "国家统计局 / 东方财富",
+      "cn_cpi": "国家统计局 / 东方财富",
+      "cn_ppi": "国家统计局 / 东方财富",
+      "lpr": "中国货币网 · 贷款市场报价利率",
+      "fx": "中国货币网 · 人民币兑美元中间价",
+      "legs": "新浪财经 · 沪深300 / 中证1000 / 黄金ETF(518880) 日收盘",
+      "us": "FRED / Treasury（raw_series.json，CI 每日刷新）",
+      "corr": "标普 500 日收益 vs 10Y 美债日变动，60 日窗口"
+    },
+    "as_of": {
+      "us10": "2026-12",
+      "cn10": "2026-12",
+      "pmi": "2026-11",
+      "cnpmi": "2026-11",
+      "core_pce": "2026-10",
+      "cn_cpi": "2026-11",
+      "lpr": "2026-11-20",
+      "fx": "2026-12-09",
+      "corr": "2026-12-07"
+    }
+  },
+  "assets": [
+    {
+      "id": "cn_equity",
+      "name": "中国权益",
+      "underlying": "中证 1000",
+      "economy": "CN",
+      "environment": "增长上行、风险偏好回升",
+      "role": "收益弹性的主要来源，波动最大",
+      "failure": "A 股单边下跌时是最大拖累",
+      "implementation": "低波中证 1000 指数增强策略",
+      "homeQuadrants": [
+        "growth_up_infl_down",
+        "growth_up_infl_up"
+      ],
+      "riskQuadrants": [
+        "growth_down_infl_down",
+        "growth_down_infl_up"
+      ],
+      "anchors": {
+        "cn": [
+          {
+            "key": "pmi",
+            "label": "制造业 PMI",
+            "value": 49.4,
+            "date": "2026-11",
+            "pct": null,
+            "d20": null,
+            "state": "偏压制",
+            "basis": "阈值",
+            "note": "增长锚，50 为荣枯线",
+            "dir": 1
+          },
+          {
+            "key": "cn_cpi",
+            "label": "CPI 同比",
+            "value": 0.6,
+            "date": "2026-11",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "通胀锚，过高压缩估值",
+            "dir": 1
+          },
+          {
+            "key": "lpr",
+            "label": "LPR 1Y",
+            "value": 3.0,
+            "date": "2026-11-20",
+            "pct": null,
+            "d20": 0.0,
+            "state": "偏压制",
+            "basis": "20日趋势",
+            "note": "流动性锚，越低越支持估值",
+            "dir": -1
+          }
+        ],
+        "us": [
+          {
+            "key": "ism",
+            "label": "美国 ISM",
+            "value": 53.8,
+            "date": "2026-11",
+            "pct": null,
+            "d20": null,
+            "state": "偏支持",
+            "basis": "阈值",
+            "note": "外需锚",
+            "dir": 1
+          },
+          {
+            "key": "ndx",
+            "label": "纳指 100",
+            "value": 26454.1796875,
+            "date": "2026-12-07",
+            "pct": 68.4,
+            "d20": -1.99,
+            "state": "偏支持",
+            "basis": "分位 n=500",
+            "note": "全球风险偏好溢出",
+            "dir": 1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "权益 beta：盈利与估值的钱，增长超预期时是主要收益来源",
+        "alpha": "A 股交易 alpha：中证 1000 低波指增，收益与市场方向部分脱钩",
+        "leverage": "指数敞口不靠杠杆；杠杆在此腿主要体现为风险预算分配",
+        "note": "PEG 口径下宽松+加杠杆最有利；收紧+去杠杆时 beta 与 alpha 同时承压"
+      }
+    },
+    {
+      "id": "cn_rates",
+      "name": "利率债",
+      "underlying": "10 年期国债期货",
+      "economy": "CN",
+      "environment": "增长下行、通缩、避险",
+      "role": "压舱石，与权益负相关，股跌时对冲",
+      "failure": "利率上行，债价跌且对冲失效",
+      "implementation": "国债期货合约建立久期敞口",
+      "homeQuadrants": [
+        "growth_down_infl_down"
+      ],
+      "riskQuadrants": [
+        "growth_up_infl_up"
+      ],
+      "anchors": {
+        "cn": [
+          {
+            "key": "cn10",
+            "label": "中国 10Y 国债",
+            "value": 1.5539666666666667,
+            "date": "2026-12",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "收益率越低债价越高",
+            "dir": -1
+          },
+          {
+            "key": "lpr",
+            "label": "LPR 1Y",
+            "value": 3.0,
+            "date": "2026-11-20",
+            "pct": null,
+            "d20": 0.0,
+            "state": "偏压制",
+            "basis": "20日趋势",
+            "note": "政策利率下行打开久期收益空间",
+            "dir": -1
+          }
+        ],
+        "us": [
+          {
+            "key": "us10",
+            "label": "美国 10Y",
+            "value": 5.04640007019043,
+            "date": "2026-12",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "中美利差影响汇率与外资配债",
+            "dir": -1
+          },
+          {
+            "key": "tips10",
+            "label": "美国实际利率",
+            "value": 2.9,
+            "date": "2026-12-04",
+            "pct": 98.5,
+            "d20": 9.85,
+            "state": "偏压制",
+            "basis": "分位 n=756",
+            "note": "全球利率中枢参照",
+            "dir": -1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "货币债券：赚利率下行的钱，用国债期货把久期敞口做出来",
+        "alpha": "无独立 alpha 项",
+        "leverage": "波动仅 1% 出头，必须靠杠杆补到与权益同一风险水位；这是杠杆最吃重的一条腿",
+        "note": "流动性宽松+加杠杆是这条腿的收益放大机制；收紧时久期损失会被杠杆同倍放大"
+      }
+    },
+    {
+      "id": "commodity",
+      "name": "商品",
+      "underlying": "南华商品指数（剔黄金）",
+      "economy": "GLOBAL",
+      "environment": "通胀、供给冲击",
+      "role": "对冲通胀与成本推动型冲击，唯一贴着实物价格的敞口",
+      "failure": "震荡期只贡献波动不贡献收益",
+      "implementation": "南华商品指数，覆盖 20 余品种自行合成",
+      "homeQuadrants": [
+        "growth_up_infl_up",
+        "growth_down_infl_up"
+      ],
+      "riskQuadrants": [
+        "growth_down_infl_down"
+      ],
+      "anchors": {
+        "cn": [
+          {
+            "key": "cn_cpi",
+            "label": "中国 CPI 同比",
+            "value": 0.6,
+            "date": "2026-11",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "通胀锚",
+            "dir": 1
+          },
+          {
+            "key": "copper",
+            "label": "铜价",
+            "value": 5.619999885559082,
+            "date": "2026-12-08",
+            "pct": 56.5,
+            "d20": -11.2,
+            "state": "中性",
+            "basis": "分位 n=503",
+            "note": "实物需求代理",
+            "dir": 1
+          }
+        ],
+        "us": [
+          {
+            "key": "wti",
+            "label": "WTI 原油",
+            "value": 86.72,
+            "date": "2026-12-01",
+            "pct": 48.8,
+            "d20": -13.33,
+            "state": "中性",
+            "basis": "分位 n=256",
+            "note": "全球通胀源",
+            "dir": 1
+          },
+          {
+            "key": "dxy",
+            "label": "美元指数",
+            "value": 104.76599884033203,
+            "date": "2026-12-08",
+            "pct": 87.7,
+            "d20": 3.07,
+            "state": "偏压制",
+            "basis": "分位 n=503",
+            "note": "美元走强压制美元计价商品",
+            "dir": -1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_up",
+        "beta": "商品通胀：赚通胀与库存基差的钱，与股债驱动不同步",
+        "alpha": "无独立 alpha 项",
+        "leverage": "杠杆放大通胀底料，但不改变实物价格方向",
+        "note": "收益 = 通胀 × 杠杆 + 增强中的『通胀』底料主要来自这条腿；收紧期若通胀仍高，商品相对占优"
+      }
+    },
+    {
+      "id": "cta",
+      "name": "CTA",
+      "underlying": "CTA 组合（50 余品种）",
+      "economy": "GLOBAL",
+      "environment": "有趋势的市场，涨跌皆可",
+      "role": "趋势收益与危机 alpha，与股债低相关",
+      "failure": "趋势被打断时连续小亏",
+      "implementation": "CTA 策略，覆盖 50 余品种",
+      "homeQuadrants": [
+        "growth_up_infl_down",
+        "growth_up_infl_up",
+        "growth_down_infl_down",
+        "growth_down_infl_up"
+      ],
+      "riskQuadrants": [],
+      "anchors": {
+        "cn": [
+          {
+            "key": "copper",
+            "label": "铜价趋势",
+            "value": 5.619999885559082,
+            "date": "2026-12-08",
+            "pct": 56.5,
+            "d20": -11.2,
+            "state": "中性",
+            "basis": "分位 n=503",
+            "note": "商品趋势强度代理，非方向判断",
+            "dir": 1
+          }
+        ],
+        "us": [
+          {
+            "key": "spx",
+            "label": "标普 500 趋势",
+            "value": 7222.54,
+            "date": "2026-12-07",
+            "pct": 80.7,
+            "d20": -2.09,
+            "state": "偏支持",
+            "basis": "分位 n=756",
+            "note": "跨市场趋势宽度代理",
+            "dir": 1
+          },
+          {
+            "key": "vix",
+            "label": "VIX",
+            "value": 22.280000686645508,
+            "date": "2026-12-08",
+            "pct": 84.3,
+            "d20": 14.49,
+            "state": "偏压制",
+            "basis": "分位 n=504",
+            "note": "过高代表趋势易被打断",
+            "dir": -1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_up",
+        "beta": "商品的趋势属性：价格沿一个方向走时赚钱，涨跌皆可",
+        "alpha": "危机 alpha：股债都不行时仍有一条腿在动",
+        "leverage": "杠杆影响风险预算，不改变趋势信号本身",
+        "note": "四象限都可能成为主场，风险不在周期方位而在趋势是否被 interruption；不按方向给结论"
+      }
+    },
+    {
+      "id": "us_equity",
+      "name": "海外权益",
+      "underlying": "纳指 100 ETF",
+      "economy": "US",
+      "environment": "海外增长与科技周期",
+      "role": "分散 A 股单一市场风险",
+      "failure": "美元收紧、美股估值收缩",
+      "implementation": "纳指 ETF 增强策略",
+      "homeQuadrants": [
+        "growth_up_infl_down",
+        "growth_up_infl_up"
+      ],
+      "riskQuadrants": [
+        "growth_down_infl_up"
+      ],
+      "anchors": {
+        "cn": [
+          {
+            "key": "usdcnh",
+            "label": "美元兑人民币",
+            "value": 6.673540115356445,
+            "date": "2026-12-08",
+            "pct": 100.0,
+            "d20": null,
+            "state": "偏压制",
+            "basis": "分位 n=1",
+            "note": "人民币升值提升美元资产的人民币折算收益",
+            "dir": -1
+          }
+        ],
+        "us": [
+          {
+            "key": "ism",
+            "label": "美国 ISM",
+            "value": 53.8,
+            "date": "2026-11",
+            "pct": null,
+            "d20": null,
+            "state": "偏支持",
+            "basis": "阈值",
+            "note": "增长锚",
+            "dir": 1
+          },
+          {
+            "key": "pce_yoy",
+            "label": "美国 PCE 同比",
+            "value": 3.26111744583808,
+            "date": "2026-10",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "通胀过高压制估值",
+            "dir": -1
+          },
+          {
+            "key": "ffr_eff",
+            "label": "联邦基金利率",
+            "value": 3.88,
+            "date": "2026-11-01",
+            "pct": 52.0,
+            "d20": -10.39,
+            "state": "中性",
+            "basis": "分位 n=25",
+            "note": "美元资金价格",
+            "dir": -1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "海外权益 beta：赚海外增长与科技周期的钱",
+        "alpha": "纳指 ETF 增强：指数收益上叠加选股与交易超额",
+        "leverage": "ETF 敞口本身不依赖杠杆",
+        "note": "美元流动性宽松+加杠杆最有利；收紧且通胀高时估值压缩风险最大"
+      }
+    },
+    {
+      "id": "gold",
+      "name": "黄金",
+      "underlying": "沪金（黄金期货）",
+      "economy": "GLOBAL",
+      "environment": "实际利率下行、货币信用受损",
+      "role": "尾部风险对冲，与其他资产几乎无关",
+      "failure": "实际利率快速上行、美元走强",
+      "implementation": "黄金期货",
+      "homeQuadrants": [
+        "growth_down_infl_up"
+      ],
+      "riskQuadrants": [
+        "growth_up_infl_up"
+      ],
+      "anchors": {
+        "cn": [
+          {
+            "key": "cn_real",
+            "label": "中国实际利率",
+            "value": 0.95,
+            "date": "2026-12",
+            "pct": null,
+            "d20": null,
+            "state": "中性",
+            "basis": "样本不足",
+            "note": "10Y 国债 − CPI，越低越支持黄金",
+            "dir": -1
+          },
+          {
+            "key": "usdcnh",
+            "label": "美元兑人民币",
+            "value": 6.673540115356445,
+            "date": "2026-12-08",
+            "pct": 100.0,
+            "d20": null,
+            "state": "偏支持",
+            "basis": "分位 n=1",
+            "note": "人民币贬值时沪金折算受益",
+            "dir": 1
+          }
+        ],
+        "us": [
+          {
+            "key": "tips10",
+            "label": "美国实际利率",
+            "value": 2.9,
+            "date": "2026-12-04",
+            "pct": 98.5,
+            "d20": 9.85,
+            "state": "偏压制",
+            "basis": "分位 n=756",
+            "note": "黄金最核心的定价锚",
+            "dir": -1
+          },
+          {
+            "key": "dxy",
+            "label": "美元指数",
+            "value": 104.76599884033203,
+            "date": "2026-12-08",
+            "pct": 87.7,
+            "d20": 3.07,
+            "state": "偏压制",
+            "basis": "分位 n=503",
+            "note": "美元走强压制金价",
+            "dir": -1
+          }
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_down",
+        "beta": "黄金：尾部风险对冲，收益来自实际利率下行与货币信用折价",
+        "alpha": "无独立 alpha 项",
+        "leverage": "尾部对冲腿不需要杠杆放大",
+        "note": "四象限中滞胀格是主场；收紧+去杠杆环境中是结构不失效的关键腿"
+      }
+    }
+  ],
+  "leverage": {
+    "cn_equity": {
+      "proxy": "spx",
+      "vol20": 27.268043487872944,
+      "pct": 100.0,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    },
+    "cn_rates": {
+      "proxy": "ief",
+      "vol20": 7.629459635656656,
+      "pct": 100.0,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    },
+    "commodity": {
+      "proxy": "copper",
+      "vol20": 35.35628051066055,
+      "pct": 83.8,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    },
+    "cta": {
+      "proxy": "spx",
+      "vol20": 27.268043487872944,
+      "pct": 100.0,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    },
+    "us_equity": {
+      "proxy": "ndx",
+      "vol20": 41.19268061758958,
+      "pct": 100.0,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    },
+    "gold": {
+      "proxy": "gold",
+      "vol20": 32.85463849453105,
+      "pct": 84.2,
+      "state": "去杠杆",
+      "note": "20日实现波动倒数代理，非产品真实杠杆"
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "name": "全天候资产监控",
+    "sourcePdf": "前锋玉衡多资产量化中波1号_宣传版(1).pdf",
+    "basis": "PDF P5 四象限 / P10 六类资产 / P14 收益公式 / P16 五种收益来源",
+    "disclaimer": "本页为公开数据与产品宣传材料的对照监控，不代表产品实际持仓、净值或募集文件；不构成投资建议。",
+    "anchorRule": "定价锚 dir=1 表示指标越高越支持该资产，dir=-1 表示越低越支持；阈值型指标以 thresh 判定。分位为近 3 年同口径百分位（数据不足时标注 n）。"
+  },
+  "quadrants": [
+    {
+      "id": "growth_up_infl_down",
+      "growth": "up",
+      "infl": "down",
+      "label": "增长高于预期 · 通胀低于预期",
+      "pdfAssets": "股票、信用债",
+      "logic": "盈利扩张，偏好回升"
+    },
+    {
+      "id": "growth_up_infl_up",
+      "growth": "up",
+      "infl": "up",
+      "label": "增长高于预期 · 通胀高于预期",
+      "pdfAssets": "大宗商品、股票",
+      "logic": "实物重定价，成本推动"
+    },
+    {
+      "id": "growth_down_infl_down",
+      "growth": "down",
+      "infl": "down",
+      "label": "增长低于预期 · 通胀低于预期",
+      "pdfAssets": "国债、现金",
+      "logic": "利率下行，购买力升"
+    },
+    {
+      "id": "growth_down_infl_up",
+      "growth": "down",
+      "infl": "up",
+      "label": "增长低于预期 · 通胀高于预期",
+      "pdfAssets": "黄金、通胀挂钩债",
+      "logic": "避险与利率对冲"
+    }
+  ],
+  "liquidityGrid": [
+    {
+      "id": "easy_up",
+      "liquidity": "宽松",
+      "leverage": "加杠杆",
+      "logic": "风险预算扩张，低波资产被抬到同一水位，估值与久期同时受益"
+    },
+    {
+      "id": "easy_down",
+      "liquidity": "宽松",
+      "leverage": "去杠杆",
+      "logic": "资金价格宽松但风险预算收缩，方向收益被压缩，票息与 Carry 相对占优"
+    },
+    {
+      "id": "tight_up",
+      "liquidity": "收紧",
+      "leverage": "加杠杆",
+      "logic": "成本上升仍维持敞口，对通胀与趋势类资产相对有利，估值类承压"
+    },
+    {
+      "id": "tight_down",
+      "liquidity": "收紧",
+      "leverage": "去杠杆",
+      "logic": "双压缩，主要靠尾部对冲与低相关腿维持结构不整体失效"
+    }
+  ],
+  "assets": [
+    {
+      "id": "cn_equity",
+      "name": "中国权益",
+      "underlying": "中证 1000",
+      "economy": "CN",
+      "environment": "增长上行、风险偏好回升",
+      "role": "收益弹性的主要来源，波动最大",
+      "failure": "A 股单边下跌时是最大拖累",
+      "implementation": "低波中证 1000 指数增强策略",
+      "homeQuadrants": ["growth_up_infl_down", "growth_up_infl_up"],
+      "riskQuadrants": ["growth_down_infl_down", "growth_down_infl_up"],
+      "anchors": {
+        "cn": [
+          {"key": "pmi", "label": "制造业 PMI", "src": "sync", "dir": 1, "thresh": 50, "note": "增长锚，50 为荣枯线"},
+          {"key": "cn_cpi", "label": "CPI 同比", "src": "sync", "dir": 1, "note": "通胀锚，过高压缩估值"},
+          {"key": "lpr", "label": "LPR 1Y", "src": "sync", "dir": -1, "note": "流动性锚，越低越支持估值"}
+        ],
+        "us": [
+          {"key": "ism", "label": "美国 ISM", "src": "sync", "dir": 1, "thresh": 50, "note": "外需锚"},
+          {"key": "ndx", "label": "纳指 100", "src": "series", "dir": 1, "note": "全球风险偏好溢出"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "权益 beta：盈利与估值的钱，增长超预期时是主要收益来源",
+        "alpha": "A 股交易 alpha：中证 1000 低波指增，收益与市场方向部分脱钩",
+        "leverage": "指数敞口不靠杠杆；杠杆在此腿主要体现为风险预算分配",
+        "note": "PEG 口径下宽松+加杠杆最有利；收紧+去杠杆时 beta 与 alpha 同时承压"
+      }
+    },
+    {
+      "id": "cn_rates",
+      "name": "利率债",
+      "underlying": "10 年期国债期货",
+      "economy": "CN",
+      "environment": "增长下行、通缩、避险",
+      "role": "压舱石，与权益负相关，股跌时对冲",
+      "failure": "利率上行，债价跌且对冲失效",
+      "implementation": "国债期货合约建立久期敞口",
+      "homeQuadrants": ["growth_down_infl_down"],
+      "riskQuadrants": ["growth_up_infl_up"],
+      "anchors": {
+        "cn": [
+          {"key": "cn10", "label": "中国 10Y 国债", "src": "sync", "dir": -1, "note": "收益率越低债价越高"},
+          {"key": "lpr", "label": "LPR 1Y", "src": "sync", "dir": -1, "note": "政策利率下行打开久期收益空间"}
+        ],
+        "us": [
+          {"key": "us10", "label": "美国 10Y", "src": "sync", "dir": -1, "note": "中美利差影响汇率与外资配债"},
+          {"key": "tips10", "label": "美国实际利率", "src": "series", "dir": -1, "note": "全球利率中枢参照"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "货币债券：赚利率下行的钱，用国债期货把久期敞口做出来",
+        "alpha": "无独立 alpha 项",
+        "leverage": "波动仅 1% 出头，必须靠杠杆补到与权益同一风险水位；这是杠杆最吃重的一条腿",
+        "note": "流动性宽松+加杠杆是这条腿的收益放大机制；收紧时久期损失会被杠杆同倍放大"
+      }
+    },
+    {
+      "id": "commodity",
+      "name": "商品",
+      "underlying": "南华商品指数（剔黄金）",
+      "economy": "GLOBAL",
+      "environment": "通胀、供给冲击",
+      "role": "对冲通胀与成本推动型冲击，唯一贴着实物价格的敞口",
+      "failure": "震荡期只贡献波动不贡献收益",
+      "implementation": "南华商品指数，覆盖 20 余品种自行合成",
+      "homeQuadrants": ["growth_up_infl_up", "growth_down_infl_up"],
+      "riskQuadrants": ["growth_down_infl_down"],
+      "anchors": {
+        "cn": [
+          {"key": "cn_cpi", "label": "中国 CPI 同比", "src": "sync", "dir": 1, "note": "通胀锚"},
+          {"key": "copper", "label": "铜价", "src": "series", "dir": 1, "note": "实物需求代理"}
+        ],
+        "us": [
+          {"key": "wti", "label": "WTI 原油", "src": "series", "dir": 1, "note": "全球通胀源"},
+          {"key": "dxy", "label": "美元指数", "src": "series", "dir": -1, "note": "美元走强压制美元计价商品"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_up",
+        "beta": "商品通胀：赚通胀与库存基差的钱，与股债驱动不同步",
+        "alpha": "无独立 alpha 项",
+        "leverage": "杠杆放大通胀底料，但不改变实物价格方向",
+        "note": "收益 = 通胀 × 杠杆 + 增强中的『通胀』底料主要来自这条腿；收紧期若通胀仍高，商品相对占优"
+      }
+    },
+    {
+      "id": "cta",
+      "name": "CTA",
+      "underlying": "CTA 组合（50 余品种）",
+      "economy": "GLOBAL",
+      "environment": "有趋势的市场，涨跌皆可",
+      "role": "趋势收益与危机 alpha，与股债低相关",
+      "failure": "趋势被打断时连续小亏",
+      "implementation": "CTA 策略，覆盖 50 余品种",
+      "homeQuadrants": ["growth_up_infl_down", "growth_up_infl_up", "growth_down_infl_down", "growth_down_infl_up"],
+      "riskQuadrants": [],
+      "anchors": {
+        "cn": [
+          {"key": "copper", "label": "铜价趋势", "src": "series", "dir": 1, "note": "商品趋势强度代理，非方向判断"}
+        ],
+        "us": [
+          {"key": "spx", "label": "标普 500 趋势", "src": "series", "dir": 1, "note": "跨市场趋势宽度代理"},
+          {"key": "vix", "label": "VIX", "src": "series", "dir": -1, "note": "过高代表趋势易被打断"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_up",
+        "beta": "商品的趋势属性：价格沿一个方向走时赚钱，涨跌皆可",
+        "alpha": "危机 alpha：股债都不行时仍有一条腿在动",
+        "leverage": "杠杆影响风险预算，不改变趋势信号本身",
+        "note": "四象限都可能成为主场，风险不在周期方位而在趋势是否被 interruption；不按方向给结论"
+      }
+    },
+    {
+      "id": "us_equity",
+      "name": "海外权益",
+      "underlying": "纳指 100 ETF",
+      "economy": "US",
+      "environment": "海外增长与科技周期",
+      "role": "分散 A 股单一市场风险",
+      "failure": "美元收紧、美股估值收缩",
+      "implementation": "纳指 ETF 增强策略",
+      "homeQuadrants": ["growth_up_infl_down", "growth_up_infl_up"],
+      "riskQuadrants": ["growth_down_infl_up"],
+      "anchors": {
+        "cn": [
+          {"key": "usdcnh", "label": "美元兑人民币", "src": "series", "dir": -1, "note": "人民币升值提升美元资产的人民币折算收益"}
+        ],
+        "us": [
+          {"key": "ism", "label": "美国 ISM", "src": "sync", "dir": 1, "thresh": 50, "note": "增长锚"},
+          {"key": "pce_yoy", "label": "美国 PCE 同比", "src": "sync", "dir": -1, "note": "通胀过高压制估值"},
+          {"key": "ffr_eff", "label": "联邦基金利率", "src": "series", "dir": -1, "note": "美元资金价格"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "easy_up",
+        "beta": "海外权益 beta：赚海外增长与科技周期的钱",
+        "alpha": "纳指 ETF 增强：指数收益上叠加选股与交易超额",
+        "leverage": "ETF 敞口本身不依赖杠杆",
+        "note": "美元流动性宽松+加杠杆最有利；收紧且通胀高时估值压缩风险最大"
+      }
+    },
+    {
+      "id": "gold",
+      "name": "黄金",
+      "underlying": "沪金（黄金期货）",
+      "economy": "GLOBAL",
+      "environment": "实际利率下行、货币信用受损",
+      "role": "尾部风险对冲，与其他资产几乎无关",
+      "failure": "实际利率快速上行、美元走强",
+      "implementation": "黄金期货",
+      "homeQuadrants": ["growth_down_infl_up"],
+      "riskQuadrants": ["growth_up_infl_up"],
+      "anchors": {
+        "cn": [
+          {"key": "cn_real", "label": "中国实际利率", "src": "derived", "dir": -1, "note": "10Y 国债 − CPI，越低越支持黄金"},
+          {"key": "usdcnh", "label": "美元兑人民币", "src": "series", "dir": 1, "note": "人民币贬值时沪金折算受益"}
+        ],
+        "us": [
+          {"key": "tips10", "label": "美国实际利率", "src": "series", "dir": -1, "note": "黄金最核心的定价锚"},
+          {"key": "dxy", "label": "美元指数", "src": "series", "dir": -1, "note": "美元走强压制金价"}
+        ]
+      },
+      "returnSource": {
+        "gridBias": "tight_down",
+        "beta": "黄金：尾部风险对冲，收益来自实际利率下行与货币信用折价",
+        "alpha": "无独立 alpha 项",
+        "leverage": "尾部对冲腿不需要杠杆放大",
+        "note": "四象限中滞胀格是主场；收紧+去杠杆环境中是结构不失效的关键腿"
+      }
+    }
+  ]
+}

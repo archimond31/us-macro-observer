@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中美周期同步 / 分化监控</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     background:#f0f2f5;color:#1a1d29;line-height:1.6;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:21px;font-weight:600;letter-spacing:.2px}
+.sub{color:#6b7280;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.chip{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:3px 8px;font-size:11px;color:#6b7280}
+.chip b{color:#1a1d29;font-weight:500;margin-left:3px}
+.card{background:#fff;border-radius:12px;padding:20px 22px;border:1px solid #f0f0f0;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero-l{flex:1;min-width:260px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 12px;border-radius:20px;
+       color:#fff;letter-spacing:.5px}
+.hero-h{font-size:15px;margin:12px 0 4px;font-weight:500}
+.hero-s{color:#6b7280;font-size:13px}
+.hero-r{text-align:center;min-width:130px}
+.big{font-size:46px;font-weight:600;line-height:1;letter-spacing:-1px}
+.big small{font-size:14px;color:#9ca3af;font-weight:400;margin-left:4px}
+.hero-r .cap{color:#9ca3af;font-size:11px;margin-top:6px}
+.comp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.comp-name{font-size:13px;font-weight:600}
+.comp-def{font-size:11px;color:#9ca3af}
+.comp-val{font-size:30px;font-weight:600;letter-spacing:-.5px;margin-top:8px}
+.comp-val .unit{font-size:12px;color:#9ca3af;font-weight:400;margin-left:4px}
+.comp-sub{font-size:12px;color:#6b7280;margin-top:2px}
+.bar{height:5px;background:#eef0f4;border-radius:3px;margin:12px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#4361ee;border-radius:3px}
+.comp-foot{display:flex;justify-content:space-between;font-size:11px;color:#6b7280;gap:8px}
+.comp-foot b{color:#1a1d29}
+.dim{color:#9ca3af}
+.up{color:#e63946;font-weight:600}
+.down{color:#2a9d8f;font-weight:600}
+.neu{color:#9ca3af}
+h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:13px;background:#4361ee;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:#9ca3af;font-weight:500;font-size:11px;padding:6px 8px;border-bottom:1px solid #eef0f4}
+td{padding:8px;border-bottom:1px solid #f5f7fa;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:12.5px;margin-top:4px}
+.kv .k{color:#6b7280}
+.kv .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.corr-top{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap;margin-bottom:4px}
+.corr-side{display:grid;grid-template-columns:auto auto;gap:7px 22px;font-size:12.5px}
+.corr-side .k{color:#6b7280}
+.corr-side .v{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:#6b7280;line-height:1.75}
+.note b{color:#1a1d29}
+.warnbox{background:#fff8e6;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;font-size:12px;
+         color:#7c5a10;line-height:1.7;margin-top:10px}
+.neg{color:#e63946}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:11px;line-height:1.8}
+.sec-t{font-size:12px;color:#6b7280;margin:18px 0 6px;font-weight:500}
+.rowcur{background:#f5f8ff}
+tr.rowcur td{border-bottom-color:#e3ebfb}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1>中美周期同步 / 分化监控</h1>
+    <div class="sub">用利差、增长、通胀三个可验证维度衡量两国周期分离程度，并给出对全天候结构的含义</div>
+  </div>
+  <div class="sub">生成于 2026-12-09 15:43</div>
+</div>
+
+<div class="chips"><span class="chip">中国 10Y <b>2026-12</b></span><span class="chip">美国 10Y <b>2026-12</b></span><span class="chip">10Y TIPS <b>2.90%</b></span><span class="chip">ISM <b>2026-11</b></span><span class="chip">中国 PMI <b>2026-11</b></span><span class="chip">核心 PCE <b>2026-10</b></span><span class="chip">中国 CPI <b>2026-11</b></span><span class="chip">LPR <b>2026-11-20</b></span><span class="chip">中间价 <b>2026-12-09</b></span><span class="chip">股债相关 <b>2026-12-07</b></span></div>
+
+<div class="card">
+  <div class="hero">
+    <div class="hero-l">
+      <span class="badge" style="background:#f59e0b">分化区 · 扩大</span>
+      <div class="hero-h">两国处于不同周期，对冲结构仍在生效</div>
+      <div class="hero-s">分化度取三项「绝对水平历史分位」的等权平均；下方刻度为固定阈值，不是滚动判定。</div>
+    </div>
+    <div class="hero-r">
+      <div class="big">82<small>/100</small></div>
+      <div class="cap">分化度</div>
+    </div>
+  </div>
+  <div style="margin-top:16px"><svg viewBox="0 0 620 46" width="100%" style="display:block"><rect x="20.0" y="18" width="232.0" height="10" rx="5" fill="#4361ee" opacity="0.28"/><rect x="252.0" y="18" width="174.0" height="10" rx="5" fill="#9ca3af" opacity="0.28"/><rect x="426.0" y="18" width="174.0" height="10" rx="5" fill="#f59e0b" opacity="0.28"/><line x1="492.9" y1="10" x2="492.9" y2="36" stroke="#1a1d29" stroke-width="2"/><circle cx="492.9" cy="23" r="4.5" fill="#1a1d29"/><text x="136.0" y="44" font-size="11" text-anchor="middle" fill="#6b7280">同步区</text><text x="339.0" y="44" font-size="11" text-anchor="middle" fill="#6b7280">过渡</text><text x="513.0" y="44" font-size="11" text-anchor="middle" fill="#6b7280">分化区</text></svg></div>
+</div>
+
+<div class="grid3">
+        <div class="card comp">
+          <div class="comp-head"><span class="comp-name">10Y 利差</span><span class="comp-def">美国 10Y − 中国 10Y</span></div>
+          <div class="comp-val">349.2<span class="unit">bp</span></div>
+          <div class="comp-sub">3 个月变化 <span class="up">↑ 12.5</span>　|　历史中位 225.6</div>
+          <div class="bar"><i style="width:98.0%"></i></div>
+          <div class="comp-foot"><span>绝对水平历史分位 <b>98</b></span><span class="dim">样本 n=51</span></div>
+        </div>
+        <div class="card comp">
+          <div class="comp-head"><span class="comp-name">增长差</span><span class="comp-def">美国 ISM − 中国 PMI</span></div>
+          <div class="comp-val">4.4<span class="unit">pts</span></div>
+          <div class="comp-sub">3 个月变化 <span class="neu">0.0</span>　|　历史中位 3.0</div>
+          <div class="bar"><i style="width:68.0%"></i></div>
+          <div class="comp-foot"><span>绝对水平历史分位 <b>68</b></span><span class="dim">样本 n=25　⚠ 样本偏短</span></div>
+        </div>
+        <div class="card comp">
+          <div class="comp-head"><span class="comp-name">通胀差</span><span class="comp-def">美国核心 PCE − 中国 CPI</span></div>
+          <div class="comp-val">2.66<span class="unit">pp</span></div>
+          <div class="comp-sub">3 个月变化 <span class="neu">0.0</span>　|　历史中位 2.17</div>
+          <div class="bar"><i style="width:78.6%"></i></div>
+          <div class="comp-foot"><span>绝对水平历史分位 <b>79</b></span><span class="dim">样本 n=14　⚠ 样本偏短</span></div>
+        </div></div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>政策方向</h2>
+    <div class="badge" style="background:#6b7280;font-size:12px">单向 —— 美国偏紧</div>
+    <div class="note" style="margin-top:8px">一国在动、一国按住不动。方向不对称本身就是分化的一种形态</div>
+    <div class="kv" style="margin-top:12px">
+      <div class="k">美联储有效利率（12 个月变化）</div><div class="v">3.88%　<span class="neu">(前值 3.72%)</span>　+0.16 pp</div>
+      <div class="k">中国 LPR 1Y（12 个月变化）</div><div class="v">3.00%　<span class="neu">(前值 3.00%)</span>　0.00 pp</div>
+    </div>
+    <div class="note" style="margin-top:10px">判定只看两个 12 个月变化的<b>符号</b>：同为正＝同步紧缩，同为负＝同步宽松，一正一负＝政策反向，绝对值均小于 12.5bp 记为双双按住。</div>
+  </div>
+
+  <div class="card">
+    <h2>汇率通道</h2>
+    <div class="kv">
+      <div class="k">人民币中间价（最新）</div><div class="v">6.7081</div>
+      <div class="k">3 个月变化</div><div class="v ">-1.07%</div>
+      <div class="k">12 个月变化</div><div class="v">-4.81%</div>
+      <div class="k">60 日已实现波动（年化）</div><div class="v">0.55%</div>
+    </div>
+    <div class="note" style="margin-top:10px">人民币升值 → 沪金/纳指折算回本币缩水。3 个月升值超过 2% 时，汇率从「分散来源」转为「隐性扣分项」，这是相关性被低估最常见的地方。<br>
+    波动率一栏用的是<b>中间价</b>：管理浮动汇率下中间价日波动极小（现值约 0.5% 年化），<b>不可与 EURUSD 等自由浮动货币直接比较</b>，也不等于离岸即期波动。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>股债相关性（60 日滚动，美股 10Y）</h2>
+  <div class="corr-top">
+    <div>
+      <div class="big" style="font-size:34px">+0.289</div>
+      <div style="color:#9ca3af;font-size:11px;margin-top:4px">最新 2026-12-07</div>
+    </div>
+    <div class="corr-side">
+      <div class="k">6 个月前</div><div class="v">-0.666</div>
+      <div class="k">区间极值</div><div class="v">-0.70 ~ +0.52</div>
+      <div class="k">判定</div><div class="v" style="color:#f59e0b">开始压缩</div>
+    </div>
+  </div>
+  <div style="margin-top:14px"><svg viewBox="0 0 560 100" width="100%" preserveAspectRatio="none" style="display:block"><line x1="6" y1="38.8" x2="554" y2="38.8" stroke="#c9ced6" stroke-width="1" stroke-dasharray="3 3"/><line x1="6" y1="23.1" x2="554" y2="23.1" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/><polyline points="6.0,10.8 7.4,11.0 8.7,10.8 10.1,10.1 11.5,6.5 12.9,6.1 14.2,6.0 15.6,6.6 17.0,6.8 18.4,7.6 19.7,7.7 21.1,10.3 22.5,10.2 23.9,9.3 25.2,10.3 26.6,11.2 28.0,11.1 29.3,11.5 30.7,10.9 32.1,11.0 33.5,13.4 34.8,12.7 36.2,12.4 37.6,12.9 39.0,13.3 40.3,13.2 41.7,13.7 43.1,14.5 44.5,14.4 45.8,14.0 47.2,14.9 48.6,14.8 49.9,15.0 51.3,15.1 52.7,16.8 54.1,17.1 55.4,16.5 56.8,16.9 58.2,23.0 59.6,27.0 60.9,24.6 62.3,22.0 63.7,40.6 65.1,41.9 66.4,46.0 67.8,45.6 69.2,46.1 70.6,50.9 71.9,50.8 73.3,46.1 74.7,45.0 76.0,44.7 77.4,39.8 78.8,38.1 80.2,38.5 81.5,38.1 82.9,38.3 84.3,37.4 85.7,41.9 87.0,41.0 88.4,33.7 89.8,34.3 91.2,35.4 92.5,34.9 93.9,44.8 95.3,44.7 96.6,44.6 98.0,42.9 99.4,43.0 100.8,43.2 102.1,43.6 103.5,35.2 104.9,34.5 106.3,35.8 107.6,29.9 109.0,33.1 110.4,33.0 111.8,33.2 113.1,33.8 114.5,34.0 115.9,35.4 117.2,36.5 118.6,42.8 120.0,43.8 121.4,41.9 122.7,43.1 124.1,42.3 125.5,38.1 126.9,40.0 128.2,43.4 129.6,43.6 131.0,43.9 132.4,42.6 133.7,40.9 135.1,40.2 136.5,38.8 137.8,38.7 139.2,38.2 140.6,38.8 142.0,39.2 143.3,41.9 144.7,39.3 146.1,39.5 147.5,37.5 148.8,37.8 150.2,34.9 151.6,34.1 153.0,31.7 154.3,32.0 155.7,21.4 157.1,21.7 158.5,21.1 159.8,20.8 161.2,20.6 162.6,19.9 163.9,20.7 165.3,20.3 166.7,21.2 168.1,19.6 169.4,19.5 170.8,29.0 172.2,27.5 173.6,28.5 174.9,31.8 176.3,31.4 177.7,32.8 179.1,32.2 180.4,32.5 181.8,28.3 183.2,28.0 184.5,26.1 185.9,25.9 187.3,27.0 188.7,31.9 190.0,31.3 191.4,25.6 192.8,25.0 194.2,24.5 195.5,23.1 196.9,24.7 198.3,25.9 199.7,25.1 201.0,23.6 202.4,21.9 203.8,25.8 205.1,25.5 206.5,26.1 207.9,25.6 209.3,24.6 210.6,24.8 212.0,24.2 213.4,25.2 214.8,24.8 216.1,28.4 217.5,28.9 218.9,28.6 220.3,29.4 221.6,30.4 223.0,28.5 224.4,28.4 225.7,27.8 227.1,28.4 228.5,27.7 229.9,27.3 231.2,27.3 232.6,29.2 234.0,29.6 235.4,30.3 236.7,29.7 238.1,42.1 239.5,42.2 240.9,43.1 242.2,43.4 243.6,46.4 245.0,45.9 246.4,44.4 247.7,44.8 249.1,51.3 250.5,54.7 251.8,55.0 253.2,55.1 254.6,55.6 256.0,55.9 257.3,54.5 258.7,54.2 260.1,54.5 261.5,55.2 262.8,56.6 264.2,62.2 265.6,55.9 267.0,57.5 268.3,57.8 269.7,56.6 271.1,53.2 272.4,46.0 273.8,46.8 275.2,47.3 276.6,46.7 277.9,49.5 279.3,47.0 280.7,41.1 282.1,39.1 283.4,38.3 284.8,37.8 286.2,33.6 287.6,33.6 288.9,33.7 290.3,32.9 291.7,35.5 293.0,34.0 294.4,33.8 295.8,33.0 297.2,33.1 298.5,35.4 299.9,35.8 301.3,39.7 302.7,39.9 304.0,42.0 305.4,43.8 306.8,50.8 308.2,53.5 309.5,53.4 310.9,54.8 312.3,59.4 313.6,59.8 315.0,57.4 316.4,59.1 317.8,58.4 319.1,58.8 320.5,59.0 321.9,59.2 323.3,61.8 324.6,61.9 326.0,62.0 327.4,63.1 328.8,64.4 330.1,64.0 331.5,60.8 332.9,61.4 334.3,61.4 335.6,62.1 337.0,61.6 338.4,62.0 339.7,62.2 341.1,62.3 342.5,62.4 343.9,62.8 345.2,63.7 346.6,63.8 348.0,68.0 349.4,69.1 350.7,70.6 352.1,72.1 353.5,72.5 354.9,77.9 356.2,78.6 357.6,78.4 359.0,79.0 360.3,81.2 361.7,81.4 363.1,85.5 364.5,86.2 365.8,86.5 367.2,87.8 368.6,89.7 370.0,90.4 371.3,91.1 372.7,91.7 374.1,91.2 375.5,93.3 376.8,93.7 378.2,93.9 379.6,94.0 380.9,93.1 382.3,92.6 383.7,91.1 385.1,92.4 386.4,91.4 387.8,91.2 389.2,87.6 390.6,87.3 391.9,87.1 393.3,87.7 394.7,83.3 396.1,80.7 397.4,84.8 398.8,85.2 400.2,84.9 401.5,83.5 402.9,83.9 404.3,83.9 405.7,82.7 407.0,83.2 408.4,83.3 409.8,83.4 411.2,82.2 412.5,83.6 413.9,83.9 415.3,82.7 416.7,82.9 418.0,80.1 419.4,80.5 420.8,79.1 422.2,79.0 423.5,79.9 424.9,79.6 426.3,79.6 427.6,79.1 429.0,78.6 430.4,74.7 431.8,71.2 433.1,71.2 434.5,73.1 435.9,72.4 437.3,72.9 438.6,73.0 440.0,73.4 441.4,72.7 442.8,69.8 444.1,70.3 445.5,69.6 446.9,68.0 448.2,67.2 449.6,66.9 451.0,67.1 452.4,66.3 453.7,65.1 455.1,65.2 456.5,65.4 457.9,65.1 459.2,64.7 460.6,64.8 462.0,62.2 463.4,62.3 464.7,63.9 466.1,64.5 467.5,60.4 468.8,61.4 470.2,62.0 471.6,62.6 473.0,61.0 474.3,60.9 475.7,60.2 477.1,65.3 478.5,67.1 479.8,69.0 481.2,69.4 482.6,71.4 484.0,72.8 485.3,72.3 486.7,73.2 488.1,73.0 489.4,72.7 490.8,72.2 492.2,70.2 493.6,69.7 494.9,69.8 496.3,69.5 497.7,67.3 499.1,67.0 500.4,69.5 501.8,69.0 503.2,67.3 504.6,67.0 505.9,65.3 507.3,64.8 508.7,65.3 510.1,64.6 511.4,51.1 512.8,54.5 514.2,57.1 515.5,54.1 516.9,49.5 518.3,48.6 519.7,42.7 521.0,41.5 522.4,40.6 523.8,44.5 525.2,35.5 526.5,34.3 527.9,34.2 529.3,35.2 530.7,35.2 532.0,35.8 533.4,35.5 534.8,34.1 536.1,33.7 537.5,32.8 538.9,32.0 540.3,22.0 541.6,23.9 543.0,23.6 544.4,23.0 545.8,20.9 547.1,20.3 548.5,19.0 549.9,18.8 551.3,18.5 552.6,16.0 554.0,16.1" fill="none" stroke="#4361ee" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="554.0" cy="16.1" r="2.6" fill="#4361ee"/></svg></div>
+  <div class="note" style="margin-top:6px">虚线为 0.20 预警线。口径：标普 500 <b>日收益率</b> 与 10Y 美债<b>日变动</b>的 60 日相关系数——两个一次差分序列，避免趋势造成的伪相关。</div>
+</div>
+
+
+<div class="card">
+  <h2>全球实际利率 → 资产腿传导</h2>
+  <div class="hero" style="gap:24px">
+    <div style="min-width:140px">
+      <div class="big" style="font-size:34px">2.90%</div>
+      <div class="cap" style="color:#9ca3af;font-size:11px">10Y TIPS 实际利率 · 2026-12-04</div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <div class="kv"><div class="k">3 个月变动</div><div class="v">+48.0 bp</div><div class="k">12 个月变动</div><div class="v">+105.0 bp</div><div class="k">历史分位（本样本内）</div><div class="v">99</div><div class="k">样本区间</div><div class="v">1.06% ~ 2.95%</div><div class="k">名义 10Y / 隐含通胀</div><div class="v">5.02% / 2.12%</div><div class="k">中国实际利率（10Y − CPI）</div><div class="v">1.00%（2026-11）</div></div>
+    </div>
+  </div>
+  <div style="margin-top:14px"><svg viewBox="0 0 560 90" width="100%" preserveAspectRatio="none" style="display:block"><polyline points="6.0,68.2 7.4,68.8 8.7,65.1 10.1,66.3 11.5,65.1 12.9,64.5 14.2,70.0 15.6,73.0 17.0,73.6 18.4,71.2 19.7,77.3 21.1,66.3 22.5,61.5 23.9,59.6 25.2,51.1 26.6,46.8 28.0,54.8 29.3,54.1 30.7,56.6 32.1,57.2 33.5,51.7 34.8,55.4 36.2,57.2 37.6,62.7 39.0,62.7 40.3,65.1 41.7,66.3 43.1,67.5 44.5,61.5 45.8,63.3 47.2,59.0 48.6,59.0 49.9,54.1 51.3,53.5 52.7,54.1 54.1,57.2 55.4,58.4 56.8,57.8 58.2,56.0 59.6,49.9 60.9,51.7 62.3,52.9 63.7,57.2 65.1,54.8 66.4,57.2 67.8,59.6 69.2,55.4 70.6,60.2 71.9,57.2 73.3,51.7 74.7,52.9 76.0,52.9 77.4,55.4 78.8,57.2 80.2,56.0 81.5,54.1 82.9,59.0 84.3,59.6 85.7,60.8 87.0,61.5 88.4,63.3 89.8,63.3 91.2,65.1 92.5,63.9 93.9,66.9 95.3,65.7 96.6,63.9 98.0,62.7 99.4,60.8 100.8,59.6 102.1,63.3 103.5,63.3 104.9,60.2 106.3,61.5 107.6,58.4 109.0,60.8 110.4,61.5 111.8,62.1 113.1,65.1 114.5,66.3 115.9,62.1 117.2,65.1 118.6,66.3 120.0,65.1 121.4,69.4 122.7,66.3 124.1,65.1 125.5,70.0 126.9,73.0 128.2,72.4 129.6,71.2 131.0,71.2 132.4,71.2 133.7,71.8 135.1,69.4 136.5,71.8 137.8,70.0 139.2,66.9 140.6,66.3 142.0,66.9 143.3,67.5 144.7,67.5 146.1,73.0 147.5,71.8 148.8,73.6 150.2,75.5 151.6,75.5 153.0,74.9 154.3,71.8 155.7,74.9 157.1,76.7 158.5,80.3 159.8,82.2 161.2,81.0 162.6,82.8 163.9,84.0 165.3,82.2 166.7,83.4 168.1,84.0 169.4,83.4 170.8,80.3 172.2,79.1 173.6,77.3 174.9,79.1 176.3,77.3 177.7,76.1 179.1,74.9 180.4,76.1 181.8,76.1 183.2,76.1 184.5,79.1 185.9,80.3 187.3,78.5 188.7,81.6 190.0,79.1 191.4,79.7 192.8,82.2 194.2,83.4 195.5,81.6 196.9,80.3 198.3,80.3 199.7,81.6 201.0,77.3 202.4,74.9 203.8,75.5 205.1,74.9 206.5,75.5 207.9,71.8 209.3,74.2 210.6,74.2 212.0,73.6 213.4,75.5 214.8,74.2 216.1,72.4 217.5,73.0 218.9,73.0 220.3,72.4 221.6,72.4 223.0,74.9 224.4,75.5 225.7,76.7 227.1,77.9 228.5,76.7 229.9,73.0 231.2,73.0 232.6,74.9 234.0,73.0 235.4,71.2 236.7,69.4 238.1,68.8 239.5,71.2 240.9,70.6 242.2,68.2 243.6,68.2 245.0,68.8 246.4,68.8 247.7,71.2 249.1,68.8 250.5,67.5 251.8,67.5 253.2,69.4 254.6,69.4 256.0,70.0 257.3,70.0 258.7,68.2 260.1,69.4 261.5,69.4 262.8,71.2 264.2,68.8 265.6,70.0 267.0,70.0 268.3,71.2 269.7,72.4 271.1,71.2 272.4,69.4 273.8,65.7 275.2,68.8 276.6,66.9 277.9,68.8 279.3,70.0 280.7,70.0 282.1,70.0 283.4,70.6 284.8,70.0 286.2,67.5 287.6,68.8 288.9,67.5 290.3,70.6 291.7,71.2 293.0,71.8 294.4,73.6 295.8,72.4 297.2,76.1 298.5,77.9 299.9,77.3 301.3,77.9 302.7,79.7 304.0,81.0 305.4,78.5 306.8,77.9 308.2,76.1 309.5,74.9 310.9,76.1 312.3,77.3 313.6,74.9 315.0,73.0 316.4,70.6 317.8,68.8 319.1,71.8 320.5,74.2 321.9,72.4 323.3,71.2 324.6,63.3 326.0,63.3 327.4,60.2 328.8,62.7 330.1,59.0 331.5,56.0 332.9,61.5 334.3,63.9 335.6,62.7 337.0,65.7 338.4,66.3 339.7,66.3 341.1,66.9 342.5,66.9 343.9,68.8 345.2,70.6 346.6,70.0 348.0,68.2 349.4,70.0 350.7,69.4 352.1,68.8 353.5,68.8 354.9,68.8 356.2,70.6 357.6,69.4 359.0,68.8 360.3,66.3 361.7,67.5 363.1,67.5 364.5,66.3 365.8,68.2 367.2,66.9 368.6,64.5 370.0,64.5 371.3,63.9 372.7,57.8 374.1,56.0 375.5,52.9 376.8,56.0 378.2,52.9 379.6,54.1 380.9,57.8 382.3,58.4 383.7,60.2 385.1,59.6 386.4,59.6 387.8,59.6 389.2,57.2 390.6,57.2 391.9,52.3 393.3,51.1 394.7,51.7 396.1,51.1 397.4,54.1 398.8,53.5 400.2,54.8 401.5,55.4 402.9,49.9 404.3,51.1 405.7,46.8 407.0,46.2 408.4,49.9 409.8,52.3 411.2,52.9 412.5,54.1 413.9,51.7 415.3,48.7 416.7,48.0 418.0,49.3 419.4,45.6 420.8,45.0 422.2,45.0 423.5,44.4 424.9,42.0 426.3,43.8 427.6,44.4 429.0,42.6 430.4,45.0 431.8,42.6 433.1,41.3 434.5,40.1 435.9,37.7 437.3,37.7 438.6,37.1 440.0,38.9 441.4,38.9 442.8,38.9 444.1,35.2 445.5,37.7 446.9,39.5 448.2,38.9 449.6,37.7 451.0,39.5 452.4,37.7 453.7,37.7 455.1,38.3 456.5,40.1 457.9,38.9 459.2,37.1 460.6,38.9 462.0,42.6 463.4,42.6 464.7,39.5 466.1,40.7 467.5,44.4 468.8,43.2 470.2,43.2 471.6,38.3 473.0,37.1 474.3,37.1 475.7,36.5 477.1,38.3 478.5,37.7 479.8,37.7 481.2,35.9 482.6,30.4 484.0,27.3 485.3,27.3 486.7,26.1 488.1,22.5 489.4,26.7 490.8,22.5 492.2,26.1 493.6,25.5 494.9,17.6 496.3,12.1 497.7,9.0 499.1,8.4 500.4,7.2 501.8,10.9 503.2,8.4 504.6,10.3 505.9,12.7 507.3,16.4 508.7,18.8 510.1,15.1 511.4,17.0 512.8,17.6 514.2,24.9 515.5,23.7 516.9,23.7 518.3,24.9 519.7,23.1 521.0,25.5 522.4,27.3 523.8,26.1 525.2,24.3 526.5,24.9 527.9,27.3 529.3,25.5 530.7,23.7 532.0,16.4 533.4,11.5 534.8,8.4 536.1,7.8 537.5,9.7 538.9,10.3 540.3,10.3 541.6,17.0 543.0,15.8 544.4,15.8 545.8,19.4 547.1,15.8 548.5,16.4 549.9,10.3 551.3,8.4 552.6,6.0 554.0,9.0" fill="none" stroke="#4361ee" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="554.0" cy="9.0" r="2.6" fill="#4361ee"/></svg></div>
+  <div class="sec-t">各腿对实际利率的敏感度（OLS 斜率：实际利率每变动 100bp 对应的腿收益）</div>
+  <table>
+    <thead><tr><th>资产腿</th><th>敏感度（每 100bp）</th><th>近 3 个月</th><th>近 12 个月</th></tr></thead>
+    <tbody><tr><td><b>中债 10Y</b><span class="dim">　久期 8 折价</span></td><td class="up">+0.44%</td><td>+1.0%</td><td>+2.5%</td></tr><tr><td><b>沪深 300</b><span class="dim">　A 股大盘</span></td><td class="down">-2.16%</td><td>-12.0%</td><td>-11.9%</td></tr><tr><td><b>中证 1000</b><span class="dim">　A 股小盘</span></td><td class="down">-3.86%</td><td>-20.1%</td><td>-16.3%</td></tr><tr><td><b>沪金</b><span class="dim">　人民币计价黄金</span></td><td class="down">-5.43%</td><td>-18.4%</td><td>-18.0%</td></tr><tr><td><b>纳指</b><span class="dim">　美元计价科技股</span></td><td class="down">-5.56%</td><td>-9.0%</td><td>+2.9%</td></tr></tbody>
+  </table>
+  <div class="note" style="margin-top:10px">
+    敏感度为负＝实际利率上行时该腿受损，为正＝受益。它衡量的是<b>统计关联，不是因果通道</b>——中债那一行接近零，恰恰说明它的定价锚在国内政策，而不在美元实际利率。<b>敏感度绝对值越大，这条腿越像一笔「美元实际利率的空头」。</b>
+  </div>
+</div>
+
+<div class="card">
+  <h2>四种情形下的腿表现（同期 20 日超额收益，%）</h2>
+  <div class="badge" style="background:#4361ee;font-size:12px">实际利率上行 · 中美分化（当前）</div>
+  <table style="margin-top:12px">
+    <thead><tr><th>情形</th><th>n</th><th>中债</th><th>沪深 300</th><th>中证 1000</th><th>沪金</th><th>纳指</th></tr></thead>
+    <tbody><tr><td>实际利率上行 · 中美同步</td><td class="dim">102</td><td class="down">-0.45</td><td class="up">+0.94</td><td class="up">+1.50</td><td class="down">-2.05</td><td class="down">-1.28</td></tr><tr class="rowcur"><td><b>实际利率上行 · 中美分化</b></td><td class="dim">226</td><td class="up">+0.43</td><td class="down">-1.53</td><td class="down">-2.65</td><td class="down">-1.01</td><td class="down">-0.81</td></tr><tr><td>实际利率下行 · 中美同步</td><td class="dim">153</td><td class="up">+0.33</td><td class="down">-2.37</td><td class="down">-2.14</td><td class="up">+0.25</td><td class="up">+0.14</td></tr><tr><td>实际利率下行 · 中美分化</td><td class="dim">92</td><td class="down">-0.91</td><td class="up">+3.51</td><td class="up">+4.84</td><td class="up">+1.29</td><td class="up">+0.52</td></tr></tbody>
+  </table>
+  <div class="note" style="margin-top:10px">
+    <b>超额 = 该情形下的平均 20 日收益 − 全样本平均。</b>全样本基准：中债 +0.20%　沪深 300 +0.27%　中证 1000 +0.15%　沪金 +1.61%　纳指 +1.89%。之所以要减基准，是因为样本期内资产普涨——不减会把趋势漂移读成传导效应。<br>
+    <b>情形判定：</b>实际利率 20 日变动超过 ±8bp 才计入上行/下行；中美 10Y 同向记为同步、反向记为分化；两国都不足 ±8bp 记为「双双按住」，不进矩阵。<br>
+    <b>样本限制：</b>对齐后 931 个交易日（2022-11 起，受 TIPS 序列长度限制）；各格为<b>重叠窗口</b>，有效独立样本约为 n/20，单格结论不宜单独用来择时。中债腿收益按久期 8 折算，属假设值。
+  </div>
+</div>
+
+
+<div class="card">
+  <h2>10Y 利差历史（月度，bp）</h2>
+  <svg viewBox="0 0 560 100" width="100%" preserveAspectRatio="none" style="display:block"><line x1="6" y1="94.0" x2="554" y2="94.0" stroke="#c9ced6" stroke-width="1" stroke-dasharray="3 3"/><polyline points="6.0,59.1 17.0,65.9 27.9,75.1 38.9,77.7 49.8,72.7 60.8,74.0 71.8,78.1 82.7,72.4 93.7,66.7 104.6,62.2 115.6,54.5 126.6,50.3 137.5,41.0 148.5,47.8 159.4,58.7 170.4,54.9 181.4,48.7 192.3,46.1 203.3,37.2 214.2,39.1 225.2,42.4 236.2,43.4 247.1,51.2 258.1,53.2 269.0,44.9 280.0,36.9 291.0,28.7 301.9,18.6 312.9,24.0 323.8,31.9 334.8,28.4 345.8,24.8 356.7,25.2 367.7,25.8 378.6,30.7 389.6,37.2 400.6,38.1 411.5,36.7 422.5,36.1 433.4,34.6 444.4,35.7 455.4,32.6 466.3,30.2 477.3,25.1 488.2,25.1 499.2,22.1 510.2,18.8 521.1,10.6 532.1,6.2 543.0,9.1 554.0,6.0" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="554.0" cy="6.0" r="2.6" fill="#f59e0b"/></svg>
+  <div class="note" style="margin-top:6px">美国 10Y 月均 减 中国 10Y 月均。n=51 个月。利差越宽，两国货币政策立场差得越远。</div>
+</div>
+
+<div class="card">
+  <h2>对全天候结构的含义（规则映射）</h2>
+  <table>
+    <thead><tr><th>情形</th><th>含义</th><th>组合层面发生什么</th><th>相对表现</th></tr></thead>
+    <tbody><tr><td><span class="dot" style="background:#2a9d8f"></span>同步宽松</td><td>两国同时放松流动性</td><td>所有资产同向上涨，杠杆放大收益</td><td style="color:#2a9d8f;font-weight:600">最好</td></tr><tr><td><span class="dot" style="background:#2a9d8f"></span>政策反向</td><td>一国收、一国放</td><td>对冲真实生效，可同时持有两个互斥叙事</td><td style="color:#2a9d8f;font-weight:600">好</td></tr><tr><td><span class="dot" style="background:#6b7280"></span>双双按住</td><td>政策均未变动</td><td>组合靠 carry，波动由市场自己决定</td><td style="color:#6b7280;font-weight:600">中性</td></tr><tr><td><span class="dot" style="background:#ef4444"></span>同步紧缩</td><td>两国同时收紧</td><td>四格同时失效，相关性向 1 靠近</td><td style="color:#ef4444;font-weight:600">最差</td></tr></tbody>
+  </table>
+  <div class="note" style="margin-top:12px">
+  <b>为什么同步紧缩最差：</b>全天候是净多头加杠杆结构，不害怕共同因子存在，只害怕共同因子向下。共同因子向上时杠杆放大收益，向下时杠杆放大亏损，没有共同因子时靠各国利率 carry 稳定获利。<br>
+  <b>为什么政策反向最好：</b>两国政策各自服务本国问题，组合得以同时持有多头与空头两个互斥叙事，而不必选边——这是这类结构唯一的 alpha 来源。
+  </div>
+</div>
+
+<div class="card">
+  <h2>口径、阈值与已知偏差</h2>
+  <div class="note">
+  <b>分化度</b> = 三项「绝对水平历史分位」的等权平均，非加权、非模型拟合。分位 < 40 判同步区，> 70 判分化区，之间为过渡区。<br>
+  <b>样本量</b>：利差 n=51（2021-07 起）、增长差 n=25、通胀差 n=14。后两项受美国 ISM 与核心 PCE 在本地缓存中的长度限制，样本偏短，解释时应降权。<br>
+  <b>利差项的结构性偏差</b>：中国利率长期低于美国，利差恒为正，因此该项的「绝对水平分位」长期偏高，属结构性而非异常。看该项时请优先读<b>水平与 3 个月变化</b>，而不是分位。<br>
+  <b>数据源</b>：东方财富 · 中债国债到期收益率(10Y)；国家统计局 / 东方财富；中国货币网 · 贷款市场报价利率；中国货币网 · 人民币兑美元中间价；新浪财经 · 沪深300 / 中证1000 / 黄金ETF(518880) 日收盘；美国侧 FRED / Treasury（raw_series.json，CI 每日刷新）。<br>
+  <b>实际利率传导</b>：实际利率取 10Y TIPS（真实收益率，非名义减 CPI 估算）；敏感度为「实际利率 20 日变动 vs 各腿 20 日收益」的全样本 OLS 斜率；中债腿按久期 8 把收益率变动折成价格收益，属假设值。矩阵用同口径，样本期 2022-11 起。
+  </div>
+  <div class="warnbox">
+  <b>一处口径更正。</b>此前书面稿引用「2026 年 9 月股债 60 日相关性 +0.48，为 1997 年以来最高」。用<b>收益口径</b>复算，2026-09 读数为 −0.30；+0.48 量级只有在「标普水平 vs 收益率水平」的<b>水平对水平</b>算法下才出现（该算法对两条趋势序列会产生伪相关，不能作为风险指标）。<br>
+  <b>但结论方向不变、幅度更大</b>：收益口径下 2026-06 为 −0.70，最新转正，半年摆动约 0.99，比原文所述更剧烈。它意味着四象限被压缩的时点比原先判断的<b>更晚</b>（11 月底才发生），而不是更早。
+  </div>
+</div>
+
+<footer>
+数据每日由 us-macro-observer 流水线自动刷新。所有数值均可回溯到原始发布源；分位与相关性为本站计算，方法见上。<br>
+本页为研究工具，不构成投资建议。
+</footer>
+</div></body></html>

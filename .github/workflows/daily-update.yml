@@ -51,6 +51,21 @@ jobs:
         run: python gen_datajs.py
         working-directory: scripts
 
+      # 中美周期同步/分化页（依赖 build_data 已刷新的 raw_series.json）
+      # continue-on-error：中国数据源（东财 / 中国货币网）偶发不可达时，
+      # 不应阻断主站每日更新；失败会在日志里标红，页面保留上一版。
+      - name: Build China-US sync page
+        run: python china_us_sync.py
+        working-directory: scripts
+        continue-on-error: true
+
+      # 全天候资产监控页（依赖 china_us_sync.json 与 raw_series.json）
+      # 中国侧数据源偶发不可达时页面保留上一版，不阻断主站更新。
+      - name: Build All-Weather monitor page
+        run: python allweather_monitor.py
+        working-directory: scripts
+        continue-on-error: true
+
       - name: Render smoke test (all nav sections, fail fast)
         run: node scripts/render_smoke.cjs
 

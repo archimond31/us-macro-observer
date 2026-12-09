@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+全天候资产监控
+===============
+以《前锋玉衡多资产量化中波1号_宣传版》披露的六类资产为基底，
+对照公开数据监控：中美两侧定价锚、增长×通胀四象限、
+收益来源（流动性方向 × 杠杆）。
+
+数据源
+  scripts/allweather_universe.json  策展：资产 / 锚映射 / 象限 / 收益来源
+  scripts/china_us_sync.json        中国侧：PMI / CPI / LPR / 10Y / 汇率（每日 CI 生成）
+  scripts/raw_series.json           美国侧历史序列（[date, value]）
+  scripts/computed.json             末点 + stale/age（含 netliq）
+
+输出
+  scripts/allweather_monitor.json   机器可读快照
+  allweather-monitor.html           自包含页面（无 JS / 无外部请求）
+
+口径说明
+  - 这是公开数据与宣传材料的对照监控，不是产品实际持仓/净值，不构成投资建议。
+  - 锚的 dir=1 表示指标越高越支持该资产，dir=-1 表示越低越支持。
+  - 分位为近 756 个同口径观测的百分位；样本不足时标 n 并降级为趋势判定。
+  - 杠杆水位用 20 日实现波动的倒数作代理，不是产品真实杠杆。
+"""
+
+import json, os, math, datetime as dt, statistics as st
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+
+def load(name, default=None):
+    p = os.path.join(HERE, name)
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def num(x):
+    try:
+        v = float(x)
+        return v if v == v and math.isfinite(v) else None
+    except Exception:
+        return None
+
+
+def s_point(series):
+    """([date, value], ...) -> (date, value)"""
+    if not isinstance(series, list) or not series:
+        return None, None
+    last = series[-1]
+    if isinstance(last, (list, tuple)) and len(last) >= 2:
+        return str(last[0]), num(last[1])
+    return None, None
+
+
+def s_vals(series, n=756):
+    out = []
+    if not isinstance(series, list):
+        return out
+    for row in series[-n:]:
+        if isinstance(row, (list, tuple)) and len(row) >= 2:
+            v = num(row[1])
+            if v is not None:
+                out.append(v)
+    return out
+
+
+def pct_rank(vals, v):
+    if not vals or v is None:
+        return None
+    return round(sum(1 for x in vals if x <= v) / len(vals) * 100, 1)
+
+
+def chg(series, days):
+    if not isinstance(series, list) or len(series) <= days:
+        return None
+    a, b = num(series[-1][1]), num(series[-1 - days][1])
+    if a is None or b is None or b == 0:
+        return None
+    return round((a / b - 1) * 100, 2)
+
+
+def vol20(series):
+    vals = s_vals(series, 21)
+    if len(vals) < 12:
+        return None
+    rets = []
+    for i in range(1, len(vals)):
+        if vals[i - 1] != 0:
+            rets.append(math.log(vals[i] / vals[i - 1]))
+    if len(rets) < 10:
+        return None
+    return st.pstdev(rets) * math.sqrt(252) * 100
+
+
+def f(v, digits=2, suffix=''):
+    x = num(v)
+    if x is None:
+        return '—'
+    return f'{x:,.{digits}f}{suffix}'
+
+
+def signed(v, digits=2, suffix='%'):
+    x = num(v)
+    if x is None:
+        return '—'
+    return f'{"+" if x > 0 else ""}{x:,.{digits}f}{suffix}'
+
+
+# ---------------------------------------------------------------- 锚值解析
+def resolve_anchor(a, sync, raw, computed):
+    """返回 dict：value / date / pct / d20 / state / note"""
+    key, src = a['key'], a.get('src')
+    date, value = None, None
+    hist = None
+    d20 = None
+
+    if src == 'sync':
+        r, p, fx = sync.get('raw') or {}, sync.get('policy') or {}, sync.get('fx') or {}
+        table = {
+            'pmi': (r.get('pmi'), (sync.get('as_of') or {}).get('pmi')),
+            'cn_cpi': (r.get('cn_cpi'), (sync.get('as_of') or {}).get('cn_cpi')),
+            'cn10': (r.get('cn10'), (sync.get('as_of') or {}).get('cn10')),
+            'ism': (r.get('ism'), (sync.get('as_of') or {}).get('cnpmi')),
+            'pce_yoy': (r.get('pce_yoy'), (sync.get('as_of') or {}).get('core_pce')),
+            'us10': (r.get('us10'), (sync.get('as_of') or {}).get('us10')),
+            'lpr': (p.get('lpr'), (sync.get('as_of') or {}).get('lpr')),
+            'fx': (fx.get('last'), fx.get('asof')),
+        }
+        value, date = table.get(key, (None, None))
+        d20 = p.get('d_lpr') if key == 'lpr' else None
+    elif src == 'derived':
+        r = sync.get('raw') or {}
+        if key == 'cn_real':
+            c10, cpi = num(r.get('cn10')), num(r.get('cn_cpi'))
+            value = round(c10 - cpi, 2) if c10 is not None and cpi is not None else None
+            date = (sync.get('as_of') or {}).get('cn10')
+    elif src == 'series':
+        s = raw.get(key)
+        date, value = s_point(s)
+        hist = s_vals(s)
+        d20 = chg(s, 20)
+        c = computed.get(key) if isinstance(computed, dict) else None
+        if isinstance(c, dict) and c.get('value') is not None:
+            value = num(c.get('value'))
+            date = c.get('date') or date
+    else:
+        s = raw.get(key)
+        date, value = s_point(s)
+        hist = s_vals(s)
+        d20 = chg(s, 20)
+
+    v = num(value)
+    pct = pct_rank(hist, v) if hist else None
+    thresh = a.get('thresh')
+    direction = a.get('dir', 1)
+    state, basis = '中性', '样本不足'
+    if v is not None and thresh is not None:
+        support = (v >= thresh) if direction > 0 else (v <= thresh)
+        state = '偏支持' if support else '偏压制'
+        basis = '阈值'
+    elif pct is not None:
+        if direction > 0:
+            state = '偏支持' if pct >= 60 else ('偏压制' if pct <= 40 else '中性')
+        else:
+            state = '偏支持' if pct <= 40 else ('偏压制' if pct >= 60 else '中性')
+        basis = f'分位 n={len(hist)}'
+    elif d20 is not None:
+        support = (d20 > 0) if direction > 0 else (d20 < 0)
+        state = '偏支持' if support else '偏压制'
+        basis = '20日趋势'
+
+    return {'key': key, 'label': a.get('label', key), 'value': v, 'date': date,
+            'pct': pct, 'd20': d20, 'state': state, 'basis': basis,
+            'note': a.get('note', ''), 'dir': direction}
+
+
+# ---------------------------------------------------------------- 周期定位
+def cycle_quadrant(sync):
+    r = sync.get('raw') or {}
+    pmi, cpi = num(r.get('pmi')), num(r.get('cn_cpi'))
+    ism, pce = num(r.get('ism')), num(r.get('pce_yoy'))
+    cn_g = 'up' if pmi is not None and pmi >= 50 else 'down'
+    cn_i = 'up' if cpi is not None and cpi >= 2.0 else 'down'
+    us_g = 'up' if ism is not None and ism >= 50 else 'down'
+    us_i = 'up' if pce is not None and pce >= 2.5 else 'down'
+    return {
+        'CN': {'growth': cn_g, 'infl': cn_i, 'id': f'growth_{cn_g}_infl_{cn_i}',
+               'inputs': {'pmi': pmi, 'cpi': cpi}, 'rule': 'PMI≥50 / CPI≥2%'},
+        'US': {'growth': us_g, 'infl': us_i, 'id': f'growth_{us_g}_infl_{us_i}',
+               'inputs': {'ism': ism, 'pce': pce}, 'rule': 'ISM≥50 / PCE≥2.5%'},
+    }
+
+
+def liquidity_state(sync, raw, computed):
+    p = sync.get('policy') or {}
+    d_ffr, d_lpr = num(p.get('d_ffr')), num(p.get('d_lpr'))
+    net = None
+    c = computed.get('netliq') if isinstance(computed, dict) else None
+    if isinstance(c, dict):
+        net = num(c.get('value'))
+    net_s = raw.get('netliq') if isinstance(raw, dict) else None
+    d_net = chg(net_s, 20) if net_s else None
+
+    def side(d, netchg):
+        score = 0
+        if d is not None:
+            score += 1 if d < -0.05 else (-1 if d > 0.05 else 0)
+        if netchg is not None:
+            score += 1 if netchg > 1.0 else (-1 if netchg < -1.0 else 0)
+        return '宽松' if score > 0 else ('收紧' if score < 0 else '中性')
+
+    return {
+        'US': {'value': d_ffr, 'basis': 'FFR 相对基线', 'state': side(d_ffr, None),
+               'netliq': net, 'netliq_d20': d_net},
+        'CN': {'value': d_lpr, 'basis': 'LPR 相对基线', 'state': side(d_lpr, None)},
+    }
+
+
+PROXY = {
+    'cn_equity': 'spx', 'cn_rates': 'ief', 'commodity': 'copper',
+    'cta': 'spx', 'us_equity': 'ndx', 'gold': 'gold',
+}
+
+
+def leverage_state(asset_id, raw):
+    key = PROXY.get(asset_id)
+    s = raw.get(key) if isinstance(raw, dict) else None
+    v = vol20(s)
+    hist = []
+    if isinstance(s, list):
+        for i in range(max(0, len(s) - 253), len(s) - 19):
+            hist.append(vol20(s[:i + 1]))
+    hist = [x for x in hist if x is not None]
+    pct = pct_rank(hist, v) if v is not None and hist else None
+    # 波动分位低 = 目标杠杆高（波动倒数分权）
+    state = '加杠杆' if pct is not None and pct <= 40 else (
+        '去杠杆' if pct is not None and pct >= 60 else '持平')
+    return {'proxy': key, 'vol20': v, 'pct': pct, 'state': state,
+            'note': '20日实现波动倒数代理，非产品真实杠杆'}
+
+
+# ---------------------------------------------------------------- HTML
+CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+background:#f0f2f5;color:#1a1d29;line-height:1.6;font-size:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:600;letter-spacing:.2px}
+.sub{color:#6b7280;font-size:13px}
+a{color:#4361ee;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.chip{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:3px 8px;font-size:11px;color:#6b7280}
+.chip b{color:#1a1d29;font-weight:500;margin-left:3px}
+.card{background:#fff;border-radius:12px;padding:20px 22px;border:1px solid #f0f0f0;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:13px;background:#4361ee;border-radius:2px}
+h3{font-size:13px;font-weight:600;margin-bottom:6px}
+.note{font-size:11.5px;color:#6b7280;line-height:1.75}
+.note b{color:#1a1d29}
+.dim{color:#9ca3af}
+.up{color:#e63946;font-weight:600}
+.down{color:#2a9d8f;font-weight:600}
+.neu{color:#9ca3af}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:#9ca3af;font-weight:500;font-size:11px;padding:6px 8px;border-bottom:1px solid #eef0f4}
+td{padding:7px 8px;border-bottom:1px solid #f5f7fa;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.q{border:1px solid #e5e7eb;border-radius:8px;padding:9px 10px;min-height:62px;background:#fafbfc}
+.q.cur{background:#eef3ff;border-color:#4361ee}
+.q .qt{font-size:11px;color:#6b7280}
+.q .qa{font-size:12px;font-weight:600;margin-top:3px}
+.q .qk{font-size:10.5px;color:#9ca3af;margin-top:2px}
+.asset{border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;background:#fff}
+.asset .ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.asset .an{font-size:15px;font-weight:600}
+.asset .au{font-size:11.5px;color:#9ca3af}
+.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:12px;background:#eef3ff;color:#4361ee}
+.pill.warn{background:#fff4e5;color:#b45309}
+.pill.ok{background:#e8f7f1;color:#0f766e}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;margin-top:6px}
+.kv .k{color:#6b7280}
+.kv .v{text-align:right;font-variant-numeric:tabular-nums}
+.anchors{margin-top:12px;border-top:1px solid #f0f0f0;padding-top:10px}
+.side{font-size:11px;color:#9ca3af;letter-spacing:.4px;margin:6px 0 3px}
+.mat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.m{border:1px solid #e5e7eb;border-radius:8px;padding:8px 9px;font-size:11.5px;background:#fafbfc}
+.m.on{background:#eef3ff;border-color:#4361ee}
+.m .mh{font-weight:600;font-size:11px;color:#6b7280}
+.warnbox{background:#fff8e6;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.75}
+.foot{color:#9ca3af;font-size:11px;text-align:center;margin-top:26px;line-height:1.8}
+"""
+
+
+def cls_state(state):
+    if state and '支持' in state:
+        return 'up'
+    if state and '压制' in state:
+        return 'down'
+    return 'neu'
+
+
+def quad_html(cycle, uni):
+    qmap = {q['id']: q for q in uni['quadrants']}
+    parts = []
+    for eco, info in cycle.items():
+        cells = []
+        for q in uni['quadrants']:
+            cur = q['id'] == info['id']
+            cells.append(
+                f'<div class="q{" cur" if cur else ""}"><div class="qt">{q["label"]}</div>'
+                f'<div class="qa">{q["pdfAssets"]}</div>'
+                f'<div class="qk">{"◉ 当前" if cur else q["logic"]}</div></div>'
+            )
+        inp = info['inputs']
+        parts.append(
+            f'<div><h3>{eco} 周期定位 <span class="pill">{"◉ 当前落点"}</span></h3>'
+            f'<div class="note">{" / ".join(f"{k} {f(v,1)}" for k,v in inp.items() if v is not None)}'
+            f'　判定：{info["rule"]}</div><div class="quad">{"".join(cells)}</div></div>'
+        )
+    return ''.join(parts)
+
+
+def matrix_html(assets, liquidity, uni):
+    cells = []
+    for g in uni['liquidityGrid']:
+        ids = [a['name'] for a in assets if a['returnSource']['gridBias'] == g['id']]
+        cells.append(
+            f'<div class="m{" on" if ids else ""}"><div class="mh">{g["liquidity"]} × {g["leverage"]}</div>'
+            f'<div style="margin-top:5px">{f"<b>{chr(32).join(ids)}</b>" if ids else "<span class=dim>无主攻腿</span>"}</div>'
+            f'<div class="dim" style="margin-top:4px">{g["logic"]}</div></div>'
+        )
+    us, cn = liquidity['US'], liquidity['CN']
+    return (
+        f'<div class="note">流动性方向：美国 {us["state"]}（{us["basis"]} {signed(us["value"])}）'
+        f' · 中国 {cn["state"]}（{cn["basis"]} {signed(cn["value"])}）'
+        f'；杠杆水位为波动倒数代理，非产品真实杠杆。</div>'
+        f'<div class="mat">{"".join(cells)}</div>'
+    )
+
+
+def asset_html(assets, uni, leverage):
+    cards = []
+    for a in assets:
+        rows = []
+        for eco, label in (('cn', '中国锚'), ('us', '美国锚')):
+            for anchor in a['anchors'].get(eco, []):
+                pct = anchor['pct']
+                pct_s = f'分位 {f(pct,0,"%")}' if pct is not None else anchor['basis']
+                rows.append(
+                    f'<tr><td>{label}</td><td>{anchor["label"]}</td>'
+                    f'<td class="v">{f(anchor["value"],2)}<span class="dim" style="font-size:10px"> {anchor["date"] or ""}</span></td>'
+                    f'<td class="{cls_state(anchor["state"])}">{anchor["state"]}</td>'
+                    f'<td class="dim">{pct_s}</td></tr>'
+                )
+        qmap = {q['id']: q['label'] for q in uni['quadrants']}
+        home = ' / '.join(qmap.get(x, x) for x in a['homeQuadrants']) or '全象限（趋势属性）'
+        risk = ' / '.join(qmap.get(x, x) for x in a['riskQuadrants']) or '—'
+        rs = a['returnSource']
+        lev = leverage[a['id']]
+        cards.append(
+            f'<div class="asset"><div class="ah"><div><span class="an">{a["name"]}</span>'
+            f'<span class="au">　{a["underlying"]}</span></div>'
+            f'<span class="pill {"warn" if "risk" in a["id"] else ""}">{a["economy"]}</span></div>'
+            f'<div class="kv"><span class="k">组合角色</span><span class="v">{a["role"]}</span>'
+            f'<span class="k">对应环境</span><span class="v">{a["environment"]}</span>'
+            f'<span class="k">失效条件</span><span class="v down">{a["failure"]}</span>'
+            f'<span class="k">主场象限</span><span class="v">{home}</span>'
+            f'<span class="k">风险象限</span><span class="v">{risk}</span></div>'
+            f'<div class="anchors"><table><tr><th>侧</th><th>定价锚</th><th>当前</th><th>状态</th><th>依据</th></tr>'
+            f'{"".join(rows)}</table></div>'
+            f'<div class="anchors"><div class="side">收益来源 · 流动性方向 × 杠杆</div>'
+            f'<div class="kv"><span class="k">落点</span><span class="v">{rs["gridBias"]}</span>'
+            f'<span class="k">beta</span><span class="v">{rs["beta"]}</span>'
+            f'<span class="k">alpha</span><span class="v">{rs["alpha"]}</span>'
+            f'<span class="k">杠杆</span><span class="v">{rs["leverage"]}</span>'
+            f'<span class="k">杠杆代理</span><span class="v">{lev["state"]}（vol20 {f(lev["vol20"],1,"%")}，分位 {f(lev["pct"],0,"%")}，代理 {lev["proxy"]}）</span>'
+            f'<span class="k">说明</span><span class="v">{rs["note"]}</span></div></div></div>'
+        )
+    return ''.join(cards)
+
+
+def risk_html(uni, cycle):
+    out = []
+    for q in uni['quadrants']:
+        home = [a['name'] for a in uni['assets'] if q['id'] in a['homeQuadrants']]
+        risk = [a['name'] for a in uni['assets'] if q['id'] in a['riskQuadrants']]
+        cn = '◉ CN' if cycle['CN']['id'] == q['id'] else ''
+        us = '◉ US' if cycle['US']['id'] == q['id'] else ''
+        out.append(
+            f'<div class="q"><div class="qt">{q["label"]} {cn} {us}</div>'
+            f'<div class="qa">主场：{"、".join(home) if home else "—"}</div>'
+            f'<div class="qk">失效：{"、".join(risk) if risk else "本象限无明确失效腿"}</div></div>'
+        )
+    return ''.join(out)
+
+
+def build_html(D, uni):
+    gen = D['generatedAt']
+    return f'''<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全天候资产监控</title><style>{CSS}</style></head><body><div class="wrap">
+<div class="hd"><div><h1>全天候资产监控</h1>
+<div class="sub">以《前锋玉衡多资产量化中波1号》披露的六类资产为基底 · 中美两侧定价锚对照</div></div>
+<div class="sub">生成 {gen}</div></div>
+<div class="chips">
+<span class="chip">资产腿 <b>{len(uni["assets"])}</b></span>
+<span class="chip">定价锚 <b>{sum(len(a["anchors"]["cn"]) + len(a["anchors"]["us"]) for a in uni["assets"])}</b></span>
+<span class="chip">中美周期 <b>CN {D["cycle"]["CN"]["label"]} / US {D["cycle"]["US"]["label"]}</b></span>
+<span class="chip">分化度 <b>{f(D["sync"].get("D"),1)}</b></span>
+</div>
+<div class="card"><h2>中美周期定位 · 增长 × 通胀四象限</h2>
+<div class="grid2">{quad_html(D["cycle"], uni)}</div>
+<div class="note">四象限口径取自宣传材料 P5：增长高于/低于预期 × 通胀高于/低于预期。
+阈值（PMI/ISM 50、CPI 2%、PCE 2.5%）为本页固定判定，与产品内部模型无关。</div></div>
+<div class="card"><h2>收益来源 · 流动性方向 × 杠杆</h2>{matrix_html(D["assets"], D["liquidity"], uni)}
+<div class="note" style="margin-top:10px">{uni["meta"]["basis"]}：收益 = 通胀 × 杠杆 + 增强。
+通胀来自结构，杠杆来自配平，只有增强依赖主动管理；择时不在这个公式里。</div></div>
+<div class="card"><h2>风险来源 · 四象限主场 / 失效</h2>
+<div class="quad">{risk_html(uni, D["cycle"])}</div>
+<div class="note" style="margin-top:10px">六类资产同时持有，不预测哪一格出现；单押一类判断错则整体错。
+此处只标结构上的主场与失效条件，不给方向与仓位建议。</div></div>
+<h2 style="margin-top:20px">逐资产监控 · 中美定价锚</h2>
+<div class="grid2">{asset_html(D["assets"], uni, D["leverage"])}</div>
+<div class="card"><h2>口径与来源</h2><div class="note">
+<b>定价锚</b>：{uni["meta"]["anchorRule"]}<br>
+<b>中国侧</b>：china_us_sync.json（PMI / CPI / LPR / 10Y / 汇率，每日 CI 刷新）。<br>
+<b>美国侧</b>：scripts/raw_series.json + computed.json（ISM / PCE / 10Y / TIPS / 纳指 / 商品 / 美元指数 / VIX）。<br>
+<b>杠杆</b>：{PROXY} 等标的的 20 日实现波动倒数代理，不是产品真实杠杆或目标权重。<br>
+<b>周期阈值</b>：{D["cycle"]["CN"]["rule"]}；{D["cycle"]["US"]["rule"]}。<br>
+<b>免责声明</b>：{uni["meta"]["disclaimer"]}
+</div></div>
+<div class="foot">生成于 {gen}　·　数据源：公开序列与产品宣传材料　·　无方向 / 无仓位建议</div>
+</div></body></html>
+'''
+
+
+def main():
+    uni = load('allweather_universe.json')
+    sync = load('china_us_sync.json') or {}
+    raw = load('raw_series.json') or {}
+    computed = load('computed.json') or {}
+    if not uni:
+        raise SystemExit('missing allweather_universe.json')
+
+    assets = []
+    leverage = {}
+    for a in uni['assets']:
+        row = dict(a)
+        row['anchors'] = {
+            eco: [resolve_anchor(x, sync, raw, computed) for x in a['anchors'].get(eco, [])]
+            for eco in ('cn', 'us')
+        }
+        assets.append(row)
+        leverage[a['id']] = leverage_state(a['id'], raw)
+
+    D = {
+        'generatedAt': dt.datetime.now().strftime('%Y-%m-%d %H:%M'),
+        'cycle': cycle_quadrant(sync),
+        'liquidity': liquidity_state(sync, raw, computed),
+        'sync': {'D': num(sync.get('D')),
+                 'src': sync.get('src') or {},
+                 'as_of': sync.get('as_of') or {}},
+        'assets': assets,
+        'leverage': leverage,
+    }
+    for eco in ('CN', 'US'):
+        lid = D['cycle'][eco]['id']
+        q = next((x for x in uni['quadrants'] if x['id'] == lid), None)
+        D['cycle'][eco]['label'] = q['label'] if q else lid
+
+    with open(os.path.join(HERE, 'allweather_monitor.json'), 'w', encoding='utf-8') as f:
+        json.dump(D, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(REPO, 'allweather-monitor.html'), 'w', encoding='utf-8') as f:
+        f.write(build_html(D, uni))
+
+    print(f'[allweather] assets={len(assets)} anchors='
+          f'{sum(len(a["anchors"]["cn"]) + len(a["anchors"]["us"]) for a in assets)} '
+          f'cycle CN={D["cycle"]["CN"]["id"]} US={D["cycle"]["US"]["id"]} '
+          f'liquidity US={D["liquidity"]["US"]["state"]} CN={D["liquidity"]["CN"]["state"]}')
+    print('[allweather] DONE — allweather-monitor.html generated')
+
+
+if __name__ == '__main__':
+    main()
