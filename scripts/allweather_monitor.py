@@ -121,14 +121,17 @@ def resolve_anchor(a, sync, raw, computed):
 
     if src == 'sync':
         r, p, fx = sync.get('raw') or {}, sync.get('policy') or {}, sync.get('fx') or {}
+        ao = sync.get('as_of') or {}
+        # as_of 的 pmi/cnpmi 是历史别名（pmi 实为美国 ISM 日期），
+        # 新文件带 ism/cn_pmi 明确键；pce_yoy 优先用 raw.pce_asof。
         table = {
-            'pmi': (r.get('pmi'), (sync.get('as_of') or {}).get('pmi')),
-            'cn_cpi': (r.get('cn_cpi'), (sync.get('as_of') or {}).get('cn_cpi')),
-            'cn10': (r.get('cn10'), (sync.get('as_of') or {}).get('cn10')),
-            'ism': (r.get('ism'), (sync.get('as_of') or {}).get('cnpmi')),
-            'pce_yoy': (r.get('pce_yoy'), (sync.get('as_of') or {}).get('core_pce')),
-            'us10': (r.get('us10'), (sync.get('as_of') or {}).get('us10')),
-            'lpr': (p.get('lpr'), (sync.get('as_of') or {}).get('lpr')),
+            'pmi': (r.get('pmi'), ao.get('cn_pmi') or ao.get('cnpmi')),
+            'cn_cpi': (r.get('cn_cpi'), ao.get('cn_cpi')),
+            'cn10': (r.get('cn10'), ao.get('cn10')),
+            'ism': (r.get('ism'), ao.get('ism') or ao.get('pmi')),
+            'pce_yoy': (r.get('pce_yoy'), r.get('pce_asof') or ao.get('core_pce')),
+            'us10': (r.get('us10'), ao.get('us10')),
+            'lpr': (p.get('lpr'), ao.get('lpr')),
             'fx': (fx.get('last'), fx.get('asof')),
         }
         value, date = table.get(key, (None, None))
@@ -181,6 +184,10 @@ def resolve_anchor(a, sync, raw, computed):
 
 # ---------------------------------------------------------------- 周期定位
 def cycle_quadrant(sync):
+    """优先读 sync.derived.quadrants（唯一计算源）；旧缓存回退本地判定。"""
+    d = ((sync.get('derived') or {}).get('quadrants') or {})
+    if all(d.get(k, {}).get('id') for k in ('CN', 'US')):
+        return {k: {**d[k], 'inputs': d[k].get('inputs') or {}} for k in ('CN', 'US')}
     r = sync.get('raw') or {}
     pmi, cpi = num(r.get('pmi')), num(r.get('cn_cpi'))
     ism, pce = num(r.get('ism')), num(r.get('pce_yoy'))
@@ -225,9 +232,16 @@ def interpretation_guard(raw, liquidity, sync):
     """象限之外的当期约束: 第二维流动性方向 + 实际利率分位 + 美元/信用边际。
     象限只判水平(ISM/PCE 是否越阈), 市场交易边际; 缺这一层会把「增长↑通胀↑」
     误读成股商必涨。全部现算落盘, 不写死方向。"""
-    tips = raw.get('tips10') if isinstance(raw, dict) else None
-    tips_d, tips_v = s_point(tips)
-    tips_pct = pct_rank(s_vals(tips, 756), tips_v)
+    # 实际利率分位只读 sync 计算层；本地重算会与 sync 页产生两个口径（曾出现 99 / 98.3）。
+    rr = ((sync.get('derived') or {}).get('realRate') or {})
+    if rr.get('pct') is not None and rr.get('value') is not None:
+        tips_d, tips_v, tips_pct = rr.get('date'), rr.get('value'), rr.get('pct')
+        tips_basis = rr.get('basis') or '近 756 观测'
+    else:
+        tips = raw.get('tips10') if isinstance(raw, dict) else None
+        tips_d, tips_v = s_point(tips)
+        tips_pct = pct_rank(s_vals(tips, 756), tips_v)
+        tips_basis = '近 756 观测（本地回退）'
     us, cn = liquidity['US'], liquidity['CN']
     return {
         'rule': '四象限判水平(越阈), 资产交易边际; 第二维与实际利率可否决第一维的方向直觉',
@@ -236,7 +250,7 @@ def interpretation_guard(raw, liquidity, sync):
             'CN': {'state': cn['state'], 'delta': cn['value'], 'basis': cn['basis']},
         },
         'realRate': {'value': tips_v, 'pct': tips_pct, 'date': tips_d,
-                     'label': '10Y TIPS 实际利率', 'basis': '近 756 观测'},
+                     'label': '10Y TIPS 实际利率', 'basis': tips_basis},
         'dxyD20': chg(raw.get('dxy'), 20),
         'notes': [
             '象限标的是相对占优环境(非方向): 增长↑通胀↑ 只描述水平, 不代表股票/商品当期必涨',
@@ -262,6 +276,82 @@ def proxy_desc(uni):
     return '、'.join(
         f'{name.get(k, k)}代理 {PROXY_LABEL.get(v, v)}' for k, v in PROXY.items()
     )
+
+
+SYNC_LEG = {
+    'cn_equity': 'cn_eq1000', 'cn_rates': 'cn_bond',
+    'us_equity': 'us_ndx', 'gold': 'cn_gold',
+}
+
+
+def asset_perf(sync, raw):
+    """近 20 日实际收益：优先 sync 的真实腿，缺失时回退代理序列。
+    与定价锚的「偏支持/偏压制」并排显示，供核对锚是否兑现。"""
+    sr = sync.get('assetReturns') or {}
+    out = {}
+    for aid, proxy in PROXY.items():
+        leg = SYNC_LEG.get(aid)
+        row = sr.get(leg) if leg else None
+        if isinstance(row, dict) and row.get('v') is not None:
+            out[aid] = {'v': round(row['v'], 2), 'asof': row.get('asof'),
+                        'src': row.get('src') or '真实腿', 'proxy': None}
+            continue
+        s = raw.get(proxy)
+        out[aid] = {'v': chg(s, 20), 'asof': s_point(s)[0],
+                    'src': f'{PROXY_LABEL.get(proxy, proxy)}（代理）', 'proxy': proxy}
+    return out
+
+
+DIVERS_KEYS = [('spx', '标普500'), ('ief', '美债7-10Y'), ('copper', '铜'),
+               ('ndx', '纳指100'), ('gold', '黄金')]
+
+
+def diversification(raw, window=60):
+    """五条代理序列的分散化体检：两两相关性 + 同向下跌天数占比。
+    共同交易日对齐；不是产品真实组合相关性，仅作框架外的风险信号。"""
+    px = {}
+    for k, _ in DIVERS_KEYS:
+        px[k] = {str(r[0]): num(r[1]) for r in (raw.get(k) or [])
+                 if isinstance(r, (list, tuple)) and len(r) >= 2 and num(r[1]) is not None}
+    try:
+        dates = sorted(set.intersection(*(set(v) for v in px.values())))
+    except TypeError:
+        dates = []
+    if len(dates) < window + 1:
+        return {'ok': False, 'reason': '共同交易日不足', 'n': len(dates)}
+    ds = dates[-(window + 1):]
+    rets = {k: [px[k][ds[i]] / px[k][ds[i - 1]] - 1 for i in range(1, len(ds))]
+            for k, _ in DIVERS_KEYS}
+
+    def corr(a, b):
+        n = len(a)
+        ma, mb = sum(a) / n, sum(b) / n
+        cov = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / n
+        sa = math.sqrt(sum((x - ma) ** 2 for x in a) / n)
+        sb = math.sqrt(sum((y - mb) ** 2 for y in b) / n)
+        return round(cov / (sa * sb), 3) if sa * sb else None
+
+    pairs = []
+    for i in range(len(DIVERS_KEYS)):
+        for j in range(i + 1, len(DIVERS_KEYS)):
+            k1, n1 = DIVERS_KEYS[i]
+            k2, n2 = DIVERS_KEYS[j]
+            pairs.append({'a': n1, 'b': n2, 'corr': corr(rets[k1], rets[k2])})
+    cs = [p['corr'] for p in pairs if p['corr'] is not None]
+    avg = sum(cs) / len(cs) if cs else None
+    n = len(rets[DIVERS_KEYS[0][0]])
+    down = sum(1 for t in range(n) if all(rets[k][t] < 0 for k, _ in DIVERS_KEYS))
+    ratio = round(down / n * 100, 1) if n else None
+    if avg is not None and avg >= 0.6 and (ratio or 0) >= 20:
+        state = '分散失效'
+    elif (avg is not None and avg >= 0.4) or (ratio or 0) >= 12:
+        state = '分散弱化'
+    else:
+        state = '分散有效'
+    return {'ok': True, 'window': window, 'asof': ds[-1], 'pairs': pairs,
+            'avgCorr': round(avg, 3) if avg is not None else None,
+            'downDays': down, 'n': n, 'downRatio': ratio, 'state': state,
+            'basis': '五条代理序列等权观察，按共同交易日对齐；非产品真实持仓相关性'}
 
 
 def leverage_state(asset_id, raw):
@@ -392,10 +482,15 @@ def matrix_html(assets, liquidity, uni):
     )
 
 
-def asset_html(assets, uni, leverage):
+def asset_html(assets, uni, leverage, perf=None):
+    perf = perf or {}
     cards = []
     for a in assets:
         rows = []
+        pf = perf.get(a['id']) or {}
+        pv = pf.get('v')
+        perf_cls = 'up' if (pv is not None and pv > 0) else ('down' if (pv is not None and pv < 0) else 'neu')
+        perf_s = f'{signed(pv, 2, "%")}' if pv is not None else '—'
         for eco, label in (('cn', '中国锚'), ('us', '美国锚')):
             for anchor in a['anchors'].get(eco, []):
                 pct = anchor['pct']
@@ -404,7 +499,8 @@ def asset_html(assets, uni, leverage):
                     f'<tr><td>{label}</td><td>{anchor["label"]}</td>'
                     f'<td class="v">{f(anchor["value"],2)}<span class="dim" style="font-size:10px"> {anchor["date"] or ""}</span></td>'
                     f'<td class="{cls_state(anchor["state"])}">{anchor["state"]}</td>'
-                    f'<td class="dim">{pct_s}</td></tr>'
+                    f'<td class="dim">{pct_s}</td>'
+                    f'<td class="{perf_cls}">{perf_s}</td></tr>'
                 )
         qmap = {q['id']: q['label'] for q in uni['quadrants']}
         gmap = {g['id']: f'{g["liquidity"]} × {g["leverage"]}' for g in uni['liquidityGrid']}
@@ -421,8 +517,13 @@ def asset_html(assets, uni, leverage):
             f'<span class="k">失效条件</span><span class="v down">{a["failure"]}</span>'
             f'<span class="k">相对占优象限</span><span class="v">{home}</span>'
             f'<span class="k">相对不占优象限</span><span class="v">{risk}</span></div>'
-            f'<div class="anchors"><table><tr><th>侧</th><th>定价锚</th><th>当前</th><th>状态</th><th>依据</th></tr>'
-            f'{"".join(rows)}</table></div>'
+            f'<div class="anchors"><div class="dim" style="font-size:11px;margin-bottom:5px">'
+            f'近20日实际收益 <b class="{perf_cls}">{perf_s}</b>　·　{pf.get("src") or "数据不足"}'
+            f'　·　截至 {pf.get("asof") or "—"}</div>'
+            f'<table><tr><th>侧</th><th>定价锚</th><th>当前</th><th>锚状态</th><th>依据</th><th>资产20日</th></tr>'
+            f'{"".join(rows)}</table>'
+            f'<div class="dim" style="font-size:10.5px;margin-top:5px">锚状态是定价环境判断，右列是该资产同期真实表现；'
+            f'两者不一致时保留分歧，不互相覆盖。</div></div>'
             f'<div class="anchors"><div class="side">收益来源 · 流动性方向 × 杠杆</div>'
             f'<div class="kv"><span class="k">默认落点</span><span class="v">{gmap.get(rs["gridBias"], rs["gridBias"])}</span>'
             f'<span class="k">beta</span><span class="v">{rs["beta"]}</span>'
@@ -487,6 +588,28 @@ def guard_html(D):
     )
 
 
+def divers_html(d):
+    if not isinstance(d, dict) or not d.get('ok'):
+        return f'<div class="note">分散化指标数据不足：{(d or {}).get("reason", "无可用序列")}。</div>'
+    cls = 'warn' if d['state'] == '分散失效' else ('ok' if d['state'] == '分散有效' else '')
+    rows = ''.join(
+        f'<tr><td>{p["a"]} × {p["b"]}</td>'
+        f'<td class="v">{f(p["corr"], 3)}</td></tr>'
+        for p in d['pairs']
+    )
+    return (
+        f'<div class="kv" style="grid-template-columns:110px 1fr">'
+        f'<span class="k">分散状态</span><span class="v"><span class="pill {cls}">{d["state"]}</span></span>'
+        f'<span class="k">平均相关性</span><span class="v">{f(d["avgCorr"], 3)}</span>'
+        f'<span class="k">同向下跌</span><span class="v">{d["downDays"]} / {d["n"]} 天（{f(d["downRatio"], 1, "%")}）</span>'
+        f'<span class="k">观察日</span><span class="v">{d["asof"]}　·　近 {d["window"]} 交易日</span></div>'
+        f'<div class="anchors"><table><tr><th>代理序列对</th><th>60日相关性</th></tr>{rows}</table></div>'
+        f'<div class="note" style="margin-top:8px">{d["basis"]}。'
+        f'同向下跌＝五条序列当日同时收跌；相关性升高与同向下跌增多只说明分散化在被削弱，'
+        f'<b>不预测任何资产方向</b>，也不改变四象限的相对占优判定。</div>'
+    )
+
+
 def state_log_html(log, cap=12):
     """复用 china_us_sync.py 落盘的状态切换日志，用本页样式渲染。"""
     if not isinstance(log, dict):
@@ -507,6 +630,10 @@ def state_log_html(log, cap=12):
 
 def build_html(D, uni, state_log=None):
     gen = D['generatedAt']
+
+    def inp(eco, *keys):
+        src = D['cycle'][eco].get('inputs') or {}
+        return next((src[k] for k in keys if src.get(k) is not None), None)
     return f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -518,9 +645,10 @@ def build_html(D, uni, state_log=None):
 <span class="chip">定价锚 <b>{sum(len(a["anchors"]["cn"]) + len(a["anchors"]["us"]) for a in uni["assets"])}</b></span>
 <span class="chip">中美周期 <b>CN {D["cycle"]["CN"]["label"]} / US {D["cycle"]["US"]["label"]}</b></span>
 <span class="chip">分化度 <b>{f(D["sync"].get("D"),1)}</b></span>
+<span class="chip">分散化 <b>{(D.get("diversification") or {}).get("state", "数据不足")}</b></span>
 </div>
 <div class="card"><h2>中美周期定位 · 增长 × 通胀四象限</h2>
-<div class="note" style="margin-bottom:10px">下面是<b>水平判定</b>（ISM 53.8 是否高于 50、PCE 是否高于 2.5%）。
+<div class="note" style="margin-bottom:10px">下面是<b>水平判定</b>：CN 制造业 PMI {f(inp('CN','pmi'),1)} 对 50、CPI {f(inp('CN','cn_cpi','cpi'),1)} 对 2%；US ISM {f(inp('US','ism'),1)} 对 50、PCE {f(inp('US','pce_yoy','pce'),1)} 对 2.5%。
 它描述环境，不是边际变化，也不是涨跌结论。</div>
 <div class="grid2">{quad_html(D["cycle"], uni)}</div>
 <div class="note">四象限口径取自宣传材料 P5：增长高于/低于预期 × 通胀高于/低于预期。
@@ -529,12 +657,14 @@ def build_html(D, uni, state_log=None):
 <div class="card"><h2>收益来源 · 流动性方向 × 杠杆</h2>{matrix_html(D["assets"], D["liquidity"], uni)}
 <div class="note" style="margin-top:10px">{uni["meta"]["basis"]}：收益 = 通胀 × 杠杆 + 增强。
 通胀来自结构，杠杆来自配平，只有增强依赖主动管理；择时不在这个公式里。</div></div>
+<div class="card"><h2>分散化失效监控 · 相关性 × 同向下跌</h2>
+{divers_html(D.get('diversification'))}</div>
 <div class="card"><h2>风险来源 · 四象限相对占优 / 相对不占优（非方向）</h2>
 <div class="quad">{risk_html(uni, D["cycle"])}</div>
 <div class="note" style="margin-top:10px">六类资产同时持有，不预测哪一格出现；单押一类判断错则整体错。
 此处只标结构上的相对占优与相对不占优环境，<b>不给方向与仓位建议</b>。CTA 在四象限都可能占优，不按方向给结论。</div></div>
 <h2 style="margin-top:20px">逐资产监控 · 中美定价锚</h2>
-<div class="grid2">{asset_html(D["assets"], uni, D["leverage"])}</div>
+<div class="grid2">{asset_html(D["assets"], uni, D["leverage"], D.get("assetPerf"))}</div>
 <div class="card"><h2>状态切换日志 · 观察沉淀</h2>
 <div class="note" style="margin-bottom:8px">只记录状态<b>变档</b>的日期（象限落点 / 分化度区间 / 政策方向 / 相关性档位），不记每日数值；同状态重复运行不追加。最近 12 条，完整日志见 scripts/monitor_state_log.json。</div>
 {state_log_html(state_log)}</div>
@@ -543,6 +673,8 @@ def build_html(D, uni, state_log=None):
 <b>中国侧</b>：china_us_sync.json（PMI / CPI / LPR / 10Y / 汇率，每日 CI 刷新）。<br>
 <b>美国侧</b>：scripts/raw_series.json + computed.json（ISM / PCE / 10Y / TIPS / 纳指 / 商品 / 美元指数 / VIX）。<br>
 <b>杠杆</b>：{proxy_desc(uni)}，取各标的 20 日实现波动倒数作代理，不是产品真实杠杆或目标权重。<br>
+<b>资产20日</b>：优先取 sync 页真实腿（中证1000 / 中债 / 沪金 / 纳指）近 20 交易日收益，缺失时回退代理序列并在卡内标注。<br>
+<b>分散化</b>：五条代理序列按共同交易日对齐，60 日两两相关性 + 同向下跌天数占比；非产品真实持仓相关性。<br>
 <b>周期阈值</b>：{D["cycle"]["CN"]["rule"]}；{D["cycle"]["US"]["rule"]}。<br>
 <b>免责声明</b>：{uni["meta"]["disclaimer"]}
 </div></div>
@@ -580,6 +712,8 @@ def main():
                  'as_of': sync.get('as_of') or {}},
         'assets': assets,
         'leverage': leverage,
+        'assetPerf': asset_perf(sync, raw),
+        'diversification': diversification(raw),
     }
     for eco in ('CN', 'US'):
         lid = D['cycle'][eco]['id']

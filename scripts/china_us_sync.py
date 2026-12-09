@@ -159,6 +159,74 @@ def pstdev(a): return st.pstdev(a) if len(a) > 1 else 0.0
 
 
 # ---------------------------------------------------------------- 计算
+QUAD_LABEL = {
+    "growth_up_infl_up": "增长高于预期 · 通胀高于预期",
+    "growth_up_infl_down": "增长高于预期 · 通胀低于预期",
+    "growth_down_infl_up": "增长低于预期 · 通胀高于预期",
+    "growth_down_infl_down": "增长低于预期 · 通胀低于预期",
+}
+
+
+def quadrant_pack(raw, asof):
+    """四象限水平判定：唯一计算源，全天候页直接读取，不再各算一遍。"""
+    def side(v, thr):
+        return None if v is None else ("up" if v >= thr else "down")
+
+    def date_for(key):
+        # 历史别名 pmi 实为美国 ISM 日期；中国 PMI 用 cn_pmi，
+        # PCE/CPI 优先取 raw 内自带的实际期次，避免跨月错配。
+        if key == "pce_yoy":
+            return raw.get("pce_asof") or asof.get("core_pce")
+        if key == "cn_cpi":
+            return raw.get("cpi_asof") or asof.get("cn_cpi")
+        if key == "pmi":  # 旧缓存里 pmi 是历史别名，实为美国 ISM 期次
+            return asof.get("cn_pmi") or asof.get("cnpmi")
+        if key == "ism":
+            return asof.get("ism") or asof.get("pmi")
+        return asof.get(key)
+
+    out = {}
+    for eco, gk, ik, gthr, ithr, grule, irule in (
+        ("CN", "pmi", "cn_cpi", 50.0, 2.0, "PMI≥50", "CPI≥2%"),
+        ("US", "ism", "pce_yoy", 50.0, 2.5, "ISM≥50", "PCE≥2.5%"),
+    ):
+        g, i = side(num(raw.get(gk)), gthr), side(num(raw.get(ik)), ithr)
+        qid = f"growth_{g}_infl_{i}" if g and i else None
+        out[eco] = {
+            "growth": g, "infl": i, "id": qid,
+            "label": QUAD_LABEL.get(qid, "数据不足"),
+            "inputs": {gk: num(raw.get(gk)), ik: num(raw.get(ik))},
+            "asof": {"growth": date_for(gk), "infl": date_for(ik)},
+            "rule": f"{grule} / {ithr:g}%\uFF08水平判定，非方向预测\uFF09",
+        }
+    return out
+
+
+def asset_returns(cn, rs, days=20):
+    """五条真实腿近 N 个交易日的收益，供全天候页做「锚 vs 实际表现」对照。
+    失败返回空 dict，调用方回退代理序列。"""
+    try:
+        d = {k: to_dict(v) for k, v in (
+            ("cn_eq300", cn.get("cn_eq300")), ("cn_eq1000", cn.get("cn_eq1000")),
+            ("cn_gold", cn.get("cn_gold")), ("us_ndx", rs.get("ndx_comp")))}
+        cn10 = to_dict(cn.get("cn10"))
+        dates = sorted(set(cn10) & set(d["cn_eq300"]) & set(d["cn_eq1000"])
+                       & set(d["cn_gold"]) & set(d["us_ndx"]))
+        if len(dates) <= days:
+            return {}
+        a, b = dates[-days - 1], dates[-1]
+        out = {}
+        for k, px in d.items():
+            if a in px and b in px and px[a]:
+                out[k] = {"v": (px[b] / px[a] - 1) * 100, "asof": b, "src": "真实腿日收盘"}
+        if a in cn10 and b in cn10:
+            out["cn_bond"] = {"v": -(cn10[b] - cn10[a]) * BOND_DUR,
+                              "asof": b, "src": "中债10Y收益率 × 久期8折价"}
+        return out
+    except Exception:
+        return {}
+
+
 def compute(cn):
     rs = json.load(open(os.path.join(HERE, "raw_series.json"), encoding="utf-8"))
     us10 = to_dict(rs["dgs10"]); spx = to_dict(rs["spx"])
@@ -268,6 +336,28 @@ def compute(cn):
     cut6 = (dt.date.today() - dt.timedelta(days=182)).isoformat()
     corr["d6m"] = next((v for d, v in cser if d >= cut6), None)
 
+    RR = real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m)
+    AS = {"us10": sorted(us10m)[-1], "cn10": sorted(cn10m)[-1],
+          "pmi": sorted(usism)[-1] if usism else None,
+          "cnpmi": sorted(cnpmi)[-1] if cnpmi else None,
+          "ism": sorted(usism)[-1] if usism else None,
+          "cn_pmi": sorted(cnpmi)[-1] if cnpmi else None,
+          "core_pce": sorted(pce_yoy)[-1] if pce_yoy else None,
+          "cn_cpi": sorted(cncpi)[-1] if cncpi else None,
+          "lpr": lpr[-1][0] if lpr else None,
+          "fx": fx_pack["asof"], "corr": corr["asof"]}
+    _raw_now = {
+        "pmi": g_pmi[grid[-1]][0], "cn_cpi": g_cpi[grid[-1]][0],
+        "ism": g_ism[grid[-1]][0], "pce_yoy": g_pce[grid[-1]][0],
+    }
+    tip = (RR.get("tips") or {}) if isinstance(RR, dict) else {}
+    DR = {
+        "quadrants": quadrant_pack(_raw_now, AS),
+        "realRate": {"value": tip.get("v"), "pct": tip.get("pct"),
+                     "date": tip.get("asof"), "basis": "近 756 观测",
+                     "window": 756, "source": "sync.rr.tips（唯一计算源）"},
+    }
+
     return {
         "generated_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "grid": grid,
@@ -279,14 +369,10 @@ def compute(cn):
         "policy": {"ffr": ffr_now, "ffr_base": ffr_base, "d_ffr": d_ffr,
                    "lpr": lpr_now, "lpr_base": lpr_base, "d_lpr": d_lpr, "state": stt},
         "fx": fx_pack, "corr": corr,
-        "rr": real_rate_block(rs, cn, cn10, cn10m, cncpi, us10, us10m),
-        "as_of": {"us10": sorted(us10m)[-1], "cn10": sorted(cn10m)[-1],
-                  "pmi": sorted(usism)[-1] if usism else None,
-                  "cnpmi": sorted(cnpmi)[-1] if cnpmi else None,
-                  "core_pce": sorted(pce_yoy)[-1] if pce_yoy else None,
-                  "cn_cpi": sorted(cncpi)[-1] if cncpi else None,
-                  "lpr": lpr[-1][0] if lpr else None,
-                  "fx": fx_pack["asof"], "corr": corr["asof"]},
+        "rr": RR,
+        "derived": DR,
+        "assetReturns": asset_returns(cn, rs),
+        "as_of": AS,
         "src": {**cn.get("src", {}), "us": "FRED / Treasury（raw_series.json，CI 每日刷新）",
                 "corr": "标普 500 日收益 vs 10Y 美债日变动，60 日窗口"},
     }
