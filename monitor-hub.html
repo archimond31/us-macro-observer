@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周期与资产监控</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;color:#1a1d29;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+        padding:9px 20px;background:#fff;border-bottom:1px solid #e5e7eb}
+.brand{font-size:14px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid #e5e7eb;background:#fff;border-radius:6px;padding:5px 13px;
+     font-size:12px;color:#6b7280;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab:hover{border-color:#4361ee;color:#4361ee}
+.tab.on{background:#4361ee;border-color:#4361ee;color:#fff}
+.hint{margin-left:auto;font-size:11px;color:#9ca3af}
+iframe{display:block;width:100%;height:calc(100vh - 57px);border:0;background:#f0f2f5}
+iframe.hidden{display:none}
+@media(max-width:768px){.topbar{padding:8px 12px;gap:8px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">周期与资产监控</span>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-panel="aw" role="tab" aria-selected="true">全天候资产监控</button>
+    <button class="tab" data-panel="sync" role="tab" aria-selected="false">中美周期同步 / 分化监控</button>
+  </div>
+  <span class="hint">两个板块 · 同一入口</span>
+</div>
+<iframe id="aw" src="allweather-monitor.html" title="全天候资产监控"></iframe>
+<iframe id="sync" class="hidden" src="china-us-sync.html" title="中美周期同步 / 分化监控"></iframe>
+<script>
+(function(){
+  var panels = ['aw', 'sync'];
+  var tabs = document.querySelectorAll('.tab');
+  function show(id){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-panel') === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p){
+      document.getElementById(p).classList.toggle('hidden', p !== id);
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-panel')); });
+  });
+  // 支持 #sync / #aw 直接定位，便于从主站深链到具体板块
+  var h = (location.hash || '').replace('#', '');
+  if (panels.indexOf(h) >= 0) show(h);
+})();
+</script>
+</body>
+</html>

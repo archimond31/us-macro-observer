@@ -410,8 +410,7 @@ def build_html(D, uni):
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>全天候资产监控</title><style>{CSS}</style></head><body><div class="wrap">
-<div class="hd"><div><h1>全天候资产监控</h1>
-<div class="sub">以《前锋玉衡多资产量化中波1号》披露的六类资产为基底 · 中美两侧定价锚对照</div></div>
+<div class="hd"><div><h1>全天候资产监控</h1></div>
 <div class="sub">生成 {gen}</div></div>
 <div class="chips">
 <span class="chip">资产腿 <b>{len(uni["assets"])}</b></span>
