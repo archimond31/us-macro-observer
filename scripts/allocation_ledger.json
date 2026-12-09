@@ -16,14 +16,14 @@
      "scoreParts": {
       "regime": 75.0,
       "valuation": 94.0,
-      "trend": 21.5,
+      "trend": 21.4,
       "carry": 40.0
      },
      "tiltRaw": 1.0,
      "valuationPct": 6.0,
-     "r63": -13.7,
-     "r126": -7.98,
-     "entry": 3803.5,
+     "r63": -13.73,
+     "r126": -8.01,
+     "entry": 3802.3,
      "entryDate": "2026-12-09",
      "ageDays": 0,
      "stale": false,
@@ -121,9 +121,9 @@
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 21.5,
+        "score": 21.4,
         "weight": 0.2,
-        "contribution": -5.7
+        "contribution": -5.72
        },
        {
         "factor": "carry",
@@ -667,18 +667,18 @@
      "proxy": "美元指数",
      "key": "dxy",
      "stance": "neutral",
-     "score": 40.6,
+     "score": 40.5,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 1.6,
-      "trend": 63.3,
+      "valuation": 1.2,
+      "trend": 63.4,
       "carry": 50.0
      },
      "tiltRaw": 0.0,
-     "valuationPct": 98.0,
-     "r63": 5.7,
-     "r126": 4.79,
-     "entry": 104.735,
+     "valuationPct": 99.0,
+     "r63": 5.72,
+     "r126": 4.81,
+     "entry": 104.757,
      "entryDate": "2026-12-09",
      "ageDays": 0,
      "stale": false,
@@ -762,16 +762,16 @@
        {
         "factor": "valuation",
         "label": "估值分位反向（低分位加分）",
-        "score": 1.6,
+        "score": 1.2,
         "weight": 0.25,
-        "contribution": -12.1
+        "contribution": -12.2
        },
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 63.3,
+        "score": 63.4,
         "weight": 0.2,
-        "contribution": 2.66
+        "contribution": 2.68
        },
        {
         "factor": "regime",
@@ -788,7 +788,7 @@
         "contribution": 0.0
        }
       ],
-      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资条件平稳 → 对风险偏好影响中性。评分归因：估值分位反向（低分位加分） -12.1分、63／126 日动量 +2.7分；综合 40.6 分 → 中性。"
+      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资条件平稳 → 对风险偏好影响中性。评分归因：估值分位反向（低分位加分） -12.2分、63／126 日动量 +2.7分；综合 40.5 分 → 中性。"
      },
      "resolved": false,
      "outcome": "pending"

@@ -575,7 +575,7 @@
      "scoreParts": {
       "regime": 75.0,
       "valuation": 94.0,
-      "trend": 21.5,
+      "trend": 21.4,
       "carry": 40.0
      },
      "stance": "overweight",
@@ -646,16 +646,16 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "score": 40.6,
+     "score": 40.5,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 1.6,
-      "trend": 63.3,
+      "valuation": 1.2,
+      "trend": 63.4,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.0
+     "delta": -0.1
     },
     {
      "class": "股票",
