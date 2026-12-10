@@ -683,61 +683,61 @@
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
-     "score": 65.6,
+     "score": 65.8,
      "scoreParts": {
       "regime": 75.0,
-      "valuation": 95.2,
-      "trend": 20.2,
+      "valuation": 93.7,
+      "trend": 22.9,
       "carry": 40.0
      },
      "stance": "overweight",
      "tiltRaw": 1.0,
-     "delta": -0.1
+     "delta": 0.1
     },
     {
      "class": "利率债",
      "proxy": "20年+国债",
      "key": "tlt",
-     "score": 61.2,
+     "score": 60.8,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 88.1,
-      "trend": 42.0,
+      "valuation": 83.3,
+      "trend": 46.0,
       "carry": 82.3
+     },
+     "stance": "neutral",
+     "tiltRaw": 0.0,
+     "delta": -0.5
+    },
+    {
+     "class": "商品",
+     "proxy": "商品综合",
+     "key": "sc_dbc",
+     "score": 44.8,
+     "scoreParts": {
+      "regime": 50.0,
+      "valuation": 41.7,
+      "trend": 34.6,
+      "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
      "delta": -0.1
     },
     {
-     "class": "商品",
-     "proxy": "商品综合",
-     "key": "sc_dbc",
-     "score": 45.6,
-     "scoreParts": {
-      "regime": 50.0,
-      "valuation": 43.3,
-      "trend": 36.5,
-      "carry": 50.0
-     },
-     "stance": "neutral",
-     "tiltRaw": 0.0,
-     "delta": 0.7
-    },
-    {
      "class": "信用",
      "proxy": "高收益信用",
      "key": "hyg",
-     "score": 41.9,
+     "score": 41.6,
      "scoreParts": {
       "regime": 0.0,
-      "valuation": 99.2,
-      "trend": 40.5,
+      "valuation": 97.2,
+      "trend": 41.7,
       "carry": 90.0
      },
      "stance": "neutral",
      "tiltRaw": -2.0,
-     "delta": 0.4
+     "delta": 0.1
     },
     {
      "class": "加密",
@@ -758,16 +758,16 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "score": 40.7,
+     "score": 40.8,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 2.4,
-      "trend": 63.0,
+      "valuation": 2.8,
+      "trend": 63.1,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.1
+     "delta": 0.2
     },
     {
      "class": "股票",

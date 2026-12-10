@@ -352,12 +352,12 @@
     {
      "id": "fx",
      "score": 95.0,
-     "spread": 11.9,
+     "spread": 11.5,
      "state": "stress"
     },
     {
      "id": "credit",
-     "score": 96.1,
+     "score": 95.7,
      "spread": 10.7,
      "state": "stress"
     },
@@ -369,8 +369,8 @@
     },
     {
      "id": "breadth",
-     "score": 65.8,
-     "spread": 29.0,
+     "score": 64.4,
+     "spread": 23.9,
      "state": "neutral"
     },
     {
@@ -381,8 +381,8 @@
     },
     {
      "id": "real",
-     "score": 86.8,
-     "spread": 34.5,
+     "score": 84.8,
+     "spread": 35.7,
      "state": "stress"
     }
    ],
@@ -391,14 +391,14 @@
      "from": "credit",
      "to": "volatility",
      "kind": "传导弱化",
-     "upstream": 96.1,
+     "upstream": 95.7,
      "downstream": 60.8
     },
     {
      "from": "breadth",
      "to": "crypto",
      "kind": "顺序反转（下游先动）",
-     "upstream": 65.8,
+     "upstream": 64.4,
      "downstream": 98.0
     }
    ],
