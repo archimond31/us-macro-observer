@@ -12,18 +12,18 @@
      "proxy": "黄金",
      "key": "gold",
      "stance": "overweight",
-     "score": 65.8,
+     "score": 65.5,
      "scoreParts": {
       "regime": 75.0,
       "valuation": 93.7,
-      "trend": 22.9,
+      "trend": 21.8,
       "carry": 40.0
      },
      "tiltRaw": 1.0,
      "valuationPct": 6.0,
-     "r63": -13.33,
-     "r126": -7.12,
-     "entry": 3821.0,
+     "r63": -13.77,
+     "r126": -7.59,
+     "entry": 3801.8,
      "entryDate": "2026-12-10",
      "ageDays": 0,
      "stale": false,
@@ -121,9 +121,9 @@
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 22.9,
+        "score": 21.8,
         "weight": 0.2,
-        "contribution": -5.42
+        "contribution": -5.64
        },
        {
         "factor": "carry",
@@ -133,7 +133,7 @@
         "contribution": -1.0
        }
       ],
-      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） +11.2分、估值分位反向（低分位加分） +10.9分；综合 65.8 分 → 超配。"
+      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：宏观适配（象限偏置＋利率／流动性 overlay） +11.2分、估值分位反向（低分位加分） +10.9分；综合 65.5 分 → 超配。"
      },
      "resolved": false,
      "outcome": "pending"
@@ -148,7 +148,7 @@
       "regime": 50.0,
       "valuation": 83.3,
       "trend": 46.0,
-      "carry": 82.3
+      "carry": 82.4
      },
      "tiltRaw": 0.0,
      "valuationPct": 17.0,
@@ -171,11 +171,11 @@
       },
       {
        "axis": "rates",
-       "condition": "10Y月变化 升破 0.15",
-       "current": 0.07,
-       "threshold": 0.15,
-       "distance": 0.08,
-       "direction": "below",
+       "condition": "10Y月变化 跌破 -0.15",
+       "current": -0.04,
+       "threshold": -0.15,
+       "distance": 0.11,
+       "direction": "above",
        "unit": "pct",
        "state": "neutral"
       },
@@ -245,9 +245,9 @@
        {
         "factor": "carry",
         "label": "持有收益（票息／利差／机会成本）",
-        "score": 82.3,
+        "score": 82.4,
         "weight": 0.1,
-        "contribution": 3.23
+        "contribution": 3.24
        },
        {
         "factor": "trend",
@@ -485,7 +485,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.2,
+          "value": 7.4,
           "unit": ""
          },
          {
@@ -597,7 +597,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.2,
+          "value": 7.4,
           "unit": ""
          },
          {
@@ -667,18 +667,18 @@
      "proxy": "美元指数",
      "key": "dxy",
      "stance": "neutral",
-     "score": 40.8,
+     "score": 40.4,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 2.8,
-      "trend": 63.1,
+      "valuation": 0.4,
+      "trend": 63.9,
       "carry": 50.0
      },
      "tiltRaw": 0.0,
-     "valuationPct": 97.0,
-     "r63": 5.55,
-     "r126": 4.77,
-     "entry": 104.622,
+     "valuationPct": 100.0,
+     "r63": 5.88,
+     "r126": 5.1,
+     "entry": 104.953,
      "entryDate": "2026-12-10",
      "ageDays": 0,
      "stale": false,
@@ -695,11 +695,11 @@
       },
       {
        "axis": "rates",
-       "condition": "10Y月变化 升破 0.15",
-       "current": 0.07,
-       "threshold": 0.15,
-       "distance": 0.08,
-       "direction": "below",
+       "condition": "10Y月变化 跌破 -0.15",
+       "current": -0.04,
+       "threshold": -0.15,
+       "distance": 0.11,
+       "direction": "above",
        "unit": "pct",
        "state": "neutral"
       },
@@ -747,7 +747,7 @@
         "evidence": [
          {
           "item": "LPI",
-          "value": 7.2,
+          "value": 7.4,
           "unit": ""
          },
          {
@@ -762,16 +762,16 @@
        {
         "factor": "valuation",
         "label": "估值分位反向（低分位加分）",
-        "score": 2.8,
+        "score": 0.4,
         "weight": 0.25,
-        "contribution": -11.8
+        "contribution": -12.4
        },
        {
         "factor": "trend",
         "label": "63／126 日动量",
-        "score": 63.1,
+        "score": 63.9,
         "weight": 0.2,
-        "contribution": 2.62
+        "contribution": 2.78
        },
        {
         "factor": "regime",
@@ -788,7 +788,7 @@
         "contribution": 0.0
        }
       ],
-      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资条件平稳 → 对风险偏好影响中性。评分归因：估值分位反向（低分位加分） -11.8分、63／126 日动量 +2.6分；综合 40.8 分 → 中性。"
+      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 美元的传导渠道为「汇率由利差与避险资金流驱动」；当前长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压；融资条件平稳 → 对风险偏好影响中性。评分归因：估值分位反向（低分位加分） -12.4分、63／126 日动量 +2.8分；综合 40.4 分 → 中性。"
      },
      "resolved": false,
      "outcome": "pending"

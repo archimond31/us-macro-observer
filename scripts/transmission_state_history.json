@@ -339,8 +339,8 @@
    "channels": [
     {
      "id": "liquidity",
-     "score": 72.8,
-     "spread": 45.2,
+     "score": 72.9,
+     "spread": 45.6,
      "state": "neutral"
     },
     {
@@ -351,8 +351,8 @@
     },
     {
      "id": "fx",
-     "score": 95.0,
-     "spread": 11.5,
+     "score": 95.9,
+     "spread": 11.1,
      "state": "stress"
     },
     {
@@ -363,8 +363,8 @@
     },
     {
      "id": "volatility",
-     "score": 60.8,
-     "spread": 75.3,
+     "score": 61.5,
+     "spread": 77.7,
      "state": "split"
     },
     {
@@ -381,8 +381,8 @@
     },
     {
      "id": "real",
-     "score": 84.8,
-     "spread": 35.7,
+     "score": 84.0,
+     "spread": 41.3,
      "state": "stress"
     }
    ],
@@ -392,7 +392,7 @@
      "to": "volatility",
      "kind": "传导弱化",
      "upstream": 95.7,
-     "downstream": 60.8
+     "downstream": 61.5
     },
     {
      "from": "breadth",
@@ -423,10 +423,10 @@
     },
     {
      "id": "price_vs_fincond",
-     "gap": 45.2,
+     "gap": 45.6,
      "a": "资金价格压力分",
      "b": "金融状况压力分",
-     "aPctl": 90.1,
+     "aPctl": 90.5,
      "bPctl": 44.9,
      "interpretation": "资金价格偏紧与金融状况指数宽松并存〔模型假设〕"
     },
