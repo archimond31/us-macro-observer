@@ -154,22 +154,26 @@ def fetch_tga(days=420):
     return fred_s if fred_s else []
 
 # ---------- PMI (FRED 已下架 ISM 序列 NAPMPMI/NAPM; 改用 S&P Global 美国 PMI, 经 Trading Economics 稳定抓取) ----------
-# 静态兜底: S&P Global 美国 PMI 历史 (final, 来源 Trading Economics/FRED 存档), 仅当实时抓取彻底失败时使用。
-# 底座止于 2026-06; TE 指标页只公开最新月+前值月, 2026-07~09 的历史缺口无法机械回补(不同二手源数值冲突),
-# 自本次修复起每月运行会自动追加最新+前值, 不再产生新缺口。
+# 静态底座: S&P Global 美国 PMI **终值** (final, 非 flash)。来源为 sigmanomics 发布史(数据来自 FMP),
+# 逐月与 Trading Economics 新闻稿交叉核对 (例: 2026-09 mfg 55.9 / 2026-07 svc 54.6 / 2026-06 svc 51.2)。
+# 2026-07~09 曾是历史缺口: TE 指标页只公开最新月+前值月, 旧底座又在 2026-06 截止, 图上出现 6→10 月跳点。
+# 本次把底座补齐到 2026-11, 并在 fetch_pmi() 中从上一份 raw_series.json 锁存已验证月份, 防止再次断档。
+# 注意: 旧底座多处混用了 flash 或非 S&P 口径值 (如 2026-06 服务业 55.0, 实际终值 51.2), 已整体校正。
 _STATIC_SPG_MFG = [
-    ("2024-12-01",49.4),("2025-01-01",51.2),("2025-02-01",52.7),("2025-03-01",49.8),
-    ("2025-04-01",50.2),("2025-05-01",52.9),("2025-06-01",52.0),("2025-07-01",49.5),
-    ("2025-08-01",53.0),("2025-09-01",52.5),("2025-10-01",52.0),("2025-11-01",52.2),
-    ("2025-12-01",52.3),("2026-01-01",52.4),("2026-02-01",51.6),("2026-03-01",52.3),
-    ("2026-04-01",54.5),("2026-05-01",55.1),("2026-06-01",55.7),
+    ("2024-12-01",49.4),("2025-01-01",51.2),("2025-02-01",52.7),("2025-03-01",50.2),
+    ("2025-04-01",50.2),("2025-05-01",52.0),("2025-06-01",52.9),("2025-07-01",49.8),
+    ("2025-08-01",53.0),("2025-09-01",52.0),("2025-10-01",52.5),("2025-11-01",52.2),
+    ("2025-12-01",51.8),("2026-01-01",52.4),("2026-02-01",51.6),("2026-03-01",52.3),
+    ("2026-04-01",54.5),("2026-05-01",55.1),("2026-06-01",55.7),("2026-07-01",53.9),
+    ("2026-08-01",53.9),("2026-09-01",55.9),("2026-10-01",54.9),("2026-11-01",53.8),
 ]
 _STATIC_SPG_SVC = [
-    ("2024-12-01",57.0),("2025-01-01",52.9),("2025-02-01",53.0),("2025-03-01",54.0),
-    ("2025-04-01",53.5),("2025-05-01",53.0),("2025-06-01",54.0),("2025-07-01",52.7),
-    ("2025-08-01",53.5),("2025-09-01",54.0),("2025-10-01",53.8),("2025-11-01",53.5),
-    ("2025-12-01",54.6),("2026-01-01",54.6),("2026-02-01",53.5),("2026-03-01",54.0),
-    ("2026-04-01",55.0),("2026-05-01",55.5),("2026-06-01",55.0),
+    ("2024-12-01",56.8),("2025-01-01",52.9),("2025-02-01",51.0),("2025-03-01",54.4),
+    ("2025-04-01",50.8),("2025-05-01",53.7),("2025-06-01",52.9),("2025-07-01",55.7),
+    ("2025-08-01",54.5),("2025-09-01",54.2),("2025-10-01",54.8),("2025-11-01",54.1),
+    ("2025-12-01",52.5),("2026-01-01",52.7),("2026-02-01",51.7),("2026-03-01",49.8),
+    ("2026-04-01",51.0),("2026-05-01",50.7),("2026-06-01",51.2),("2026-07-01",54.6),
+    ("2026-08-01",56.5),("2026-09-01",58.8),("2026-10-01",56.1),("2026-11-01",53.8),
 ]
 
 def _month_num(name):
@@ -258,21 +262,43 @@ def _pmi_merge(base, *observations):
             d[obs[0][:7]] = obs[1]
     return [(k + '-01', d[k]) for k in sorted(d)][-36:]
 
+def _pmi_cached():
+    """从上一份 raw_series.json 锁存 PMI 月度值。
+    TE 指标页只暴露最新月+前值月, 若 CI 连续跳过某月, 仅靠静态底座会再次断档。
+    缓存只用于补齐底座未覆盖的月份, 静态终值优先, TE 实时观测最高优先。"""
+    out = {'mfg': [], 'svc': []}
+    p = SCRIPT_DIR / 'raw_series.json'
+    if not p.exists():
+        return out
+    try:
+        d = json.loads(p.read_text(encoding='utf-8'))
+        for k in out:
+            v = d.get(k, [])
+            if isinstance(v, list):
+                out[k] = [(str(a)[:10], float(b)) for a, b in v
+                          if b not in (None, '', '.')]
+    except Exception as e:
+        print(f'  [PMI] 历史缓存读取失败(忽略): {e}')
+    return out
+
 def fetch_pmi(today=None):
     """
-    获取美国 PMI (制造业 + 服务业)。
-    FRED 的 ISM 序列(NAPMPMI/NAPM)已下架; 沿用 S&P Global 美国 PMI 口径(TE 页面 manufacturing-pmi / services-pmi)。
+    获取美国 PMI (制造业 + 服务业), 口径统一为 S&P Global **终值**(非 flash)。
+    FRED 的 ISM 序列(NAPMPMI/NAPM)已下架; TE 页面 manufacturing-pmi / services-pmi 提供最新月+前值月。
     返回 {'mfg':[(d,v)...], 'svc':[...], 'is_fallback':bool, 'asof':str}
-    - 实时抓取成功: 在静态历史底座上追加最新月+前值月, is_fallback=False
-    - 实时抓取彻底失败: 退回静态底座, is_fallback=True (前端需打明确警告标)
+    - 实时抓取成功: 缓存 + 终值底座 + 最新两月观测合并, is_fallback=False
+    - 实时抓取彻底失败: 退回缓存/终值底座, is_fallback=True (前端需打明确警告标)
+    - 缓存来自上一份 raw_series.json, 防止 TE 只暴露两月导致历史跳点
     """
     mfg = _te_pmi_latest('manufacturing-pmi', today)
     svc = _te_pmi_latest('services-pmi', today)
     is_fallback = not (mfg or svc)
-    mfg_obs = [mfg['latest']] + ([mfg['previous']] if mfg and mfg['previous'] else [])
-    svc_obs = [svc['latest']] + ([svc['previous']] if svc and svc['previous'] else [])
-    mfg_s = _pmi_merge(_STATIC_SPG_MFG, *mfg_obs)
-    svc_s = _pmi_merge(_STATIC_SPG_SVC, *svc_obs)
+    cache = _pmi_cached()
+    mfg_obs = ([mfg['latest']] + ([mfg['previous']] if mfg['previous'] else [])) if mfg else []
+    svc_obs = ([svc['latest']] + ([svc['previous']] if svc['previous'] else [])) if svc else []
+    # 顺序: 缓存(补历史) → 静态终值底座(校正) → TE 实时观测(最新), 后写覆盖先写。
+    mfg_s = _pmi_merge(cache['mfg'] + _STATIC_SPG_MFG, *mfg_obs)
+    svc_s = _pmi_merge(cache['svc'] + _STATIC_SPG_SVC, *svc_obs)
     asof = max((d[:7] for d, _ in mfg_obs + svc_obs), default=None)
     print(f'  [PMI] S&P Global → mfg {mfg_obs}, svc {svc_obs} (fallback={is_fallback}, asof={asof})')
     return {'mfg': mfg_s, 'svc': svc_s, 'is_fallback': is_fallback, 'asof': asof}

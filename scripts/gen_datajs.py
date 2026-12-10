@@ -2592,7 +2592,7 @@ DATA['economy'] = {
         'inflNote': f'CPI {f1(cpi_yoy)}% (月Δ{pctpt(cpi_d1)}) / 核心CPI {f1(core_cpi_yoy)}% / 核心PCE {f2(core_pce_yoy)}% (滞后1月) · 真实同比序列',
         'gdpNote': f'实际环比年化 {f2(gdp_qoq)}% ({_gdp_vintage}, BEA最新) · 名义同比 {f2(gdp_yoy)}% · 实际同比 {f2(gdpr_yoy)}%' + (f' · 实时动能 WEI {f2(val("wei"))}%' if val('wei') is not None else '') + (f' · GDPNow本季预估 {f2(val("gdpnow"))}%' if val('gdpnow') is not None else ''),
         'empNote': f'失业率 {f2(unrate)}% · 劳动参与率 {f2(val("participation"))}% (非农变化见上方指标卡/对比面板)',
-        'pmiNote': f'制造业PMI {f2(val("mfg_pmi"))} / 服务业PMI {f2(val("svc_pmi"))} · 荣枯线50: 上=扩张 下=收缩',
+        'pmiNote': f'S&P Global终值 · 制造业PMI {f2(val("mfg_pmi"))} / 服务业PMI {f2(val("svc_pmi"))} · 截至 {(s("mfg_pmi")[-1][0][:7] if s("mfg_pmi") else "—")} · 荣枯线50: 上=扩张 下=收缩',
         'trendNote': f'CPI同比半年Δ{pctpt(cpi_d6)} · 非农6个月累计{(f"{nfp_h6:+.0f}K" if nfp_h6 is not None else "—")} · 失业率半年Δ{pctpt(unrate_tf["h6"])}',
         'breakdownSub': '分项真实同比 · 颜色=通胀水平(红>4% 橙2-4% 绿<2%) · 箭头=边际方向(↑加速/↓回落) · 最右列为上月Δ',
     },
