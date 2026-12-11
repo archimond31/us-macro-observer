@@ -449,8 +449,124 @@
      "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
     }
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "channels": [
+    {
+     "id": "liquidity",
+     "score": 60.3,
+     "spread": 66.7,
+     "state": "split"
+    },
+    {
+     "id": "discount",
+     "score": 70.7,
+     "spread": 77.8,
+     "state": "split"
+    },
+    {
+     "id": "fx",
+     "score": 96.3,
+     "spread": 9.9,
+     "state": "stress"
+    },
+    {
+     "id": "credit",
+     "score": 96.1,
+     "spread": 14.3,
+     "state": "stress"
+    },
+    {
+     "id": "volatility",
+     "score": 74.1,
+     "spread": 76.1,
+     "state": "split"
+    },
+    {
+     "id": "breadth",
+     "score": 73.7,
+     "spread": 29.7,
+     "state": "neutral"
+    },
+    {
+     "id": "crypto",
+     "score": 97.8,
+     "spread": 0.4,
+     "state": "stress"
+    },
+    {
+     "id": "real",
+     "score": 87.2,
+     "spread": 31.7,
+     "state": "stress"
+    }
+   ],
+   "breaks": [
+    {
+     "from": "discount",
+     "to": "fx",
+     "kind": "顺序反转（下游先动）",
+     "upstream": 70.7,
+     "downstream": 96.3
+    },
+    {
+     "from": "credit",
+     "to": "volatility",
+     "kind": "传导弱化",
+     "upstream": 96.1,
+     "downstream": 74.1
+    }
+   ],
+   "tensions": [
+    {
+     "id": "real_vs_bei",
+     "gap": 86.1,
+     "a": "实际利率原始分位",
+     "b": "通胀预期原始分位",
+     "aPctl": 89.7,
+     "bPctl": 3.6,
+     "interpretation": "名义高息主要由实际利率驱动，不是通胀定价〔模型假设〕"
+    },
+    {
+     "id": "credit_vs_equity",
+     "gap": 33.3,
+     "a": "信用压力分",
+     "b": "股指压力分",
+     "aPctl": 98.0,
+     "bPctl": 64.7,
+     "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
+    },
+    {
+     "id": "price_vs_fincond",
+     "gap": 45.6,
+     "a": "资金价格压力分",
+     "b": "金融状况压力分",
+     "aPctl": 90.5,
+     "bPctl": 44.9,
+     "interpretation": "资金价格偏紧与金融状况指数宽松并存〔模型假设〕"
+    },
+    {
+     "id": "crypto_vs_spx",
+     "gap": 33.3,
+     "a": "加密压力分",
+     "b": "股指压力分",
+     "aPctl": 98.0,
+     "bPctl": 64.7,
+     "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
+    },
+    {
+     "id": "ethbtc_vs_btc",
+     "gap": 76.2,
+     "a": "ETH/BTC 原始分位",
+     "b": "BTC 原始分位",
+     "aPctl": 78.2,
+     "bPctl": 2.0,
+     "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "shadowStart": "2026-12-07"
 }

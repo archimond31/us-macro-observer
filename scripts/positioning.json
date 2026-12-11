@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10",
+  "fetched_at": "2026-12-11",
   "cftc": {},
   "cftc_disagg": {
     "E-mini S&P 500": {
@@ -196,8 +196,8 @@
     }
   },
   "householdNetWorth": {
-    "date": "2026-04-01",
-    "value": 195.87,
+    "date": "2026-07-01",
+    "value": 196.26,
     "unit": "$T",
     "note": "美国家庭净资产 (→万亿美元), 消费与风险偏好锚"
   },
