@@ -795,61 +795,61 @@
      "class": "利率债",
      "proxy": "20年+国债",
      "key": "tlt",
-     "score": 71.0,
+     "score": 70.0,
      "scoreParts": {
       "regime": 75.0,
-      "valuation": 79.4,
-      "trend": 46.1,
-      "carry": 82.1
+      "valuation": 74.6,
+      "trend": 47.1,
+      "carry": 81.5
      },
      "stance": "overweight",
      "tiltRaw": 1.0,
-     "delta": 10.2
+     "delta": 9.2
     },
     {
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
-     "score": 64.7,
+     "score": 65.2,
      "scoreParts": {
       "regime": 75.0,
-      "valuation": 96.8,
-      "trend": 13.5,
+      "valuation": 96.0,
+      "trend": 17.2,
       "carry": 40.0
      },
      "stance": "overweight",
      "tiltRaw": 1.0,
-     "delta": -0.8
+     "delta": -0.3
     },
     {
      "class": "信用",
      "proxy": "高收益信用",
      "key": "hyg",
-     "score": 53.1,
+     "score": 52.8,
      "scoreParts": {
       "regime": 25.0,
-      "valuation": 99.6,
-      "trend": 40.0,
-      "carry": 89.2
+      "valuation": 99.2,
+      "trend": 40.3,
+      "carry": 87.3
      },
      "stance": "neutral",
      "tiltRaw": -1.0,
-     "delta": 11.5
+     "delta": 11.2
     },
     {
      "class": "商品",
      "proxy": "商品综合",
      "key": "sc_dbc",
-     "score": 46.7,
+     "score": 48.8,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 49.6,
-      "trend": 34.2,
+      "valuation": 60.7,
+      "trend": 30.6,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 1.9
+     "delta": 4.0
     },
     {
      "class": "加密",
@@ -870,31 +870,31 @@
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
-     "score": 40.6,
+     "score": 40.5,
      "scoreParts": {
       "regime": 50.0,
       "valuation": 0.4,
-      "trend": 65.2,
+      "trend": 64.4,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.2
+     "delta": 0.1
     },
     {
      "class": "股票",
      "proxy": "标普500",
      "key": "spx",
-     "score": 39.1,
+     "score": 39.2,
      "scoreParts": {
       "regime": 25.0,
-      "valuation": 64.7,
-      "trend": 33.3,
+      "valuation": 65.1,
+      "trend": 33.4,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": -1.0,
-     "delta": 11.2
+     "delta": 11.3
     }
    ]
   }
