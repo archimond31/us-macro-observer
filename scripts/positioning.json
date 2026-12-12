@@ -1,165 +1,165 @@
 {
-  "fetched_at": "2026-12-11",
+  "fetched_at": "2026-12-12",
   "cftc": {},
   "cftc_disagg": {
     "E-mini S&P 500": {
-      "date": "2026-12-01",
-      "oi": 2093279.0,
+      "date": "2026-12-08",
+      "oi": 2156509.0,
       "groups": {
         "dealer": {
-          "long": 162399.0,
-          "short": 978498.0,
-          "spread": 70694.0,
-          "net": -816099.0,
-          "chgNet": 26531.0,
+          "long": 163702.0,
+          "short": 1004328.0,
+          "spread": 84341.0,
+          "net": -840626.0,
+          "chgNet": -24527.0,
           "pctOi": 39.0
         },
         "assetMgr": {
-          "long": 1151873.0,
-          "short": 220517.0,
-          "spread": 137871.0,
-          "net": 931356.0,
-          "chgNet": 14806.0,
-          "pctOi": 44.5
+          "long": 1133748.0,
+          "short": 203867.0,
+          "spread": 138174.0,
+          "net": 929881.0,
+          "chgNet": -1475.0,
+          "pctOi": 43.1
         },
         "leveraged": {
-          "long": 181845.0,
-          "short": 430205.0,
-          "spread": 54705.0,
-          "net": -248360.0,
-          "chgNet": -15923.0,
-          "pctOi": 11.9
+          "long": 223014.0,
+          "short": 451892.0,
+          "spread": 75553.0,
+          "net": -228878.0,
+          "chgNet": 19482.0,
+          "pctOi": 10.6
         }
       },
       "mover": "dealer",
       "note": "股市(机构定位)"
     },
     "10Y 美债期货": {
-      "date": "2026-12-01",
-      "oi": 6256437.0,
+      "date": "2026-12-08",
+      "oi": 6314309.0,
       "groups": {
         "dealer": {
-          "long": 134424.0,
-          "short": 829897.0,
-          "spread": 49629.0,
-          "net": -695473.0,
-          "chgNet": -66428.0,
-          "pctOi": 11.1
+          "long": 179669.0,
+          "short": 790897.0,
+          "spread": 61739.0,
+          "net": -611228.0,
+          "chgNet": 84245.0,
+          "pctOi": 9.7
         },
         "assetMgr": {
-          "long": 4025954.0,
-          "short": 778979.0,
-          "spread": 726017.0,
-          "net": 3246975.0,
-          "chgNet": -86117.0,
-          "pctOi": 51.9
+          "long": 3973181.0,
+          "short": 748196.0,
+          "spread": 705924.0,
+          "net": 3224985.0,
+          "chgNet": -21990.0,
+          "pctOi": 51.1
         },
         "leveraged": {
-          "long": 600018.0,
-          "short": 3068482.0,
-          "spread": 153253.0,
-          "net": -2468464.0,
-          "chgNet": 98452.0,
-          "pctOi": 39.5
+          "long": 589601.0,
+          "short": 3206986.0,
+          "spread": 170063.0,
+          "net": -2617385.0,
+          "chgNet": -148921.0,
+          "pctOi": 41.5
         }
       },
       "mover": "leveraged",
       "note": "长端利率(机构定位)"
     },
     "2Y 美债期货": {
-      "date": "2026-12-01",
-      "oi": 4014936.0,
+      "date": "2026-12-08",
+      "oi": 3976329.0,
       "groups": {
         "dealer": {
-          "long": 87800.0,
-          "short": 520438.0,
-          "spread": 43087.0,
-          "net": -432638.0,
-          "chgNet": 31125.0,
-          "pctOi": 10.8
+          "long": 90838.0,
+          "short": 507145.0,
+          "spread": 40690.0,
+          "net": -416307.0,
+          "chgNet": 16331.0,
+          "pctOi": 10.5
         },
         "assetMgr": {
-          "long": 2218197.0,
-          "short": 598921.0,
-          "spread": 521142.0,
-          "net": 1619276.0,
-          "chgNet": -7663.0,
-          "pctOi": 40.3
+          "long": 2186259.0,
+          "short": 626505.0,
+          "spread": 586573.0,
+          "net": 1559754.0,
+          "chgNet": -59522.0,
+          "pctOi": 39.2
         },
         "leveraged": {
-          "long": 633569.0,
-          "short": 1807988.0,
-          "spread": 91647.0,
-          "net": -1174419.0,
-          "chgNet": -29523.0,
-          "pctOi": 29.3
+          "long": 548995.0,
+          "short": 1672668.0,
+          "spread": 104564.0,
+          "net": -1123673.0,
+          "chgNet": 50746.0,
+          "pctOi": 28.3
         }
       },
-      "mover": "dealer",
+      "mover": "assetMgr",
       "note": "短端利率(机构定位)"
     },
     "欧元": {
-      "date": "2026-12-01",
-      "oi": 914133.0,
+      "date": "2026-12-08",
+      "oi": 911914.0,
       "groups": {
         "dealer": {
-          "long": 32698.0,
-          "short": 201823.0,
-          "spread": 69811.0,
-          "net": -169125.0,
-          "chgNet": -30721.0,
-          "pctOi": 18.5
+          "long": 40473.0,
+          "short": 233588.0,
+          "spread": 66239.0,
+          "net": -193115.0,
+          "chgNet": -23990.0,
+          "pctOi": 21.2
         },
         "assetMgr": {
-          "long": 482677.0,
-          "short": 294440.0,
-          "spread": 49776.0,
-          "net": 188237.0,
-          "chgNet": 37675.0,
-          "pctOi": 20.6
+          "long": 491449.0,
+          "short": 249961.0,
+          "spread": 32751.0,
+          "net": 241488.0,
+          "chgNet": 53251.0,
+          "pctOi": 26.5
         },
         "leveraged": {
-          "long": 125459.0,
-          "short": 188160.0,
-          "spread": 32600.0,
-          "net": -62701.0,
-          "chgNet": -6478.0,
-          "pctOi": 6.9
+          "long": 106604.0,
+          "short": 188184.0,
+          "spread": 49880.0,
+          "net": -81580.0,
+          "chgNet": -18879.0,
+          "pctOi": 8.9
         }
       },
       "mover": "assetMgr",
       "note": "美元(机构定位)"
     },
     "Nasdaq 100": {
-      "date": "2026-12-01",
-      "oi": 332018.0,
+      "date": "2026-12-08",
+      "oi": 310263.0,
       "groups": {
         "dealer": {
-          "long": 52417.0,
-          "short": 133456.0,
-          "spread": 14707.0,
-          "net": -81039.0,
-          "chgNet": 25136.0,
-          "pctOi": 24.4
+          "long": 49082.0,
+          "short": 136357.0,
+          "spread": 15659.0,
+          "net": -87275.0,
+          "chgNet": -6237.0,
+          "pctOi": 28.1
         },
         "assetMgr": {
-          "long": 121182.0,
-          "short": 36938.0,
-          "spread": 4511.0,
-          "net": 84244.0,
-          "chgNet": -3815.0,
-          "pctOi": 25.4
+          "long": 116257.0,
+          "short": 32803.0,
+          "spread": 6206.0,
+          "net": 83454.0,
+          "chgNet": -790.0,
+          "pctOi": 26.9
         },
         "leveraged": {
-          "long": 53998.0,
-          "short": 69247.0,
-          "spread": 16194.0,
-          "net": -15249.0,
-          "chgNet": -11673.0,
-          "pctOi": 4.6
+          "long": 45322.0,
+          "short": 47469.0,
+          "spread": 15949.0,
+          "net": -2147.0,
+          "chgNet": 13102.0,
+          "pctOi": 0.7
         }
       },
-      "mover": "dealer",
+      "mover": "leveraged",
       "note": "科技股(机构定位)"
     }
   },
@@ -202,8 +202,8 @@
     "note": "美国家庭净资产 (→万亿美元), 消费与风险偏好锚"
   },
   "bankCredit": {
-    "date": "2026-11-25",
-    "value": 14.29,
+    "date": "2026-12-02",
+    "value": 14.31,
     "unit": "$T",
     "note": "美国银行信贷总量 (→万亿美元), 信用创造水位"
   }
