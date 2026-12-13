@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2026-12-12",
+ "updatedAt": "2026-12-13",
  "snapshots": [
   {
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "quarter": "2026Q4",
    "regime": "slowdown",
    "positions": [
@@ -25,7 +25,7 @@
      "r126": -4.65,
      "entry": 81.78,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
@@ -156,7 +156,7 @@
      "r126": -11.68,
      "entry": 3743.7,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
@@ -287,7 +287,7 @@
      "r126": -4.78,
      "entry": 76.12,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
@@ -418,7 +418,7 @@
      "r126": 0.63,
      "entry": 28.73,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
@@ -532,137 +532,6 @@
      "outcome": "pending"
     },
     {
-     "class": "加密",
-     "proxy": "比特币",
-     "key": "btc",
-     "stance": "neutral",
-     "score": 40.8,
-     "scoreParts": {
-      "regime": 25.0,
-      "valuation": 98.0,
-      "trend": 0.0,
-      "carry": 50.0
-     },
-     "tiltRaw": -1.0,
-     "valuationPct": 2.0,
-     "r63": -42.77,
-     "r126": -27.18,
-     "entry": 47242.56,
-     "entryDate": "2026-12-11",
-     "ageDays": 1,
-     "stale": false,
-     "falsify": [
-      {
-       "axis": "liquidity",
-       "condition": "NFCI 跌破 -0.5",
-       "current": -0.42,
-       "threshold": -0.5,
-       "distance": 0.08,
-       "direction": "above",
-       "unit": "",
-       "state": "neutral"
-      },
-      {
-       "axis": "growth",
-       "condition": "失业率 跌破 3.8",
-       "current": 4.0,
-       "threshold": 3.8,
-       "distance": 0.2,
-       "direction": "above",
-       "unit": "%",
-       "state": "slowdown"
-      },
-      {
-       "axis": "growth",
-       "condition": "实际GDP同比 升破 2.5",
-       "current": 2.29,
-       "threshold": 2.5,
-       "distance": 0.21,
-       "direction": "below",
-       "unit": "%",
-       "state": "slowdown"
-      }
-     ],
-     "rationale": {
-      "modelAssumption": true,
-      "stance": "中性",
-      "channel": "高beta风险资产：对流动性收紧与风险偏好最敏感",
-      "chain": [
-       {
-        "axis": "liquidity",
-        "axisLabel": "流动性",
-        "state": "neutral",
-        "label": "中性",
-        "effect": "融资条件平稳 → 对风险偏好影响中性",
-        "evidence": [
-         {
-          "item": "LPI",
-          "value": 5.4,
-          "unit": ""
-         },
-         {
-          "item": "NFCI",
-          "value": -0.42,
-          "unit": ""
-         }
-        ]
-       },
-       {
-        "axis": "growth",
-        "axisLabel": "增长",
-        "state": "slowdown",
-        "label": "放缓",
-        "effect": "就业与景气指标走弱 → 盈利预期下修，周期资产先承压",
-        "evidence": [
-         {
-          "item": "非农月增",
-          "value": -6,
-          "unit": "千人"
-         },
-         {
-          "item": "失业率",
-          "value": 4.0,
-          "unit": "%"
-         }
-        ]
-       }
-      ],
-      "drivers": [
-       {
-        "factor": "valuation",
-        "label": "估值分位反向（低分位加分）",
-        "score": 98.0,
-        "weight": 0.25,
-        "contribution": 12.0
-       },
-       {
-        "factor": "regime",
-        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
-        "score": 25.0,
-        "weight": 0.45,
-        "contribution": -11.25
-       },
-       {
-        "factor": "trend",
-        "label": "63／126 日动量",
-        "score": 0.0,
-        "weight": 0.2,
-        "contribution": -10.0
-       },
-       {
-        "factor": "carry",
-        "label": "持有收益（票息／利差／机会成本）",
-        "score": 50.0,
-        "weight": 0.1,
-        "contribution": 0.0
-       }
-      ],
-      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 加密的传导渠道为「高beta风险资产：对流动性收紧与风险偏好最敏感」；当前融资条件平稳 → 对风险偏好影响中性；就业与景气指标走弱 → 盈利预期下修，周期资产先承压。评分归因：估值分位反向（低分位加分） +12.0分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 40.8 分 → 中性。"
-     },
-     "resolved": false,
-     "outcome": "pending"
-    },
-    {
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
@@ -680,7 +549,7 @@
      "r126": 5.77,
      "entry": 105.51,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
@@ -794,6 +663,137 @@
      "outcome": "pending"
     },
     {
+     "class": "加密",
+     "proxy": "比特币",
+     "key": "btc",
+     "stance": "neutral",
+     "score": 40.5,
+     "scoreParts": {
+      "regime": 25.0,
+      "valuation": 96.8,
+      "trend": 0.0,
+      "carry": 50.0
+     },
+     "tiltRaw": -1.0,
+     "valuationPct": 3.0,
+     "r63": -42.47,
+     "r126": -26.5,
+     "entry": 47710.83,
+     "entryDate": "2026-12-12",
+     "ageDays": 1,
+     "stale": false,
+     "falsify": [
+      {
+       "axis": "liquidity",
+       "condition": "NFCI 跌破 -0.5",
+       "current": -0.42,
+       "threshold": -0.5,
+       "distance": 0.08,
+       "direction": "above",
+       "unit": "",
+       "state": "neutral"
+      },
+      {
+       "axis": "growth",
+       "condition": "失业率 跌破 3.8",
+       "current": 4.0,
+       "threshold": 3.8,
+       "distance": 0.2,
+       "direction": "above",
+       "unit": "%",
+       "state": "slowdown"
+      },
+      {
+       "axis": "growth",
+       "condition": "实际GDP同比 升破 2.5",
+       "current": 2.29,
+       "threshold": 2.5,
+       "distance": 0.21,
+       "direction": "below",
+       "unit": "%",
+       "state": "slowdown"
+      }
+     ],
+     "rationale": {
+      "modelAssumption": true,
+      "stance": "中性",
+      "channel": "高beta风险资产：对流动性收紧与风险偏好最敏感",
+      "chain": [
+       {
+        "axis": "liquidity",
+        "axisLabel": "流动性",
+        "state": "neutral",
+        "label": "中性",
+        "effect": "融资条件平稳 → 对风险偏好影响中性",
+        "evidence": [
+         {
+          "item": "LPI",
+          "value": 5.4,
+          "unit": ""
+         },
+         {
+          "item": "NFCI",
+          "value": -0.42,
+          "unit": ""
+         }
+        ]
+       },
+       {
+        "axis": "growth",
+        "axisLabel": "增长",
+        "state": "slowdown",
+        "label": "放缓",
+        "effect": "就业与景气指标走弱 → 盈利预期下修，周期资产先承压",
+        "evidence": [
+         {
+          "item": "非农月增",
+          "value": -6,
+          "unit": "千人"
+         },
+         {
+          "item": "失业率",
+          "value": 4.0,
+          "unit": "%"
+         }
+        ]
+       }
+      ],
+      "drivers": [
+       {
+        "factor": "valuation",
+        "label": "估值分位反向（低分位加分）",
+        "score": 96.8,
+        "weight": 0.25,
+        "contribution": 11.7
+       },
+       {
+        "factor": "regime",
+        "label": "宏观适配（象限偏置＋利率／流动性 overlay）",
+        "score": 25.0,
+        "weight": 0.45,
+        "contribution": -11.25
+       },
+       {
+        "factor": "trend",
+        "label": "63／126 日动量",
+        "score": 0.0,
+        "weight": 0.2,
+        "contribution": -10.0
+       },
+       {
+        "factor": "carry",
+        "label": "持有收益（票息／利差／机会成本）",
+        "score": 50.0,
+        "weight": 0.1,
+        "contribution": 0.0
+       }
+      ],
+      "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 加密的传导渠道为「高beta风险资产：对流动性收紧与风险偏好最敏感」；当前融资条件平稳 → 对风险偏好影响中性；就业与景气指标走弱 → 盈利预期下修，周期资产先承压。评分归因：估值分位反向（低分位加分） +11.7分、宏观适配（象限偏置＋利率／流动性 overlay） -11.2分；综合 40.5 分 → 中性。"
+     },
+     "resolved": false,
+     "outcome": "pending"
+    },
+    {
      "class": "股票",
      "proxy": "标普500",
      "key": "spx",
@@ -811,7 +811,7 @@
      "r126": -4.92,
      "entry": 7066.17,
      "entryDate": "2026-12-11",
-     "ageDays": 1,
+     "ageDays": 2,
      "stale": false,
      "falsify": [
       {
