@@ -1128,21 +1128,6 @@
    "regime": "slowdown",
    "positions": [
     {
-     "class": "利率债",
-     "proxy": "20年+国债",
-     "key": "tlt",
-     "score": 70.0,
-     "scoreParts": {
-      "regime": 75.0,
-      "valuation": 75.0,
-      "trend": 46.9,
-      "carry": 81.4
-     },
-     "stance": "overweight",
-     "tiltRaw": 1.0,
-     "delta": 0.0
-    },
-    {
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
@@ -1150,7 +1135,7 @@
      "scoreParts": {
       "regime": 75.0,
       "valuation": 96.0,
-      "trend": 14.7,
+      "trend": 14.9,
       "carry": 40.0
      },
      "stance": "overweight",
@@ -1158,19 +1143,19 @@
      "delta": -0.4
     },
     {
-     "class": "信用",
-     "proxy": "高收益信用",
-     "key": "hyg",
-     "score": 52.9,
+     "class": "利率债",
+     "proxy": "20年+国债",
+     "key": "tlt",
+     "score": 58.8,
      "scoreParts": {
-      "regime": 25.0,
-      "valuation": 99.2,
-      "trend": 40.6,
-      "carry": 87.3
+      "regime": 50.0,
+      "valuation": 75.0,
+      "trend": 46.9,
+      "carry": 81.5
      },
      "stance": "neutral",
-     "tiltRaw": -1.0,
-     "delta": 0.0
+     "tiltRaw": 0.0,
+     "delta": -11.2
     },
     {
      "class": "商品",
@@ -1188,14 +1173,29 @@
      "delta": 0.0
     },
     {
+     "class": "信用",
+     "proxy": "高收益信用",
+     "key": "hyg",
+     "score": 41.7,
+     "scoreParts": {
+      "regime": 0.0,
+      "valuation": 99.2,
+      "trend": 40.6,
+      "carry": 87.3
+     },
+     "stance": "neutral",
+     "tiltRaw": -2.0,
+     "delta": -11.2
+    },
+    {
      "class": "美元",
      "proxy": "美元指数",
      "key": "dxy",
      "score": 40.6,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 0.4,
-      "trend": 64.8,
+      "valuation": 0.0,
+      "trend": 65.5,
       "carry": 50.0
      },
      "stance": "neutral",
@@ -1221,16 +1221,16 @@
      "class": "股票",
      "proxy": "标普500",
      "key": "spx",
-     "score": 39.2,
+     "score": 27.9,
      "scoreParts": {
-      "regime": 25.0,
+      "regime": 0.0,
       "valuation": 64.3,
       "trend": 34.2,
       "carry": 50.0
      },
-     "stance": "neutral",
-     "tiltRaw": -1.0,
-     "delta": 0.0
+     "stance": "underweight",
+     "tiltRaw": -2.0,
+     "delta": -11.3
     }
    ]
   }
