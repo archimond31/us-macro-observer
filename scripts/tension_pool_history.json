@@ -2193,17 +2193,17 @@
      "z": 3.46
     },
     {
-     "id": "auto:brk:amat|avgo",
+     "id": "auto:brk:tln|vst",
      "kind": "corr_break",
-     "gap": -57.5,
-     "severity": 59.1,
-     "aPctl": 18.7,
-     "bPctl": 76.2,
-     "rarity": 100.0,
-     "delta5": -50.3,
-     "delta20": -43.6,
-     "trend": "收敛",
-     "z": 4.29
+     "gap": 79.0,
+     "severity": 63.9,
+     "aPctl": 91.7,
+     "bPctl": 12.7,
+     "rarity": 98.4,
+     "delta5": 35.3,
+     "delta20": 26.2,
+     "trend": "扩张",
+     "z": 2.32
     },
     {
      "id": "src:rates",

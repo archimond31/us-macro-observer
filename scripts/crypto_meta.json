@@ -9737,12 +9737,12 @@
   },
   "stablecoins": {
     "usdt_b": 171.5,
-    "usdc_b": 69.2,
-    "total_b": 240.8
+    "usdc_b": 69.3,
+    "total_b": 240.9
   },
   "sentiment": {
     "fng": {
-      "value": 8,
+      "value": 10,
       "label": "Extreme Fear"
     },
     "funding": null
