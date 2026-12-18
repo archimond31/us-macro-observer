@@ -28,14 +28,16 @@ iframe.hidden{display:none}
   <div class="tabs" role="tablist">
     <button class="tab on" data-panel="aw" role="tab" aria-selected="true">全天候资产监控</button>
     <button class="tab" data-panel="sync" role="tab" aria-selected="false">中美周期同步 / 分化监控</button>
+    <button class="tab" data-panel="year" role="tab" aria-selected="false">全天候年度追踪</button>
   </div>
-  <span class="hint">两个板块 · 同一入口</span>
+  <span class="hint">三个板块 · 同一入口</span>
 </div>
 <iframe id="aw" src="allweather-monitor.html" title="全天候资产监控"></iframe>
 <iframe id="sync" class="hidden" src="china-us-sync.html" title="中美周期同步 / 分化监控"></iframe>
+<iframe id="year" class="hidden" src="allweather-annual.html" title="全天候年度追踪"></iframe>
 <script>
 (function(){
-  var panels = ['aw', 'sync'];
+  var panels = ['aw', 'sync', 'year'];
   var tabs = document.querySelectorAll('.tab');
   function show(id){
     tabs.forEach(function(t){

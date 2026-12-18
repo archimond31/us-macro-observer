@@ -66,6 +66,12 @@ jobs:
         working-directory: scripts
         continue-on-error: true
 
+      # 全天候年度追踪页（三因子状态 → 宏观假设 → 实际表现 → 经济逻辑解释）
+      - name: Build All-Weather annual tracker page
+        run: python allweather_annual.py
+        working-directory: scripts
+        continue-on-error: true
+
       - name: Render smoke test (all nav sections, fail fast)
         run: node scripts/render_smoke.cjs
 

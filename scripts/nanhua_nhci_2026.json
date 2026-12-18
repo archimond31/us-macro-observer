@@ -1,0 +1,128 @@
+{
+ "asof": "2026-06-01",
+ "source": "南华商品指数2026年权重调整公告（南华期货）",
+ "index": "NHCI 南华综合指数",
+ "rule": "单个品种权重上限25%、下限2%；每年4月计算、5月公布、6月第一个交易日生效",
+ "members": [
+  {
+   "code": "SC",
+   "name": "原油",
+   "weight": 16.33,
+   "sector": "能化"
+  },
+  {
+   "code": "AU",
+   "name": "黄金",
+   "weight": 10.36,
+   "sector": "贵金属"
+  },
+  {
+   "code": "CU",
+   "name": "铜",
+   "weight": 8.25,
+   "sector": "金属"
+  },
+  {
+   "code": "AG",
+   "name": "白银",
+   "weight": 7.48,
+   "sector": "贵金属"
+  },
+  {
+   "code": "RB",
+   "name": "螺纹钢",
+   "weight": 7.33,
+   "sector": "金属"
+  },
+  {
+   "code": "I",
+   "name": "铁矿石",
+   "weight": 6.4,
+   "sector": "金属"
+  },
+  {
+   "code": "AL",
+   "name": "铝",
+   "weight": 4.89,
+   "sector": "金属"
+  },
+  {
+   "code": "P",
+   "name": "棕榈油",
+   "weight": 3.98,
+   "sector": "农产品"
+  },
+  {
+   "code": "M",
+   "name": "豆粕",
+   "weight": 3.65,
+   "sector": "农产品"
+  },
+  {
+   "code": "Y",
+   "name": "豆油",
+   "weight": 3.61,
+   "sector": "农产品"
+  },
+  {
+   "code": "NI",
+   "name": "镍",
+   "weight": 3.58,
+   "sector": "金属"
+  },
+  {
+   "code": "TA",
+   "name": "PTA",
+   "weight": 3.46,
+   "sector": "能化"
+  },
+  {
+   "code": "RU",
+   "name": "天然橡胶",
+   "weight": 3.24,
+   "sector": "能化"
+  },
+  {
+   "code": "SA",
+   "name": "纯碱",
+   "weight": 3.21,
+   "sector": "能化"
+  },
+  {
+   "code": "OI",
+   "name": "菜籽油",
+   "weight": 2.85,
+   "sector": "农产品"
+  },
+  {
+   "code": "LC",
+   "name": "碳酸锂",
+   "weight": 2.4,
+   "sector": "金属"
+  },
+  {
+   "code": "CF",
+   "name": "棉花",
+   "weight": 2.32,
+   "sector": "农产品"
+  },
+  {
+   "code": "FG",
+   "name": "玻璃",
+   "weight": 2.25,
+   "sector": "能化"
+  },
+  {
+   "code": "V",
+   "name": "聚氯乙烯",
+   "weight": 2.24,
+   "sector": "能化"
+  },
+  {
+   "code": "SN",
+   "name": "锡",
+   "weight": 2.17,
+   "sector": "金属"
+  }
+ ]
+}
