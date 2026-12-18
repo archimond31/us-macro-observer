@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17",
+  "fetched_at": "2026-12-18",
   "onchain": {
     "active_addresses": null,
     "transactions": [
@@ -9736,9 +9736,9 @@
     ]
   },
   "stablecoins": {
-    "usdt_b": 171.6,
-    "usdc_b": 69.1,
-    "total_b": 240.7
+    "usdt_b": 171.5,
+    "usdc_b": 69.2,
+    "total_b": 240.8
   },
   "sentiment": {
     "fng": {
