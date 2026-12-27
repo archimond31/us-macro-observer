@@ -16128,7 +16128,7 @@
      "rule": "momentum",
      "ruleLabel": "动量领跑",
      "direction": "long",
-     "signal": 81.89655172413794,
+     "signal": 80.17241379310344,
      "entry": 169.66,
      "entryDate": "2026-12-24",
      "ageDays": 3,
@@ -16145,7 +16145,7 @@
      },
      "evidenceFor": [
       "21日收益 5.0%",
-      "横截面 82 分位",
+      "横截面 80 分位",
       "90日 z-score 0.15"
      ],
      "evidenceAgainst": [
@@ -16157,9 +16157,9 @@
      },
      "upsidePct": 9.93,
      "downsidePct": 8.57,
-     "score": 59.3,
+     "score": 58.7,
      "scoreParts": {
-      "signal": 81.9,
+      "signal": 80.2,
       "breadth": 28.0,
       "asymmetry": 60.0,
       "freshness": 40.0,
@@ -16168,8 +16168,8 @@
      "confidence": "mid",
      "driver": "momentum",
      "source": "market_scan",
-     "thesis": "动量领跑: 21日收益 5.0%; 横截面 82 分位",
-     "bet": "动量领跑: 21日收益 5.0%; 横截面 82 分位",
+     "thesis": "动量领跑: 21日收益 5.0%; 横截面 80 分位",
+     "bet": "动量领跑: 21日收益 5.0%; 横截面 80 分位",
      "falsifyRules": [
       {
        "id": "momentum_sc_xli_20261227_stop",

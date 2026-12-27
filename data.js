@@ -3,12 +3,12 @@
  * 由 scripts/gen_datajs.py 从 FRED / Treasury / NY Fed / Yahoo 真实数据生成
  * signal 字段: bullish=利多风险资产 / bearish=利空 / mixed=中性
  * percentile: 当前值近1年历史分位 (0-100)
- * 生成时间: 2026-12-27 05:18
+ * 生成时间: 2026-12-27 16:12
  * ============================================================
  */
 const DATA = {
   "meta": {
-    "lastUpdated": "2026-12-27 05:18 (官方数据, 自动更新)",
+    "lastUpdated": "2026-12-27 16:11 (官方数据, 自动更新)",
     "dataAsOf": "2026-12-24",
     "dataSource": "FRED / U.S. Treasury FiscalData / NY Fed / Yahoo Finance",
     "marketNote": "数值来自官方公开源, 每日自动重算; 月/半年变化受数据频率限制可能为 None"
@@ -19,14 +19,14 @@ const DATA = {
     "confidence": "高置信",
     "breadth": {
       "ok": true,
-      "score": 57.6,
+      "score": 59.3,
       "verdict": "结构中性——指数与内部结构基本同步",
       "n": 33,
       "legs": {
         "ma50": 48.5,
         "adv20": 78.8,
         "hl": 53.0,
-        "quality": 52.9
+        "quality": 64.3
       },
       "weights": {
         "ma50": 0.4,
@@ -44,23 +44,23 @@ const DATA = {
       "quality_detail": {
         "hi": [
           "nvda",
-          "gev",
           "mu",
+          "gev",
           "asml",
           "adbe",
           "dell",
+          "avgo",
           "vrt",
           "googl",
-          "avgo",
           "vst",
           "tsm"
         ],
         "lo": [
-          "nee",
           "amd",
           "now",
           "arm",
           "cohr",
+          "mrvl",
           "lite",
           "ccj",
           "oklo",
@@ -69,11 +69,11 @@ const DATA = {
           "snow"
         ],
         "hi_ret": -17.41,
-        "lo_ret": -18.58,
-        "spread": 1.18
+        "lo_ret": -23.13,
+        "spread": 5.73
       }
     },
-    "description": "10Y 美债 5.03% 处于近一年 88 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.32% (分位 89), 而 HY 整体 3.55%。油价 (WTI 80.63) 与波动率 (VIX 14.82) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 58/100: 结构中性——指数与内部结构基本同步"
+    "description": "10Y 美债 5.03% 处于近一年 88 分位, 长端利率是本周资产重定价的核心变量; 信用市场内部已分层——CCC 利差 13.32% (分位 89), 而 HY 整体 3.55%。油价 (WTI 80.63) 与波动率 (VIX 14.82) 当前处于\"利率驱动的资产分化\"阶段。 结构广度 59/100: 结构中性——指数与内部结构基本同步"
   },
   "assets": {
     "keyAlerts": [
@@ -134,14 +134,14 @@ const DATA = {
       },
       {
         "name": "黄金",
-        "value": 3646.7,
+        "value": 3651.5,
         "unit": "$",
         "threshold": 5000.0,
         "dir": "up",
         "label": "$5,000 整数关口",
         "meaning": "避险/去美元化叙事强化, 实际利率见顶假设验证",
         "status": "ok",
-        "distPct": 27.1
+        "distPct": 27.0
       },
       {
         "name": "VIX",
@@ -211,7 +211,7 @@ const DATA = {
         "direction": "bullish"
       },
       {
-        "title": "黄金 -2.35% 下跌",
+        "title": "黄金 -2.23% 下跌",
         "meaning": "黄金回落说明实际利率上行或风险偏好修复, 资金从避险资产回流风险资产。",
         "direction": "bullish"
       }
@@ -459,18 +459,18 @@ const DATA = {
       },
       {
         "label": "黄金",
-        "value": "$3,646.70",
-        "change": "+0.78%",
+        "value": "$3,651.50",
+        "change": "+0.91%",
         "dir": "up",
         "tag": "GC=F",
         "percentile": 4,
         "signal": "down",
         "meaning": "当前位于近一年 4 分位",
         "changes": {
-          "d": "+0.78%",
-          "w": "-2.35%",
-          "m": "+2.38%",
-          "h6": "-10.98%"
+          "d": "+0.91%",
+          "w": "-2.23%",
+          "m": "+2.52%",
+          "h6": "-10.86%"
         },
         "sparkline": [
           3885.3,
@@ -502,7 +502,7 @@ const DATA = {
           3635.8999,
           3607.3,
           3618.6001,
-          3646.7
+          3651.5
         ]
       },
       {
@@ -604,17 +604,17 @@ const DATA = {
       {
         "label": "铜",
         "value": "5.51",
-        "change": "+1.89%",
+        "change": "+1.88%",
         "dir": "up",
         "tag": "HG=F",
         "percentile": 11,
         "signal": "up",
         "meaning": "当前位于近一年 11 分位",
         "changes": {
-          "d": "+1.89%",
-          "w": "+1.88%",
-          "m": "+2.82%",
-          "h6": "-10.23%"
+          "d": "+1.88%",
+          "w": "+1.87%",
+          "m": "+2.80%",
+          "h6": "-10.24%"
         },
         "sparkline": [
           6.1825,
@@ -646,7 +646,7 @@ const DATA = {
           5.416,
           5.3885,
           5.411,
-          5.5135
+          5.5125
         ]
       },
       {
@@ -1050,12 +1050,12 @@ const DATA = {
       {
         "name": "黄金",
         "unit": "%",
-        "current": "$3,646.70",
+        "current": "$3,651.50",
         "changes": {
-          "d": 0.78,
-          "w": -2.35,
-          "m": 2.38,
-          "h6": -10.98
+          "d": 0.91,
+          "w": -2.23,
+          "m": 2.52,
+          "h6": -10.86
         },
         "meaning": "半年 -11% 但近周转弱——顶部预警"
       },
@@ -1088,10 +1088,10 @@ const DATA = {
         "unit": "%",
         "current": "5.51",
         "changes": {
-          "d": 1.89,
-          "w": 1.88,
-          "m": 2.82,
-          "h6": -10.23
+          "d": 1.88,
+          "w": 1.87,
+          "m": 2.8,
+          "h6": -10.24
         },
         "meaning": "多尺度方向不一, 趋势不明"
       },
@@ -1219,8 +1219,8 @@ const DATA = {
       {
         "ticker": "GC=F",
         "name": "黄金",
-        "price": "$3,646.70",
-        "change": "+0.78%",
+        "price": "$3,651.50",
+        "change": "+0.91%",
         "dir": "up"
       },
       {
@@ -1241,7 +1241,7 @@ const DATA = {
         "ticker": "HG=F",
         "name": "铜",
         "price": "5.51",
-        "change": "+1.89%",
+        "change": "+1.88%",
         "dir": "up"
       },
       {
@@ -1454,7 +1454,7 @@ const DATA = {
           3635.8999,
           3607.3,
           3618.6001,
-          3646.7
+          3651.5
         ],
         "Copper": [
           6.1825,
@@ -1486,7 +1486,7 @@ const DATA = {
           5.416,
           5.3885,
           5.411,
-          5.5135
+          5.5125
         ],
         "BTC": [
           59935.67,
@@ -1594,7 +1594,7 @@ const DATA = {
           -0.22,
           0.1,
           0.64,
-          0.18
+          0.19
         ],
         [
           -0.22,
@@ -1639,7 +1639,7 @@ const DATA = {
         [
           0.51,
           -0.25,
-          0.18,
+          0.19,
           -0.06,
           0.01,
           0.9,
@@ -13228,7 +13228,7 @@ const DATA = {
           -19.25,
           -19.89,
           -19.64,
-          -19.01
+          -18.91
         ],
         "实际利率": [
           0.0,
@@ -14248,7 +14248,7 @@ const DATA = {
         ]
       },
       "current": {
-        "黄金": "$3,647",
+        "黄金": "$3,652",
         "实际利率": "2.86%",
         "美元指数": "106.1",
         "避险 VIX": "14.8",
@@ -14507,7 +14507,7 @@ const DATA = {
           "$3,636",
           "$3,607",
           "$3,619",
-          "$3,647"
+          "$3,652"
         ],
         "实际利率": [
           "1.91%",
@@ -15779,7 +15779,7 @@ const DATA = {
           3635.89990234375,
           3607.300048828125,
           3618.60009765625,
-          3646.699951171875
+          3651.5
         ],
         "实际利率": [
           1.91,
@@ -17048,7 +17048,7 @@ const DATA = {
           4.0,
           4.0,
           4.0,
-          4.0,
+          4.25,
           4.25,
           4.25,
           4.25,
@@ -27213,7 +27213,7 @@ const DATA = {
       "label": "收紧预期 (2 次加息定价)",
       "signal": "risk-off",
       "confidence": "高置信",
-      "description": "政策利率 4.00%-4.25% 已于 2026-12-26 加息 25bp, 市场通过 2Y 国债定价未来政策路径。缩表 (WALCL 6.7T, 周 -9.2$B) 持续推进, RRP 缓冲 ($0.85B) 已耗尽, 未来 QT 将更直接影响准备金。"
+      "description": "政策利率 4.00%-4.25% 已于 2026-12-27 加息 25bp, 市场通过 2Y 国债定价未来政策路径。缩表 (WALCL 6.7T, 周 -9.2$B) 持续推进, RRP 缓冲 ($0.85B) 已耗尽, 未来 QT 将更直接影响准备金。"
     },
     "keySignals": [
       {
@@ -27325,7 +27325,7 @@ const DATA = {
           4.0,
           4.0,
           4.0,
-          4.0,
+          4.25,
           4.25,
           4.25,
           4.25,
@@ -27913,7 +27913,7 @@ const DATA = {
         "item": "联邦基金利率目标区间",
         "value": "4.00% - 4.25%",
         "change": "+25bp",
-        "note": "2026-12-26 加息 25bp"
+        "note": "2026-12-27 加息 25bp"
       },
       {
         "item": "IORB (准备金利息)",
@@ -31617,7 +31617,7 @@ const DATA = {
       "asOf": "2026-12-27",
       "source": "公布值/前值: 本地官方序列 (FRED/BEA, build_data.py 现算) × TE 日历交叉校验; 市场预期: Trading Economics (彭博/路透一致预期中值)"
     },
-    "generatedAt": "2026-12-27 05:18",
+    "generatedAt": "2026-12-27 16:11",
     "pmi_meta": {
       "is_fallback": false,
       "asof": "2026-12",
@@ -34367,7 +34367,7 @@ const DATA = {
   },
   "riskScore": {
     "score": 52,
-    "baseScore": 52.3,
+    "baseScore": 52.2,
     "premium": 0.0,
     "level": "中等风险",
     "color": "#f59e0b",
@@ -34377,17 +34377,17 @@ const DATA = {
       "label": "信用强领先·指数未确认",
       "gap": 48.9,
       "credit_gap": 48.9,
-      "structure_gap": 9.3,
-      "credit_vs_structure": 39.6,
-      "premium": 5.5,
+      "structure_gap": 7.6,
+      "credit_vs_structure": 41.3,
+      "premium": 5.3,
       "tilt": 6.0,
       "credit_stress": 82,
-      "structure_stress": 42.4,
+      "structure_stress": 40.7,
       "index_stress": 33.1,
       "enabled": false,
-      "note": "信用链比指数早 49 分恶化, 结构链早 9 分——两条领先链同时报警而指数尚未下跌, 对应领先溢价 +5.5 分。（未计入总分：回测未通过预设标准, 见 scripts/backtest_leadlag.py）"
+      "note": "信用链比指数早 49 分恶化, 结构链早 8 分——两条领先链同时报警而指数尚未下跌, 对应领先溢价 +5.3 分。（未计入总分：回测未通过预设标准, 见 scripts/backtest_leadlag.py）"
     },
-    "description": "9板块加权聚合风险评分 52/100 (中等风险)。权重: 利率14% + 流动性14% + 衰退13% + 经济13% + 信用12% + 波动率11% + 政策路径9% + 结构广度8% + 跨资产6%。 领先链(信用强领先·指数未确认): 信用 82 / 结构 42 / 指数 33, 领先缺口 49 分, 建议溢价 +5.5 分（回测未通过 · 仅展示不计入）。",
+    "description": "9板块加权聚合风险评分 52/100 (中等风险)。权重: 利率14% + 流动性14% + 衰退13% + 经济13% + 信用12% + 波动率11% + 政策路径9% + 结构广度8% + 跨资产6%。 领先链(信用强领先·指数未确认): 信用 82 / 结构 41 / 指数 33, 领先缺口 49 分, 建议溢价 +5.3 分（回测未通过 · 仅展示不计入）。",
     "factors": [
       {
         "label": "利率环境",
@@ -34447,7 +34447,7 @@ const DATA = {
       },
       {
         "label": "结构广度",
-        "score": 42.4,
+        "score": 40.7,
         "weight": 8,
         "status": "mixed",
         "color": "#f59e0b"
@@ -34977,12 +34977,12 @@ const DATA = {
         "valid": true,
         "ageDays": 3,
         "points": 502,
-        "r5": -2.35,
-        "r21": 2.38,
-        "r63": -15.61,
-        "z": -1.36,
+        "r5": -2.23,
+        "r21": 2.52,
+        "r63": -15.5,
+        "z": -1.35,
         "pctl": 4.0,
-        "vol": 22.9
+        "vol": 23.0
       },
       {
         "key": "silver",
@@ -34992,12 +34992,12 @@ const DATA = {
         "valid": true,
         "ageDays": 3,
         "points": 502,
-        "r5": -1.31,
-        "r21": 4.89,
-        "r63": -33.45,
-        "z": -1.31,
+        "r5": -1.18,
+        "r21": 5.03,
+        "r63": -33.36,
+        "z": -1.3,
         "pctl": 4.0,
-        "vol": 47.5
+        "vol": 47.6
       },
       {
         "key": "copper",
@@ -35007,10 +35007,10 @@ const DATA = {
         "valid": true,
         "ageDays": 3,
         "points": 502,
-        "r5": 1.88,
-        "r21": 2.82,
-        "r63": -17.65,
-        "z": -1.38,
+        "r5": 1.87,
+        "r21": 2.8,
+        "r63": -17.67,
+        "z": -1.39,
         "pctl": 11.0,
         "vol": 25.6
       },
@@ -35842,7 +35842,7 @@ const DATA = {
         "rule": "momentum",
         "ruleLabel": "动量领跑",
         "direction": "long",
-        "signal": 81.89655172413794,
+        "signal": 80.17241379310344,
         "entry": 169.66,
         "entryDate": "2026-12-24",
         "ageDays": 3,
@@ -35859,7 +35859,7 @@ const DATA = {
         },
         "evidenceFor": [
           "21日收益 5.0%",
-          "横截面 82 分位",
+          "横截面 80 分位",
           "90日 z-score 0.15"
         ],
         "evidenceAgainst": [
@@ -35871,9 +35871,9 @@ const DATA = {
         },
         "upsidePct": 9.93,
         "downsidePct": 8.57,
-        "score": 59.3,
+        "score": 58.7,
         "scoreParts": {
-          "signal": 81.9,
+          "signal": 80.2,
           "breadth": 28.0,
           "asymmetry": 60.0,
           "freshness": 40.0,
@@ -35882,8 +35882,8 @@ const DATA = {
         "confidence": "mid",
         "driver": "momentum",
         "source": "market_scan",
-        "thesis": "动量领跑: 21日收益 5.0%; 横截面 82 分位",
-        "bet": "动量领跑: 21日收益 5.0%; 横截面 82 分位",
+        "thesis": "动量领跑: 21日收益 5.0%; 横截面 80 分位",
+        "bet": "动量领跑: 21日收益 5.0%; 横截面 80 分位",
         "falsifyRules": [
           {
             "id": "momentum_sc_xli_20261227_stop",
@@ -35962,9 +35962,9 @@ const DATA = {
         "label": "黄金 / 长债",
         "a": "黄金",
         "b": "20年+国债",
-        "corr20": -0.121,
+        "corr20": -0.122,
         "corr120": 0.092,
-        "break": 0.213,
+        "break": 0.214,
         "triggered": false
       },
       {
@@ -36078,44 +36078,44 @@ const DATA = {
       }
     ],
     "aiValuation": {
-      "summary": "AI 链条 44 家公司: 平均远期 PE 23.5x, PEG 中位 0.92, 营收增速中位 45.5%。高估候选 4 家 / 低估候选 21 家。 PEG>2.5 或\"高 PE+低增速\"为高估; PEG<1.2 且增速>30% 为低估。估值预期差须与产业链景气度交叉验证。",
+      "summary": "AI 链条 44 家公司: 平均远期 PE 24.8x, PEG 中位 0.86, 营收增速中位 49.9%。高估候选 4 家 / 低估候选 21 家。 PEG>2.5 或\"高 PE+低增速\"为高估; PEG<1.2 且增速>30% 为低估。估值预期差须与产业链景气度交叉验证。",
       "stats": {
         "count": 44,
-        "avgFwdPe": 23.5,
-        "medianPeg": 0.92,
-        "medianGrowth": 45.5
+        "avgFwdPe": 24.8,
+        "medianPeg": 0.86,
+        "medianGrowth": 49.9
       },
       "overvalued": [
         {
           "name": "Snowflake",
           "ticker": "SNOW",
           "layer": "应用层",
-          "peg": 5.34,
-          "fwdPe": 91.8,
-          "revGrowth": 35.1
+          "peg": 5.77,
+          "fwdPe": 99.2,
+          "revGrowth": 43.0
         },
         {
           "name": "Constellation Energy",
           "ticker": "CEG",
           "layer": "能源层",
-          "peg": 3.72,
-          "fwdPe": 18.5,
+          "peg": 4.38,
+          "fwdPe": 21.8,
           "revGrowth": 38.5
         },
         {
           "name": "寒武纪",
           "ticker": "688256.SS",
           "layer": "芯片层",
-          "peg": 3.65,
-          "fwdPe": 52.0,
+          "peg": 2.79,
+          "fwdPe": 39.7,
           "revGrowth": 104.5
         },
         {
           "name": "科大讯飞",
           "ticker": "002230.SZ",
           "layer": "应用层",
-          "peg": 2.24,
-          "fwdPe": 63.3,
+          "peg": 2.26,
+          "fwdPe": 63.9,
           "revGrowth": 8.0
         }
       ],
@@ -36125,56 +36125,56 @@ const DATA = {
           "ticker": "005930.KS",
           "layer": "芯片层",
           "peg": 0.08,
-          "fwdPe": 8.8,
+          "fwdPe": 9.0,
           "revGrowth": 126.8
         },
         {
           "name": "SK海力士",
           "ticker": "000660.KS",
           "layer": "芯片层",
-          "peg": 0.12,
-          "fwdPe": 6.9,
+          "peg": 0.13,
+          "fwdPe": 7.3,
           "revGrowth": 327.9
-        },
-        {
-          "name": "美光",
-          "ticker": "MU",
-          "layer": "芯片层",
-          "peg": 0.16,
-          "fwdPe": 3.3,
-          "revGrowth": 379.3
         },
         {
           "name": "英伟达",
           "ticker": "NVDA",
           "layer": "芯片层",
-          "peg": 0.17,
-          "fwdPe": 9.9,
+          "peg": 0.16,
+          "fwdPe": 9.3,
           "revGrowth": 103.0
+        },
+        {
+          "name": "美光",
+          "ticker": "MU",
+          "layer": "芯片层",
+          "peg": 0.19,
+          "fwdPe": 3.9,
+          "revGrowth": 366.0
         },
         {
           "name": "Dell",
           "ticker": "DELL",
           "layer": "基础设施层",
-          "peg": 0.27,
-          "fwdPe": 11.0,
+          "peg": 0.31,
+          "fwdPe": 12.8,
           "revGrowth": 103.0
         },
         {
           "name": "博通",
           "ticker": "AVGO",
           "layer": "芯片层",
-          "peg": 0.34,
-          "fwdPe": 16.4,
-          "revGrowth": 85.5
+          "peg": 0.43,
+          "fwdPe": 20.9,
+          "revGrowth": 97.0
         }
       ],
       "trades": [
         {
           "asset": "AI 算力核心 (芯片/基础设施)",
           "side": "做多",
-          "thesis": "赌 AI Capex 超级周期延续: 四大云厂 FY26 资本开支仍在扩张, 芯片/基础设施层低估龙头 (三星电子、SK海力士、美光, PEG 0.08、0.12、0.16) 的营收增速将覆盖当前估值——买的是\"算力需求持续上修\"而非便宜。",
-          "bet": "赌 AI Capex 超级周期延续: 四大云厂 FY26 资本开支仍在扩张, 芯片/基础设施层低估龙头 (三星电子、SK海力士、美光, PEG 0.08、0.12、0.16) 的营收增速将覆盖当前估值——买的是\"算力需求持续上修\"而非便宜。",
+          "thesis": "赌 AI Capex 超级周期延续: 四大云厂 FY26 资本开支仍在扩张, 芯片/基础设施层低估龙头 (三星电子、SK海力士、英伟达, PEG 0.08、0.13、0.16) 的营收增速将覆盖当前估值——买的是\"算力需求持续上修\"而非便宜。",
+          "bet": "赌 AI Capex 超级周期延续: 四大云厂 FY26 资本开支仍在扩张, 芯片/基础设施层低估龙头 (三星电子、SK海力士、英伟达, PEG 0.08、0.13、0.16) 的营收增速将覆盖当前估值——买的是\"算力需求持续上修\"而非便宜。",
           "verify": "验证点: ①NVDA Q2 财报指引 (8月下旬) ②云厂下季度 capex 指引 ③TSM 月营收/CoWoS 产能利用率",
           "falsify": "证伪: ①云厂下调 capex 指引 ②NVDA 指引 miss ③订单积压增速放缓 ④AI 应用变现不及预期(资本开支转向)",
           "trigger": "验证点: ①NVDA Q2 财报指引 (8月下旬) ②云厂下季度 capex 指引 ③TSM 月营收/CoWoS 产能利用率",
@@ -36184,7 +36184,7 @@ const DATA = {
             "note": "偏凸: 上行有 Capex 上修 + 订单超预期(空间大), 下行有 AI 资本开支周期见顶(估值+盈利双杀)——但周期未见顶前下行有限"
           },
           "evidenceFor": [
-            "PEG 0.08、0.12、0.16 增速覆盖估值",
+            "PEG 0.08、0.13、0.16 增速覆盖估值",
             "TSM/NVDA 订单积压创新高",
             "云厂 capex 仍在上修"
           ],
@@ -36202,10 +36202,10 @@ const DATA = {
           "source": "ai_chain"
         },
         {
-          "asset": "AI 光模块/网络 (Lumentum、中际旭创)",
+          "asset": "AI 光模块/网络 (中际旭创、新易盛)",
           "side": "做多",
-          "thesis": "赌数据中心互联需求超线性增长: 800G/1.6T 光模块迭代 + 集群规模扩张, 网络层低估龙头 (Lumentum、中际旭创) 受益于\"算力集群越大、互联占比越高\"。",
-          "bet": "赌数据中心互联需求超线性增长: 800G/1.6T 光模块迭代 + 集群规模扩张, 网络层低估龙头 (Lumentum、中际旭创) 受益于\"算力集群越大、互联占比越高\"。",
+          "thesis": "赌数据中心互联需求超线性增长: 800G/1.6T 光模块迭代 + 集群规模扩张, 网络层低估龙头 (中际旭创、新易盛) 受益于\"算力集群越大、互联占比越高\"。",
+          "bet": "赌数据中心互联需求超线性增长: 800G/1.6T 光模块迭代 + 集群规模扩张, 网络层低估龙头 (中际旭创、新易盛) 受益于\"算力集群越大、互联占比越高\"。",
           "verify": "验证点: ①光模块龙头月度出货/订单 ②云厂数据中心集群扩容公告 ③1.6T 渗透率",
           "falsify": "证伪: ①光模块价格战/毛利率下滑 ②集群建设放缓 ③技术路线切换(硅光/CPO 替代)",
           "trigger": "验证点: ①光模块龙头月度出货/订单 ②云厂数据中心集群扩容公告 ③1.6T 渗透率",
@@ -36235,8 +36235,8 @@ const DATA = {
         {
           "asset": "AI 高估值标的 (回避)",
           "side": "回避/做空",
-          "thesis": "赌估值泡沫修正: Snowflake、Constellation Energy (PEG 5.34、3.72) 隐含的增速预期已远超基本面能兑现的速度——买的是\"预期差回归\", 当盈利兑现速度跟不上估值时估值压缩。",
-          "bet": "赌估值泡沫修正: Snowflake、Constellation Energy (PEG 5.34、3.72) 隐含的增速预期已远超基本面能兑现的速度——买的是\"预期差回归\", 当盈利兑现速度跟不上估值时估值压缩。",
+          "thesis": "赌估值泡沫修正: Snowflake、Constellation Energy (PEG 5.77、4.38) 隐含的增速预期已远超基本面能兑现的速度——买的是\"预期差回归\", 当盈利兑现速度跟不上估值时估值压缩。",
+          "bet": "赌估值泡沫修正: Snowflake、Constellation Energy (PEG 5.77、4.38) 隐含的增速预期已远超基本面能兑现的速度——买的是\"预期差回归\", 当盈利兑现速度跟不上估值时估值压缩。",
           "verify": "验证点: ①财报营收增速是否环比回落 ②EPS 上修是否停止 ③板块轮动(资金流向低估值)",
           "falsify": "证伪: ①增速继续超预期(盈利消化估值) ②AI 需求进一步加速 ③重大产品突破(新叙事)",
           "trigger": "验证点: ①财报营收增速是否环比回落 ②EPS 上修是否停止 ③板块轮动(资金流向低估值)",
@@ -36246,7 +36246,7 @@ const DATA = {
             "note": "中性偏负: 做空高估值 AI 赚估值压缩, 但 AI 高景气下\"贵而继续涨\"是常态(动量风险大)——更适合对冲而非裸空"
           },
           "evidenceFor": [
-            "PEG 5.34、3.72 显著高于板块中位 0.92",
+            "PEG 5.77、4.38 显著高于板块中位 0.86",
             "估值分位极端",
             "若增速放缓则戴维斯双杀"
           ],
@@ -36300,7 +36300,7 @@ const DATA = {
     "priceImplied": {
       "goldRealCorr": 0.12359181246961587,
       "stockBondCorr": -0.3369303928281288,
-      "goldUsdCorr": -0.21623254911872652,
+      "goldUsdCorr": -0.21749533271025165,
       "realizedVol": 19.9,
       "vixImplRealGap": -5.1,
       "curveSlope": 17.8
@@ -36754,8 +36754,8 @@ const DATA = {
   },
   "aiChain": {
     "meta": {
-      "asOf": "2026-11-30 月度刷新 (44/44 家市值与估值按 CI 真实 Yahoo 价格快照由 11-07 滚动至 11-29，股本不变假设；落地 11-07 之后新披露的 NVDA Q3 FY27 11/17、DELL Q3 FY27 11/24、AMAT Q4 FY26 11/12、CRWV Q3 11/10、CEG Q3 11/9，并补齐 VST 11/6、Hanmi 10/30、AVGO Q3 FY26 9/2 与四大云厂 Q3 叙事；7 家 revGrowth 改用官方单季同比；待复核：MRVL 12/1、CRM/SNOW 12/2、ADBE/ORCL/MU/AVGO 12 月中旬；市值单位按 ccy 原生：美股 $B / A股 ¥亿 / 韩股 KRW 万亿)",
-      "disclaimer": "股价/动量由 Yahoo 自动拉取(CI 每日构建)。硬字段取自 Yahoo Finance quoteSummary 真实值(est=false): pe=trailingPE / fwdPe / peg、市值(marketCap)、营收增速、毛利率、自由现金流率、ROE。市值单位按 ccy 原生: 美股 USD $B / A股 人民币亿元(¥亿) / 韩股 KRW 万亿(₩万亿); app.js:_aiFmt 与 gen_datajs 的市值加权均依赖此口径，统一折算 USD $B 会破坏前端渲染与横截面可比性，故本期未改。2026-11-30 刷新方法: 沙箱内 Yahoo 不可达，改用「两期 CI 真实价格快照推股本」——fe489fc:data.js(11-07) 与当前 data.js(11-29) 的 44 只 Yahoo 真实价格之比 r=px_new/px_old，marketCap_new=marketCap_old×r (股本不变)，pe/fwdPe/peg 同法等比缩放(分母 EPS 沿用 11-07 Yahoo 快照)。NVDA/DELL/AMAT 三家 pe 由官方 GAAP TTM EPS 单独重算(NVDA $9.00、DELL $22.96、AMAT FY26 $12.62)，peg 按 pe 变动同比例调整；其余 41 家 pe 为价格漂移代理值，新披露季度的 TTM EPS 将在下期 Yahoo 重取时并入。grossMargin/fcfMargin/roe 统一保留 Yahoo TTM 口径以保证 44 家横截面可比(评分用)，单季实测值写入 research.summary / notes，不混入硬字段。研报共识为可复算派生量: ratingScore = 6 − 卖方推荐加权均值(1=强买 … 5=卖出); consensus 按 4.0 / 3.5 / 3.0 / 2.5 分档; reports = 覆盖分析师数; ratingTrend = 当期与 3 个月前 ratingScore 之差(截断 ±2); ratingDispersion = (最高目标价 − 最低目标价) / 目标价均值 × 100; epsRevision = 下一财年共识 EPS 相对 90 天前的变动%。peHist5y(5 年 PE 中枢)无公开机械数据源，由分析师人工核对。research.summary / notes / thesis 为分析师策展叙事。",
+      "asOf": "2026-12-28 月度刷新 (44/44 家市值与估值按 CI 真实价格快照由 11-27 滚动至 12-24，股本不变假设；13 家美股权重股改用 12-24 收盘实值市值；落地 11-27 后新披露 7 家季报：MRVL Q3 FY27 12/1、CRM/SNOW Q3 12/2、AVGO Q4 FY26 12/9、ADBE Q4 FY26 12/9、ORCL Q2 FY27 12/14、MU Q1 FY27 12/17，该 7 家 pe 改按官方 GAAP TTM EPS 重算、revGrowth 改官方单季同比；同步 11 月台积电月营收、12/23 美众院《2026 年出口管制现代化法案》、12 月 AI 硬件回撤(A 股光模块单月 -32%~-35%)与DRAM 见顶争论；下批窗口：1 月初 三星/SK海力士 Q4 初步业绩、1 月中 TSMC Q4 法说、1 月下旬 A 股 2026 年报业绩预告；市值单位沿用原口径：美股 USD $B / A股 ¥亿 / 韩股实为 USD $B)",
+      "disclaimer": "股价/动量由 Yahoo 自动拉取(CI 每日构建)，前端不重算。2026-12-28 刷新方法：沙箱内 Yahoo 不可达，① 市值/pe/fwdPe/peg 以 CI 真实价格快照 11-27 → 12-24 的个股比值滚动(股本不变假设)；② 13 家美股权重股(NVDA/MSFT/GOOGL/AMZN/META/AVGO/AMD/PLTR/ORCL/MU/AMAT/ADBE/CRM)市值改用 12-24 收盘实值(12 月回购使缩放值高估 1-5%)；③ 7 家 12 月季报公司 pe 按官方 GAAP TTM EPS 重算：AVGO 42.8(FY26 EPS $9.31)、ORCL 20.5、MU 6.9、ADBE 11.5(FY26 EPS $18.27)、CRM 14.0、MRVL 100.4(TTM EPS 约 $1.59)、SNOW 0(GAAP 亏损)，revGrowth 改最新单季同比、roe 改官方 TTM；④ grossMargin/fcfMargin 仍为上一版 Yahoo TTM 口径(本期未重取)，单季实测值只写入 research.summary，不混入硬字段以保 44 家横截面可比；fwdPe/peg 仍是价格漂移代理值(分母为上一版一致预期 EPS)，估值绝对水平以 pe 为准；⑤ 其余 37 家无新财报，只滚动市值/估值倍数并改写引用 PE 的措辞。市值单位：美股 USD $B、A 股人民币亿元(¥亿)，二者与 _aiFmt/gen_datajs 市值加权口径一致，未统一折 USD (折 USD 会破坏前端渲染与横截面)；注意韩股 3 家(三星/SK海力士/韩美)的 marketCap 实为美元 $B 口径，而 ccy=KRW 会被 _aiFmt 渲染为「₩x万亿」，属既有口径/渲染不一致(本期复核确认 841/563.7/11.0 均为 USD $B)，待修。叙事数字来自各公司 IR/SEC/交易所公告与公开报道，均已标注披露日；概率与共识为第三方口径，非本面板测算。",
       "note": "六层(黄仁勋五层蛋糕+网络连接层): 应用→模型→基础设施→网络连接→芯片→能源; 股价动量自动(Yahoo), 基本面/研报/周期叙事为策展种子值(其中 cycle.capex 为公开指引估计)"
     },
     "layers": [
@@ -36791,13 +36791,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 43.486,
-              "valuation": 75,
-              "growth": 56,
+              "valuation": 77,
+              "growth": 55,
               "quality": 83,
               "aiExposure": 47,
               "research": 59,
               "fundamental": 64,
-              "aiValue": 66,
+              "aiValue": 67,
               "lp_valuation": 100,
               "lp_fundamental": 83,
               "lp_momentum": 33,
@@ -36806,19 +36806,19 @@ const DATA = {
             "tags": [
               "价值股候选"
             ],
-            "marketCap": 89.7,
-            "pe": 12.9,
-            "fwdPe": 8.4,
-            "peg": 0.57,
-            "revGrowth": 12.9,
+            "marketCap": 81.5,
+            "pe": 11.5,
+            "fwdPe": 7.5,
+            "peg": 0.51,
+            "revGrowth": 11.0,
             "grossMargin": 89.3,
             "fcfMargin": 36.0,
-            "roe": 61.9,
+            "roe": 61.3,
             "research": {
               "consensus": "中性",
               "ratingScore": 3.2,
               "reports": 33,
-              "summary": "Q3 FY26(截至 8/28，9/10 披露)营收 $67.6亿 +13%、订阅 $65.8亿 +14%；GAAP EPS $4.62 +11%、non-GAAP $6.13 +15%；经营现金流 $25.2亿创单季新高、期末 ARR $275亿 +11.2%、RPO $221.6亿；AI-first ARR 同比 >150%、MAU 破 10 亿；上调 FY26 至营收 $265.76-266.26亿、non-GAAP EPS $24.45-24.50。估值 PE~14(前瞻 ~9，历史低位)。",
+              "summary": "FY26 Q4(截至 11/27，12/9 披露)营收 $68.66亿 +11%(固定汇率 +10%)、GAAP 净利 $18.65亿 +0.5%、GAAP EPS $4.80、non-GAAP EPS $6.38；订阅 $66.5亿(创意 $30.1亿 +6%、生产力 $19.5亿 +14%、CXO $16.9亿 +20%)；GAAP 毛利率 87.6%、经营现金流 $28.0亿；期末 ARR $281.0亿 +9.5%(低于 10.2% 目标)、RPO $233.6亿 +4%。FY26 全年营收 $266.42亿 +12%、GAAP 净利 $72.93亿 +2.3%、EPS $18.27、OCF $104.5亿，AI-first 收入 >$4.5亿(>3 倍)。FY27 指引营收 $279-281亿、GAAP EPS $21.25-21.45、non-GAAP $28.00-28.20、ARR 增速约 3%、创意订阅收入持平、OCF 约 $110亿。",
               "sources": [
                 {
                   "title": "Adobe Investor",
@@ -36826,12 +36826,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "估值历史低位(PE~14，前瞻 ~9) + 高毛利(89%) + AI-first ARR 同比 >150%，价值挖掘首选。风险：净新增 ARR 同比降 36-37%(freemium 与延后提价的短期代价)；12/1 起 Anil Chakravarthy 接任 CEO、Narayan 转执行董事长。 【待复核】Q4 FY26(截至 11/28)预计 12 月中旬披露，当前为 Q3 FY26(8/28)口径；12/1 起 Anil Chakravarthy 接任 CEO、Narayan 转执行董事长。",
+            "notes": "增长故事开始到期：ARR +9.5% 未达 10.2% 目标、FY27 指引营收仅 +5.5% 且创意订阅收入零增长、ARR 增速指引约 3%——这是 freemium 与 AI 入口迁移代价的第一次量化。但 PE(TTM) 11.5、OCF 仍近 $100亿，估值已在为「低增长 + AI 侵蚀」定价。12/9 财报日 −5.66%，月内 −10.9%。Anil Chakravarthy 已正式接任 CEO。",
             "est": false,
             "epsRevision": 0.3,
             "ratingTrend": -0.1,
             "ratingDispersion": 87,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
@@ -36857,13 +36857,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 31.998,
-              "valuation": 70,
-              "growth": 58,
-              "quality": 64,
+              "valuation": 75,
+              "growth": 59,
+              "quality": 63,
               "aiExposure": 47,
               "research": 68,
               "fundamental": 59,
-              "aiValue": 65,
+              "aiValue": 66,
               "lp_valuation": 83,
               "lp_fundamental": 50,
               "lp_momentum": 0,
@@ -36872,19 +36872,19 @@ const DATA = {
             "tags": [
               "价值股候选"
             ],
-            "marketCap": 157.7,
-            "pe": 17.6,
-            "fwdPe": 11.9,
-            "peg": 0.72,
-            "revGrowth": 10.8,
+            "marketCap": 124.7,
+            "pe": 14.0,
+            "fwdPe": 9.4,
+            "peg": 0.57,
+            "revGrowth": 13.0,
             "grossMargin": 77.3,
             "fcfMargin": 40.4,
-            "roe": 19.4,
+            "roe": 19.0,
             "research": {
               "consensus": "中性偏多",
               "ratingScore": 3.8,
               "reports": 53,
-              "summary": "Q1 FY27(截至4/30)营收 $11.1B +13%、non-GAAP EPS $3.88 +50%；Agentforce ARR 破 $1.2B(+205%)，cRPO $33.6B +14%；上调 FY27 至 $45.9-46.2B(+11%)。估值温和(PE~20，前瞻 ~13)，Agent 变现验证中。",
+              "summary": "FY27 Q3(截至 10/31，12/2 披露)营收 $116.30亿 +13%(含 Informatica $4.70亿，剔除后约 +9%)、订阅与支持 $111亿 +14%；GAAP 净利 $20.34亿 −2.5%、GAAP EPS $2.47 +13%、non-GAAP EPS $4.14 +27%；GAAP 营业利润率 22.8%、non-GAAP 36.4% 创纪录；cRPO $336亿 +14%、RPO $653亿 +10%；经营现金流 $16亿 −29%、FCF $15亿 −33%。Q4 指引营收 $121.4-122.9亿(+8-10%)低于预期 $123.4亿、cRPO 增速降至约 9%；FY27 营收指引中值上调 $0.75亿至 $462.5-464亿。Agentforce 当季 72 亿 Agentic Work Units、Slackbot MAU >200万(环比 +75%)。",
               "sources": [
                 {
                   "title": "Salesforce Investor",
@@ -36892,12 +36892,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "估值温和(PE~20，前瞻 ~13)、现金流强劲(FCF $6.6B)，Agentforce ARR 破 $1.2B 验证 Agent 变现。 【待复核】Q3 FY27 定于 12/2 披露，FY27 营收指引上调至 $461-464亿；10/20 宣布收购 Braze(EV 约 $56.6亿，公司称不影响 FY27 指引)。当前叙事仍为 Q1 FY27，需 12 月复核。",
+            "notes": "冰火两重天的「冰」：营收/EPS 均超预期，但 Q4 指引低于共识、cRPO 增速指引由 14% 降至约 9%，市场按「席位被 Agent 替代」定价——月内 −18.8%、年内约 −27%。Agentforce 当季 72 亿 AWU、Slackbot MAU 破 200 万，用量在涨但还没变成增量收入；剔除 Informatica 后内生增速约 9%。PE(TTM) 14.0 是应用层最低，但便宜也可能是价值陷阱。",
             "est": false,
             "epsRevision": 3.2,
             "ratingTrend": 0.0,
             "ratingDispersion": 108,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
@@ -36905,73 +36905,6 @@ const DATA = {
             "pricingPower": 65,
             "peHist5y": 34,
             "layerPct": 83
-          },
-          {
-            "ticker": "PLTR",
-            "name": "Palantir",
-            "key": "pltr",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "决策智能 / AI 作战平台",
-            "productDir": "AIP 平台、Foundry、政府 + 商业决策",
-            "price": 208.16000366210938,
-            "ch": {
-              "d": 0.16,
-              "w": 6.86,
-              "m": 29.15,
-              "h6": 84.33
-            },
-            "scores": {
-              "momentum": 100,
-              "valuation": 47,
-              "growth": 90,
-              "quality": 73,
-              "aiExposure": 92,
-              "research": 68,
-              "fundamental": 81,
-              "aiValue": 53,
-              "lp_valuation": 67,
-              "lp_fundamental": 100,
-              "lp_momentum": 100,
-              "lp_aiValue": 67
-            },
-            "tags": [
-              "领跑",
-              "高质量"
-            ],
-            "marketCap": 431.5,
-            "pe": 126.1,
-            "fwdPe": 72.0,
-            "peg": 1.73,
-            "revGrowth": 95.9,
-            "grossMargin": 84.7,
-            "fcfMargin": 36.4,
-            "roe": 40.9,
-            "research": {
-              "consensus": "中性偏多",
-              "ratingScore": 3.7,
-              "reports": 28,
-              "summary": "Q3 2026 营收 $23.13亿 +96%、GAAP 净利 $11.28亿(+137%)、adj EPS $0.44 超预期 $0.41；美国商业 +148% 至 $9.84亿首次超过美国政府 $9.53亿，美国整体 +119%；当季 TCV $29.18亿、美国商业 RDV $65.2亿(+79%)；Q4 指引 $26.5亿、FY26 营收上调至 $85.3亿(前值 $81.5亿)。估值仍极度透支(PE~114，前瞻 ~65)，财报后股价仍跌，机构分歧显著。",
-              "sources": [
-                {
-                  "title": "Palantir Investor",
-                  "url": "https://www.palantir.com/investors/"
-                }
-              ]
-            },
-            "notes": "商业客户爆发式增长(美国商业 +148%，首次超过政府业务)，确定性极强但估值(PE~114，前瞻 ~65)透支严重，价值分受估值拖累。",
-            "est": false,
-            "epsRevision": 8.2,
-            "ratingTrend": 0.1,
-            "ratingDispersion": 89,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 90,
-            "aiRevGrowth": 80,
-            "pricingPower": 85,
-            "peHist5y": 240,
-            "layerPct": 67
           },
           {
             "ticker": "MSFT",
@@ -36990,23 +36923,23 @@ const DATA = {
             },
             "scores": {
               "momentum": 54.678,
-              "valuation": 42,
+              "valuation": 49,
               "growth": 63,
               "quality": 40,
               "aiExposure": 48,
               "research": 72,
               "fundamental": 53,
-              "aiValue": 48,
-              "lp_valuation": 33,
+              "aiValue": 50,
+              "lp_valuation": 50,
               "lp_fundamental": 17,
               "lp_momentum": 67,
-              "lp_aiValue": 50
+              "lp_aiValue": 67
             },
             "tags": [],
-            "marketCap": 3660.4,
-            "pe": 25.7,
-            "fwdPe": 20.4,
-            "peg": 1.51,
+            "marketCap": 3470.0,
+            "pe": 24.3,
+            "fwdPe": 19.3,
+            "peg": 1.43,
             "revGrowth": 18.8,
             "grossMargin": 67.7,
             "fcfMargin": 0.9,
@@ -37023,18 +36956,85 @@ const DATA = {
                 }
               ]
             },
-            "notes": "四家里现金流质量最好(FCF +$186亿)，Azure 增速反升到 48% 是 AI 变现最硬的证据。capex 指引下调 $50亿属交付节奏，不是需求转弱——这点在与算力链一起读时极易搞反。PE 约 26(前瞻约 20，低于 5 年中枢 43)。",
+            "notes": "四家里现金流质量最好(FCF +$186亿)，Azure 增速反升到 48% 是 AI 变现最硬的证据。capex 指引下调 $50亿属交付节奏，不是需求转弱——这点在与算力链一起读时极易搞反。PE 约 24(前瞻约 19，低于 5 年中枢 43)。",
             "est": false,
             "epsRevision": 3.0,
             "ratingTrend": -0.1,
             "ratingDispersion": 68,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
             "aiRevGrowth": 35,
             "pricingPower": 65,
             "peHist5y": 43,
+            "layerPct": 67
+          },
+          {
+            "ticker": "PLTR",
+            "name": "Palantir",
+            "key": "pltr",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "决策智能 / AI 作战平台",
+            "productDir": "AIP 平台、Foundry、政府 + 商业决策",
+            "price": 208.16000366210938,
+            "ch": {
+              "d": 0.16,
+              "w": 6.86,
+              "m": 29.15,
+              "h6": 84.33
+            },
+            "scores": {
+              "momentum": 100,
+              "valuation": 37,
+              "growth": 90,
+              "quality": 73,
+              "aiExposure": 92,
+              "research": 68,
+              "fundamental": 81,
+              "aiValue": 49,
+              "lp_valuation": 33,
+              "lp_fundamental": 100,
+              "lp_momentum": 100,
+              "lp_aiValue": 50
+            },
+            "tags": [
+              "领跑",
+              "高质量"
+            ],
+            "marketCap": 502.0,
+            "pe": 152.5,
+            "fwdPe": 87.1,
+            "peg": 2.09,
+            "revGrowth": 95.9,
+            "grossMargin": 84.7,
+            "fcfMargin": 36.4,
+            "roe": 40.9,
+            "research": {
+              "consensus": "中性偏多",
+              "ratingScore": 3.7,
+              "reports": 28,
+              "summary": "Q3 2026 营收 $23.13亿 +96%、GAAP 净利 $11.28亿(+137%)、adj EPS $0.44 超预期 $0.41；美国商业 +148% 至 $9.84亿首次超过美国政府 $9.53亿，美国整体 +119%；当季 TCV $29.18亿、美国商业 RDV $65.2亿(+79%)；Q4 指引 $26.5亿、FY26 营收上调至 $85.3亿(前值 $81.5亿)。估值仍极度透支(PE~114，前瞻 ~65)，财报后股价仍跌，机构分歧显著。",
+              "sources": [
+                {
+                  "title": "Palantir Investor",
+                  "url": "https://www.palantir.com/investors/"
+                }
+              ]
+            },
+            "notes": "商业客户爆发式增长(美国商业 +148%，首次超过政府业务)，确定性极强但估值(PE~153，前瞻 ~87)透支严重，价值分受估值拖累。",
+            "est": false,
+            "epsRevision": 8.2,
+            "ratingTrend": 0.1,
+            "ratingDispersion": 89,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 90,
+            "aiRevGrowth": 80,
+            "pricingPower": 85,
+            "peHist5y": 240,
             "layerPct": 50
           },
           {
@@ -37054,13 +37054,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 33.791999999999994,
-              "valuation": 43,
+              "valuation": 49,
               "growth": 56,
               "quality": 57,
               "aiExposure": 47,
               "research": 71,
               "fundamental": 57,
-              "aiValue": 46,
+              "aiValue": 48,
               "lp_valuation": 50,
               "lp_fundamental": 33,
               "lp_momentum": 17,
@@ -37069,10 +37069,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 96.9,
-            "pe": 67.2,
-            "fwdPe": 19.4,
-            "peg": 0.76,
+            "marketCap": 83.8,
+            "pe": 58.1,
+            "fwdPe": 16.8,
+            "peg": 0.66,
             "revGrowth": 20.5,
             "grossMargin": 73.1,
             "fcfMargin": 37.3,
@@ -37094,7 +37094,7 @@ const DATA = {
             "epsRevision": -4.1,
             "ratingTrend": 0.0,
             "ratingDispersion": 125,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
@@ -37121,12 +37121,12 @@ const DATA = {
             "scores": {
               "momentum": 66.925,
               "valuation": 22,
-              "growth": 85,
+              "growth": 90,
               "quality": 46,
               "aiExposure": 47,
               "research": 72,
-              "fundamental": 62,
-              "aiValue": 42,
+              "fundamental": 63,
+              "aiValue": 43,
               "lp_valuation": 17,
               "lp_fundamental": 67,
               "lp_momentum": 83,
@@ -37136,11 +37136,11 @@ const DATA = {
               "高估值",
               "领跑"
             ],
-            "marketCap": 98.1,
+            "marketCap": 106.0,
             "pe": 0,
-            "fwdPe": 91.8,
-            "peg": 5.34,
-            "revGrowth": 35.1,
+            "fwdPe": 99.2,
+            "peg": 5.77,
+            "revGrowth": 43.0,
             "grossMargin": 67.0,
             "fcfMargin": 32.0,
             "roe": -48.1,
@@ -37148,7 +37148,7 @@ const DATA = {
               "consensus": "增持",
               "ratingScore": 4.1,
               "reports": 48,
-              "summary": "Q1 FY27(截至4/30)产品营收 ~$1.14B、NRR 126%、RPO $9.21B；AI 推理工作负载是新增量；仍 pre-profit(净亏)。consumption 模式修复中。",
+              "summary": "Q3 FY27(截至 10/31，12/2 披露)营收 $17.40亿 +43%、产品收入 $16.82亿 +45%(增速连续四季加快，上年同期 29%)；NRR 129%、RPO $95.7亿 +21%、客户数 +21%、TTM 产品收入 >$100万客户 906 家 +32%。GAAP 营业亏损 $2.25亿(-12.9%)、non-GAAP 营业利润 $2.88亿(16.6%)；GAAP 产品毛利率 69.2%、non-GAAP 72.6%(上年 76%)；FCF $1.66亿、adj FCF $1.82亿。FY27 产品收入指引上调至 $62.32亿 +39%(前值 $60.70亿)、non-GAAP 营业利润率 15.0%、adj FCF 率 23%；non-GAAP 产品毛利率指引由 74% 下调至 73.5%(AI 工作负载摊薄)。CoCo 渗透 32% 用户、CoWork 覆盖 8,500+ 账户。",
               "sources": [
                 {
                   "title": "Snowflake Investor",
@@ -37156,12 +37156,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "成长修复 + AI 推理增量，盈利前波动大；NRR 126% 印证粘性。 【待复核】Q3 FY27(截至 10/31)定于 12/2 披露，FY27 产品收入指引已由 $58.40亿上调至 $60.70亿；当前叙事仍为 Q1 FY27，需 12 月复核。",
+            "notes": "全链唯一「增速还在加快」的软件公司：产品收入 +45%、连续四季加速，NRR 129%，FY27 指引上调 $1.6亿至 $62.32亿。代价是毛利率——AI 工作负载把 non-GAAP 产品毛利率由 76% 压到 72.6%，全年指引从 74% 下调至 73.5%，并追加五年 Azure 采购承诺。PE 仍为 0(GAAP 亏损)、前瞻 ~99 倍，买的是消费量加速的二阶导。12/2 盘后一度 +10%。",
             "est": false,
             "epsRevision": 12.5,
             "ratingTrend": 0.0,
             "ratingDispersion": 97,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
@@ -37202,10 +37202,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 858.4,
-            "pe": 89.3,
-            "fwdPe": 63.3,
-            "peg": 2.24,
+            "marketCap": 866.3,
+            "pe": 90.1,
+            "fwdPe": 63.9,
+            "peg": 2.26,
             "revGrowth": 8.0,
             "grossMargin": 41.9,
             "fcfMargin": -12.8,
@@ -37222,12 +37222,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "AI 应用层代表，收入结构主动优化：运营型业务进展显著，Q3 归母转正但扣非仍亏，盈利质量待验证。风险：G 端回款、扣非持续为负、估值 PE~96。",
+            "notes": "AI 应用层代表，收入结构主动优化：运营型业务进展显著，Q3 归母转正但扣非仍亏，盈利质量待验证。风险：G 端回款、扣非持续为负、估值 PE~90。",
             "est": false,
             "epsRevision": -10.3,
             "ratingTrend": -0.3,
             "ratingDispersion": 80,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 25,
@@ -37242,7 +37242,7 @@ const DATA = {
             "US": {
               "ticker": "ADBE",
               "name": "Adobe",
-              "aiValue": 66,
+              "aiValue": 67,
               "count": 6
             },
             "A": {
@@ -37262,9 +37262,9 @@ const DATA = {
           "count": 7,
           "scarcity": 58,
           "avgFundamental": 59,
-          "avgValuation": 46,
+          "avgValuation": 47,
           "avgMomentum": 55,
-          "avgAiValue": 49,
+          "avgAiValue": 50,
           "topPick": "ADBE",
           "valuePicks": [
             "CRM",
@@ -37286,72 +37286,6 @@ const DATA = {
         ],
         "companies": [
           {
-            "ticker": "META",
-            "name": "Meta",
-            "key": "meta",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "开源大模型 + 广告 AI",
-            "productDir": "Llama 开源生态、广告推荐 AI、AI 眼镜",
-            "price": 736.8900146484375,
-            "ch": {
-              "d": 0.91,
-              "w": 4.7,
-              "m": 24.93,
-              "h6": 33.92
-            },
-            "scores": {
-              "momentum": 84.49300000000001,
-              "valuation": 55,
-              "growth": 64,
-              "quality": 48,
-              "aiExposure": 82,
-              "research": 71,
-              "fundamental": 63,
-              "aiValue": 51,
-              "lp_valuation": 0,
-              "lp_fundamental": 100,
-              "lp_momentum": 100,
-              "lp_aiValue": 50
-            },
-            "tags": [
-              "领跑"
-            ],
-            "marketCap": 1653.3,
-            "pe": 22.0,
-            "fwdPe": 18.2,
-            "peg": 0.85,
-            "revGrowth": 26.1,
-            "grossMargin": 81.0,
-            "fcfMargin": 7.0,
-            "roe": 32.3,
-            "research": {
-              "consensus": "增持",
-              "ratingScore": 4.0,
-              "reports": 58,
-              "summary": "Q3 2026(10/21 披露)营收 $646.01亿 +26.1%、GAAP 净利 $98.60亿 +264%(低基数)、摊薄 EPS $3.83；广告收入 $630.6亿 +26%(展示量 +10%、单价 +14%)。Q3 含融资租赁 capex $349.1亿(环比 +12.3%)、经营现金流 $327.9亿、FCF −$21.2亿(Q2 为 +$7.8亿)；全年 capex 指引由 $1300-1450亿收窄至 $1350-1450亿(下限上调)，Q4 营收指引 $730-760亿。Muse 个人智能体上线一个半月美加用户破 1000 万、约 25% 日活、逾 1/4 产生购买且客单价 >$200；使用生成式 AI 广告创意工具的广告主近 1000 万家，公司预计推理成本效率一年内提升 10 倍。",
-              "sources": [
-                {
-                  "title": "Meta Investor",
-                  "url": "https://investor.atmeta.com/"
-                }
-              ]
-            },
-            "notes": "广告 AI 提效仍在兑现(采纳 AI 建议的广告主转化量高近 5%、投入高 9%)，但 capex 抬升已把 FCF 压到 −$21.2亿。Muse 是「推理规模化」第一个可量化样本，推理成本能否如期降 10 倍，比广告增速更值得盯。",
-            "est": false,
-            "epsRevision": -0.2,
-            "ratingTrend": 0.0,
-            "ratingDispersion": 50,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 85,
-            "aiRevGrowth": 50,
-            "pricingPower": 80,
-            "peHist5y": 36,
-            "layerPct": 50
-          },
-          {
             "ticker": "AMZN",
             "name": "Amazon",
             "key": "amzn",
@@ -37368,25 +37302,25 @@ const DATA = {
             },
             "scores": {
               "momentum": 65.453,
-              "valuation": 56,
+              "valuation": 55,
               "growth": 57,
               "quality": 30,
               "aiExposure": 82,
               "research": 74,
               "fundamental": 55,
               "aiValue": 51,
-              "lp_valuation": 50,
+              "lp_valuation": 100,
               "lp_fundamental": 0,
               "lp_momentum": 50,
-              "lp_aiValue": 50
+              "lp_aiValue": 100
             },
             "tags": [
               "领跑"
             ],
-            "marketCap": 2779.0,
-            "pe": 20.8,
-            "fwdPe": 23.5,
-            "peg": 1.21,
+            "marketCap": 2970.0,
+            "pe": 22.4,
+            "fwdPe": 25.4,
+            "peg": 1.31,
             "revGrowth": 12.1,
             "grossMargin": 51.4,
             "fcfMargin": -4.4,
@@ -37408,13 +37342,79 @@ const DATA = {
             "epsRevision": 1.9,
             "ratingTrend": 0.0,
             "ratingDispersion": 54,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
             "aiRevGrowth": 50,
             "pricingPower": 80,
             "peHist5y": 57,
+            "layerPct": 100
+          },
+          {
+            "ticker": "META",
+            "name": "Meta",
+            "key": "meta",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "开源大模型 + 广告 AI",
+            "productDir": "Llama 开源生态、广告推荐 AI、AI 眼镜",
+            "price": 736.8900146484375,
+            "ch": {
+              "d": 0.91,
+              "w": 4.7,
+              "m": 24.93,
+              "h6": 33.92
+            },
+            "scores": {
+              "momentum": 84.49300000000001,
+              "valuation": 51,
+              "growth": 64,
+              "quality": 48,
+              "aiExposure": 82,
+              "research": 71,
+              "fundamental": 63,
+              "aiValue": 49,
+              "lp_valuation": 0,
+              "lp_fundamental": 100,
+              "lp_momentum": 100,
+              "lp_aiValue": 50
+            },
+            "tags": [
+              "领跑"
+            ],
+            "marketCap": 1880.0,
+            "pe": 25.8,
+            "fwdPe": 21.3,
+            "peg": 1.0,
+            "revGrowth": 26.1,
+            "grossMargin": 81.0,
+            "fcfMargin": 7.0,
+            "roe": 32.3,
+            "research": {
+              "consensus": "增持",
+              "ratingScore": 4.0,
+              "reports": 58,
+              "summary": "Q3 2026(10/21 披露)营收 $646.01亿 +26.1%、GAAP 净利 $98.60亿 +264%(低基数)、摊薄 EPS $3.83；广告收入 $630.6亿 +26%(展示量 +10%、单价 +14%)。Q3 含融资租赁 capex $349.1亿(环比 +12.3%)、经营现金流 $327.9亿、FCF −$21.2亿(Q2 为 +$7.8亿)；全年 capex 指引由 $1300-1450亿收窄至 $1350-1450亿(下限上调)，Q4 营收指引 $730-760亿。Muse 个人智能体上线一个半月美加用户破 1000 万、约 25% 日活、逾 1/4 产生购买且客单价 >$200；使用生成式 AI 广告创意工具的广告主近 1000 万家，公司预计推理成本效率一年内提升 10 倍。",
+              "sources": [
+                {
+                  "title": "Meta Investor",
+                  "url": "https://investor.atmeta.com/"
+                }
+              ]
+            },
+            "notes": "广告 AI 提效仍在兑现(采纳 AI 建议的广告主转化量高近 5%、投入高 9%)，但 capex 抬升已把 FCF 压到 −$21.2亿。Muse 是「推理规模化」第一个可量化样本，推理成本能否如期降 10 倍，比广告增速更值得盯。",
+            "est": false,
+            "epsRevision": -0.2,
+            "ratingTrend": 0.0,
+            "ratingDispersion": 50,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 85,
+            "aiRevGrowth": 50,
+            "pricingPower": 80,
+            "peHist5y": 36,
             "layerPct": 50
           },
           {
@@ -37434,14 +37434,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 52.375,
-              "valuation": 59,
+              "valuation": 51,
               "growth": 65,
               "quality": 41,
               "aiExposure": 82,
               "research": 72,
               "fundamental": 61,
-              "aiValue": 50,
-              "lp_valuation": 100,
+              "aiValue": 47,
+              "lp_valuation": 0,
               "lp_fundamental": 50,
               "lp_momentum": 0,
               "lp_aiValue": 0
@@ -37449,10 +37449,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 3434.3,
-            "pe": 14.6,
-            "fwdPe": 18.0,
-            "peg": 0.97,
+            "marketCap": 3600.0,
+            "pe": 15.6,
+            "fwdPe": 19.2,
+            "peg": 1.03,
             "revGrowth": 24.7,
             "grossMargin": 60.9,
             "fcfMargin": -0.2,
@@ -37474,7 +37474,7 @@ const DATA = {
             "epsRevision": 1.2,
             "ratingTrend": 0.0,
             "ratingDispersion": 50,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
@@ -37487,13 +37487,13 @@ const DATA = {
         "comparison": {
           "leaders": {
             "US": {
-              "ticker": "META",
-              "name": "Meta",
+              "ticker": "AMZN",
+              "name": "Amazon",
               "aiValue": 51,
               "count": 3
             }
           },
-          "crossMarketBest": "META",
+          "crossMarketBest": "AMZN",
           "marketCounts": {
             "US": 3
           }
@@ -37502,10 +37502,10 @@ const DATA = {
           "count": 3,
           "scarcity": 42,
           "avgFundamental": 60,
-          "avgValuation": 57,
+          "avgValuation": 52,
           "avgMomentum": 67,
-          "avgAiValue": 51,
-          "topPick": "META",
+          "avgAiValue": 49,
+          "topPick": "AMZN",
           "valuePicks": []
         }
       },
@@ -37525,6 +37525,72 @@ const DATA = {
         ],
         "companies": [
           {
+            "ticker": "002463.SZ",
+            "name": "沪电股份",
+            "key": "huadian",
+            "market": "A",
+            "ccy": "CNY",
+            "techRoute": "AI 服务器 PCB",
+            "productDir": "高速 PCB、交换机板、AI 服务器主板",
+            "price": 66.55999755859375,
+            "ch": {
+              "d": -2.96,
+              "w": -18.48,
+              "m": -17.92,
+              "h6": -53.57
+            },
+            "scores": {
+              "momentum": 10.408999999999995,
+              "valuation": 49,
+              "growth": 100,
+              "quality": 31,
+              "aiExposure": 66,
+              "research": 73,
+              "fundamental": 65,
+              "aiValue": 56,
+              "lp_valuation": 0,
+              "lp_fundamental": 50,
+              "lp_momentum": 0,
+              "lp_aiValue": 100
+            },
+            "tags": [
+              "下行趋势"
+            ],
+            "marketCap": 1271.7,
+            "pe": 19.1,
+            "fwdPe": 11.8,
+            "peg": 1.03,
+            "revGrowth": 90.0,
+            "grossMargin": 39.1,
+            "fcfMargin": -8.2,
+            "roe": 39.0,
+            "research": {
+              "consensus": "增持",
+              "ratingScore": 4.2,
+              "reports": 7,
+              "summary": "2026 三季报(10/27 披露)前三季营收 232.25亿 +71.88%、归母净利 56.22亿 +106.87%；Q3 单季营收 95.36亿 +90.02%、归母净利 26.99亿 +160.77%、毛利率 44.02%(环比 Q2 的 41.28% 继续抬升)。泰国子公司由产能爬坡转入规模化运营、前三季扭亏为盈；外销占比 81.6%。",
+              "sources": [
+                {
+                  "title": "沪电股份投资者关系",
+                  "url": "https://www.hld.com"
+                }
+              ]
+            },
+            "notes": "AI 服务器 PCB 主力供应商，Q3 单季净利同比 +160.8%、毛利率连续两季上行至 44%；泰国基地扭亏改善全球交付。风险：客户集中度高、铜/树脂涨价与扩产折旧。FCF/ROE 沿用上期口径待复核。12 月随 AI 硬件板块回调 −25%(89.20→66.56 元)，PE 19.1；PCB 环节 12 月无新财报。",
+            "est": false,
+            "epsRevision": 20.6,
+            "ratingTrend": -0.1,
+            "ratingDispersion": 71,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 65,
+            "aiRevGrowth": 45,
+            "pricingPower": 55,
+            "peHist5y": 39,
+            "layerPct": 100
+          },
+          {
             "ticker": "DELL",
             "name": "Dell",
             "key": "dell",
@@ -37541,25 +37607,25 @@ const DATA = {
             },
             "scores": {
               "momentum": 72.734,
-              "valuation": 62,
+              "valuation": 58,
               "growth": 100,
               "quality": 35,
               "aiExposure": 66,
               "research": 70,
               "fundamental": 66,
-              "aiValue": 57,
-              "lp_valuation": 67,
+              "aiValue": 55,
+              "lp_valuation": 50,
               "lp_fundamental": 67,
               "lp_momentum": 100,
-              "lp_aiValue": 100
+              "lp_aiValue": 83
             },
             "tags": [
               "领跑"
             ],
-            "marketCap": 211.6,
-            "pe": 13.8,
-            "fwdPe": 11.0,
-            "peg": 0.27,
+            "marketCap": 246.8,
+            "pe": 16.1,
+            "fwdPe": 12.8,
+            "peg": 0.31,
             "revGrowth": 103.0,
             "grossMargin": 19.9,
             "fcfMargin": 4.0,
@@ -37580,156 +37646,19 @@ const DATA = {
                 }
               ]
             },
-            "notes": "AI 服务器从「订单」转成「收入」的最直接证据，积压 $1323亿仍高于单季营收两倍，与 CRWV 的 $1325亿几乎同量级可互相印证。但财报日 11/24 股价单日 -11.83% 收 $295.28，业绩超预期却被卖，市场定价的是内存成本与利润率指引回落。PE 由 19.3 按官方 GAAP TTM EPS($22.96)重算至 13.8，硬件层估值仍是全链最低一档。",
+            "notes": "AI 服务器从「订单」转成「收入」的最直接证据，积压 $1323亿仍高于单季营收两倍，与 CRWV 的 $1325亿几乎同量级可互相印证。但财报日 11/24 股价单日 -11.83% 收 $295.28，业绩超预期却被卖，市场定价的是内存成本与利润率指引回落。PE 由 19.3 按官方 GAAP TTM EPS($22.96)重算至 16.1，硬件层估值仍是全链最低一档。",
             "est": false,
             "epsRevision": 45.2,
             "ratingTrend": 0.0,
             "ratingDispersion": 36,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
             "aiRevGrowth": 45,
             "pricingPower": 55,
             "peHist5y": 25,
-            "layerPct": 100
-          },
-          {
-            "ticker": "002463.SZ",
-            "name": "沪电股份",
-            "key": "huadian",
-            "market": "A",
-            "ccy": "CNY",
-            "techRoute": "AI 服务器 PCB",
-            "productDir": "高速 PCB、交换机板、AI 服务器主板",
-            "price": 66.55999755859375,
-            "ch": {
-              "d": -2.96,
-              "w": -18.48,
-              "m": -17.92,
-              "h6": -53.57
-            },
-            "scores": {
-              "momentum": 10.408999999999995,
-              "valuation": 44,
-              "growth": 100,
-              "quality": 31,
-              "aiExposure": 66,
-              "research": 73,
-              "fundamental": 65,
-              "aiValue": 55,
-              "lp_valuation": 0,
-              "lp_fundamental": 50,
-              "lp_momentum": 0,
-              "lp_aiValue": 83
-            },
-            "tags": [
-              "下行趋势"
-            ],
-            "marketCap": 1704.2,
-            "pe": 25.6,
-            "fwdPe": 15.8,
-            "peg": 1.38,
-            "revGrowth": 90.0,
-            "grossMargin": 39.1,
-            "fcfMargin": -8.2,
-            "roe": 39.0,
-            "research": {
-              "consensus": "增持",
-              "ratingScore": 4.2,
-              "reports": 7,
-              "summary": "2026 三季报(10/27 披露)前三季营收 232.25亿 +71.88%、归母净利 56.22亿 +106.87%；Q3 单季营收 95.36亿 +90.02%、归母净利 26.99亿 +160.77%、毛利率 44.02%(环比 Q2 的 41.28% 继续抬升)。泰国子公司由产能爬坡转入规模化运营、前三季扭亏为盈；外销占比 81.6%。",
-              "sources": [
-                {
-                  "title": "沪电股份投资者关系",
-                  "url": "https://www.hld.com"
-                }
-              ]
-            },
-            "notes": "AI 服务器 PCB 主力供应商，Q3 单季净利同比 +160.8%、毛利率连续两季上行至 44%；泰国基地扭亏改善全球交付。风险：客户集中度高、铜/树脂涨价与扩产折旧。FCF/ROE 沿用上期口径待复核。",
-            "est": false,
-            "epsRevision": 20.6,
-            "ratingTrend": -0.1,
-            "ratingDispersion": 71,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 65,
-            "aiRevGrowth": 45,
-            "pricingPower": 55,
-            "peHist5y": 39,
             "layerPct": 83
-          },
-          {
-            "ticker": "CRWV",
-            "name": "CoreWeave",
-            "key": "crwv",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "GPU 专用云",
-            "productDir": "GPU 专用云、AI 训练 / 推理集群租赁",
-            "price": 57.04999923706055,
-            "ch": {
-              "d": 2.35,
-              "w": 10.54,
-              "m": 33.9,
-              "h6": -40.93
-            },
-            "scores": {
-              "momentum": 72.447,
-              "valuation": 72,
-              "growth": 100,
-              "quality": 30,
-              "aiExposure": 92,
-              "research": 69,
-              "fundamental": 69,
-              "aiValue": 54,
-              "lp_valuation": 100,
-              "lp_fundamental": 100,
-              "lp_momentum": 83,
-              "lp_aiValue": 50
-            },
-            "tags": [
-              "领跑",
-              "下行趋势"
-            ],
-            "marketCap": 25.3,
-            "pe": 0,
-            "fwdPe": 20.5,
-            "peg": null,
-            "revGrowth": 168.0,
-            "grossMargin": 67.4,
-            "fcfMargin": 8,
-            "roe": -43.6,
-            "research": {
-              "consensus": "中性偏多",
-              "ratingScore": 3.8,
-              "reports": 38,
-              "summary": "Q3 2026(截至 9/30，11/10 披露)营收 $36.61亿 +168%(环比增逾 $10亿)、GAAP 营业利润 $2.07亿(率 6%)、净亏 $7.09亿(上年同期亏 $1.10亿)、摊薄每股亏 $1.27；adj EBITDA $22.56亿(率 62%)、adj 营业利润 $3.79亿(率 10%)。营收积压 $1325亿。活跃电力 >1.7GW(年内翻倍)、合同电力 >4.6GW。FY26 指引上调至营收 $130-133亿、adj 营业利润 $12.75-13.75亿(中值 +26%)、capex $370-390亿(下限上调)；Q4 利息费用指引 $10.5-11.5亿，管理层预计 2028 上半年实现 adj 盈利。融资端增发 $42亿可转债、设立最多 3500 万股 ATM、关闭 $26亿 DDTL 5.5。Vera Rubin NVL72 多机架已上线(Cognition 首个生产负载 token 吞吐较 GB200 高 4.8 倍)。11/11 股价 +24%。",
-              "sources": [
-                {
-                  "title": "CoreWeave IR",
-                  "url": "https://investors.coreweave.com/"
-                },
-                {
-                  "title": "CoreWeave Q3 2026 8-K (SEC, 2026-11-10)",
-                  "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
-                }
-              ]
-            },
-            "notes": "Q3 营收超指引上沿、adj 营业利润率提前一季度到双位数，「暂停令只改变建在哪、不改变需求」这句话得到第一轮验证；11/11 +24% 是 11 月算力链反弹的起点。但净亏扩大到 $7.09亿、单季利息费用 $8.46亿、全年 capex 抬到 $370-390亿，高杠杆与客户集中(Microsoft/OpenAI)仍是核心风险。上期「Q3 业绩窗口已开启」的提示已作废。",
-            "est": false,
-            "epsRevision": 26.9,
-            "ratingTrend": 0.1,
-            "ratingDispersion": 181,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 100,
-            "aiRevGrowth": 120,
-            "pricingPower": 70,
-            "peHist5y": null,
-            "layerPct": 50
           },
           {
             "ticker": "VRT",
@@ -37748,7 +37677,7 @@ const DATA = {
             },
             "scores": {
               "momentum": 43.386,
-              "valuation": 57,
+              "valuation": 56,
               "growth": 89,
               "quality": 49,
               "aiExposure": 66,
@@ -37763,10 +37692,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 71.0,
-            "pe": 34.5,
-            "fwdPe": 18.7,
-            "peg": 0.62,
+            "marketCap": 73.7,
+            "pe": 35.8,
+            "fwdPe": 19.4,
+            "peg": 0.64,
             "revGrowth": 61.2,
             "grossMargin": 38.1,
             "fcfMargin": 22.6,
@@ -37788,7 +37717,7 @@ const DATA = {
             "epsRevision": 7.5,
             "ratingTrend": 0.0,
             "ratingDispersion": 52,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
@@ -37814,25 +37743,25 @@ const DATA = {
             },
             "scores": {
               "momentum": 18.282999999999998,
-              "valuation": 47,
+              "valuation": 59,
               "growth": 83,
               "quality": 15,
               "aiExposure": 66,
               "research": 75,
               "fundamental": 55,
-              "aiValue": 50,
-              "lp_valuation": 17,
+              "aiValue": 54,
+              "lp_valuation": 83,
               "lp_fundamental": 17,
               "lp_momentum": 17,
-              "lp_aiValue": 17
+              "lp_aiValue": 50
             },
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 8787.6,
-            "pe": 16.4,
-            "fwdPe": 12.0,
-            "peg": 1.09,
+            "marketCap": 6945.2,
+            "pe": 13.0,
+            "fwdPe": 9.5,
+            "peg": 0.86,
             "revGrowth": 57.7,
             "grossMargin": 7.0,
             "fcfMargin": -1.9,
@@ -37849,19 +37778,19 @@ const DATA = {
                 }
               ]
             },
-            "notes": "规模最大、毛利最薄的一层：前三季营收近万亿而毛利率仅约 7%，利润弹性来自出货量而非定价权。Q3 营收/净利均创单季新高且净利增速快于营收，说明产品结构在往 AI 服务器倾斜；但 11 月算力板块「越赚钱越跌」在这里同样成立，估值端已提前计入高增长。",
+            "notes": "规模最大、毛利最薄的一层：前三季营收近万亿而毛利率仅约 7%，利润弹性来自出货量而非定价权。Q3 营收/净利均创单季新高且净利增速快于营收，说明产品结构在往 AI 服务器倾斜；但 11 月算力板块「越赚钱越跌」在这里同样成立，估值端已提前计入高增长。12 月 −21%(44.74→35.36 元)，PE 13.0，仍为全链最低一档。",
             "est": false,
             "epsRevision": 2.1,
             "ratingTrend": 0.1,
             "ratingDispersion": 58,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
             "aiRevGrowth": 45,
             "pricingPower": 55,
             "peHist5y": 28,
-            "layerPct": 17
+            "layerPct": 50
           },
           {
             "ticker": "000977.SZ",
@@ -37880,25 +37809,25 @@ const DATA = {
             },
             "scores": {
               "momentum": 39.129,
-              "valuation": 65,
+              "valuation": 66,
               "growth": 74,
               "quality": 15,
               "aiExposure": 66,
               "research": 68,
               "fundamental": 51,
               "aiValue": 50,
-              "lp_valuation": 83,
+              "lp_valuation": 100,
               "lp_fundamental": 0,
               "lp_momentum": 33,
-              "lp_aiValue": 17
+              "lp_aiValue": 33
             },
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 679.5,
-            "pe": 14.0,
-            "fwdPe": 10.7,
-            "peg": 0.91,
+            "marketCap": 630.4,
+            "pe": 13.0,
+            "fwdPe": 9.9,
+            "peg": 0.84,
             "revGrowth": 11.1,
             "grossMargin": 7.4,
             "fcfMargin": 5.6,
@@ -37915,18 +37844,89 @@ const DATA = {
                 }
               ]
             },
-            "notes": "国产算力代表，Q3 利润弹性来自收入扩张 + 毛利率同比改善；存货与合同负债同步翻倍多为「交付在即」的实物证据，但也意味着现金流与减值压力前置。风险：毛利薄(8% 级)、上游 HBM 采购受限推高成本、G 端回款、定增摊薄。",
+            "notes": "国产算力代表，Q3 利润弹性来自收入扩张 + 毛利率同比改善；存货与合同负债同步翻倍多为「交付在即」的实物证据，但也意味着现金流与减值压力前置。风险：毛利薄(8% 级)、上游 HBM 采购受限推高成本、G 端回款、定增摊薄。12 月 −7%(46.81→43.43 元)，PE 13.0。",
             "est": false,
             "epsRevision": 33.8,
             "ratingTrend": 0.0,
             "ratingDispersion": 90,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
             "aiRevGrowth": 45,
             "pricingPower": 55,
             "peHist5y": 36,
+            "layerPct": 33
+          },
+          {
+            "ticker": "CRWV",
+            "name": "CoreWeave",
+            "key": "crwv",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "GPU 专用云",
+            "productDir": "GPU 专用云、AI 训练 / 推理集群租赁",
+            "price": 57.04999923706055,
+            "ch": {
+              "d": 2.35,
+              "w": 10.54,
+              "m": 33.9,
+              "h6": -40.93
+            },
+            "scores": {
+              "momentum": 72.447,
+              "valuation": 58,
+              "growth": 100,
+              "quality": 30,
+              "aiExposure": 92,
+              "research": 69,
+              "fundamental": 69,
+              "aiValue": 49,
+              "lp_valuation": 50,
+              "lp_fundamental": 100,
+              "lp_momentum": 83,
+              "lp_aiValue": 17
+            },
+            "tags": [
+              "领跑",
+              "下行趋势"
+            ],
+            "marketCap": 32.1,
+            "pe": 0,
+            "fwdPe": 26.5,
+            "peg": null,
+            "revGrowth": 168.0,
+            "grossMargin": 67.4,
+            "fcfMargin": 8,
+            "roe": -43.6,
+            "research": {
+              "consensus": "中性偏多",
+              "ratingScore": 3.8,
+              "reports": 38,
+              "summary": "Q3 2026(截至 9/30，11/10 披露)营收 $36.61亿 +168%(环比增逾 $10亿)、GAAP 营业利润 $2.07亿(率 6%)、净亏 $7.09亿(上年同期亏 $1.10亿)、摊薄每股亏 $1.27；adj EBITDA $22.56亿(率 62%)、adj 营业利润 $3.79亿(率 10%)。营收积压 $1325亿。活跃电力 >1.7GW(年内翻倍)、合同电力 >4.6GW。FY26 指引上调至营收 $130-133亿、adj 营业利润 $12.75-13.75亿(中值 +26%)、capex $370-390亿(下限上调)；Q4 利息费用指引 $10.5-11.5亿，管理层预计 2028 上半年实现 adj 盈利。融资端增发 $42亿可转债、设立最多 3500 万股 ATM、关闭 $26亿 DDTL 5.5。Vera Rubin NVL72 多机架已上线(Cognition 首个生产负载 token 吞吐较 GB200 高 4.8 倍)。11/11 股价 +24%。",
+              "sources": [
+                {
+                  "title": "CoreWeave IR",
+                  "url": "https://investors.coreweave.com/"
+                },
+                {
+                  "title": "CoreWeave Q3 2026 8-K (SEC, 2026-11-10)",
+                  "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
+                }
+              ]
+            },
+            "notes": "Q3 营收超指引上沿、adj 营业利润率提前一季度到双位数，「暂停令只改变建在哪、不改变需求」这句话得到第一轮验证；11/11 +24% 是 11 月算力链反弹的起点。但净亏扩大到 $7.09亿、单季利息费用 $8.46亿、全年 capex 抬到 $370-390亿，高杠杆与客户集中(Microsoft/OpenAI)仍是核心风险。上期「Q3 业绩窗口已开启」的提示已作废。12/7 宣布融资组合：$30亿股权(7M 股 + 43M 预注资 warrant @$60，较 12/4 收盘溢价 25%，另附 50M 份行权价 $95 的 warrant)+ $6.5亿 ATM + 新增客户预付 >$15亿 + $43亿 DDTL 4.5(SOFR+300bp)；Q3 会后三个月内客户预付/押金累计 >$105亿，母公司层面至 2027 年的资金需求已覆盖；重申 FY26 指引(营收 $130-133亿、adj 营业利润 $12.75-13.75亿、capex $370-390亿、期末 ARR $200-210亿)。股价自 11/25 低点 $37.40 反弹，12/24 收 $57.05、市值 $321亿。",
+            "est": false,
+            "epsRevision": 26.9,
+            "ratingTrend": 0.1,
+            "ratingDispersion": 181,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 100,
+            "aiRevGrowth": 120,
+            "pricingPower": 70,
+            "peHist5y": null,
             "layerPct": 17
           },
           {
@@ -37946,14 +37946,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 52.92100000000001,
-              "valuation": 58,
-              "growth": 68,
-              "quality": 41,
+              "valuation": 55,
+              "growth": 74,
+              "quality": 37,
               "aiExposure": 66,
               "research": 71,
               "fundamental": 59,
-              "aiValue": 48,
-              "lp_valuation": 50,
+              "aiValue": 47,
+              "lp_valuation": 17,
               "lp_fundamental": 33,
               "lp_momentum": 67,
               "lp_aiValue": 0
@@ -37961,19 +37961,19 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 338.9,
-            "pe": 17.0,
-            "fwdPe": 9.9,
-            "peg": 0.62,
-            "revGrowth": 29.6,
+            "marketCap": 376.9,
+            "pe": 20.5,
+            "fwdPe": 11.1,
+            "peg": 0.69,
+            "revGrowth": 38.0,
             "grossMargin": 64.0,
             "fcfMargin": -63.9,
-            "roe": 41.2,
+            "roe": 31.9,
             "research": {
               "consensus": "中性偏多",
               "ratingScore": 4.0,
               "reports": 39,
-              "summary": "FY27 Q1(9/10 披露，截至 8/31)营收 $193.5亿 +30% 创同期新高、GAAP 营业利润 $67亿 +57%、GAAP 净利 $47亿 +60%、EPS $1.56 +55%；云收入 $116亿 +62%，其中 OCI(IaaS) $73.9亿 +121%。RPO 达 $6640亿(同比 +$2090亿)，单季新增 AI 云合同逾 $300亿；经营现金流 $230亿 +184%，FCF -$50亿。交付 850MW 新增数据中心容量、逾 30 万块 GPU，GPU 利用率 97.9%。",
+              "summary": "FY27 Q2(截至 11/30，12/14 披露)营收 $220.89亿 +38%、云收入 $143.28亿 +80%(IaaS $100.37亿 +146%、SaaS $42.91亿 +10%)、软件 −4%；GAAP 净利 $49.58亿 −19%(上年同期含一次性收益)、GAAP EPS $1.58、non-GAAP EPS $2.04 +33%；GAAP 毛利率 57.9%(上年 66.5%)。RPO $6380亿，同比 +$1150亿、环比 −$260亿(首次拐头)；经营现金流 $64亿 +210%、资本开支 $308亿、FCF −$244亿。季内完成 $200亿股债融资(86.2M 股 @$116)。FY27 指引：营收 >$900亿、non-GAAP EPS >$8.10、capex $900-950亿；预计 2H FY28 FCF 转正、FY29 >$300亿。",
               "sources": [
                 {
                   "title": "Oracle Investor",
@@ -37981,12 +37981,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "AI 云订单能见度极高(RPO $6640亿、约半数 36 个月内转收入)，但重资本模式使 FCF 为负、Q1 完成 $200亿 ATM 增发摊薄股本。风险：数据中心交付节奏、融资成本、折旧与 GPU 残值假设。毛利率/FCF 外的字段沿用上期口径。 【待复核】Q2 FY27(截至 11/30)预计 12 月中旬披露，当前为 FY27 Q1(8/31)口径。",
+            "notes": "这季关键的不是营收(+38% 超指引上限)，是 RPO 首次环比下降：$6640亿→$6380亿(市场预期 $6918亿)，订单簿叙事第一次出现裂缝。FCF −$244亿、上半年累计 −$298亿、债务近 $1350亿；季内 $200亿股债融资已完成，管理层称本轮投资周期不再融资。PE(TTM) 20.5、前瞻 ~11：市场给的是「已完全融资、但自由现金流正推迟到 2H FY28」的折扣。12/15 单日 +9.86%，12/21 高见 $126，月内 +12.1%。",
             "est": false,
             "epsRevision": 1.5,
             "ratingTrend": 0.0,
             "ratingDispersion": 123,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
@@ -38001,17 +38001,17 @@ const DATA = {
             "US": {
               "ticker": "DELL",
               "name": "Dell",
-              "aiValue": 57,
+              "aiValue": 55,
               "count": 4
             },
             "A": {
               "ticker": "002463.SZ",
               "name": "沪电股份",
-              "aiValue": 55,
+              "aiValue": 56,
               "count": 3
             }
           },
-          "crossMarketBest": "DELL",
+          "crossMarketBest": "002463.SZ",
           "marketCounts": {
             "US": 4,
             "A": 3
@@ -38021,10 +38021,10 @@ const DATA = {
           "count": 7,
           "scarcity": 68,
           "avgFundamental": 62,
-          "avgValuation": 58,
+          "avgValuation": 57,
           "avgMomentum": 44,
-          "avgAiValue": 53,
-          "topPick": "DELL",
+          "avgAiValue": 52,
+          "topPick": "002463.SZ",
           "valuePicks": []
         }
       },
@@ -38059,14 +38059,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 4.564,
-              "valuation": 54,
+              "valuation": 66,
               "growth": 100,
               "quality": 47,
               "aiExposure": 83,
               "research": 72,
               "fundamental": 74,
-              "aiValue": 63,
-              "lp_valuation": 50,
+              "aiValue": 67,
+              "lp_valuation": 100,
               "lp_fundamental": 100,
               "lp_momentum": 0,
               "lp_aiValue": 100
@@ -38074,10 +38074,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 3182.3,
-            "pe": 21.9,
-            "fwdPe": 6.4,
-            "peg": 1.03,
+            "marketCap": 2193.5,
+            "pe": 15.1,
+            "fwdPe": 4.4,
+            "peg": 0.71,
             "revGrowth": 80.3,
             "grossMargin": 47.5,
             "fcfMargin": 1.6,
@@ -38094,12 +38094,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "高毛利光模块弹性标的，1.6T 放量；但 Q3 出现营收/净利首次环比双降 + 经营现金流转负，是「涨价周期见顶」在链条最前端(光模块)的验证信号，需连续两季确认才算趋势。客户/产品集中度极高、境外收入 97.9%。",
+            "notes": "高毛利光模块弹性标的，1.6T 放量；但 Q3 出现营收/净利首次环比双降 + 经营现金流转负，是「涨价周期见顶」在链条最前端(光模块)的验证信号，需连续两季确认才算趋势。客户/产品集中度极高、境外收入 97.9%。12 月单月 −35%(240.40→156.36 元)，跌幅大于中际旭创，PE 降至 15.1(链内最低)；出口管制法案与 AI 降本叙事下高 beta 被放大。",
             "est": false,
             "epsRevision": 38.1,
             "ratingTrend": 0.0,
             "ratingDispersion": 107,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
@@ -38125,14 +38125,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 5.963999999999995,
-              "valuation": 58,
+              "valuation": 64,
               "growth": 86,
               "quality": 35,
               "aiExposure": 83,
               "research": 75,
               "fundamental": 66,
-              "aiValue": 61,
-              "lp_valuation": 100,
+              "aiValue": 63,
+              "lp_valuation": 75,
               "lp_fundamental": 50,
               "lp_momentum": 25,
               "lp_aiValue": 75
@@ -38140,10 +38140,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 6022.8,
-            "pe": 22.4,
-            "fwdPe": 7.9,
-            "peg": 0.92,
+            "marketCap": 4221.0,
+            "pe": 15.7,
+            "fwdPe": 5.5,
+            "peg": 0.64,
             "revGrowth": 171.8,
             "grossMargin": 45.9,
             "fcfMargin": 0.0,
@@ -38160,12 +38160,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "光互联是这轮三季报里毛利率与增速同时抬升的少数环节(46% / +172%)，与新易盛 Q3 净利环比 −19% 形成分化——同链条内部已开始按产品代际与客户结构分层。Q3 净利环比增速收敛到 +8%，是这轮景气最值得盯的边际变化。",
+            "notes": "光互联是这轮三季报里毛利率与增速同时抬升的少数环节(46% / +172%)，与新易盛 Q3 净利环比 −19% 形成分化——同链条内部已开始按产品代际与客户结构分层。Q3 净利环比增速收敛到 +8%，是这轮景气最值得盯的边际变化。12 月单月 −32%(532.19→361.74 元)、较历史高点回撤逾 73%，PE 由 22.4 降至 15.7：12/23 美众院全票通过《2026 年出口管制现代化法案》(管制延伸至已交付设备维保、先进封装、浸没式 DUV)叠加 OpenAI/Anthropic 新模型降本叙事，光模块作为算力资本开支最前端先被杀估值。公司 12/24 电话会：绝大部分客户已完成 2027 年订单下达、未看到砍单，个别客户指引调整只影响未下达订单；2027 年实际出货量预期仍较快增长。",
             "est": false,
             "epsRevision": 4.8,
             "ratingTrend": 0.0,
             "ratingDispersion": 163,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
@@ -38173,72 +38173,6 @@ const DATA = {
             "pricingPower": 60,
             "peHist5y": 45,
             "layerPct": 75
-          },
-          {
-            "ticker": "ANET",
-            "name": "Arista",
-            "key": "anet",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "AI 数据中心网络",
-            "productDir": "800G / 1.6T 交换机、EOS、AI 后端网络",
-            "price": 234.5399932861328,
-            "ch": {
-              "d": 1.17,
-              "w": 6.77,
-              "m": 39.14,
-              "h6": 48.82
-            },
-            "scores": {
-              "momentum": 100,
-              "valuation": 45,
-              "growth": 88,
-              "quality": 54,
-              "aiExposure": 78,
-              "research": 73,
-              "fundamental": 72,
-              "aiValue": 48,
-              "lp_valuation": 25,
-              "lp_fundamental": 75,
-              "lp_momentum": 100,
-              "lp_aiValue": 50
-            },
-            "tags": [
-              "领跑"
-            ],
-            "marketCap": 234.1,
-            "pe": 49.6,
-            "fwdPe": 32.8,
-            "peg": 1.45,
-            "revGrowth": 58.5,
-            "grossMargin": 62.9,
-            "fcfMargin": 25.2,
-            "roe": 33.5,
-            "research": {
-              "consensus": "增持",
-              "ratingScore": 4.2,
-              "reports": 28,
-              "summary": "Q3 2026 营收 $36.6亿 +58.5%(2014 年上市以来最快同比)、adj EPS $1.20(+60%)、毛利率 63.8%；Q4 指引 $39-40亿(市场预期 $36亿)、adj EPS $1.26-1.30。微软/Meta 为最大客户，新兴客户含 Oracle/Google；2026 全年 AI 相关营收 ≥$35亿，约占 $126亿 全年营收展望的 28%；已被纳入标普100。",
-              "sources": [
-                {
-                  "title": "Arista Investor",
-                  "url": "https://www.arista.com/en/investor-relations"
-                }
-              ]
-            },
-            "notes": "AI 后端以太网交换机龙头，客户集中度高(微软/Meta 为主)；Celestica 等代工商切入是潜在份额风险。估值 PE~45(前瞻 ~30)，增速是链条中最陡的一档。",
-            "est": false,
-            "epsRevision": 6.9,
-            "ratingTrend": -0.1,
-            "ratingDispersion": 35,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 85,
-            "aiRevGrowth": 55,
-            "pricingPower": 60,
-            "peHist5y": 67,
-            "layerPct": 50
           },
           {
             "ticker": "LITE",
@@ -38257,26 +38191,26 @@ const DATA = {
             },
             "scores": {
               "momentum": 66.213,
-              "valuation": 54,
+              "valuation": 48,
               "growth": 100,
               "quality": 23,
               "aiExposure": 78,
               "research": 69,
               "fundamental": 64,
-              "aiValue": 46,
+              "aiValue": 44,
               "lp_valuation": 50,
               "lp_fundamental": 25,
               "lp_momentum": 75,
-              "lp_aiValue": 25
+              "lp_aiValue": 50
             },
             "tags": [
               "领跑",
               "下行趋势"
             ],
-            "marketCap": 49.1,
-            "pe": 21.6,
-            "fwdPe": 13.8,
-            "peg": 0.64,
+            "marketCap": 60.3,
+            "pe": 26.5,
+            "fwdPe": 17.0,
+            "peg": 0.79,
             "revGrowth": 136.5,
             "grossMargin": 48.0,
             "fcfMargin": 3.8,
@@ -38302,13 +38236,80 @@ const DATA = {
             "epsRevision": 30.7,
             "ratingTrend": -0.1,
             "ratingDispersion": 67,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
             "aiRevGrowth": 55,
             "pricingPower": 60,
             "peHist5y": 35,
+            "layerPct": 50
+          },
+          {
+            "ticker": "ANET",
+            "name": "Arista",
+            "key": "anet",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "AI 数据中心网络",
+            "productDir": "800G / 1.6T 交换机、EOS、AI 后端网络",
+            "price": 234.5399932861328,
+            "ch": {
+              "d": 1.17,
+              "w": 6.77,
+              "m": 39.14,
+              "h6": 48.82
+            },
+            "scores": {
+              "momentum": 100,
+              "valuation": 28,
+              "growth": 88,
+              "quality": 54,
+              "aiExposure": 78,
+              "research": 73,
+              "fundamental": 72,
+              "aiValue": 42,
+              "lp_valuation": 0,
+              "lp_fundamental": 75,
+              "lp_momentum": 100,
+              "lp_aiValue": 25
+            },
+            "tags": [
+              "高估值",
+              "领跑"
+            ],
+            "marketCap": 314.2,
+            "pe": 66.6,
+            "fwdPe": 44.0,
+            "peg": 1.95,
+            "revGrowth": 58.5,
+            "grossMargin": 62.9,
+            "fcfMargin": 25.2,
+            "roe": 33.5,
+            "research": {
+              "consensus": "增持",
+              "ratingScore": 4.2,
+              "reports": 28,
+              "summary": "Q3 2026 营收 $36.6亿 +58.5%(2014 年上市以来最快同比)、adj EPS $1.20(+60%)、毛利率 63.8%；Q4 指引 $39-40亿(市场预期 $36亿)、adj EPS $1.26-1.30。微软/Meta 为最大客户，新兴客户含 Oracle/Google；2026 全年 AI 相关营收 ≥$35亿，约占 $126亿 全年营收展望的 28%；已被纳入标普100。",
+              "sources": [
+                {
+                  "title": "Arista Investor",
+                  "url": "https://www.arista.com/en/investor-relations"
+                }
+              ]
+            },
+            "notes": "AI 后端以太网交换机龙头，客户集中度高(微软/Meta 为主)；Celestica 等代工商切入是潜在份额风险。估值 PE~67(前瞻 ~44)，增速是链条中最陡的一档。",
+            "est": false,
+            "epsRevision": 6.9,
+            "ratingTrend": -0.1,
+            "ratingDispersion": 35,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 85,
+            "aiRevGrowth": 55,
+            "pricingPower": 60,
+            "peHist5y": 67,
             "layerPct": 25
           },
           {
@@ -38335,7 +38336,7 @@ const DATA = {
               "research": 71,
               "fundamental": 60,
               "aiValue": 36,
-              "lp_valuation": 0,
+              "lp_valuation": 25,
               "lp_fundamental": 0,
               "lp_momentum": 50,
               "lp_aiValue": 0
@@ -38343,10 +38344,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 48.8,
-            "pe": 51.3,
-            "fwdPe": 17.7,
-            "peg": 1.21,
+            "marketCap": 56.1,
+            "pe": 59.0,
+            "fwdPe": 20.4,
+            "peg": 1.39,
             "revGrowth": 49.9,
             "grossMargin": 38.2,
             "fcfMargin": -21.3,
@@ -38363,12 +38364,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "光器件上游，1.6T 放量 + 定价优化推动毛利率扩张(公司口径明确归因 pricing optimization)，是「光互联涨价见顶」论调的直接反证；但扩产强度(资本开支占收入 32.7%)在吃掉利润弹性，单季 FCF −$8.68亿。11/6 盘中反弹约 11%，把 11/5 的杀跌收回大半。估值 PE~39，市场只认 FY27 的增速、暂不给 FY28 溢价。",
+            "notes": "光器件上游，1.6T 放量 + 定价优化推动毛利率扩张(公司口径明确归因 pricing optimization)，是「光互联涨价见顶」论调的直接反证；但扩产强度(资本开支占收入 32.7%)在吃掉利润弹性，单季 FCF −$8.68亿。11/6 盘中反弹约 11%，把 11/5 的杀跌收回大半。估值 PE~59，市场只认 FY27 的增速、暂不给 FY28 溢价。",
             "est": false,
             "epsRevision": 5.7,
             "ratingTrend": 0.0,
             "ratingDispersion": 70,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 82,
@@ -38383,13 +38384,13 @@ const DATA = {
             "A": {
               "ticker": "300502.SZ",
               "name": "新易盛",
-              "aiValue": 63,
+              "aiValue": 67,
               "count": 2
             },
             "US": {
-              "ticker": "ANET",
-              "name": "Arista",
-              "aiValue": 48,
+              "ticker": "LITE",
+              "name": "Lumentum",
+              "aiValue": 44,
               "count": 3
             }
           },
@@ -38403,9 +38404,9 @@ const DATA = {
           "count": 5,
           "scarcity": 78,
           "avgFundamental": 67,
-          "avgValuation": 48,
+          "avgValuation": 47,
           "avgMomentum": 48,
-          "avgAiValue": 51,
+          "avgAiValue": 50,
           "topPick": "300502.SZ",
           "valuePicks": []
         }
@@ -38446,7 +38447,7 @@ const DATA = {
             },
             "scores": {
               "momentum": 35.433,
-              "valuation": 78,
+              "valuation": 79,
               "growth": 100,
               "quality": 70,
               "aiExposure": 87,
@@ -38462,10 +38463,10 @@ const DATA = {
               "高质量",
               "下行趋势"
             ],
-            "marketCap": 3778.7,
-            "pe": 16.7,
-            "fwdPe": 9.9,
-            "peg": 0.17,
+            "marketCap": 3400.0,
+            "pe": 15.7,
+            "fwdPe": 9.3,
+            "peg": 0.16,
             "revGrowth": 103.0,
             "grossMargin": 74.8,
             "fcfMargin": 13.8,
@@ -38486,12 +38487,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "蛋糕核心，需求端仍无减速：营收同比翻倍、Q4 指引再上 $1300亿。但三处需分开记：① Q4 毛利率指引降到 71-72%(Rubin 爬坡期)，低于 Q3 的 74.8%；② 指引明确剔除中国数据中心算力收入；③ 11/12 CEO 突然辞任、由 CFO 任临时 CEO。PE 由 23.9 按官方 GAAP TTM EPS($9.00)重算至 16.7，估值随 11 月股价回撤 17% 快速消化，但「预期最满」的判断不变。",
+            "notes": "蛋糕核心，需求端仍无减速：营收同比翻倍、Q4 指引再上 $1300亿。但三处需分开记：① Q4 毛利率指引降到 71-72%(Rubin 爬坡期)，低于 Q3 的 74.8%；② 指引明确剔除中国数据中心算力收入；③ 11/12 CEO 突然辞任、由 CFO 任临时 CEO。PE 由 23.9 按官方 GAAP TTM EPS($9.00)重算至 15.8，估值随 11 月股价回撤 17% 快速消化，但「预期最满」的判断不变。12 月无新财报；12/2 GTC 临时登台当日 −3%、市值 $3.66万亿，12/22 伯里(Michael Burry)清仓并卖出全部 NVDA 看涨期权。月内股价 −5.8%、12/24 市值 $3.40万亿。",
             "est": false,
             "epsRevision": 24.2,
             "ratingTrend": 0.0,
             "ratingDispersion": 102,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 85,
@@ -38517,13 +38518,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 54.145,
-              "valuation": 84,
+              "valuation": 87,
               "growth": 100,
               "quality": 78,
               "aiExposure": 60,
               "research": 72,
               "fundamental": 80,
-              "aiValue": 67,
+              "aiValue": 68,
               "lp_valuation": 100,
               "lp_fundamental": 85,
               "lp_momentum": 77,
@@ -38533,19 +38534,19 @@ const DATA = {
               "高质量",
               "下行趋势"
             ],
-            "marketCap": 765.0,
-            "pe": 9.1,
-            "fwdPe": 3.3,
-            "peg": 0.16,
-            "revGrowth": 379.3,
+            "marketCap": 859.5,
+            "pe": 6.9,
+            "fwdPe": 3.9,
+            "peg": 0.19,
+            "revGrowth": 366.0,
             "grossMargin": 80.7,
             "fcfMargin": 21.9,
-            "roe": 88.3,
+            "roe": 104.5,
             "research": {
               "consensus": "增持",
               "ratingScore": 4.1,
               "reports": 45,
-              "summary": "FQ4-26(9/30 披露，截至 9/3)营收 $542.3亿 +379%、GAAP 净利 $377.0亿、毛利率 86.8%、FCF $332.0亿；FY26 全年营收 $1331.9亿 +256%、毛利率 80.7%、调整后 FCF $623.1亿。数据中心 BU 营收 $180亿(环比 +56%)、毛利率 90%。FQ1-27 指引营收 $615亿±15亿、毛利率约 86%、调整后 EPS $38.15。",
+              "summary": "FQ1-27(截至 12/3，12/17 披露)营收 $636.13亿 +366%(环比 +17%)、GAAP 净利 $472.11亿、摊薄 EPS $41.19、non-GAAP EPS $39.93；GAAP 毛利率 86.7%；经营现金流 $482.5亿、净资本开支 $117.3亿、调整后 FCF $365.2亿(率 57%)；季末现金及投资 $1191.5亿。四个 BU 毛利率均在 83-90%(云存储 83%、核心数据中心 90%、移动与客户端 90%、汽车与嵌入 85%)。Q2 指引营收 $680亿±15亿、毛利率约 87%、EPS $43.15。2027 年 HBM 已售罄(价格与数量均锁定)，HBM4 预计 2027 年初出货超过 HBM3E，行业 HBM TAM 2027 年翻三倍至近 $2000亿。",
               "sources": [
                 {
                   "title": "Micron Investor",
@@ -38553,12 +38554,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "HBM/DRAM 超级周期核心受益者；策略客户协议(SCA)由 16 份增至 26 份、承诺金额 220亿→320亿美元、覆盖至 2030 年逾 35% 营收，2027 大部分 HBM 产能已锁定。ROE/FCF 为 Yahoo TTM 口径。周期见顶与资本开支(FY26 净capex $273.7亿)是主要风险。 【待复核】FQ1-27(截至 12/3)预计 12 月中旬披露，当前为 FQ4-26(9/3)口径；FQ1 指引营收 $615亿±15亿、毛利率约 86%、调整后 EPS $38.15。",
+            "notes": "单季营收 $636亿、EPS $41.19 双双超指引上限，Q2 指引 $680亿继续上台阶(第七个连续创纪录季度)。定价权已写进合同：2027 年 HBM 全部售罄且价格锁定，1γ DRAM 占位元产出 2/3 以上。ROE(TTM) 升至 104.5%、PE(TTM) 6.9——但 12/7 Bernstein 下调至「与大市同步」、目标价 $1300→$760，理由是现货价走弱两三月、中国云厂砍单、2027 通用 DRAM 涨幅将由 Q4 的 10-15% 收窄至 3-8%。财报日 12/17 收 $859.81，12/24 回落至 $760.19(月内 +17.5%)。",
             "est": false,
             "epsRevision": 24.5,
             "ratingTrend": 0.0,
             "ratingDispersion": 169,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 55,
@@ -38584,7 +38585,7 @@ const DATA = {
             },
             "scores": {
               "momentum": 45.262,
-              "valuation": 74,
+              "valuation": 72,
               "growth": 98,
               "quality": 73,
               "aiExposure": 72,
@@ -38600,10 +38601,10 @@ const DATA = {
               "高质量",
               "下行趋势"
             ],
-            "marketCap": 563.7,
-            "pe": 7.6,
-            "fwdPe": 6.9,
-            "peg": 0.12,
+            "marketCap": 598.2,
+            "pe": 8.1,
+            "fwdPe": 7.3,
+            "peg": 0.13,
             "revGrowth": 327.9,
             "grossMargin": 77.4,
             "fcfMargin": 16,
@@ -38620,12 +38621,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "HBM 龙头。Q3(10/28 披露)营收 ₩104.62万亿 +328%(首破 ₩100万亿)、营业利润 ₩83.33万亿 +632%(营业利润率约 80%)、净利 ₩39.78万亿 +216% 但环比 -58%；指引供不应求持续至 2030 年，并考虑派发约 ₩16万亿特别股息；财报后 10/30 跌 7.08%。股价较 52 周高点 298.7万韩元回撤逾 57%，PE 压至约 8 倍。",
+            "notes": "HBM 龙头。Q3(10/28 披露)营收 ₩104.62万亿 +328%(首破 ₩100万亿)、营业利润 ₩83.33万亿 +632%(营业利润率约 80%)、净利 ₩39.78万亿 +216% 但环比 -58%；指引供不应求持续至 2030 年，并考虑派发约 ₩16万亿特别股息；财报后 10/30 跌 7.08%。股价较 52 周高点 298.7万韩元回撤逾 57%，PE 约 8.1 倍。Q4 初步业绩 1 月初公布：Hana 12/14 预测营业利润 ₩102.1万亿(环比 +22.5%)，2027 Q1 仅 +2.3%——争议从价格转到节奏；Bernstein 12/17 出口追踪称其 4Q26 HBM 收入环比约 +13%、低于其预期 21%，HBM4 出货仍有限；12/8 报道 2027 年 HBM 合约价同比接近翻倍。月内股价 +6.1% 至 ₩1,178,000。",
             "est": false,
             "epsRevision": 15.3,
             "ratingTrend": 0.0,
             "ratingDispersion": 99,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
@@ -38651,34 +38652,35 @@ const DATA = {
             },
             "scores": {
               "momentum": 82.79,
-              "valuation": 68,
+              "valuation": 66,
               "growth": 79,
-              "quality": 69,
+              "quality": 70,
               "aiExposure": 76,
               "research": 72,
               "fundamental": 74,
-              "aiValue": 61,
+              "aiValue": 60,
               "lp_valuation": 69,
               "lp_fundamental": 69,
               "lp_momentum": 100,
-              "lp_aiValue": 77
+              "lp_aiValue": 69
             },
             "tags": [
-              "领跑"
+              "领跑",
+              "高质量"
             ],
-            "marketCap": 1518.5,
-            "pe": 40.6,
-            "fwdPe": 16.4,
-            "peg": 0.34,
-            "revGrowth": 85.5,
+            "marketCap": 1905.8,
+            "pe": 42.8,
+            "fwdPe": 20.9,
+            "peg": 0.43,
+            "revGrowth": 97.0,
             "grossMargin": 75.5,
             "fcfMargin": 34.3,
-            "roe": 44.2,
+            "roe": 46.9,
             "research": {
               "consensus": "增持",
               "ratingScore": 4.1,
               "reports": 48,
-              "summary": "Q3 FY26(截至 8/2，9/2 披露)营收 $295.91亿 +86% 创纪录、GAAP 净利 $130.88亿 +216%、摊薄 EPS $2.68 +215%、FCF $136.65亿(率 46%)；半导体解决方案 $208.39亿 +127%，其中 AI 半导体 $167亿 +221%(环比 +54%)、占总营收 56%；基础设施软件 $87.52亿 +29%。Q4 FY26 指引营收 $348亿 +93%、AI 半导体 $217亿 +236%、non-GAAP 营业利润率 66%。已批量交付谷歌 TPU v7「Ironwood」、推理优化 TPU v8i、OpenAI 定制「Jalapeño」；管理层称 Anthropic / OpenAI 将超越谷歌成为前两大 ASIC 客户，2026 全年 AI 半导体营收约 $580亿 +186%。Q4 FY26 财报预计 12 月中旬披露。",
+              "summary": "FY26 Q4(截至 11/1，12/9 披露)营收 $354.42亿 +97%、GAAP 净利 $157.19亿 +85%、摊薄 EPS $3.22、non-GAAP EPS $3.91 +100%；AI 半导体 $223亿 +245%(占营收 63%)、半导体解决方案 $265.34亿 +140%、基础设施软件 $89.08亿 +28%；经营现金流 $142.89亿、FCF $133.44亿(率 38%)。FY26 全年营收 $1065.31亿 +67%、GAAP 净利 $454.66亿 +97%、EPS $9.31、non-GAAP EPS $11.72。Q1 FY27 指引营收约 $387亿 +100%、AI 半导体 $260亿、non-GAAP 营业利润率约 66%；新增最高 $200亿回购授权(至 2027 年底)。",
               "sources": [
                 {
                   "title": "Broadcom Investor",
@@ -38690,19 +38692,19 @@ const DATA = {
                 }
               ]
             },
-            "notes": "定制 ASIC 二供的核心：AI 半导体 +221%、FCF 率 46%，与 NVDA 通用 GPU 是互补而非替代。客户结构从谷歌单点扩散到 Anthropic/OpenAI/Meta 是本期最重要的叙事变化。Q4 FY26(截至 11/1)财报尚未披露，指引 $348亿仍为估计，需 12 月复核。11/2 宣布全股票收购 Lumentum(隐含 EV $1150亿、1 股 LITE 换 4.5 股 MRVL)，整合与约 49% 股本稀释风险仍在定价中。",
+            "notes": "定制 ASIC 一供被 Q4 坐实：AI 半导体 $223亿 +245%、占营收 63%，Q1 指引 $260亿仍在加速；FCF 率 38% 说明扩产没有吃掉现金。PE(TTM) 42.8(按 FY26 GAAP EPS $9.31 重算)，贵但增速更快。风险在客户集中与预期反复：自 6 月高点市值回撤超三成，12/9 财报后盘后一度 +4%，12/17 单日 +7.87% 回到 $388.35，月内 +27.6%。",
             "est": false,
             "epsRevision": -0.6,
             "ratingTrend": 0.0,
             "ratingDispersion": 84,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
             "aiRevGrowth": 45,
             "pricingPower": 85,
             "peHist5y": 82,
-            "layerPct": 77
+            "layerPct": 69
           },
           {
             "ticker": "ASML",
@@ -38731,15 +38733,15 @@ const DATA = {
               "lp_valuation": 46,
               "lp_fundamental": 77,
               "lp_momentum": 23,
-              "lp_aiValue": 62
+              "lp_aiValue": 69
             },
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 534.0,
-            "pe": 34.1,
-            "fwdPe": 21.9,
-            "peg": 0.78,
+            "marketCap": 541.5,
+            "pe": 34.6,
+            "fwdPe": 22.2,
+            "peg": 0.79,
             "revGrowth": 55.2,
             "grossMargin": 54.3,
             "fcfMargin": 26.3,
@@ -38761,14 +38763,14 @@ const DATA = {
             "epsRevision": 10.5,
             "ratingTrend": 0.1,
             "ratingDispersion": 92,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 90,
             "aiRevGrowth": 35,
             "pricingPower": 95,
             "peHist5y": 57,
-            "layerPct": 62
+            "layerPct": 69
           },
           {
             "ticker": "005930.KS",
@@ -38787,13 +38789,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 45.687999999999995,
-              "valuation": 70,
+              "valuation": 69,
               "growth": 95,
               "quality": 50,
               "aiExposure": 72,
               "research": 75,
               "fundamental": 72,
-              "aiValue": 60,
+              "aiValue": 59,
               "lp_valuation": 77,
               "lp_fundamental": 54,
               "lp_momentum": 46,
@@ -38802,9 +38804,9 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 841.0,
-            "pe": 9.6,
-            "fwdPe": 8.8,
+            "marketCap": 862.6,
+            "pe": 9.8,
+            "fwdPe": 9.0,
             "peg": 0.08,
             "revGrowth": 126.8,
             "grossMargin": 64.1,
@@ -38822,12 +38824,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "存储超级周期+代工减亏双驱动。Q3 正式财报(10/29)营收 ₩195.25万亿 +126.9%、营业利润 ₩107.44万亿 +783%(全球首家单季营业利润破 ₩100万亿)，但净利 ₩75.21万亿低于市场预期 ₩89.06万亿，财报当日跌 4.13%；HBM4 收入环比增超两倍、2027 年 HBM 产能已售罄、HBM 份额约 40%、已签 10 份多年期 LTA(另有 10 家在谈)。股价较 6 月末跌约 36%，PE 压至约 10 倍。",
+            "notes": "存储超级周期+代工减亏双驱动。Q3 正式财报(10/29)营收 ₩195.25万亿 +126.9%、营业利润 ₩107.44万亿 +783%(全球首家单季营业利润破 ₩100万亿)，但净利 ₩75.21万亿低于市场预期 ₩89.06万亿，财报当日跌 4.13%；HBM4 收入环比增超两倍、2027 年 HBM 产能已售罄、HBM 份额约 40%、已签 10 份多年期 LTA(另有 10 家在谈)。股价较 6 月末跌约 36%，PE 约 9.8 倍。Q4(截至 12 月)初步业绩 1 月初公布：FnGuide 共识营业利润 ₩127.4万亿、IBK 12/23 下调至 ₩125.4万亿、Hana 12/14 给 ₩134.1万亿；4Q26 DRAM 合约价环比 +15-20%(通用 +10-15%)，涨幅较 Q3 收敛。",
             "est": false,
             "epsRevision": 12.4,
             "ratingTrend": 0.0,
             "ratingDispersion": 84,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
@@ -38853,7 +38855,7 @@ const DATA = {
             },
             "scores": {
               "momentum": 42.873,
-              "valuation": 62,
+              "valuation": 63,
               "growth": 92,
               "quality": 58,
               "aiExposure": 71,
@@ -38868,10 +38870,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 1933.8,
-            "pe": 24.1,
-            "fwdPe": 15.9,
-            "peg": 0.72,
+            "marketCap": 1905.2,
+            "pe": 23.7,
+            "fwdPe": 15.7,
+            "peg": 0.71,
             "revGrowth": 50.9,
             "grossMargin": 65.8,
             "fcfMargin": 24.3,
@@ -38888,12 +38890,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "先进制程代工绝对龙头，Q3 营收/净利/EPS 三创新高，全年美元营收指引约 +44%；2nm 放量+CoWoS 紧缺支撑定价权。风险：地缘/出口管制、消费电子与价格敏感终端受零组件涨价挤压，管理层对 2027 规划转趋审慎。",
+            "notes": "先进制程代工绝对龙头，Q3 营收/净利/EPS 三创新高，全年美元营收指引约 +44%；2nm 放量+CoWoS 紧缺支撑定价权。风险：地缘/出口管制、消费电子与价格敏感终端受零组件涨价挤压，管理层对 2027 规划转趋审慎。12/10 公布 11 月营收 NT$5,619.07亿，同比 +63.5%、环比 −4.3%；1-11 月累计 NT$5.05万亿 +45.3%。",
             "est": false,
             "epsRevision": 9.9,
             "ratingTrend": 0.0,
             "ratingDispersion": 95,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 60,
@@ -38919,14 +38921,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 23.387999999999998,
-              "valuation": 52,
+              "valuation": 54,
               "growth": 91,
               "quality": 42,
               "aiExposure": 69,
               "research": 72,
               "fundamental": 67,
               "aiValue": 56,
-              "lp_valuation": 31,
+              "lp_valuation": 38,
               "lp_fundamental": 31,
               "lp_momentum": 0,
               "lp_aiValue": 46
@@ -38934,10 +38936,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 266.5,
-            "pe": 25.5,
-            "fwdPe": 18.1,
-            "peg": 0.69,
+            "marketCap": 234.2,
+            "pe": 23.6,
+            "fwdPe": 16.7,
+            "peg": 0.64,
             "revGrowth": 53.0,
             "grossMargin": 50.0,
             "fcfMargin": 10.0,
@@ -38958,12 +38960,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "设备端在 11 月是少数「营收、盈利、指引全面超预期」的一条，说明晶圆厂扩产(先进封装/HBM/2nm)尚未减速——这与「存储涨价见顶」的定价信号要分开看，设备订单看的是产能建设而非现货价格。FY26 GAAP EPS $12.62 即 TTM 口径，据此 PE 由 28.7 重算至 25.5。上期「设备业务 2026 预计 >30% 增长」的定性表述已由实测 +53% 单季 / +21% 全年替换。",
+            "notes": "设备端在 11 月是少数「营收、盈利、指引全面超预期」的一条，说明晶圆厂扩产(先进封装/HBM/2nm)尚未减速——这与「存储涨价见顶」的定价信号要分开看，设备订单看的是产能建设而非现货价格。FY26 GAAP EPS $12.62 即 TTM 口径，据此 PE 由 28.7 重算至 23.6。上期「设备业务 2026 预计 >30% 增长」的定性表述已由实测 +53% 单季 / +21% 全年替换。",
             "est": false,
             "epsRevision": 9.2,
             "ratingTrend": 0.1,
             "ratingDispersion": 86,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
@@ -38989,23 +38991,23 @@ const DATA = {
             },
             "scores": {
               "momentum": 60.385,
-              "valuation": 43,
+              "valuation": 38,
               "growth": 85,
               "quality": 37,
               "aiExposure": 72,
               "research": 70,
               "fundamental": 63,
-              "aiValue": 51,
+              "aiValue": 50,
               "lp_valuation": 23,
               "lp_fundamental": 23,
               "lp_momentum": 92,
               "lp_aiValue": 38
             },
             "tags": [],
-            "marketCap": 759.8,
-            "pe": 99.0,
-            "fwdPe": 27.6,
-            "peg": 0.5,
+            "marketCap": 796.0,
+            "pe": 112.2,
+            "fwdPe": 31.3,
+            "peg": 0.57,
             "revGrowth": 44.7,
             "grossMargin": 56.0,
             "fcfMargin": 16.2,
@@ -39022,12 +39024,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "x86 服务器 CPU 持续侵蚀 Intel 份额，MI450 已进入超大规模客户；软件生态(CUDA 壁垒)与先进封装供给仍是主要约束。估值 PE~94(前瞻 ~26)偏高，但数据中心增速是链条里最陡的之一。",
+            "notes": "x86 服务器 CPU 持续侵蚀 Intel 份额，MI450 已进入超大规模客户；软件生态(CUDA 壁垒)与先进封装供给仍是主要约束。估值 PE~112(前瞻 ~31)偏高，但数据中心增速是链条里最陡的之一。",
             "est": false,
             "epsRevision": 6.9,
             "ratingTrend": 0.0,
             "ratingDispersion": 126,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
@@ -39053,34 +39055,34 @@ const DATA = {
             },
             "scores": {
               "momentum": 54.286,
-              "valuation": 54,
-              "growth": 91,
-              "quality": 43,
+              "valuation": 44,
+              "growth": 100,
+              "quality": 40,
               "aiExposure": 70,
               "research": 71,
-              "fundamental": 67,
-              "aiValue": 50,
-              "lp_valuation": 38,
-              "lp_fundamental": 31,
+              "fundamental": 69,
+              "aiValue": 48,
+              "lp_valuation": 31,
+              "lp_fundamental": 46,
               "lp_momentum": 85,
-              "lp_aiValue": 31
+              "lp_aiValue": 23
             },
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 131.0,
-            "pe": 47.9,
-            "fwdPe": 19.8,
-            "peg": 0.41,
-            "revGrowth": 36.5,
+            "marketCap": 149.7,
+            "pe": 100.4,
+            "fwdPe": 22.6,
+            "peg": 0.47,
+            "revGrowth": 52.1,
             "grossMargin": 52.2,
             "fcfMargin": 25.5,
-            "roe": 16.5,
+            "roe": 8.7,
             "research": {
               "consensus": "增持",
               "ratingScore": 4.0,
               "reports": 41,
-              "summary": "亚马逊/谷歌定制 ASIC 核心伙伴，光互联随 1.6T 升级放量；FY27 指引 >30% 增长。11/2 宣布全股票收购 Lumentum(隐含 EV $1150亿、对应每股约 $1132，较 10/28 收盘溢价 23.9%)，交易后原 MRVL 股东持约 67%、LITE 股东约 33%，预计 2028 上半年交割；合并 TAM $5500亿、年协同 >$10亿、首年增厚 non-GAAP EPS。",
+              "summary": "Q3 FY27(截至 10/31，12/1 披露)营收 $31.55亿 +52%(环比 +15%)创纪录；数据中心 $26.50亿 +75%、占比 84%，通信及其他 $5.05亿 −9%；GAAP 毛利率 52.8%、GAAP 净利 $6.93亿、EPS $0.75；non-GAAP 净利 $10.25亿、EPS $1.11；经营现金流 $7.76亿创纪录。Q4 指引营收 $39.0亿±5%(同比 +75%)、GAAP 毛利率 55.3-56.3%、non-GAAP 59.0-60.0%。上调 FY28 营收展望至 >$220亿(+80%)、数据中心 FY28 翻倍；FY27 数据中心增速指引上调至近 +65%。与 Lumentum 全股票合并(S-4 已递交)目标 2027 年底前交割，FY31 合并 non-GAAP EPS 目标 >$35。",
               "sources": [
                 {
                   "title": "Marvell Investor",
@@ -39088,19 +39090,85 @@ const DATA = {
                 }
               ]
             },
-            "notes": "定制芯片二供，亚马逊/谷歌核心伙伴；FY27 指引 >30% 增长。11/2 宣布全股票收购 Lumentum(1 股 LITE 换 4.5 股 MRVL，隐含 EV $1150亿 / 每股约 $1132，较 10/28 收盘溢价 23.9%)，补齐激光器、OCS 与化合物半导体制造；合并 TAM 指引 $5500亿、年协同 >$10亿。公告后三个交易日自 $251.6 跌至 $170.8(-32%)，正在定价约 49% 的股本稀释与整合风险。 【待复核】Q3 FY27(截至 10/31)定于 12/1 披露，营收指引 $31.5亿±2%、non-GAAP EPS $1.10±0.05；当前硬字段仍为 Q2 FY27 Yahoo 口径，需 12 月复核。",
+            "notes": "增速再加速：营收 +52%、数据中心 +75%(占比 84%)，Q4 指引直接跳到 +75%，并把 FY28 营收目标两个月内第二次上调至 >$220亿(+80%)。GAAP 净利同比 −63.5% 是去年 Q3 有约 $19亿一次性收益的高基数；GAAP 被执行摊销与股份支付压住(EPS $0.75 vs non-GAAP $1.11)。Lumentum 合并按换股比例定价 LITE(1 LITE=4.5 MRVL)，约 49% 股本稀释待股东投票。12/1 财报日 +6.03%，月内 +14.3%。",
             "est": false,
             "epsRevision": 17.7,
             "ratingTrend": 0.0,
             "ratingDispersion": 88,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 65,
             "aiRevGrowth": 45,
             "pricingPower": 70,
             "peHist5y": 60,
-            "layerPct": 31
+            "layerPct": 23
+          },
+          {
+            "ticker": "688256.SS",
+            "name": "寒武纪",
+            "key": "cambricon",
+            "market": "A",
+            "ccy": "CNY",
+            "techRoute": "AI 训练/推理芯片 (国产)",
+            "productDir": "思元系列 AI 芯片、训练/推理卡",
+            "price": 854.0,
+            "ch": {
+              "d": -3.92,
+              "w": -9.15,
+              "m": -9.42,
+              "h6": -41.23
+            },
+            "scores": {
+              "momentum": 25.493000000000002,
+              "valuation": 31,
+              "growth": 92,
+              "quality": 34,
+              "aiExposure": 86,
+              "research": 78,
+              "fundamental": 68,
+              "aiValue": 48,
+              "lp_valuation": 8,
+              "lp_fundamental": 38,
+              "lp_momentum": 8,
+              "lp_aiValue": 23
+            },
+            "tags": [
+              "下行趋势"
+            ],
+            "marketCap": 5345.4,
+            "pe": 129.1,
+            "fwdPe": 39.7,
+            "peg": 2.79,
+            "revGrowth": 104.5,
+            "grossMargin": 55.1,
+            "fcfMargin": -22.9,
+            "roe": 31.5,
+            "research": {
+              "consensus": "增持",
+              "ratingScore": 4.4,
+              "reports": 7,
+              "summary": "2026 三季报(10/23 披露)前三季营收 95.26亿 +106.76%、归母净利 37.15亿 +131.49%；Q3 单季营收 35.31亿 +104.47%、归母净利 14.04亿 +147.74%，单季再创新高。前三季研发投入 12.25亿 +45.35%。归母净利已较 2025 全年高出 80.38%。",
+              "sources": [
+                {
+                  "title": "寒武纪投资者关系",
+                  "url": "https://www.cambricon.com"
+                }
+              ]
+            },
+            "notes": "国产 AI 算力芯片龙头，进入业绩兑现期：Q3 单季营收/净利双创新高，前三季净利已超 2025 全年 80%；云端产品线占营收 99.98%。风险：估值仍高(PE 约 129，11/30 为 173 倍)、供应链与先进制程约束。毛利率/FCF/ROE 沿用上期口径。12 月 −24%(1118.99→854.00 元)。",
+            "est": false,
+            "epsRevision": 10.3,
+            "ratingTrend": 0.2,
+            "ratingDispersion": 41,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": "china-substitution",
+            "aiRevPct": 90,
+            "aiRevGrowth": 120,
+            "pricingPower": 60,
+            "peHist5y": 180,
+            "layerPct": 23
           },
           {
             "ticker": "042700.KS",
@@ -39129,15 +39197,15 @@ const DATA = {
               "lp_valuation": 46,
               "lp_fundamental": 0,
               "lp_momentum": 62,
-              "lp_aiValue": 23
+              "lp_aiValue": 15
             },
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 11.0,
-            "pe": 21.3,
-            "fwdPe": 17.1,
-            "peg": 0.84,
+            "marketCap": 11.3,
+            "pe": 21.8,
+            "fwdPe": 17.5,
+            "peg": 0.86,
             "revGrowth": 8.9,
             "grossMargin": 57.3,
             "fcfMargin": 12.0,
@@ -39158,84 +39226,18 @@ const DATA = {
                 }
               ]
             },
-            "notes": "营收增速由 Q2 的 +39.5% 降至 Q3 的 +8.9%，但营业利润率反而升到 50.2% 创纪录——高附加值产品结构改善，不宜单看增速。Q3 为初步业绩(잠정실적)，净利与最终数字尚未披露，需 12 月复核。",
+            "notes": "营收增速由 Q2 的 +39.5% 降至 Q3 的 +8.9%，但营业利润率反而升到 50.2% 创纪录——高附加值产品结构改善，不宜单看增速。Q3 为初步业绩(잠정실적)，截至 12 月底净利口径仍未公开披露，下期继续跟进。",
             "est": false,
             "epsRevision": -11.3,
             "ratingTrend": -0.1,
             "ratingDispersion": 118,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
             "aiRevGrowth": 50,
             "pricingPower": 65,
             "peHist5y": 38,
-            "layerPct": 23
-          },
-          {
-            "ticker": "688256.SS",
-            "name": "寒武纪",
-            "key": "cambricon",
-            "market": "A",
-            "ccy": "CNY",
-            "techRoute": "AI 训练/推理芯片 (国产)",
-            "productDir": "思元系列 AI 芯片、训练/推理卡",
-            "price": 854.0,
-            "ch": {
-              "d": -3.92,
-              "w": -9.15,
-              "m": -9.42,
-              "h6": -41.23
-            },
-            "scores": {
-              "momentum": 25.493000000000002,
-              "valuation": 17,
-              "growth": 92,
-              "quality": 34,
-              "aiExposure": 86,
-              "research": 78,
-              "fundamental": 68,
-              "aiValue": 43,
-              "lp_valuation": 0,
-              "lp_fundamental": 46,
-              "lp_momentum": 8,
-              "lp_aiValue": 15
-            },
-            "tags": [
-              "下行趋势"
-            ],
-            "marketCap": 7004.0,
-            "pe": 169.2,
-            "fwdPe": 52.0,
-            "peg": 3.65,
-            "revGrowth": 104.5,
-            "grossMargin": 55.1,
-            "fcfMargin": -22.9,
-            "roe": 31.5,
-            "research": {
-              "consensus": "增持",
-              "ratingScore": 4.4,
-              "reports": 7,
-              "summary": "2026 三季报(10/23 披露)前三季营收 95.26亿 +106.76%、归母净利 37.15亿 +131.49%；Q3 单季营收 35.31亿 +104.47%、归母净利 14.04亿 +147.74%，单季再创新高。前三季研发投入 12.25亿 +45.35%。归母净利已较 2025 全年高出 80.38%。",
-              "sources": [
-                {
-                  "title": "寒武纪投资者关系",
-                  "url": "https://www.cambricon.com"
-                }
-              ]
-            },
-            "notes": "国产 AI 算力芯片龙头，进入业绩兑现期：Q3 单季营收/净利双创新高，前三季净利已超 2025 全年 80%；云端产品线占营收 99.98%。风险：估值极高(PE 三位数)、供应链与先进制程约束。毛利率/FCF/ROE 沿用上期口径。",
-            "est": false,
-            "epsRevision": 10.3,
-            "ratingTrend": 0.2,
-            "ratingDispersion": 41,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": "china-substitution",
-            "aiRevPct": 90,
-            "aiRevGrowth": 120,
-            "pricingPower": 60,
-            "peHist5y": 180,
             "layerPct": 15
           },
           {
@@ -39255,14 +39257,14 @@ const DATA = {
             },
             "scores": {
               "momentum": 46.035000000000004,
-              "valuation": 30,
+              "valuation": 31,
               "growth": 89,
               "quality": 27,
               "aiExposure": 70,
               "research": 71,
               "fundamental": 61,
               "aiValue": 41,
-              "lp_valuation": 15,
+              "lp_valuation": 8,
               "lp_fundamental": 8,
               "lp_momentum": 54,
               "lp_aiValue": 8
@@ -39270,10 +39272,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 4346.1,
-            "pe": 126.3,
-            "fwdPe": 62.2,
-            "peg": 1.87,
+            "marketCap": 4220.9,
+            "pe": 122.7,
+            "fwdPe": 60.4,
+            "peg": 1.82,
             "revGrowth": 45.5,
             "grossMargin": 55.2,
             "fcfMargin": -43.9,
@@ -39290,12 +39292,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "国产 CPU/DCU 双线龙头，在手订单充足、国内算力基建扩容+国产大模型适配驱动；Q3 毛利率环比明显改善。风险：研发投入高企、经营现金流为负(销售现金比率 -34.4%)、估值 PE~128。",
+            "notes": "国产 CPU/DCU 双线龙头，在手订单充足、国内算力基建扩容+国产大模型适配驱动；Q3 毛利率环比明显改善。风险：研发投入高企、经营现金流为负(销售现金比率 -34.4%)、估值 PE~123。12/15 公告新一代 DCU「深算四号(DCU-4G)」处于客户送样及生态适配阶段；12 月股价 −3%，PE 122.7。",
             "est": false,
             "epsRevision": 10.3,
             "ratingTrend": 0.0,
             "ratingDispersion": 100,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": "china-substitution",
             "aiRevPct": 75,
@@ -39328,7 +39330,7 @@ const DATA = {
               "research": 68,
               "fundamental": 62,
               "aiValue": 39,
-              "lp_valuation": 8,
+              "lp_valuation": 0,
               "lp_fundamental": 15,
               "lp_momentum": 69,
               "lp_aiValue": 0
@@ -39336,10 +39338,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 189.8,
-            "pe": 203.9,
-            "fwdPe": 58.0,
-            "peg": 1.63,
+            "marketCap": 204.4,
+            "pe": 219.6,
+            "fwdPe": 62.5,
+            "peg": 1.76,
             "revGrowth": 27.1,
             "grossMargin": 97.4,
             "fcfMargin": 20.8,
@@ -39356,12 +39358,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "高毛利 IP 模式(GAAP 毛利率 97.1%)+ 自研芯片第二曲线；贵但稀缺。估值 PE~198、前瞻 ~56，全部押在 AGI CPU 能否从「卖授权」跨到「卖硅」。风险：版税只 +8%(手机拖累)、roe 由 13.4% 降至 11.3%、FCF 利润率 25.9%→20.8%——自研芯片的重投入已经开始出现在报表上。",
+            "notes": "高毛利 IP 模式(GAAP 毛利率 97.1%)+ 自研芯片第二曲线；贵但稀缺。估值 PE~220、前瞻 ~62，全部押在 AGI CPU 能否从「卖授权」跨到「卖硅」。风险：版税只 +8%(手机拖累)、roe 由 13.4% 降至 11.3%、FCF 利润率 25.9%→20.8%——自研芯片的重投入已经开始出现在报表上。",
             "est": false,
             "epsRevision": -0.4,
             "ratingTrend": 0.0,
             "ratingDispersion": 129,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 70,
@@ -39382,7 +39384,7 @@ const DATA = {
             "A": {
               "ticker": "688256.SS",
               "name": "寒武纪",
-              "aiValue": 43,
+              "aiValue": 48,
               "count": 2
             },
             "KR": {
@@ -39444,13 +39446,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 55.41,
-              "valuation": 70,
+              "valuation": 69,
               "growth": 70,
               "quality": 75,
               "aiExposure": 44,
               "research": 71,
               "fundamental": 67,
-              "aiValue": 56,
+              "aiValue": 55,
               "lp_valuation": 100,
               "lp_fundamental": 100,
               "lp_momentum": 57,
@@ -39459,10 +39461,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 194.6,
-            "pe": 19.3,
-            "fwdPe": 28.4,
-            "peg": 1.56,
+            "marketCap": 215.4,
+            "pe": 21.4,
+            "fwdPe": 31.4,
+            "peg": 1.73,
             "revGrowth": 26.8,
             "grossMargin": 21.8,
             "fcfMargin": 50.2,
@@ -39483,12 +39485,12 @@ const DATA = {
                 }
               ]
             },
-            "notes": "电力设备景气核心：Q3 订单 $293亿(+96% 有机)、在手订单 $1970亿(环比 +$200亿)、燃机槽位 122GW(年底目标 ≥130GW)；营收 $126亿 +27%、调整后 EBITDA 率 15.4%(有机 +690bp)、FCF $54亿，上调全年指引，10 月回购授权由 $100亿提至 $200亿。同期签约 90 亿美元收购 Trench Group(13x 2028E EBITDA，预计 2027 末交割)。估值 PE~20(前瞻 ~29，Yahoo 口径倒挂，慎用)。",
+            "notes": "电力设备景气核心：Q3 订单 $293亿(+96% 有机)、在手订单 $1970亿(环比 +$200亿)、燃机槽位 122GW(年底目标 ≥130GW)；营收 $126亿 +27%、调整后 EBITDA 率 15.4%(有机 +690bp)、FCF $54亿，上调全年指引，10 月回购授权由 $100亿提至 $200亿。同期签约 90 亿美元收购 Trench Group(13x 2028E EBITDA，预计 2027 末交割)。估值 PE~21(前瞻 ~31，Yahoo 口径倒挂，慎用)。",
             "est": false,
             "epsRevision": 4.8,
             "ratingTrend": 0.0,
             "ratingDispersion": 39,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 30,
@@ -39496,72 +39498,6 @@ const DATA = {
             "pricingPower": 50,
             "peHist5y": 78,
             "layerPct": 100
-          },
-          {
-            "ticker": "TLN",
-            "name": "Talen Energy",
-            "key": "tln",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "核电直供数据中心",
-            "productDir": "Susquehanna 核电、Amazon 直连供电",
-            "price": 439.32000732421875,
-            "ch": {
-              "d": 0.41,
-              "w": 12.77,
-              "m": 26.36,
-              "h6": 8.72
-            },
-            "scores": {
-              "momentum": 81.44800000000001,
-              "valuation": 48,
-              "growth": 77,
-              "quality": 30,
-              "aiExposure": 44,
-              "research": 74,
-              "fundamental": 53,
-              "aiValue": 44,
-              "lp_valuation": 71,
-              "lp_fundamental": 86,
-              "lp_momentum": 100,
-              "lp_aiValue": 86
-            },
-            "tags": [
-              "领跑"
-            ],
-            "marketCap": 16.5,
-            "pe": 0,
-            "fwdPe": 13.6,
-            "peg": 1.76,
-            "revGrowth": 96.1,
-            "grossMargin": 42.7,
-            "fcfMargin": 21.0,
-            "roe": -16.5,
-            "research": {
-              "consensus": "增持",
-              "ratingScore": 4.2,
-              "reports": 20,
-              "summary": "Q3 2026 营收 $13.27亿(含衍生品未实现亏损 $1.83亿)、GAAP 净利 $1.38亿(去年同期 $2.07亿)；adj EBITDA $6.69亿(同比 +$3.06亿)、adj FCF $4.33亿；发电量 23.9TWh、容量因子 75.4%(去年 56.6%)，PJM 中间机组利用率 52%(去年 36%)。重申 2026 adj EBITDA $20.5-22.0亿，首次给出 2027 指引 $25.0-28.5亿(+26%)；$15亿加速回购(10/1 已注销约 380万股)。",
-              "sources": [
-                {
-                  "title": "Talen Energy",
-                  "url": "https://www.talenenergy.com/"
-                }
-              ]
-            },
-            "notes": "AI 直连供电范式：Amazon 17 年 PPA 最高 1,920MW(至 2042)、Susquehanna 核电；核电+燃气机队受益 PJM 容量价格与 spark spread 走阔。高杠杆(资产负债率约 89%)、衍生品按市值计价放大净利波动，故 PE 失真(现为 0)，应以 EV/EBITDA 与 adj FCF 为准。",
-            "est": false,
-            "epsRevision": -2.8,
-            "ratingTrend": 0.0,
-            "ratingDispersion": 56,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 30,
-            "aiRevGrowth": 25,
-            "pricingPower": 50,
-            "peHist5y": 26,
-            "layerPct": 86
           },
           {
             "ticker": "NEE",
@@ -39587,16 +39523,16 @@ const DATA = {
               "research": 67,
               "fundamental": 43,
               "aiValue": 43,
-              "lp_valuation": 43,
+              "lp_valuation": 57,
               "lp_fundamental": 14,
               "lp_momentum": 14,
-              "lp_aiValue": 71
+              "lp_aiValue": 86
             },
             "tags": [],
-            "marketCap": 176.6,
-            "pe": 15.2,
-            "fwdPe": 19.3,
-            "peg": 1.73,
+            "marketCap": 174.5,
+            "pe": 15.0,
+            "fwdPe": 19.1,
+            "peg": 1.71,
             "revGrowth": 1.6,
             "grossMargin": 60.2,
             "fcfMargin": -73.6,
@@ -39618,14 +39554,14 @@ const DATA = {
             "epsRevision": -1.0,
             "ratingTrend": 0.0,
             "ratingDispersion": 57,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 30,
             "aiRevGrowth": 25,
             "pricingPower": 50,
             "peHist5y": 29,
-            "layerPct": 71
+            "layerPct": 86
           },
           {
             "ticker": "OKLO",
@@ -39654,7 +39590,7 @@ const DATA = {
               "lp_valuation": 86,
               "lp_fundamental": 29,
               "lp_momentum": 0,
-              "lp_aiValue": 57
+              "lp_aiValue": 71
             },
             "tags": [
               "下行趋势"
@@ -39684,14 +39620,146 @@ const DATA = {
             "epsRevision": 24.2,
             "ratingTrend": 0.0,
             "ratingDispersion": 166,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 5,
             "aiRevGrowth": 80,
             "pricingPower": 40,
             "peHist5y": null,
+            "layerPct": 71
+          },
+          {
+            "ticker": "TLN",
+            "name": "Talen Energy",
+            "key": "tln",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "核电直供数据中心",
+            "productDir": "Susquehanna 核电、Amazon 直连供电",
+            "price": 439.32000732421875,
+            "ch": {
+              "d": 0.41,
+              "w": 12.77,
+              "m": 26.36,
+              "h6": 8.72
+            },
+            "scores": {
+              "momentum": 81.44800000000001,
+              "valuation": 35,
+              "growth": 77,
+              "quality": 30,
+              "aiExposure": 44,
+              "research": 74,
+              "fundamental": 53,
+              "aiValue": 40,
+              "lp_valuation": 43,
+              "lp_fundamental": 86,
+              "lp_momentum": 100,
+              "lp_aiValue": 57
+            },
+            "tags": [
+              "领跑"
+            ],
+            "marketCap": 20.2,
+            "pe": 0,
+            "fwdPe": 16.6,
+            "peg": 2.15,
+            "revGrowth": 96.1,
+            "grossMargin": 42.7,
+            "fcfMargin": 21.0,
+            "roe": -16.5,
+            "research": {
+              "consensus": "增持",
+              "ratingScore": 4.2,
+              "reports": 20,
+              "summary": "Q3 2026 营收 $13.27亿(含衍生品未实现亏损 $1.83亿)、GAAP 净利 $1.38亿(去年同期 $2.07亿)；adj EBITDA $6.69亿(同比 +$3.06亿)、adj FCF $4.33亿；发电量 23.9TWh、容量因子 75.4%(去年 56.6%)，PJM 中间机组利用率 52%(去年 36%)。重申 2026 adj EBITDA $20.5-22.0亿，首次给出 2027 指引 $25.0-28.5亿(+26%)；$15亿加速回购(10/1 已注销约 380万股)。",
+              "sources": [
+                {
+                  "title": "Talen Energy",
+                  "url": "https://www.talenenergy.com/"
+                }
+              ]
+            },
+            "notes": "AI 直连供电范式：Amazon 17 年 PPA 最高 1,920MW(至 2042)、Susquehanna 核电；核电+燃气机队受益 PJM 容量价格与 spark spread 走阔。高杠杆(资产负债率约 89%)、衍生品按市值计价放大净利波动，故 PE 失真(现为 0)，应以 EV/EBITDA 与 adj FCF 为准。",
+            "est": false,
+            "epsRevision": -2.8,
+            "ratingTrend": 0.0,
+            "ratingDispersion": 56,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 30,
+            "aiRevGrowth": 25,
+            "pricingPower": 50,
+            "peHist5y": 26,
             "layerPct": 57
+          },
+          {
+            "ticker": "ETN",
+            "name": "Eaton",
+            "key": "etn",
+            "market": "US",
+            "ccy": "USD",
+            "techRoute": "电力设备 + 电网",
+            "productDir": "配电设备、变压器、数据中心电力基础设施",
+            "price": 335.2799987792969,
+            "ch": {
+              "d": -0.18,
+              "w": 1.09,
+              "m": 5.01,
+              "h6": -16.74
+            },
+            "scores": {
+              "momentum": 49.923,
+              "valuation": 33,
+              "growth": 68,
+              "quality": 27,
+              "aiExposure": 44,
+              "research": 70,
+              "fundamental": 49,
+              "aiValue": 36,
+              "lp_valuation": 29,
+              "lp_fundamental": 71,
+              "lp_momentum": 29,
+              "lp_aiValue": 43
+            },
+            "tags": [
+              "下行趋势"
+            ],
+            "marketCap": 134.4,
+            "pe": 34.6,
+            "fwdPe": 21.2,
+            "peg": 2.19,
+            "revGrowth": 28.0,
+            "grossMargin": 35.2,
+            "fcfMargin": 9.5,
+            "roe": 19.5,
+            "research": {
+              "consensus": "中性偏多",
+              "ratingScore": 3.9,
+              "reports": 26,
+              "summary": "Q3 2026 销售 $89.5亿 +28%(有机 +19%、并购 +8%、汇兑 +1%)、adj EPS $3.68 创纪录(+20%)、分部利润率 25.3% 创纪录；电气美洲有机 +22%、12 个月滚动有机订单 +39%，电气积压同比 +46%、book-to-bill 1.2；上调 FY26 有机增速至 13-15%、adj EPS $13.70-13.80。变压器/中压配电仍是 AI 电力扩容的物理瓶颈，订单与积压是最直接的需求实物指标。",
+              "sources": [
+                {
+                  "title": "Eaton Investor",
+                  "url": "https://www.eaton.com/us/en-us/company/investor-relations.html"
+                }
+              ]
+            },
+            "notes": "电力管理三巨头之一，电气+航空贡献约 90% 利润；订单/积压增速可直接读出 AI 电力需求强度。估值 PE~35(前瞻 ~21)、peg 2.19，溢价已计入高增长预期。",
+            "est": false,
+            "epsRevision": 1.9,
+            "ratingTrend": 0.0,
+            "ratingDispersion": 42,
+            "curatedDate": "2026-12",
+            "stale": false,
+            "thesis": null,
+            "aiRevPct": 30,
+            "aiRevGrowth": 25,
+            "pricingPower": 50,
+            "peHist5y": 46,
+            "layerPct": 43
           },
           {
             "ticker": "CEG",
@@ -39710,13 +39778,13 @@ const DATA = {
             },
             "scores": {
               "momentum": 66.941,
-              "valuation": 26,
+              "valuation": 23,
               "growth": 73,
               "quality": 14,
               "aiExposure": 44,
               "research": 70,
               "fundamental": 46,
-              "aiValue": 36,
+              "aiValue": 35,
               "lp_valuation": 0,
               "lp_fundamental": 43,
               "lp_momentum": 71,
@@ -39726,10 +39794,10 @@ const DATA = {
               "高估值",
               "领跑"
             ],
-            "marketCap": 87.8,
-            "pe": 24.2,
-            "fwdPe": 18.5,
-            "peg": 3.72,
+            "marketCap": 103.5,
+            "pe": 28.5,
+            "fwdPe": 21.8,
+            "peg": 4.38,
             "revGrowth": 38.5,
             "grossMargin": 22.1,
             "fcfMargin": -21.2,
@@ -39751,79 +39819,13 @@ const DATA = {
             "epsRevision": 0.6,
             "ratingTrend": -0.1,
             "ratingDispersion": 47,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 30,
             "aiRevGrowth": 25,
             "pricingPower": 50,
             "peHist5y": 39,
-            "layerPct": 29
-          },
-          {
-            "ticker": "ETN",
-            "name": "Eaton",
-            "key": "etn",
-            "market": "US",
-            "ccy": "USD",
-            "techRoute": "电力设备 + 电网",
-            "productDir": "配电设备、变压器、数据中心电力基础设施",
-            "price": 335.2799987792969,
-            "ch": {
-              "d": -0.18,
-              "w": 1.09,
-              "m": 5.01,
-              "h6": -16.74
-            },
-            "scores": {
-              "momentum": 49.923,
-              "valuation": 34,
-              "growth": 68,
-              "quality": 27,
-              "aiExposure": 44,
-              "research": 70,
-              "fundamental": 49,
-              "aiValue": 36,
-              "lp_valuation": 29,
-              "lp_fundamental": 71,
-              "lp_momentum": 29,
-              "lp_aiValue": 29
-            },
-            "tags": [
-              "下行趋势"
-            ],
-            "marketCap": 130.6,
-            "pe": 33.6,
-            "fwdPe": 20.6,
-            "peg": 2.13,
-            "revGrowth": 28.0,
-            "grossMargin": 35.2,
-            "fcfMargin": 9.5,
-            "roe": 19.5,
-            "research": {
-              "consensus": "中性偏多",
-              "ratingScore": 3.9,
-              "reports": 26,
-              "summary": "Q3 2026 销售 $89.5亿 +28%(有机 +19%、并购 +8%、汇兑 +1%)、adj EPS $3.68 创纪录(+20%)、分部利润率 25.3% 创纪录；电气美洲有机 +22%、12 个月滚动有机订单 +39%，电气积压同比 +46%、book-to-bill 1.2；上调 FY26 有机增速至 13-15%、adj EPS $13.70-13.80。变压器/中压配电仍是 AI 电力扩容的物理瓶颈，订单与积压是最直接的需求实物指标。",
-              "sources": [
-                {
-                  "title": "Eaton Investor",
-                  "url": "https://www.eaton.com/us/en-us/company/investor-relations.html"
-                }
-              ]
-            },
-            "notes": "电力管理三巨头之一，电气+航空贡献约 90% 利润；订单/积压增速可直接读出 AI 电力需求强度。估值 PE~33(前瞻 ~20)、peg 2.38，溢价已计入高增长预期。",
-            "est": false,
-            "epsRevision": 1.9,
-            "ratingTrend": 0.0,
-            "ratingDispersion": 42,
-            "curatedDate": "2026-11",
-            "stale": false,
-            "thesis": null,
-            "aiRevPct": 30,
-            "aiRevGrowth": 25,
-            "pricingPower": 50,
-            "peHist5y": 46,
             "layerPct": 29
           },
           {
@@ -39850,7 +39852,7 @@ const DATA = {
               "research": 71,
               "fundamental": 47,
               "aiValue": 34,
-              "lp_valuation": 57,
+              "lp_valuation": 71,
               "lp_fundamental": 57,
               "lp_momentum": 86,
               "lp_aiValue": 14
@@ -39859,10 +39861,10 @@ const DATA = {
               "领跑",
               "下行趋势"
             ],
-            "marketCap": 44.7,
-            "pe": 22.5,
-            "fwdPe": 14.0,
-            "peg": 0.35,
+            "marketCap": 54.2,
+            "pe": 27.3,
+            "fwdPe": 17.0,
+            "peg": 0.42,
             "revGrowth": 24.9,
             "grossMargin": 38.3,
             "fcfMargin": 0.2,
@@ -39884,7 +39886,7 @@ const DATA = {
             "epsRevision": -6.0,
             "ratingTrend": 0.0,
             "ratingDispersion": 98,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 30,
@@ -39917,7 +39919,7 @@ const DATA = {
               "research": 73,
               "fundamental": 39,
               "aiValue": 28,
-              "lp_valuation": 0,
+              "lp_valuation": 14,
               "lp_fundamental": 0,
               "lp_momentum": 43,
               "lp_aiValue": 0
@@ -39925,10 +39927,10 @@ const DATA = {
             "tags": [
               "下行趋势"
             ],
-            "marketCap": 28.3,
-            "pe": 98.2,
-            "fwdPe": 36.2,
-            "peg": 1.8,
+            "marketCap": 29.9,
+            "pe": 103.8,
+            "fwdPe": 38.3,
+            "peg": 1.9,
             "revGrowth": 0.7,
             "grossMargin": 33.8,
             "fcfMargin": 5.7,
@@ -39950,7 +39952,7 @@ const DATA = {
             "epsRevision": -4.8,
             "ratingTrend": -0.1,
             "ratingDispersion": 74,
-            "curatedDate": "2026-11",
+            "curatedDate": "2026-12",
             "stale": false,
             "thesis": null,
             "aiRevPct": 30,
@@ -39965,7 +39967,7 @@ const DATA = {
             "US": {
               "ticker": "GEV",
               "name": "GE Vernova",
-              "aiValue": 56,
+              "aiValue": 55,
               "count": 8
             }
           },
@@ -39978,9 +39980,9 @@ const DATA = {
           "count": 8,
           "scarcity": 70,
           "avgFundamental": 48,
-          "avgValuation": 42,
+          "avgValuation": 40,
           "avgMomentum": 58,
-          "avgAiValue": 40,
+          "avgAiValue": 39,
           "topPick": "GEV",
           "valuePicks": []
         }
@@ -39991,17 +39993,17 @@ const DATA = {
         "ticker": "ADBE",
         "name": "Adobe",
         "layer": "应用层",
-        "aiValue": 66,
+        "aiValue": 67,
         "layerPct": 100,
-        "why": "基本面 64/100、估值便宜度 75/100、动量 43.486/100(未充分定价), AI价值分 66/100"
+        "why": "基本面 64/100、估值便宜度 77/100、动量 43.486/100(未充分定价), AI价值分 67/100"
       },
       {
         "ticker": "CRM",
         "name": "Salesforce",
         "layer": "应用层",
-        "aiValue": 65,
+        "aiValue": 66,
         "layerPct": 83,
-        "why": "基本面 59/100、估值便宜度 70/100、动量 31.998/100(未充分定价), AI价值分 65/100"
+        "why": "基本面 59/100、估值便宜度 75/100、动量 31.998/100(未充分定价), AI价值分 66/100"
       }
     ],
     "summary": {
@@ -40014,22 +40016,22 @@ const DATA = {
     "marketSummary": {
       "US": {
         "count": 33,
-        "avgAiValue": 50,
+        "avgAiValue": 49,
         "best": "NVDA"
       },
       "A": {
         "count": 8,
-        "avgAiValue": 48,
+        "avgAiValue": 50,
         "best": "300502.SZ"
       },
       "KR": {
         "count": 3,
-        "avgAiValue": 57,
+        "avgAiValue": 56,
         "best": "000660.KS"
       }
     },
     "cycle": {
-      "asOf": "2026-Q3 财报更新（截至 2026-11-30 复核；hyperscaler capex 为各公司 Q3 电话会最新指引或区间中值，非精确财报值；11/17 NVDA、11/24 DELL、11/10 CRWV 三份季报未改变四大云厂 capex 指引，但为需求端提供反向验证）",
+      "asOf": "2026-Q3 财报更新（截至 2026-12-28 复核；hyperscaler capex 为各公司 Q3 电话会指引，12 月季报未改四大云厂口径；但 Oracle 重申 FY27 capex $900-950亿、MRVL 上调 FY28 营收至 >$220亿、MU 锁定 2027 年 HBM 量价，需求端指引继续上修；成本端出现 DRAM 现货见顶争论(Bernstein 12/7 下调 MU)）",
       "stage": "建设高峰 · 审批风险主导，涨价周期分化(存储见顶/光互联仍升)",
       "capex": [
         {
@@ -40149,10 +40151,10 @@ const DATA = {
           "detail": "若 AI 收入不及预期，高估值 capex 链面临重估；capex 超预期不再自动是利好，只有 FCF 仍为正的 capex miss 才被容忍"
         }
       ],
-      "heat": 44,
+      "heat": 45,
       "heatDriver": {
         "avgMomentum": 51,
-        "avgValuationScore": 51,
+        "avgValuationScore": 50,
         "breadthPct": 27
       }
     },
@@ -40668,89 +40670,89 @@ const DATA = {
           "name": "模型层",
           "id": "model",
           "companyCount": 3,
-          "totalMarketCap": 7866.6,
+          "totalMarketCap": 8450.0,
           "topMover": "META",
           "topMoverMomentum": 84.49,
-          "flowScore": 59,
-          "flowSharePct": 38.5,
+          "flowScore": 60,
+          "flowSharePct": 39.9,
           "avgMomentum": 67,
           "breadthPct": 67,
           "capWeightedMomentum": 64,
           "momentumAccel": -7.85,
-          "valuationHeat": 43
-        },
-        {
-          "name": "应用层",
-          "id": "app",
-          "companyCount": 7,
-          "totalMarketCap": 5392.7,
-          "topMover": "PLTR",
-          "topMoverMomentum": 100,
-          "flowScore": 43,
-          "flowSharePct": 21.3,
-          "avgMomentum": 55,
-          "breadthPct": 29,
-          "capWeightedMomentum": 57,
-          "momentumAccel": 3.74,
-          "valuationHeat": 54
+          "valuationHeat": 48
         },
         {
           "name": "能源层",
           "id": "energy",
           "companyCount": 8,
-          "totalMarketCap": 683.7,
+          "totalMarketCap": 736.7,
           "topMover": "TLN",
           "topMoverMomentum": 81.45,
           "flowScore": 43,
-          "flowSharePct": 21.5,
+          "flowSharePct": 21.6,
           "avgMomentum": 58,
           "breadthPct": 38,
           "capWeightedMomentum": 56,
           "momentumAccel": -8.45,
-          "valuationHeat": 58
+          "valuationHeat": 60
+        },
+        {
+          "name": "应用层",
+          "id": "app",
+          "companyCount": 7,
+          "totalMarketCap": 5234.3,
+          "topMover": "PLTR",
+          "topMoverMomentum": 100,
+          "flowScore": 41,
+          "flowSharePct": 20.2,
+          "avgMomentum": 55,
+          "breadthPct": 29,
+          "capWeightedMomentum": 58,
+          "momentumAccel": 3.74,
+          "valuationHeat": 53
         },
         {
           "name": "基础设施层",
           "id": "infra",
           "companyCount": 7,
-          "totalMarketCap": 11818.1,
+          "totalMarketCap": 9576.8,
           "topMover": "DELL",
           "topMoverMomentum": 72.73,
           "flowScore": 22,
-          "flowSharePct": 6.5,
+          "flowSharePct": 6.3,
           "avgMomentum": 44,
           "breadthPct": 29,
-          "capWeightedMomentum": 21,
+          "capWeightedMomentum": 22,
           "momentumAccel": -9.37,
-          "valuationHeat": 42
+          "valuationHeat": 43
         },
         {
           "name": "网络连接层",
           "id": "network",
           "companyCount": 5,
-          "totalMarketCap": 9537.1,
+          "totalMarketCap": 6845.1,
           "topMover": "ANET",
           "topMoverMomentum": 100,
           "flowScore": 22,
-          "flowSharePct": 6.6,
+          "flowSharePct": 6.5,
           "avgMomentum": 48,
           "breadthPct": 40,
-          "capWeightedMomentum": 8,
+          "capWeightedMomentum": 11,
           "momentumAccel": -24.2,
-          "valuationHeat": 52
+          "valuationHeat": 53
         },
         {
           "name": "芯片层",
           "id": "chip",
           "companyCount": 14,
-          "totalMarketCap": 22642.9,
+          "totalMarketCap": 21034.7,
           "topMover": "AVGO",
           "topMoverMomentum": 82.79,
-          "flowScore": 21,
-          "flowSharePct": 5.7,
+          "flowScore": 20,
+          "flowSharePct": 5.5,
           "avgMomentum": 47,
           "breadthPct": 7,
-          "capWeightedMomentum": 41,
+          "capWeightedMomentum": 43,
           "momentumAccel": -13.91,
           "valuationHeat": 45
         }
@@ -43401,7 +43403,7 @@ const DATA = {
           -16.0,
           -16.66,
           -16.4,
-          -15.75
+          -15.64
         ],
         "BTC": [
           0.0,
@@ -44011,7 +44013,7 @@ const DATA = {
           0.089,
           0.089,
           0.096,
-          0.107
+          0.108
         ],
         "90日滚动相关": [
           0.096,
@@ -44199,14 +44201,14 @@ const DATA = {
       "score": 42,
       "state": "中性",
       "points": [
-        "稳定币总市值 $239B (USDT 169.8 + USDC 69.3)",
+        "稳定币总市值 $239B (USDT 169.8 + USDC 69.4)",
         "恐慌贪婪指数 16 (Extreme Fear)",
         "恐慌区=流动性收缩/抛压主导"
       ],
       "stablecoins": {
         "usdt_b": 169.8,
-        "usdc_b": 69.3,
-        "total_b": 239.1
+        "usdc_b": 69.4,
+        "total_b": 239.2
       },
       "fundingRate": null,
       "fng": 16,
@@ -45507,18 +45509,18 @@ const DATA = {
         "proxy": "黄金",
         "key": "gold",
         "stance": "overweight",
-        "score": 64.9,
+        "score": 64.8,
         "scoreParts": {
           "regime": 75.0,
-          "valuation": 96.0,
-          "trend": 15.6,
+          "valuation": 95.6,
+          "trend": 15.9,
           "carry": 40.0
         },
         "tiltRaw": 1.0,
         "valuationPct": 4.0,
-        "r63": -15.61,
-        "r126": -10.98,
-        "entry": 3646.7,
+        "r63": -15.5,
+        "r126": -10.86,
+        "entry": 3651.5,
         "entryDate": "2026-12-24",
         "ageDays": 3,
         "stale": false,
@@ -45602,9 +45604,9 @@ const DATA = {
             {
               "factor": "valuation",
               "label": "估值分位反向（低分位加分）",
-              "score": 96.0,
+              "score": 95.6,
               "weight": 0.25,
-              "contribution": 11.5
+              "contribution": 11.4
             },
             {
               "factor": "regime",
@@ -45616,9 +45618,9 @@ const DATA = {
             {
               "factor": "trend",
               "label": "63／126 日动量",
-              "score": 15.6,
+              "score": 15.9,
               "weight": 0.2,
-              "contribution": -6.88
+              "contribution": -6.82
             },
             {
               "factor": "carry",
@@ -45628,7 +45630,7 @@ const DATA = {
               "contribution": -1.0
             }
           ],
-          "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.5分、宏观适配（象限偏置＋利率／流动性 overlay） +11.2分；综合 64.9 分 → 超配。"
+          "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.4分、宏观适配（象限偏置＋利率／流动性 overlay） +11.2分；综合 64.8 分 → 超配。"
         }
       },
       {
@@ -46412,18 +46414,18 @@ const DATA = {
         "proxy": "黄金",
         "key": "gold",
         "stance": "overweight",
-        "score": 64.9,
+        "score": 64.8,
         "scoreParts": {
           "regime": 75.0,
-          "valuation": 96.0,
-          "trend": 15.6,
+          "valuation": 95.6,
+          "trend": 15.9,
           "carry": 40.0
         },
         "tiltRaw": 1.0,
         "valuationPct": 4.0,
-        "r63": -15.61,
-        "r126": -10.98,
-        "entry": 3646.7,
+        "r63": -15.5,
+        "r126": -10.86,
+        "entry": 3651.5,
         "entryDate": "2026-12-24",
         "ageDays": 3,
         "stale": false,
@@ -46507,9 +46509,9 @@ const DATA = {
             {
               "factor": "valuation",
               "label": "估值分位反向（低分位加分）",
-              "score": 96.0,
+              "score": 95.6,
               "weight": 0.25,
-              "contribution": 11.5
+              "contribution": 11.4
             },
             {
               "factor": "regime",
@@ -46521,9 +46523,9 @@ const DATA = {
             {
               "factor": "trend",
               "label": "63／126 日动量",
-              "score": 15.6,
+              "score": 15.9,
               "weight": 0.2,
-              "contribution": -6.88
+              "contribution": -6.82
             },
             {
               "factor": "carry",
@@ -46533,7 +46535,7 @@ const DATA = {
               "contribution": -1.0
             }
           ],
-          "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.5分、宏观适配（象限偏置＋利率／流动性 overlay） +11.2分；综合 64.9 分 → 超配。"
+          "text": "〔模型假设〕增速换挡 · 增长放缓：增长动能放缓：盈利预期下修先于政策响应，周期资产边际承压；若通胀仍有黏性，宽松空间受限，防御与久期相对占优。 黄金的传导渠道为「无息资产：机会成本是实际利率，另受通胀对冲与避险需求驱动」；当前价格黏性上行 → 实际利率与政策宽松空间受限，名义折现率抬升；长端收益率高位或上行 → 贴现率抬升，久期与高估值资产承压。评分归因：估值分位反向（低分位加分） +11.4分、宏观适配（象限偏置＋利率／流动性 overlay） +11.2分；综合 64.8 分 → 超配。"
         }
       },
       {
@@ -47248,16 +47250,16 @@ const DATA = {
         "label": "通胀预期 / 实物",
         "state": "stress",
         "stateLabel": "高压",
-        "score": 85.4,
-        "spread": 30.1,
+        "score": 85.3,
+        "spread": 29.7,
         "drivers": [
           {
             "key": "gold",
             "label": "黄金",
-            "value": 3646.7,
-            "pctl": 4.0,
-            "pressure": 96.0,
-            "chg20": 3.14,
+            "value": 3651.5,
+            "pctl": 4.4,
+            "pressure": 95.6,
+            "chg20": 3.27,
             "date": "2026-12-24",
             "sign": -1,
             "direction": "低=压力"
@@ -47276,10 +47278,10 @@ const DATA = {
           {
             "key": "copper",
             "label": "铜",
-            "value": 5.5135,
+            "value": 5.5125,
             "pctl": 10.7,
             "pressure": 89.3,
-            "chg20": 3.39,
+            "chg20": 3.38,
             "date": "2026-12-24",
             "sign": -1,
             "direction": "低=压力"
@@ -47564,11 +47566,11 @@ const DATA = {
         {
           "id": "real",
           "label": "通胀预期 / 实物",
-          "score": 85.4,
+          "score": 85.3,
           "drivers": [
             {
               "label": "黄金",
-              "value": 3646.7
+              "value": 3651.5
             },
             {
               "label": "通胀预期",
@@ -47576,7 +47578,7 @@ const DATA = {
             },
             {
               "label": "铜",
-              "value": 5.5135
+              "value": 5.5125
             }
           ]
         },
@@ -47932,23 +47934,23 @@ const DATA = {
         "pctl": 4,
         "changes": {
           "d": {
-            "raw": 0.777,
-            "text": "+0.78%",
+            "raw": 0.909,
+            "text": "+0.91%",
             "dir": "up"
           },
           "w": {
-            "raw": -2.354,
-            "text": "-2.35%",
+            "raw": -2.225,
+            "text": "-2.23%",
             "dir": "down"
           },
           "m": {
-            "raw": 2.381,
-            "text": "+2.38%",
+            "raw": 2.516,
+            "text": "+2.52%",
             "dir": "up"
           },
           "h6": {
-            "raw": -10.976,
-            "text": "-10.98%",
+            "raw": -10.859,
+            "text": "-10.86%",
             "dir": "down"
           }
         },
@@ -48003,10 +48005,10 @@ const DATA = {
         "key": "gold",
         "label": "黄金",
         "type": "周月反向",
-        "week": "-2.35%",
-        "month": "+2.38%",
-        "day": "+0.78%",
-        "h6": "-10.98%",
+        "week": "-2.23%",
+        "month": "+2.52%",
+        "day": "+0.91%",
+        "h6": "-10.86%",
         "note": "周月反向：同一变量在不同时间窗上方向相反，属定价尺度分歧，不构成方向结论。"
       }
     ],
@@ -50195,19 +50197,19 @@ const DATA = {
             "scales": {
               "d": {
                 "label": "日",
-                "text": "+0.78%"
+                "text": "+0.91%"
               },
               "w": {
                 "label": "周",
-                "text": "-2.35%"
+                "text": "-2.23%"
               },
               "m": {
                 "label": "月",
-                "text": "+2.38%"
+                "text": "+2.52%"
               },
               "h6": {
                 "label": "半年",
-                "text": "-10.98%"
+                "text": "-10.86%"
               }
             },
             "key": "gold"
@@ -53907,19 +53909,6 @@ const DATA = {
               "z": null
             },
             {
-              "id": "auto:opp:sc_xlc|silver",
-              "kind": "extreme_opposition",
-              "gap": 91.6,
-              "severity": 75.7,
-              "aPctl": 95.6,
-              "bPctl": 4.0,
-              "rarity": 100.0,
-              "delta5": 61.9,
-              "delta20": 85.3,
-              "trend": "扩张",
-              "z": null
-            },
-            {
               "id": "er:NFP",
               "kind": "data_vs_price",
               "gap": 13.4,
@@ -53930,6 +53919,19 @@ const DATA = {
               "delta5": null,
               "delta20": null,
               "trend": "待确认",
+              "z": null
+            },
+            {
+              "id": "auto:opp:sc_xlc|silver",
+              "kind": "extreme_opposition",
+              "gap": 91.2,
+              "severity": 75.6,
+              "aPctl": 95.6,
+              "bPctl": 4.4,
+              "rarity": 100.0,
+              "delta5": 61.5,
+              "delta20": 84.9,
+              "trend": "扩张",
               "z": null
             },
             {
@@ -54144,32 +54146,6 @@ const DATA = {
         "firstSeen": "2026-12-22"
       },
       {
-        "a": "XLC 板块",
-        "b": "白银",
-        "aPctl": 95.6,
-        "bPctl": 4.0,
-        "gap": 91.6,
-        "rarity": 100.0,
-        "delta5": 61.9,
-        "delta20": 85.3,
-        "trend": "扩张",
-        "novelty": 88.9,
-        "corr": 0.13,
-        "commonObs": 252,
-        "asOf": "2026-12-24",
-        "qualitative": false,
-        "id": "auto:opp:sc_xlc|silver",
-        "kind": "extreme_opposition",
-        "kindLabel": "极端反向（自动发现）",
-        "interpretation": "XLC 板块 处于近252个自身观测的 95.6 分位，白银 处于 4 分位；当前分位差在过去 252 个共同观测中处于 100 分位，近 20 观测85.3。这是状态不相容的描述，不含方向判断。",
-        "falsify": "当两者分位差回落至过去 252 个共同观测的中位数附近（-11.5），或任一端退出极端区间（<15 / >85）时，此张力视为消失。",
-        "severity": 75.7,
-        "slotByQuota": true,
-        "rank": 4,
-        "durationDays": 3,
-        "firstSeen": "2026-12-25"
-      },
-      {
         "id": "er:NFP",
         "kind": "data_vs_price",
         "kindLabel": "数据转向 vs 定价未确认（自动发现）",
@@ -54189,6 +54165,32 @@ const DATA = {
         "asOf": "2026-12-04",
         "interpretation": "非农就业 (月增) 公布值与一致预期出现 miss 的偏离（低于预期 96K），而对应资产 大盘 仍在 56.7 分位，尚未与该消息方向对齐。这是\"事实与定价不相容\"的描述，不预测收敛方向。",
         "falsify": "当该资产分位向消息方向收敛至 50 附近，或后续同类公布的预期差消失时，此张力视为消失。",
+        "slotByQuota": true,
+        "rank": 4,
+        "durationDays": 3,
+        "firstSeen": "2026-12-25"
+      },
+      {
+        "a": "XLC 板块",
+        "b": "白银",
+        "aPctl": 95.6,
+        "bPctl": 4.4,
+        "gap": 91.2,
+        "rarity": 100.0,
+        "delta5": 61.5,
+        "delta20": 84.9,
+        "trend": "扩张",
+        "novelty": 88.9,
+        "corr": 0.131,
+        "commonObs": 252,
+        "asOf": "2026-12-24",
+        "qualitative": false,
+        "id": "auto:opp:sc_xlc|silver",
+        "kind": "extreme_opposition",
+        "kindLabel": "极端反向（自动发现）",
+        "interpretation": "XLC 板块 处于近252个自身观测的 95.6 分位，白银 处于 4.4 分位；当前分位差在过去 252 个共同观测中处于 100 分位，近 20 观测84.9。这是状态不相容的描述，不含方向判断。",
+        "falsify": "当两者分位差回落至过去 252 个共同观测的中位数附近（-11.5），或任一端退出极端区间（<15 / >85）时，此张力视为消失。",
+        "severity": 75.6,
         "slotByQuota": true,
         "rank": 5,
         "durationDays": 3,
@@ -54407,8 +54409,8 @@ const DATA = {
         "id": "scale:gold",
         "kind": "scale_conflict",
         "kindLabel": "跨尺度反向（已有板块）",
-        "a": "周 -2.35%",
-        "b": "月 +2.38%",
+        "a": "周 -2.23%",
+        "b": "月 +2.52%",
         "aPctl": null,
         "bPctl": 4,
         "gap": null,
@@ -54421,7 +54423,7 @@ const DATA = {
         "corr": null,
         "commonObs": null,
         "asOf": "2026-12-24",
-        "interpretation": "黄金（周月反向）周变化 -2.35% 与月变化 +2.38% 方向相反，当前处于 4 分位。只描述尺度冲突，不推导方向。",
+        "interpretation": "黄金（周月反向）周变化 -2.23% 与月变化 +2.52% 方向相反，当前处于 4 分位。只描述尺度冲突，不推导方向。",
         "falsify": "当周/月变化同号，或该序列退出当前分位区间时，此张力视为消失。",
         "slotByQuota": true,
         "rank": 14,
@@ -54432,7 +54434,7 @@ const DATA = {
     "note": "稀有度与 Δgap 由序列自身历史现算，不必等待影子期快照；durationDays 来自张力池快照，首日显示为 1。每条都给出可证伪线；无方向字段。"
   },
   "dataHealth": {
-    "asOf": "2026-12-27 05:18",
+    "asOf": "2026-12-27 16:11",
     "summary": {
       "total": 206,
       "ok": 195,
@@ -54802,7 +54804,7 @@ const DATA = {
   },
   "focus": {
     "asOf": "2026-12-27",
-    "generatedAt": "2026-12-27 05:18",
+    "generatedAt": "2026-12-27 16:11",
     "purpose": "今天最该看的异常：自动发现张力 + 数据公布意外 + 数据健康告警 + 跨层分歧。每条都可跳回原板块核验；不排序方向、不给建议。",
     "items": [
       {

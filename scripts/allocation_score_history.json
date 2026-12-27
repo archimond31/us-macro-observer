@@ -2475,16 +2475,16 @@
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
-     "score": 64.9,
+     "score": 64.8,
      "scoreParts": {
       "regime": 75.0,
-      "valuation": 96.0,
-      "trend": 15.6,
+      "valuation": 95.6,
+      "trend": 15.9,
       "carry": 40.0
      },
      "stance": "overweight",
      "tiltRaw": 1.0,
-     "delta": 0.0
+     "delta": -0.1
     },
     {
      "class": "利率债",

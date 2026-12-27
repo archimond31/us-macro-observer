@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 05:18",
+  "generated_at": "2026-12-27 16:11",
   "slaRules": {
     "annual": {
       "max_age": 560,
@@ -217,25 +217,25 @@
     "ffr_up": {
       "status": "OK",
       "source": "FRED:DFEDTARU",
-      "last_date": "2026-12-26",
-      "age": 1,
+      "last_date": "2026-12-27",
+      "age": 0,
       "value": 4.25,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
-      "sampleSize": 380,
+      "sampleSize": 381,
       "minSample": 30
     },
     "ffr_lo": {
       "status": "OK",
       "source": "FRED:DFEDTARL",
-      "last_date": "2026-12-26",
-      "age": 1,
+      "last_date": "2026-12-27",
+      "age": 0,
       "value": 4.0,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
-      "sampleSize": 380,
+      "sampleSize": 381,
       "minSample": 30
     },
     "iorb": {
@@ -1151,7 +1151,7 @@
       "source": "Yahoo:GC=F",
       "last_date": "2026-12-24",
       "age": 3,
-      "value": 3646.699951171875,
+      "value": 3651.5,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
@@ -1163,7 +1163,7 @@
       "source": "Yahoo:SI=F",
       "last_date": "2026-12-24",
       "age": 3,
-      "value": 42.75299835205078,
+      "value": 42.810001373291016,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,
@@ -1187,7 +1187,7 @@
       "source": "Yahoo:HG=F",
       "last_date": "2026-12-24",
       "age": 3,
-      "value": 5.513500213623047,
+      "value": 5.512499809265137,
       "fallback": false,
       "frequency": "daily",
       "slaDays": 7,

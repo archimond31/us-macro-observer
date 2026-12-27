@@ -3598,19 +3598,6 @@
      "z": null
     },
     {
-     "id": "auto:opp:sc_xlc|silver",
-     "kind": "extreme_opposition",
-     "gap": 91.6,
-     "severity": 75.7,
-     "aPctl": 95.6,
-     "bPctl": 4.0,
-     "rarity": 100.0,
-     "delta5": 61.9,
-     "delta20": 85.3,
-     "trend": "扩张",
-     "z": null
-    },
-    {
      "id": "er:NFP",
      "kind": "data_vs_price",
      "gap": 13.4,
@@ -3621,6 +3608,19 @@
      "delta5": null,
      "delta20": null,
      "trend": "待确认",
+     "z": null
+    },
+    {
+     "id": "auto:opp:sc_xlc|silver",
+     "kind": "extreme_opposition",
+     "gap": 91.2,
+     "severity": 75.6,
+     "aPctl": 95.6,
+     "bPctl": 4.4,
+     "rarity": 100.0,
+     "delta5": 61.5,
+     "delta20": 84.9,
+     "trend": "扩张",
      "z": null
     },
     {
