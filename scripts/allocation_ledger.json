@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-27",
  "snapshots": [
   {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "quarter": "2026Q4",
    "regime": "slowdown",
    "positions": [
@@ -25,7 +25,7 @@
      "r126": -10.98,
      "entry": 3646.7,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
@@ -156,7 +156,7 @@
      "r126": -8.8,
      "entry": 79.67,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
@@ -287,7 +287,7 @@
      "r126": 6.51,
      "entry": 28.3,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
@@ -418,7 +418,7 @@
      "r126": -4.33,
      "entry": 76.37,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
@@ -549,7 +549,7 @@
      "r126": 4.64,
      "entry": 106.06,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
@@ -676,10 +676,10 @@
      },
      "tiltRaw": -1.0,
      "valuationPct": 8.0,
-     "r63": -38.49,
-     "r126": -36.2,
-     "entry": 49840.91,
-     "entryDate": "2026-12-25",
+     "r63": -39.01,
+     "r126": -36.19,
+     "entry": 49206.2,
+     "entryDate": "2026-12-26",
      "ageDays": 1,
      "stale": false,
      "falsify": [
@@ -811,7 +811,7 @@
      "r126": 1.05,
      "entry": 7430.9302,
      "entryDate": "2026-12-24",
-     "ageDays": 2,
+     "ageDays": 3,
      "stale": false,
      "falsify": [
       {
