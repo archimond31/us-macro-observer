@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27",
+  "fetched_at": "2026-12-28",
   "onchain": {
     "active_addresses": null,
     "transactions": [
@@ -9737,12 +9737,12 @@
   },
   "stablecoins": {
     "usdt_b": 169.8,
-    "usdc_b": 69.4,
+    "usdc_b": 69.3,
     "total_b": 239.2
   },
   "sentiment": {
     "fng": {
-      "value": 16,
+      "value": 13,
       "label": "Extreme Fear"
     },
     "funding": null
