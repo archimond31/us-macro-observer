@@ -2689,7 +2689,119 @@
      "delta": 0.0
     }
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "quarter": "2026Q4",
+   "regime": "slowdown",
+   "positions": [
+    {
+     "class": "黄金",
+     "proxy": "黄金",
+     "key": "gold",
+     "score": 66.0,
+     "scoreParts": {
+      "regime": 75.0,
+      "valuation": 96.8,
+      "trend": 20.2,
+      "carry": 40.0
+     },
+     "stance": "overweight",
+     "tiltRaw": 1.0,
+     "delta": -0.2
+    },
+    {
+     "class": "利率债",
+     "proxy": "20年+国债",
+     "key": "tlt",
+     "score": 62.4,
+     "scoreParts": {
+      "regime": 50.0,
+      "valuation": 91.7,
+      "trend": 43.1,
+      "carry": 83.9
+     },
+     "stance": "overweight",
+     "tiltRaw": 0.0,
+     "delta": 0.1
+    },
+    {
+     "class": "商品",
+     "proxy": "商品综合",
+     "key": "sc_dbc",
+     "score": 52.7,
+     "scoreParts": {
+      "regime": 50.0,
+      "valuation": 72.6,
+      "trend": 35.3,
+      "carry": 50.0
+     },
+     "stance": "neutral",
+     "tiltRaw": 0.0,
+     "delta": 0.3
+    },
+    {
+     "class": "信用",
+     "proxy": "高收益信用",
+     "key": "hyg",
+     "score": 41.3,
+     "scoreParts": {
+      "regime": 0.0,
+      "valuation": 94.4,
+      "trend": 42.9,
+      "carry": 91.2
+     },
+     "stance": "neutral",
+     "tiltRaw": -2.0,
+     "delta": 0.5
+    },
+    {
+     "class": "美元",
+     "proxy": "美元指数",
+     "key": "dxy",
+     "score": 40.1,
+     "scoreParts": {
+      "regime": 50.0,
+      "valuation": 0.4,
+      "trend": 62.7,
+      "carry": 50.0
+     },
+     "stance": "neutral",
+     "tiltRaw": 0.0,
+     "delta": -0.2
+    },
+    {
+     "class": "加密",
+     "proxy": "比特币",
+     "key": "btc",
+     "score": 39.4,
+     "scoreParts": {
+      "regime": 25.0,
+      "valuation": 92.5,
+      "trend": 0.0,
+      "carry": 50.0
+     },
+     "stance": "neutral",
+     "tiltRaw": -1.0,
+     "delta": 0.1
+    },
+    {
+     "class": "股票",
+     "proxy": "标普500",
+     "key": "spx",
+     "score": 25.0,
+     "scoreParts": {
+      "regime": 0.0,
+      "valuation": 44.4,
+      "trend": 44.5,
+      "carry": 50.0
+     },
+     "stance": "underweight",
+     "tiltRaw": -2.0,
+     "delta": 0.2
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-28"
+ "updatedAt": "2026-12-29"
 }

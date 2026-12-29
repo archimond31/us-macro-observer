@@ -2308,8 +2308,115 @@
      "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
     }
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "channels": [
+    {
+     "id": "liquidity",
+     "score": 78.8,
+     "spread": 52.0,
+     "state": "stress"
+    },
+    {
+     "id": "discount",
+     "score": 80.2,
+     "spread": 63.1,
+     "state": "split"
+    },
+    {
+     "id": "fx",
+     "score": 97.9,
+     "spread": 2.8,
+     "state": "stress"
+    },
+    {
+     "id": "credit",
+     "score": 91.2,
+     "spread": 6.7,
+     "state": "stress"
+    },
+    {
+     "id": "volatility",
+     "score": 39.4,
+     "spread": 92.9,
+     "state": "split"
+    },
+    {
+     "id": "breadth",
+     "score": 56.9,
+     "spread": 21.9,
+     "state": "neutral"
+    },
+    {
+     "id": "crypto",
+     "score": 91.9,
+     "spread": 1.2,
+     "state": "stress"
+    },
+    {
+     "id": "real",
+     "score": 85.6,
+     "spread": 31.3,
+     "state": "stress"
+    }
+   ],
+   "breaks": [
+    {
+     "from": "credit",
+     "to": "volatility",
+     "kind": "断点",
+     "upstream": 91.2,
+     "downstream": 39.4
+    },
+    {
+     "from": "breadth",
+     "to": "crypto",
+     "kind": "顺序反转（下游先动）",
+     "upstream": 56.9,
+     "downstream": 91.9
+    }
+   ],
+   "tensions": [
+    {
+     "id": "real_vs_bei",
+     "gap": 81.8,
+     "a": "实际利率原始分位",
+     "b": "通胀预期原始分位",
+     "aPctl": 91.7,
+     "bPctl": 9.9,
+     "interpretation": "名义高息主要由实际利率驱动，不是通胀定价〔模型假设〕"
+    },
+    {
+     "id": "credit_vs_equity",
+     "gap": 47.3,
+     "a": "信用压力分",
+     "b": "股指压力分",
+     "aPctl": 91.7,
+     "bPctl": 44.4,
+     "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
+    },
+    {
+     "id": "crypto_vs_spx",
+     "gap": 48.1,
+     "a": "加密压力分",
+     "b": "股指压力分",
+     "aPctl": 92.5,
+     "bPctl": 44.4,
+     "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
+    },
+    {
+     "id": "ethbtc_vs_btc",
+     "gap": 86.2,
+     "a": "ETH/BTC 原始分位",
+     "b": "BTC 原始分位",
+     "aPctl": 93.7,
+     "bPctl": 7.5,
+     "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "shadowStart": "2026-12-07"
 }
