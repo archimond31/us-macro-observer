@@ -2811,61 +2811,61 @@
      "class": "黄金",
      "proxy": "黄金",
      "key": "gold",
-     "score": 65.4,
+     "score": 65.2,
      "scoreParts": {
       "regime": 75.0,
-      "valuation": 98.0,
-      "trend": 15.7,
+      "valuation": 98.8,
+      "trend": 13.9,
       "carry": 40.0
      },
      "stance": "overweight",
      "tiltRaw": 1.0,
-     "delta": -0.6
+     "delta": -0.8
     },
     {
      "class": "利率债",
      "proxy": "20年+国债",
      "key": "tlt",
-     "score": 63.0,
+     "score": 63.7,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 92.9,
-      "trend": 44.3,
-      "carry": 84.4
+      "valuation": 94.4,
+      "trend": 45.7,
+      "carry": 84.5
      },
      "stance": "overweight",
      "tiltRaw": 0.0,
-     "delta": 0.6
+     "delta": 1.3
     },
     {
      "class": "商品",
      "proxy": "商品综合",
      "key": "sc_dbc",
-     "score": 52.8,
+     "score": 53.0,
      "scoreParts": {
       "regime": 50.0,
-      "valuation": 73.4,
-      "trend": 34.6,
+      "valuation": 77.0,
+      "trend": 31.5,
       "carry": 50.0
      },
      "stance": "neutral",
      "tiltRaw": 0.0,
-     "delta": 0.1
+     "delta": 0.3
     },
     {
      "class": "信用",
      "proxy": "高收益信用",
      "key": "hyg",
-     "score": 41.4,
+     "score": 41.9,
      "scoreParts": {
       "regime": 0.0,
-      "valuation": 94.4,
-      "trend": 43.3,
-      "carry": 91.3
+      "valuation": 96.0,
+      "trend": 43.8,
+      "carry": 91.5
      },
      "stance": "neutral",
      "tiltRaw": -2.0,
-     "delta": 0.1
+     "delta": 0.6
     },
     {
      "class": "美元",
@@ -2901,16 +2901,16 @@
      "class": "股票",
      "proxy": "标普500",
      "key": "spx",
-     "score": 26.2,
+     "score": 27.0,
      "scoreParts": {
       "regime": 0.0,
-      "valuation": 50.4,
-      "trend": 43.2,
+      "valuation": 54.0,
+      "trend": 42.5,
       "carry": 50.0
      },
      "stance": "underweight",
      "tiltRaw": -2.0,
-     "delta": 1.2
+     "delta": 2.0
     }
    ]
   }

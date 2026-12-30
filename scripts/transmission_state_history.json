@@ -2421,38 +2421,38 @@
    "channels": [
     {
      "id": "liquidity",
-     "score": 80.2,
-     "spread": 47.6,
-     "state": "stress"
+     "score": 74.2,
+     "spread": 46.8,
+     "state": "neutral"
     },
     {
      "id": "discount",
-     "score": 82.8,
+     "score": 82.9,
      "spread": 51.6,
      "state": "stress"
     },
     {
      "id": "fx",
-     "score": 97.3,
-     "spread": 4.0,
+     "score": 96.6,
+     "spread": 6.3,
      "state": "stress"
     },
     {
      "id": "credit",
-     "score": 91.1,
-     "spread": 8.3,
+     "score": 90.9,
+     "spread": 10.7,
      "state": "stress"
     },
     {
      "id": "volatility",
-     "score": 37.6,
-     "spread": 77.4,
+     "score": 40.2,
+     "spread": 77.0,
      "state": "split"
     },
     {
      "id": "breadth",
-     "score": 59.9,
-     "spread": 17.5,
+     "score": 63.8,
+     "spread": 21.0,
      "state": "neutral"
     },
     {
@@ -2464,7 +2464,7 @@
     {
      "id": "real",
      "score": 86.7,
-     "spread": 29.0,
+     "spread": 28.6,
      "state": "stress"
     }
    ],
@@ -2473,14 +2473,14 @@
      "from": "credit",
      "to": "volatility",
      "kind": "断点",
-     "upstream": 91.1,
-     "downstream": 37.6
+     "upstream": 90.9,
+     "downstream": 40.2
     },
     {
      "from": "breadth",
      "to": "crypto",
      "kind": "顺序反转（下游先动）",
-     "upstream": 59.9,
+     "upstream": 63.8,
      "downstream": 92.9
     }
    ],
@@ -2496,20 +2496,29 @@
     },
     {
      "id": "credit_vs_equity",
-     "gap": 40.9,
+     "gap": 36.5,
      "a": "信用压力分",
      "b": "股指压力分",
-     "aPctl": 91.3,
-     "bPctl": 50.4,
+     "aPctl": 90.5,
+     "bPctl": 54.0,
      "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
     },
     {
+     "id": "price_vs_fincond",
+     "gap": 42.2,
+     "a": "资金价格压力分",
+     "b": "金融状况压力分",
+     "aPctl": 99.2,
+     "bPctl": 57.0,
+     "interpretation": "资金价格偏紧与金融状况指数宽松并存〔模型假设〕"
+    },
+    {
      "id": "crypto_vs_spx",
-     "gap": 42.1,
+     "gap": 38.5,
      "a": "加密压力分",
      "b": "股指压力分",
      "aPctl": 92.5,
-     "bPctl": 50.4,
+     "bPctl": 54.0,
      "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
     },
     {
