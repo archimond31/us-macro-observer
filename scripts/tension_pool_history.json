@@ -4302,7 +4302,194 @@
      "z": null
     }
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "items": [
+    {
+     "id": "auto:opp:dxy|huadian",
+     "kind": "extreme_opposition",
+     "gap": 98.4,
+     "severity": 77.9,
+     "aPctl": 100.0,
+     "bPctl": 1.6,
+     "rarity": 100.0,
+     "delta5": 0.4,
+     "delta20": 45.6,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:tips5|vvix",
+     "kind": "extreme_opposition",
+     "gap": 98.4,
+     "severity": 77.9,
+     "aPctl": 99.6,
+     "bPctl": 1.2,
+     "rarity": 100.0,
+     "delta5": 12.7,
+     "delta20": 74.3,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:mortgage30|gbpusd",
+     "kind": "extreme_opposition",
+     "gap": 93.1,
+     "severity": 74.9,
+     "aPctl": 93.5,
+     "bPctl": 0.4,
+     "rarity": 95.9,
+     "delta5": -3.6,
+     "delta20": 86.1,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:eth_btc_ratio|gold",
+     "kind": "extreme_opposition",
+     "gap": 90.9,
+     "severity": 74.6,
+     "aPctl": 91.7,
+     "bPctl": 0.8,
+     "rarity": 97.1,
+     "delta5": -4.3,
+     "delta20": 71.9,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:usdjpy|vrt",
+     "kind": "extreme_opposition",
+     "gap": 86.5,
+     "severity": 73.6,
+     "aPctl": 97.2,
+     "bPctl": 10.7,
+     "rarity": 100.0,
+     "delta5": 11.5,
+     "delta20": 37.3,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:dgs3mo|fii",
+     "kind": "extreme_opposition",
+     "gap": 98.8,
+     "severity": 72.8,
+     "aPctl": 99.6,
+     "bPctl": 0.8,
+     "rarity": 96.8,
+     "delta5": 5.5,
+     "delta20": 11.2,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:dgs1|crm",
+     "kind": "extreme_opposition",
+     "gap": 94.8,
+     "severity": 72.4,
+     "aPctl": 99.2,
+     "bPctl": 4.4,
+     "rarity": 86.4,
+     "delta5": -2.4,
+     "delta20": 42.0,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:opp:stlfsi|silver",
+     "kind": "extreme_opposition",
+     "gap": 88.3,
+     "severity": 72.4,
+     "aPctl": 90.7,
+     "bPctl": 2.4,
+     "rarity": 93.3,
+     "delta5": 82.8,
+     "delta20": 60.4,
+     "trend": "扩张",
+     "z": null
+    },
+    {
+     "id": "auto:brk:amat|avgo",
+     "kind": "corr_break",
+     "gap": -75.0,
+     "severity": 64.6,
+     "aPctl": 2.8,
+     "bPctl": 77.8,
+     "rarity": 99.2,
+     "delta5": -6.7,
+     "delta20": -68.7,
+     "trend": "收敛",
+     "z": 3.82
+    },
+    {
+     "id": "auto:brk:tips30|t10y3m",
+     "kind": "corr_break",
+     "gap": 60.3,
+     "severity": 59.8,
+     "aPctl": 96.0,
+     "bPctl": 35.7,
+     "rarity": 93.0,
+     "delta5": -3.6,
+     "delta20": 7.1,
+     "trend": "扩张",
+     "z": 2.09
+    },
+    {
+     "id": "auto:brk:sc_dbc|sc_xle",
+     "kind": "corr_break",
+     "gap": -54.4,
+     "severity": 58.2,
+     "aPctl": 23.4,
+     "bPctl": 77.8,
+     "rarity": 99.6,
+     "delta5": -22.6,
+     "delta20": -35.0,
+     "trend": "收敛",
+     "z": 5.16
+    },
+    {
+     "id": "src:growth",
+     "kind": "cross_source",
+     "gap": null,
+     "severity": 58.0,
+     "aPctl": null,
+     "bPctl": null,
+     "rarity": null,
+     "delta5": null,
+     "delta20": null,
+     "trend": "无数值差",
+     "z": null
+    },
+    {
+     "id": "src:inflation",
+     "kind": "cross_source",
+     "gap": null,
+     "severity": 58.0,
+     "aPctl": null,
+     "bPctl": null,
+     "rarity": null,
+     "delta5": null,
+     "delta20": null,
+     "trend": "无数值差",
+     "z": null
+    },
+    {
+     "id": "scale:bei10",
+     "kind": "scale_conflict",
+     "gap": null,
+     "severity": 54.2,
+     "aPctl": null,
+     "bPctl": 9,
+     "rarity": null,
+     "delta5": null,
+     "delta20": null,
+     "trend": "周月反向",
+     "z": null
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-30"
+ "updatedAt": "2026-12-31"
 }
