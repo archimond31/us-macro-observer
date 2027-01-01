@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "snapshots": [
   {
    "date": "2026-12-04",
@@ -12963,9 +12963,12 @@
        "val": 107.407
       }
      ],
-     "resolved": false,
+     "resolved": true,
      "falsified": false,
-     "outcome": "pending"
+     "outcome": "miss",
+     "exitDate": "2026-12-31",
+     "exit": 113.92,
+     "returnPct": -0.06
     },
     {
      "id": "momentum_sc_arkk_20261221",
@@ -13028,9 +13031,12 @@
        "val": 76.4994
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 74.07,
+     "returnPct": -3.43
     },
     {
      "id": "compression_sc_xlre_20261221",
@@ -13158,9 +13164,12 @@
        "val": 10167.212
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 9339.9199,
+     "returnPct": -8.38
     }
    ]
   },
@@ -15368,9 +15377,12 @@
        "val": 103.292
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 102.12,
+     "returnPct": 0.35
     },
     {
      "id": "momentum_ndx_20261226",
@@ -15559,9 +15571,12 @@
        "val": 71.086
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 70.1,
+     "returnPct": -0.93
     },
     {
      "id": "compression_ief_20261226",
@@ -15622,9 +15637,12 @@
        "val": 91.077
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 89.62,
+     "returnPct": -1.22
     },
     {
      "id": "momentum_sc_xli_20261226",
@@ -15814,9 +15832,12 @@
        "val": 80.8628
       }
      ],
-     "resolved": false,
-     "falsified": false,
-     "outcome": "pending"
+     "resolved": true,
+     "falsified": true,
+     "outcome": "falsified",
+     "exitDate": "2026-12-31",
+     "exit": 77.79,
+     "returnPct": -2.36
     }
    ]
   },
@@ -20002,6 +20023,652 @@
        "key": "ndx",
        "dir": "below",
        "val": 27545.6413
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "gate": "green",
+   "candidates": [
+    {
+     "id": "compression_sc_mub_20270101",
+     "key": "sc_mub",
+     "symbol": "MUB",
+     "name": "市政债",
+     "class": "债券ETF",
+     "rule": "compression",
+     "ruleLabel": "波动压缩",
+     "direction": "long",
+     "signal": 90.51724137931035,
+     "entry": 102.12,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 8,
+     "trigger": "收盘突破 20 日高点 103.55",
+     "falsifyPrice": 103.2832,
+     "falsify": "收盘越过 103.28（现价 102.12，距离 1.14%）→ 假设作废",
+     "distancePct": 1.14,
+     "asymmetry": {
+      "score": 4,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "方向由突破确认, 压缩本身不是信号 · 评分 4/5 (归一尺度 1.13%)"
+     },
+     "evidenceFor": [
+      "实现波动 4.0%（低波分位 9）",
+      "63日收益 0.8%"
+     ],
+     "evidenceAgainst": [
+      "压缩后方向未定",
+      "跌破均线即失效"
+     ],
+     "exposures": {
+      "rate": 1
+     },
+     "upsidePct": 6.66,
+     "downsidePct": 1.8,
+     "score": 75.3,
+     "scoreParts": {
+      "signal": 90.5,
+      "breadth": 28.0,
+      "asymmetry": 80.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "high",
+     "driver": "compression",
+     "source": "market_scan",
+     "thesis": "波动压缩: 实现波动 4.0%（低波分位 9）; 63日收益 0.8%",
+     "bet": "波动压缩: 实现波动 4.0%（低波分位 9）; 63日收益 0.8%",
+     "falsifyRules": [
+      {
+       "id": "compression_sc_mub_20270101_stop",
+       "desc": "收盘越过 103.28（现价 102.12，距离 1.14%）→ 假设作废",
+       "key": "sc_mub",
+       "dir": "below",
+       "val": 103.2832
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "compression_sc_bnd_20270101",
+     "key": "sc_bnd",
+     "symbol": "BND",
+     "name": "美国综合债",
+     "class": "债券ETF",
+     "rule": "compression",
+     "ruleLabel": "波动压缩",
+     "direction": "long",
+     "signal": 87.06896551724138,
+     "entry": 70.1,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 8,
+     "trigger": "收盘突破 20 日高点 71.55",
+     "falsifyPrice": 71.0692,
+     "falsify": "收盘越过 71.07（现价 70.10，距离 1.38%）→ 假设作废",
+     "distancePct": 1.38,
+     "asymmetry": {
+      "score": 4,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "方向由突破确认, 压缩本身不是信号 · 评分 4/5 (归一尺度 1.30%)"
+     },
+     "evidenceFor": [
+      "实现波动 4.6%（低波分位 13）",
+      "63日收益 0.0%"
+     ],
+     "evidenceAgainst": [
+      "压缩后方向未定",
+      "跌破均线即失效"
+     ],
+     "exposures": {
+      "rate": 1
+     },
+     "upsidePct": 7.23,
+     "downsidePct": 0.31,
+     "score": 74.1,
+     "scoreParts": {
+      "signal": 87.1,
+      "breadth": 28.0,
+      "asymmetry": 80.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "high",
+     "driver": "compression",
+     "source": "market_scan",
+     "thesis": "波动压缩: 实现波动 4.6%（低波分位 13）; 63日收益 0.0%",
+     "bet": "波动压缩: 实现波动 4.6%（低波分位 13）; 63日收益 0.0%",
+     "falsifyRules": [
+      {
+       "id": "compression_sc_bnd_20270101_stop",
+       "desc": "收盘越过 71.07（现价 70.10，距离 1.38%）→ 假设作废",
+       "key": "sc_bnd",
+       "dir": "below",
+       "val": 71.0692
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "compression_ief_20270101",
+     "key": "ief",
+     "symbol": "",
+     "name": "7-10年国债",
+     "class": "债券ETF",
+     "rule": "compression",
+     "ruleLabel": "波动压缩",
+     "direction": "long",
+     "signal": 85.3448275862069,
+     "entry": 89.62,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 8,
+     "trigger": "收盘突破 20 日高点 92.17",
+     "falsifyPrice": 91.0828,
+     "falsify": "收盘越过 91.08（现价 89.62，距离 1.63%）→ 假设作废",
+     "distancePct": 1.63,
+     "asymmetry": {
+      "score": 4,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "方向由突破确认, 压缩本身不是信号 · 评分 4/5 (归一尺度 1.56%)"
+     },
+     "evidenceFor": [
+      "实现波动 5.6%（低波分位 15）",
+      "63日收益 0.4%"
+     ],
+     "evidenceAgainst": [
+      "压缩后方向未定",
+      "跌破均线即失效"
+     ],
+     "exposures": {
+      "rate": 1
+     },
+     "upsidePct": 9.34,
+     "downsidePct": 0.78,
+     "score": 73.5,
+     "scoreParts": {
+      "signal": 85.3,
+      "breadth": 28.0,
+      "asymmetry": 80.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "high",
+     "driver": "compression",
+     "source": "market_scan",
+     "thesis": "波动压缩: 实现波动 5.6%（低波分位 15）; 63日收益 0.4%",
+     "bet": "波动压缩: 实现波动 5.6%（低波分位 15）; 63日收益 0.4%",
+     "falsifyRules": [
+      {
+       "id": "compression_ief_20270101_stop",
+       "desc": "收盘越过 91.08（现价 89.62，距离 1.63%）→ 假设作废",
+       "key": "ief",
+       "dir": "below",
+       "val": 91.0828
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "compression_tlt_20270101",
+     "key": "tlt",
+     "symbol": "",
+     "name": "20年+国债",
+     "class": "债券ETF",
+     "rule": "compression",
+     "ruleLabel": "波动压缩",
+     "direction": "long",
+     "signal": 78.44827586206897,
+     "entry": 77.79,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 8,
+     "trigger": "收盘突破 20 日高点 82.34",
+     "falsifyPrice": 80.7922,
+     "falsify": "收盘越过 80.79（现价 77.79，距离 3.86%）→ 假设作废",
+     "distancePct": 3.86,
+     "asymmetry": {
+      "score": 4,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "方向由突破确认, 压缩本身不是信号 · 评分 4/5 (归一尺度 2.78%)"
+     },
+     "evidenceFor": [
+      "实现波动 9.9%（低波分位 22）",
+      "63日收益 0.1%"
+     ],
+     "evidenceAgainst": [
+      "压缩后方向未定",
+      "跌破均线即失效"
+     ],
+     "exposures": {
+      "rate": 1,
+      "haven": 1
+     },
+     "upsidePct": 16.75,
+     "downsidePct": 0.87,
+     "score": 71.0,
+     "scoreParts": {
+      "signal": 78.4,
+      "breadth": 28.0,
+      "asymmetry": 80.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "compression",
+     "source": "market_scan",
+     "thesis": "波动压缩: 实现波动 9.9%（低波分位 22）; 63日收益 0.1%",
+     "bet": "波动压缩: 实现波动 9.9%（低波分位 22）; 63日收益 0.1%",
+     "falsifyRules": [
+      {
+       "id": "compression_tlt_20270101_stop",
+       "desc": "收盘越过 80.79（现价 77.79，距离 3.86%）→ 假设作废",
+       "key": "tlt",
+       "dir": "below",
+       "val": 80.7922
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_copper_20270101",
+     "key": "copper",
+     "symbol": "",
+     "name": "铜",
+     "class": "商品",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 95.6896551724138,
+     "entry": 5.9815,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 503,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 5.82",
+     "falsifyPrice": 5.8232,
+     "falsify": "收盘越过 5.82（现价 5.98，距离 -2.65%）→ 假设作废",
+     "distancePct": -2.65,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 13.7% / 下行空间 12.7% · 评分 3/5 (归一尺度 11.50%)"
+     },
+     "evidenceFor": [
+      "21日收益 8.7%",
+      "横截面 96 分位",
+      "90日 z-score -0.35"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-31"
+     ],
+     "exposures": {
+      "infl": 1,
+      "growth": 1
+     },
+     "upsidePct": 13.74,
+     "downsidePct": 12.69,
+     "score": 67.3,
+     "scoreParts": {
+      "signal": 95.7,
+      "breadth": 4.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 8.7%; 横截面 96 分位",
+     "bet": "动量领跑: 21日收益 8.7%; 横截面 96 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_copper_20270101_stop",
+       "desc": "收盘越过 5.82（现价 5.98，距离 -2.65%）→ 假设作废",
+       "key": "copper",
+       "dir": "below",
+       "val": 5.8232
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_cper_20270101",
+     "key": "sc_cper",
+     "symbol": "CPER",
+     "name": "铜ETF",
+     "class": "商品ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 93.96551724137932,
+     "entry": 35.84,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 35.11",
+     "falsifyPrice": 35.1076,
+     "falsify": "收盘越过 35.11（现价 35.84，距离 -2.04%）→ 假设作废",
+     "distancePct": -2.04,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 15.6% / 下行空间 12.2% · 评分 3/5 (归一尺度 11.55%)"
+     },
+     "evidenceFor": [
+      "21日收益 8.1%",
+      "横截面 94 分位",
+      "90日 z-score -0.43"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-31"
+     ],
+     "exposures": {
+      "infl": 1,
+      "growth": 1
+     },
+     "upsidePct": 15.6,
+     "downsidePct": 12.19,
+     "score": 66.7,
+     "scoreParts": {
+      "signal": 94.0,
+      "breadth": 4.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 8.1%; 横截面 94 分位",
+     "bet": "动量领跑: 21日收益 8.1%; 横截面 94 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_cper_20270101_stop",
+       "desc": "收盘越过 35.11（现价 35.84，距离 -2.04%）→ 假设作废",
+       "key": "sc_cper",
+       "dir": "below",
+       "val": 35.1076
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_xlc_20270101",
+     "key": "sc_xlc",
+     "symbol": "XLC",
+     "name": "通信服务",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 90.51724137931035,
+     "entry": 113.92,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 108.20",
+     "falsifyPrice": 108.1986,
+     "falsify": "收盘越过 108.20（现价 113.92，距离 -5.02%）→ 假设作废",
+     "distancePct": -5.02,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 5.4% / 下行空间 12.3% · 评分 3/5 (归一尺度 5.89%)"
+     },
+     "evidenceFor": [
+      "21日收益 2.7%",
+      "横截面 91 分位",
+      "90日 z-score 1.01"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-31"
+     ],
+     "exposures": {
+      "growth": 1
+     },
+     "upsidePct": 5.41,
+     "downsidePct": 12.31,
+     "score": 65.5,
+     "scoreParts": {
+      "signal": 90.5,
+      "breadth": 4.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 2.7%; 横截面 91 分位",
+     "bet": "动量领跑: 21日收益 2.7%; 横截面 91 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_xlc_20270101_stop",
+       "desc": "收盘越过 108.20（现价 113.92，距离 -5.02%）→ 假设作废",
+       "key": "sc_xlc",
+       "dir": "below",
+       "val": 108.1986
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_sc_ita_20270101",
+     "key": "sc_ita",
+     "symbol": "ITA",
+     "name": "国防军工",
+     "class": "行业ETF",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 87.06896551724138,
+     "entry": 73.43,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 71.37",
+     "falsifyPrice": 71.3699,
+     "falsify": "收盘越过 71.37（现价 73.43，距离 -2.81%）→ 假设作废",
+     "distancePct": -2.81,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 14.9% / 下行空间 9.9% · 评分 3/5 (归一尺度 6.52%)"
+     },
+     "evidenceFor": [
+      "21日收益 1.8%",
+      "横截面 87 分位",
+      "90日 z-score 0.70"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-31"
+     ],
+     "exposures": {
+      "growth": 1,
+      "haven": 1
+     },
+     "upsidePct": 14.95,
+     "downsidePct": 9.89,
+     "score": 64.3,
+     "scoreParts": {
+      "signal": 87.1,
+      "breadth": 4.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 1.8%; 横截面 87 分位",
+     "bet": "动量领跑: 21日收益 1.8%; 横截面 87 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_sc_ita_20270101_stop",
+       "desc": "收盘越过 71.37（现价 73.43，距离 -2.81%）→ 假设作废",
+       "key": "sc_ita",
+       "dir": "below",
+       "val": 71.3699
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "compression_sc_xlre_20270101",
+     "key": "sc_xlre",
+     "symbol": "XLRE",
+     "name": "房地产",
+     "class": "行业ETF",
+     "rule": "compression",
+     "ruleLabel": "波动压缩",
+     "direction": "long",
+     "signal": 73.27586206896552,
+     "entry": 43.7,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 501,
+     "horizonDays": 8,
+     "trigger": "收盘突破 20 日高点 45.18",
+     "falsifyPrice": 43.7844,
+     "falsify": "收盘越过 43.78（现价 43.70，距离 0.19%）→ 假设作废",
+     "distancePct": 0.19,
+     "asymmetry": {
+      "score": 3,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "方向由突破确认, 压缩本身不是信号 · 评分 3/5 (归一尺度 3.68%)"
+     },
+     "evidenceFor": [
+      "实现波动 13.1%（低波分位 27）",
+      "63日收益 7.4%"
+     ],
+     "evidenceAgainst": [
+      "压缩后方向未定",
+      "跌破均线即失效"
+     ],
+     "exposures": {
+      "rate": 1
+     },
+     "upsidePct": 5.29,
+     "downsidePct": 8.44,
+     "score": 64.3,
+     "scoreParts": {
+      "signal": 73.3,
+      "breadth": 28.0,
+      "asymmetry": 60.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "compression",
+     "source": "market_scan",
+     "thesis": "波动压缩: 实现波动 13.1%（低波分位 27）; 63日收益 7.4%",
+     "bet": "波动压缩: 实现波动 13.1%（低波分位 27）; 63日收益 7.4%",
+     "falsifyRules": [
+      {
+       "id": "compression_sc_xlre_20270101_stop",
+       "desc": "收盘越过 43.78（现价 43.70，距离 0.19%）→ 假设作废",
+       "key": "sc_xlre",
+       "dir": "below",
+       "val": 43.7844
+      }
+     ],
+     "resolved": false,
+     "falsified": false,
+     "outcome": "pending"
+    },
+    {
+     "id": "momentum_move_20270101",
+     "key": "move",
+     "symbol": "",
+     "name": "MOVE 债券波动率",
+     "class": "波动率",
+     "rule": "momentum",
+     "ruleLabel": "动量领跑",
+     "direction": "long",
+     "signal": 99.13793103448276,
+     "entry": 100.29,
+     "entryDate": "2026-12-31",
+     "ageDays": 1,
+     "points": 497,
+     "horizonDays": 10,
+     "trigger": "收盘站稳 50 日均线 94.31",
+     "falsifyPrice": 94.3072,
+     "falsify": "收盘越过 94.31（现价 100.29，距离 -5.97%）→ 假设作废",
+     "distancePct": -5.97,
+     "asymmetry": {
+      "score": 2,
+      "method": "20日波动归一 + 有界压缩 (3=对称, 1/5=极端); 旧式比值法在 downside=0 时误给 1 分, 已废除",
+      "note": "上行空间 14.7% / 下行空间 44.4% · 评分 2/5 (归一尺度 19.10%)"
+     },
+     "evidenceFor": [
+      "21日收益 10.8%",
+      "横截面 99 分位",
+      "90日 z-score 0.80"
+     ],
+     "evidenceAgainst": [
+      "50日均线下方即失效",
+      "数据截止 2026-12-31"
+     ],
+     "exposures": {
+      "haven": 1,
+      "rate": -1
+     },
+     "upsidePct": 14.69,
+     "downsidePct": 44.39,
+     "score": 63.5,
+     "scoreParts": {
+      "signal": 99.1,
+      "breadth": 4.0,
+      "asymmetry": 40.0,
+      "freshness": 80.0,
+      "liquidity": 100.0
+     },
+     "confidence": "mid",
+     "driver": "momentum",
+     "source": "market_scan",
+     "thesis": "动量领跑: 21日收益 10.8%; 横截面 99 分位",
+     "bet": "动量领跑: 21日收益 10.8%; 横截面 99 分位",
+     "falsifyRules": [
+      {
+       "id": "momentum_move_20270101_stop",
+       "desc": "收盘越过 94.31（现价 100.29，距离 -5.97%）→ 假设作废",
+       "key": "move",
+       "dir": "below",
+       "val": 94.3072
       }
      ],
      "resolved": false,

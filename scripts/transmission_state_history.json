@@ -2647,8 +2647,117 @@
      "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
     }
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "channels": [
+    {
+     "id": "liquidity",
+     "score": 60.5,
+     "spread": 97.6,
+     "state": "split"
+    },
+    {
+     "id": "discount",
+     "score": 83.3,
+     "spread": 57.5,
+     "state": "stress"
+    },
+    {
+     "id": "fx",
+     "score": 98.0,
+     "spread": 4.0,
+     "state": "stress"
+    },
+    {
+     "id": "credit",
+     "score": 93.5,
+     "spread": 11.9,
+     "state": "stress"
+    },
+    {
+     "id": "volatility",
+     "score": 55.0,
+     "spread": 70.6,
+     "state": "split"
+    },
+    {
+     "id": "breadth",
+     "score": 68.3,
+     "spread": 25.0,
+     "state": "neutral"
+    },
+    {
+     "id": "crypto",
+     "score": 89.5,
+     "spread": 4.4,
+     "state": "stress"
+    },
+    {
+     "id": "real",
+     "score": 75.8,
+     "spread": 38.1,
+     "state": "stress"
+    }
+   ],
+   "breaks": [
+    {
+     "from": "credit",
+     "to": "volatility",
+     "kind": "传导弱化",
+     "upstream": 93.5,
+     "downstream": 55.0
+    }
+   ],
+   "tensions": [
+    {
+     "id": "real_vs_bei",
+     "gap": 81.7,
+     "a": "实际利率原始分位",
+     "b": "通胀预期原始分位",
+     "aPctl": 95.6,
+     "bPctl": 13.9,
+     "interpretation": "名义高息主要由实际利率驱动，不是通胀定价〔模型假设〕"
+    },
+    {
+     "id": "credit_vs_equity",
+     "gap": 32.6,
+     "a": "信用压力分",
+     "b": "股指压力分",
+     "aPctl": 92.5,
+     "bPctl": 59.9,
+     "interpretation": "信用市场已定价压力，股票现货尚未确认〔模型假设〕"
+    },
+    {
+     "id": "price_vs_fincond",
+     "gap": 41.8,
+     "a": "资金价格压力分",
+     "b": "金融状况压力分",
+     "aPctl": 98.8,
+     "bPctl": 57.0,
+     "interpretation": "资金价格偏紧与金融状况指数宽松并存〔模型假设〕"
+    },
+    {
+     "id": "crypto_vs_spx",
+     "gap": 31.8,
+     "a": "加密压力分",
+     "b": "股指压力分",
+     "aPctl": 91.7,
+     "bPctl": 59.9,
+     "interpretation": "风险先在边缘资产释放，核心指数仍有韧性〔模型假设〕"
+    },
+    {
+     "id": "ethbtc_vs_btc",
+     "gap": 87.7,
+     "a": "ETH/BTC 原始分位",
+     "b": "BTC 原始分位",
+     "aPctl": 96.0,
+     "bPctl": 8.3,
+     "interpretation": "加密内部相对强弱回升但绝对价格仍在低位〔模型假设〕"
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "shadowStart": "2026-12-07"
 }
